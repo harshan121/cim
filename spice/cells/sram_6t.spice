@@ -1,0 +1,19 @@
+* Conventional 6T SRAM cell, IHP SG13G2 thin-oxide LV devices (1.2 V).
+* Ports: bl blb wl | q qb (storage nodes, exposed for probing only) | vdd vss
+* Sizing: pull-down wpd, pull-up wpu, access wax; common length l.
+* Global parameter mmg (0/1) enables per-device mismatch (mos_*_mismatch libs).
+.subckt sram6t bl blb wl q qb vdd vss wpd=0.30u wpu=0.15u wax=0.15u l=0.13u
+XPU1 q  qb vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD1 q  qb vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XPU2 qb q  vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD2 qb q  vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XAX1 bl  wl q  vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+XAX2 blb wl qb vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+.ends sram6t
+
+* Half cell (one inverter + its access device) for static butterfly / SNM analysis.
+.subckt sram6t_half in out bl wl vdd vss wpd=0.30u wpu=0.15u wax=0.15u l=0.13u
+XPU out in vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD out in vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XAX bl  wl out vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+.ends sram6t_half

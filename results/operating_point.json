@@ -1,0 +1,76 @@
+{
+ "candidates": [
+  {
+   "all_functional": true,
+   "all_robust": true,
+   "t_wl_ns": 0.45,
+   "vwl": 1.1,
+   "worst_disturb_V": 0.18476439999999994,
+   "worst_guard_V": 0.18203459999999994
+  },
+  {
+   "all_functional": true,
+   "all_robust": true,
+   "t_wl_ns": 0.6,
+   "vwl": 1.0,
+   "worst_disturb_V": 0.17338039999999988,
+   "worst_guard_V": 0.18138729999999992
+  },
+  {
+   "all_functional": true,
+   "all_robust": true,
+   "t_wl_ns": 1.0,
+   "vwl": 0.9,
+   "worst_disturb_V": 0.2150436699999999,
+   "worst_guard_V": 0.1808968999999998
+  },
+  {
+   "all_functional": true,
+   "all_robust": true,
+   "t_wl_ns": 0.8,
+   "vwl": 0.9,
+   "worst_disturb_V": 0.13554519999999992,
+   "worst_guard_V": 0.18081699999999978
+  },
+  {
+   "all_functional": true,
+   "all_robust": true,
+   "t_wl_ns": 0.45,
+   "vwl": 1.0,
+   "worst_disturb_V": 0.1377524,
+   "worst_guard_V": 0.1566731799999993
+  },
+  {
+   "all_functional": true,
+   "all_robust": false,
+   "t_wl_ns": 0.3,
+   "vwl": 1.1,
+   "worst_disturb_V": 0.16754615,
+   "worst_guard_V": 0.06292524999999904
+  }
+ ],
+ "guard_band_V": 0.10206499356433128,
+ "params": {
+  "c_bl": 2e-14,
+  "corner": "tt",
+  "l": 1.3e-07,
+  "mismatch": false,
+  "seed": null,
+  "t_cycle": 3e-09,
+  "t_edge": 3e-11,
+  "t_pre": 6e-10,
+  "t_sa": 7e-10,
+  "t_sense": 4.5000000000000005e-10,
+  "t_skew": 0.0,
+  "t_wl": 4.5000000000000005e-10,
+  "t_wr": 1e-09,
+  "temp": 27,
+  "vdd": 1.2,
+  "vref": 1.05,
+  "vwl": 1.1,
+  "wax": 1.5e-07,
+  "wpd": 3e-07,
+  "wpu": 1.5e-07
+ },
+ "rule": "among tt/27C points with functional pass, BL margin >= 0.3 V and disturbance <= 0.15 V, the 6 with largest guard are checked at 5 corners x {-40,125} C and VDD {1.08,1.32} V; chosen: all PVT points robust, then largest worst-case guard, then shortest pulse"
+}

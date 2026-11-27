@@ -1,0 +1,16 @@
+{
+ "inverter_chain_3stage_delay_ps": 97.31514764890846,
+ "inverter_dc": {
+  "switching_threshold_V": 0.6186839691667513,
+  "vout_at_vin0": 1.2000003,
+  "vout_at_vin1p2": 8.2743913e-08
+ },
+ "pass": true,
+ "tools": {
+  "models": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models",
+  "ngspice": "ngspice-47 : Circuit level simulation program",
+  "osdi": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/osdi",
+  "pdk_rev": "e73adb4045731ddec21634146d536380057f6a26 2026-11-10",
+  "pdk_root": "/home/harshan/eda/IHP-Open-PDK"
+ }
+}

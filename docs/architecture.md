@@ -63,10 +63,10 @@ Compute and writeback are separate instructions, so each can be costed on its ow
 | Bit-serial unsigned add (any width), masked accumulate | Functionally implemented |
 | Bit-plane encode/decode (unsigned, two's complement) | Functionally implemented |
 | Counters and JSON trace | Functionally implemented |
-| Two wordlines can be asserted together without disturbing either cell | Architecturally assumed |
+| Two wordlines can be asserted together without disturbing either cell | Architecturally assumed (V1: holds for 6T with WL underdrive, simulation only) |
 | BL behaves as wired-AND and BLB as wired-NOR of the selected cells | Architecturally assumed |
-| The result latch can drive a row write in the same bank (local writeback path) | Architecturally assumed |
-| Reliable 2-row sensing and data retention on SG13G2 6T | Pending circuit verification (docs/spice_plan.md) |
+| The result latch can drive a row write in the same bank (local writeback path) | Architecturally assumed (V1: demonstrated in simulation, incl. tag masking) |
+| Reliable 2-row sensing and data retention on SG13G2 6T | Verified in V1 at schematic level in a characterized region (docs/v1_circuit.md); layout and yield pending |
 | Behaviour with read-isolated 8T, 9T, 10T dual-read, or transposable cells | Planned extension |
 | Cross-column reduction, shift, transpose | Planned extension (no hardware in V0) |
 | Energy and latency model | Planned extension |

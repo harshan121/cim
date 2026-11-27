@@ -26,6 +26,12 @@ Bibliographic details were checked against public sources on 2026-11-27, except 
 8. **Improved Simulation of Stabilizer Circuits.** S. Aaronson, D. Gottesman. Phys. Rev. A 70, 052328 (2004).
    *Relevance (future only):* the stabilizer tableau is a GF(2) bit matrix updated by row XORs, plus phase bookkeeping. This maps onto XOR, writeback and masking, but it also needs row-to-row data movement that V0 lacks.
 
+9. **A 28 nm Configurable Memory (TCAM/BCAM/SRAM) Using Push-Rule 6T Bit Cell Enabling Logic-in-Memory.** S. Jeloka, N. B. Akesh, D. Sylvester, D. Blaauw. IEEE JSSC, vol. 51, no. 4, 2016 (*details to confirm*).
+   *Relevance (V1):* an early demonstration of logic from activating two rows on 6T cells, using wordline underdrive to limit read disturbance. V1 uses the same knob (VWL) and characterizes it on SG13G2.
+
+10. **IHP SG13G2 Open PDK.** IHP-Open-PDK (github.com/IHP-GmbH/IHP-Open-PDK), PSP 103.6 compact models, and the SG13G2 process specification.
+   *Relevance (V1):* the device models, corners, mismatch models and operating limits behind every V1 simulation (docs/spice_env.md).
+
 ## Principles adopted in V0
 
 Bit-serial computation; vertical bit planes; programmable Boolean functions derived from two sensed signals; per-column carry and tag latches; computation between stored operands; local writeback; configurable precision; reduction and communication costs made explicit; functional model kept separate from physical implementation.

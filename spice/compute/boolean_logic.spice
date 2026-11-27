@@ -1,0 +1,68 @@
+* Static CMOS gate library + column function-select multiplexer.
+.subckt inv a y vdd vss wn=0.3u wp=0.6u
+XP y a vdd vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XN y a vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+.ends inv
+.subckt nand2 a b y vdd vss
+XPA y a vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPB y b vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XNA y a n1  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNB n1 b vss vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+.ends nand2
+.subckt nor2 a b y vdd vss
+XPA p1 a vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPB y  b p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XNA y a vss vss sg13_lv_nmos w=0.3u l=0.13u mm_ok={mmg}
+XNB y b vss vss sg13_lv_nmos w=0.3u l=0.13u mm_ok={mmg}
+.ends nor2
+* y = not((a and b) or c)
+.subckt aoi21 a b c y vdd vss
+XPA p1 a vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPB p1 b vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPC y  c p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XNA y  a n1  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNB n1 b vss vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNC y  c vss vss sg13_lv_nmos w=0.3u l=0.13u mm_ok={mmg}
+.ends aoi21
+* XOR = NOR(AND(a,b), NOR(a,b)) = AOI21(a, b, NOR(a,b))
+.subckt xor2 a b y vdd vss
+XN a b n vdd vss nor2
+XA a b n y vdd vss aoi21
+.ends xor2
+* Transmission gate a<->b, on when en = 1 (enb = not en)
+.subckt tg a b en enb vdd vss
+XN a en  b vss sg13_lv_nmos w=0.3u l=0.13u mm_ok={mmg}
+XP a enb b vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+.ends tg
+* 2:1 mux y = s ? b : a  (buffered)
+.subckt mux2 a b s y vdd vss
+XI  s sb vdd vss inv
+XTA a m sb s vdd vss tg
+XTB b m s sb vdd vss tg
+XB1 m mb vdd vss inv
+XB2 mb y vdd vss inv
+.ends mux2
+* Column function select. One-hot select lines; f is the buffered result.
+*   AND=s_and  NOR=s_nor  OR=not s_nor  NAND=not s_and  XOR=x  XNOR=not x  SUM=sum
+*   (PASS / NOT of a single row use the AND / NOR selects.)
+.subckt funcsel s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vdd vss
+XI1 s_and nand_o vdd vss inv
+XI2 s_nor or_o   vdd vss inv
+XI3 x     xnor_o vdd vss inv
+XS1 sel_and  b1 vdd vss inv
+XS2 sel_nor  b2 vdd vss inv
+XS3 sel_or   b3 vdd vss inv
+XS4 sel_nand b4 vdd vss inv
+XS5 sel_xor  b5 vdd vss inv
+XS6 sel_xnor b6 vdd vss inv
+XS7 sel_sum  b7 vdd vss inv
+XT1 s_and  m sel_and  b1 vdd vss tg
+XT2 s_nor  m sel_nor  b2 vdd vss tg
+XT3 or_o   m sel_or   b3 vdd vss tg
+XT4 nand_o m sel_nand b4 vdd vss tg
+XT5 x      m sel_xor  b5 vdd vss tg
+XT6 xnor_o m sel_xnor b6 vdd vss tg
+XT7 sum    m sel_sum  b7 vdd vss tg
+XB1 m mb vdd vss inv
+XB2 mb f vdd vss inv
+.ends funcsel

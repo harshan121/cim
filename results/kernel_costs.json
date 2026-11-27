@@ -1,0 +1,102 @@
+{
+ "add_unsigned_4bit_8lanes": {
+  "columns": 8,
+  "complete": true,
+  "cycles": 9,
+  "energy_by_op": {
+   "ADD_BIT": {
+    "count": 4,
+    "energy_fJ": 4692.53127849924
+   },
+   "CLEAR_CARRY": {
+    "count": 1,
+    "energy_fJ": 115.08362870287957
+   },
+   "WRITE_RESULT": {
+    "count": 4,
+    "energy_fJ": 2296.4149098591715
+   }
+  },
+  "energy_by_rail_fJ": {
+   "Vdd": 2501.290234393812,
+   "Vddp": 2666.064641605406,
+   "Vdds": 1277.0155954258687,
+   "Vddw": 546.516521693494,
+   "Vwl": 113.14282394271092
+  },
+  "energy_fJ": 7104.029817061291,
+  "energy_fJ_per_column": 888.0037271326614,
+  "kind": "physical estimate (SPICE-characterised)",
+  "latency_ns": 27.0,
+  "source": {
+   "c_bl_fF": 20.0,
+   "columns_measured": 4,
+   "corner": "tt",
+   "data": "columns (A,B) = 00,01,10,11; costs averaged",
+   "t_pre_ns": 0.6,
+   "t_wl_ns": 0.45000000000000007,
+   "temp_C": 27,
+   "tools": {
+    "models": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models",
+    "ngspice": "ngspice-47 : Circuit level simulation program",
+    "osdi": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/osdi",
+    "pdk_rev": "e73adb4045731ddec21634146d536380057f6a26 2026-11-10",
+    "pdk_root": "/home/harshan/eda/IHP-Open-PDK"
+   },
+   "vdd": 1.2,
+   "vref": 1.05,
+   "vwl": 1.1
+  },
+  "unavailable": {}
+ },
+ "add_unsigned_8bit_8lanes": {
+  "columns": 8,
+  "complete": true,
+  "cycles": 17,
+  "energy_by_op": {
+   "ADD_BIT": {
+    "count": 8,
+    "energy_fJ": 9385.062556998482
+   },
+   "CLEAR_CARRY": {
+    "count": 1,
+    "energy_fJ": 115.08362870287957
+   },
+   "WRITE_RESULT": {
+    "count": 8,
+    "energy_fJ": 4592.829819718343
+   }
+  },
+  "energy_by_rail_fJ": {
+   "Vdd": 5003.602307269812,
+   "Vddp": 5222.257938090078,
+   "Vdds": 2547.9549759940755,
+   "Vddw": 1092.8762918290847,
+   "Vwl": 226.2844922366538
+  },
+  "energy_fJ": 14092.976005419705,
+  "energy_fJ_per_column": 1761.6220006774631,
+  "kind": "physical estimate (SPICE-characterised)",
+  "latency_ns": 51.0,
+  "source": {
+   "c_bl_fF": 20.0,
+   "columns_measured": 4,
+   "corner": "tt",
+   "data": "columns (A,B) = 00,01,10,11; costs averaged",
+   "t_pre_ns": 0.6,
+   "t_wl_ns": 0.45000000000000007,
+   "temp_C": 27,
+   "tools": {
+    "models": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models",
+    "ngspice": "ngspice-47 : Circuit level simulation program",
+    "osdi": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/osdi",
+    "pdk_rev": "e73adb4045731ddec21634146d536380057f6a26 2026-11-10",
+    "pdk_root": "/home/harshan/eda/IHP-Open-PDK"
+   },
+   "vdd": 1.2,
+   "vref": 1.05,
+   "vwl": 1.1
+  },
+  "unavailable": {}
+ }
+}

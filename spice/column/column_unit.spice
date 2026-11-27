@@ -1,0 +1,25 @@
+* Column processing unit: everything below one BL/BLB pair.
+*   precharge (array rail vdd) | 2 single-ended sense amps (AND on BL, NOR on BLB)
+*   full adder | function select | RES/CAR/TAG latches | write path
+* Write path: wd = sel_ext ? ext : res ;  en = we and (tag or not msk)
+*   msk = 0: normal writeback / external write.   msk = 1: masked by TAG.
+* Rails (energy is measured per rail): vdd = bitline precharge (array rail),
+*   vdds = sense amplifiers, vddp = logic + latches + write control, vddw = write driver.
+.subckt column_unit bl blb pchb sae vref
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag trow tone we msk sel_ext ext
++ s_and s_nor x sum cout f res car tag wen
++ vdd vdds vddp vddw vss
+XPRE bl blb pchb vdd precharge
+XSA1 bl  vref sae s_and sa1n vdds vss sense_amp
+XSA2 blb vref sae s_nor sa2n vdds vss sense_amp
+XFA s_and s_nor car x sum cout vddp vss full_adder
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vddp vss funcsel
+XL f cout s_and ck_res ck_car clr ck_tag trow tone res car tag vddp vss column_latches
+XM res ext sel_ext wd vddp vss mux2
+XI1 tag tagb vddp vss inv
+XN1 tagb msk t1 vddp vss nand2
+XN2 we t1 wenb vddp vss nand2
+XI2 wenb wen vddp vss inv
+XWD wd wen bl blb vddw vss write_driver
+.ends column_unit

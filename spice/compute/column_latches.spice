@@ -1,0 +1,25 @@
+* Positive-edge master-slave transmission-gate D flip-flop (static).
+.subckt dff d ck q vdd vss
+XI0 ck ckb vdd vss inv
+XT1 d   m1 ckb ck vdd vss tg
+XI1 m1  m2 vdd vss inv
+XI2 m2  mf vdd vss inv
+XT2 mf  m1 ck ckb vdd vss tg
+XT3 m2  s1 ck ckb vdd vss tg
+XI3 s1  q  vdd vss inv
+XI4 q   sf vdd vss inv
+XT4 sf  s1 ckb ck vdd vss tg
+.ends dff
+* Result / carry / tag latches of one column.
+*   RES <- f                       on ck_res rising edge
+*   CAR <- cout and not clr        on ck_car rising edge   (clr=1: CLEAR_CARRY)
+*   TAG <- (s_and and trow) or tone on ck_tag rising edge  (SET_TAG / SET_ALL_TAGS / CLEAR_TAG)
+.subckt column_latches f cout s_and ck_res ck_car clr ck_tag trow tone res car tag vdd vss
+XR f ck_res res vdd vss dff
+XI1 cout coutb vdd vss inv
+XN coutb clr car_d vdd vss nor2
+XC car_d ck_car car vdd vss dff
+XA s_and trow tone tagdb vdd vss aoi21
+XI2 tagdb tag_d vdd vss inv
+XT tag_d ck_tag tag vdd vss dff
+.ends column_latches

@@ -1,0 +1,10 @@
+* One-bit full adder built from the sensed signals (V0 cim/column.py contract):
+*   x    = NOR(s_and, s_nor)            (= A xor B)
+*   sum  = x xor cin
+*   cout = s_and or (x and cin)  = not AOI21(x, cin, s_and)
+.subckt full_adder s_and s_nor cin x sum cout vdd vss
+XX s_and s_nor x vdd vss nor2
+XS x cin sum vdd vss xor2
+XA x cin s_and coutb vdd vss aoi21
+XI coutb cout vdd vss inv
+.ends full_adder

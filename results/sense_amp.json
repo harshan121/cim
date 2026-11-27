@@ -1,0 +1,120 @@
+{
+ "delay_energy": [
+  {
+   "correct": true,
+   "delay_ps": 103.30906422035808,
+   "dv_V": -0.4,
+   "energy_fJ": 21.74291809124936,
+   "out_high_V": 1.2418581,
+   "out_low_V": 8.9585094e-08
+  },
+  {
+   "correct": true,
+   "delay_ps": 124.4589901281663,
+   "dv_V": -0.1,
+   "energy_fJ": 22.815369044469463,
+   "out_high_V": 1.2449463,
+   "out_low_V": 1.0982892e-07
+  },
+  {
+   "correct": true,
+   "delay_ps": 148.47829475432968,
+   "dv_V": -0.05,
+   "energy_fJ": 23.565573456549718,
+   "out_high_V": 1.2451241,
+   "out_low_V": 2.070159e-07
+  },
+  {
+   "correct": true,
+   "delay_ps": 183.05831798133948,
+   "dv_V": -0.02,
+   "energy_fJ": 24.670081322913354,
+   "out_high_V": 1.2451636,
+   "out_low_V": 1.1607726e-06
+  },
+  {
+   "correct": true,
+   "delay_ps": 209.99873801381824,
+   "dv_V": -0.01,
+   "energy_fJ": 25.57098872362201,
+   "out_high_V": 1.2451666,
+   "out_low_V": 5.7944847e-06
+  },
+  {
+   "correct": true,
+   "delay_ps": 237.1222459940011,
+   "dv_V": -0.005,
+   "energy_fJ": 26.50710116055022,
+   "out_high_V": 1.2451663,
+   "out_low_V": 3.0569966e-05
+  },
+  {
+   "correct": true,
+   "delay_ps": 237.47635558172914,
+   "dv_V": 0.005,
+   "energy_fJ": 26.556497283771023,
+   "out_high_V": 1.2451011,
+   "out_low_V": 3.1082212e-05
+  },
+  {
+   "correct": true,
+   "delay_ps": 210.71430395089575,
+   "dv_V": 0.01,
+   "energy_fJ": 25.668539248370777,
+   "out_high_V": 1.2450366,
+   "out_low_V": 5.968515e-06
+  },
+  {
+   "correct": true,
+   "delay_ps": 184.51211576934645,
+   "dv_V": 0.02,
+   "energy_fJ": 24.860041466652792,
+   "out_high_V": 1.244906,
+   "out_low_V": 1.2190716e-06
+  },
+  {
+   "correct": true,
+   "delay_ps": 151.88393217239366,
+   "dv_V": 0.05,
+   "energy_fJ": 24.01135980382986,
+   "out_high_V": 1.2445093,
+   "out_low_V": 2.2058276e-07
+  },
+  {
+   "correct": true,
+   "delay_ps": 130.2401799000126,
+   "dv_V": 0.1,
+   "energy_fJ": 23.655309120889417,
+   "out_high_V": 1.24388,
+   "out_low_V": 1.1413401e-07
+  },
+  {
+   "correct": true,
+   "delay_ps": 113.25709703021148,
+   "dv_V": 0.2,
+   "energy_fJ": 23.69673535852626,
+   "out_high_V": 1.2429226,
+   "out_low_V": 9.1800787e-08
+  }
+ ],
+ "guard_band_3sigma_mV": 102.06499356433127,
+ "kickback": {
+  "bl_after_eval_V": 1.16422,
+  "bl_before_V": 1.2394905,
+  "c_bl_fF": 20.0,
+  "kickback_max_dev_mV": 75.27050000000001
+ },
+ "offset_mc": {
+  "max_abs_mV": 85.50000000000016,
+  "mean_mV": 2.2040816326531467,
+  "note": "unresolved = offset outside +/-90 mV or non-monotonic decisions",
+  "resolved": 98,
+  "samples": 100,
+  "sigma_mV": 34.02166452144375,
+  "step_mV": 3.0,
+  "unresolved": 2
+ },
+ "pass": false,
+ "vdd": 1.2,
+ "vref": 1.05
+}

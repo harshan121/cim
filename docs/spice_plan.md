@@ -1,6 +1,6 @@
 # SPICE feasibility plan: two-row 6T sensing on SG13G2
 
-**Status: PENDING.** No simulator (ngspice or Xyce) or IHP SG13G2 PDK was found on this machine on 2026-11-27. No results exist yet, and none are claimed here.
+**Status: carried out in V1.** The environment is set up in docs/spice_env.md, and the results are in docs/v1_circuit.md. This file is kept as the original V0 plan.
 
 The Python model does not depend on this experiment's outcome.
 

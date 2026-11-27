@@ -1,0 +1,606 @@
+{
+ "categories": {
+  "bitline_sensing": {
+   "fJ_per_col": 41.267338967694016,
+   "from": "LOGIC cycle, Vdds (2 SAs)"
+  },
+  "boolean_evaluation": {
+   "fJ_per_col": 61.11323000263339,
+   "from": "LOGIC cycle, Vddp (logic + RES latch)"
+  },
+  "carry_update": {
+   "fJ_per_col": 14.385453587859946,
+   "from": "CLEAR_CARRY cycle, all rails"
+  },
+  "full_adder_evaluation": {
+   "fJ_per_col": 63.672725697614325,
+   "from": "ADD_BIT cycle, Vddp (logic + RES + CAR latch)"
+  },
+  "masked_writeback": {
+   "fJ_per_col": 64.64551573620416,
+   "from": "MASKED_WRITE_RESULT cycle (tags = B = 0101), all rails"
+  },
+  "normal_writeback": {
+   "fJ_per_col": 71.76296593309911,
+   "from": "WRITE_RESULT cycle, all rails"
+  },
+  "precharge_after_single_row_read": {
+   "fJ_per_col": 23.94799281035514,
+   "from": "Vdd during next precharge"
+  },
+  "precharge_after_two_row_op": {
+   "fJ_per_col": 40.74195740860088,
+   "from": "Vdd during next precharge"
+  },
+  "precharge_after_write": {
+   "fJ_per_col": 36.47670290446738,
+   "from": "Vdd during next precharge"
+  },
+  "single_row_read": {
+   "fJ_per_col": 159.06922806548664,
+   "from": "READ cycle, all rails"
+  },
+  "two_row_computation_array": {
+   "fJ_per_col": 42.44249133359097,
+   "from": "LOGIC cycle, Vdd + Vwl (bitline swing + wordlines)"
+  }
+ },
+ "conditions": {
+  "c_bl_fF": 20.0,
+  "columns_measured": 4,
+  "corner": "tt",
+  "data": "columns (A,B) = 00,01,10,11; costs averaged",
+  "t_pre_ns": 0.6,
+  "t_wl_ns": 0.45000000000000007,
+  "temp_C": 27,
+  "tools": {
+   "models": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models",
+   "ngspice": "ngspice-47 : Circuit level simulation program",
+   "osdi": "/home/harshan/eda/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/osdi",
+   "pdk_rev": "e73adb4045731ddec21634146d536380057f6a26 2026-11-10",
+   "pdk_root": "/home/harshan/eda/IHP-Open-PDK"
+  },
+  "vdd": 1.2,
+  "vref": 1.05,
+  "vwl": 1.1
+ },
+ "cycle_ns": 3.0,
+ "cycles": [
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 22.874376643178195,
+    "Vddp": 82.27818541129751,
+    "Vdds": 52.97188265936602,
+    "Vddw": -0.15778693448238726,
+    "Vwl": 1.102570286127307,
+    "total": 159.06922806548664
+   },
+   "latency_ps": {
+    "sa_delay": 178.80524062565337,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 566.9241339695541,
+    "wl_to_sae": 388.1188933439007
+   },
+   "op": "READ",
+   "peak_mA_4col": {
+    "Vdd": 0.63218595,
+    "Vddp": 0.63632703,
+    "Vdds": 1.6913193,
+    "Vddw": 0.13876479,
+    "Vwl": 0.092092179
+   },
+   "precharge_after_fJ_per_col": 23.94799281035514
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 40.07891995486527,
+    "Vddp": 55.89258910395248,
+    "Vdds": 42.60681030352694,
+    "Vddw": 2.130570033153998,
+    "Vwl": 2.3559354663449,
+    "total": 143.0648248618436
+   },
+   "latency_ps": {
+    "sa_delay": 175.6454535317292,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 563.7742716202365,
+    "wl_to_sae": 388.12881808850733
+   },
+   "op": "LOGIC.AND",
+   "peak_mA_4col": {
+    "Vdd": 0.8616197800000001,
+    "Vddp": 0.6384423699999999,
+    "Vdds": 1.6130712,
+    "Vddw": 0.064466723,
+    "Vwl": 0.1841108
+   },
+   "precharge_after_fJ_per_col": 40.73681706074477
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 40.09418404009151,
+    "Vddp": 66.3338709013143,
+    "Vdds": 39.9278676318611,
+    "Vddw": 1.9248213472242628,
+    "Vwl": 2.3559432058802536,
+    "total": 150.6366871263714
+   },
+   "latency_ps": {
+    "sa_delay": 155.20967101504482,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 543.338301624125,
+    "wl_to_sae": 388.12863060908023
+   },
+   "op": "LOGIC.XOR",
+   "peak_mA_4col": {
+    "Vdd": 0.86161148,
+    "Vddp": 0.63627724,
+    "Vdds": 1.6129828000000002,
+    "Vddw": 0.15810602,
+    "Vwl": 0.18411202000000002
+   },
+   "precharge_after_fJ_per_col": 40.74709775645699
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 22.53175524630486,
+    "Vddp": 73.87213201155565,
+    "Vdds": 53.36914218701826,
+    "Vddw": 2.042531458686415,
+    "Vwl": 1.10148614975996,
+    "total": 152.91704705332515
+   },
+   "latency_ps": {
+    "sa_delay": 155.81488468745957,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 543.9341837563982,
+    "wl_to_sae": 388.11929906893863
+   },
+   "op": "LOGIC.NOT",
+   "peak_mA_4col": {
+    "Vdd": 0.6243904,
+    "Vddp": 0.63621182,
+    "Vdds": 1.6921735999999998,
+    "Vddw": 0.1101312,
+    "Vwl": 0.09209136100000001
+   },
+   "precharge_after_fJ_per_col": 23.6044963802656
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": -0.12772981027331076,
+    "Vddp": 13.733918140091678,
+    "Vdds": 0.7595268572076743,
+    "Vddw": 0.019593944737902536,
+    "Vwl": 0.00014445609600017718,
+    "total": 14.385453587859946
+   },
+   "op": "CLEAR_CARRY",
+   "peak_mA_4col": {
+    "Vdd": 0.17657994,
+    "Vddp": 0.63988027,
+    "Vdds": 0.0059077557000000004,
+    "Vddw": 0.016424523,
+    "Vwl": 0.0004967922699999999
+   },
+   "precharge_after_fJ_per_col": 1.2558393177817753
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 40.165646247729825,
+    "Vddp": 75.18514009235294,
+    "Vdds": 39.678074981624135,
+    "Vddw": 2.014198909214376,
+    "Vwl": 2.3568550799812424,
+    "total": 159.39991531090251
+   },
+   "latency_ps": {
+    "sa_delay": 155.7676956482775,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 543.8959863138713,
+    "wl_to_sae": 388.1282906655938
+   },
+   "op": "ADD_BIT",
+   "peak_mA_4col": {
+    "Vdd": 0.86270668,
+    "Vddp": 1.3108086,
+    "Vdds": 1.612975,
+    "Vddw": 0.10739679,
+    "Vwl": 0.18411334
+   },
+   "precharge_after_fJ_per_col": 40.819123351606635
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 40.09154901249854,
+    "Vddp": 52.16031130287572,
+    "Vdds": 39.36807625912368,
+    "Vddw": -0.09258425418351836,
+    "Vwl": 2.355937274985573,
+    "total": 133.8832895953
+   },
+   "latency_ps": {
+    "sa_delay": 151.39966411148453,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 539.5282936891284,
+    "wl_to_sae": 388.12862957764395
+   },
+   "op": "ADD_BIT",
+   "peak_mA_4col": {
+    "Vdd": 0.86186772,
+    "Vddp": 1.2687631000000001,
+    "Vdds": 1.6129183,
+    "Vddw": 0.06915004300000001,
+    "Vwl": 0.18411202999999998
+   },
+   "precharge_after_fJ_per_col": 40.74440618308736
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 22.538635953713285,
+    "Vddp": 80.90655822547006,
+    "Vdds": 48.16950688083649,
+    "Vddw": 0.010956221383463801,
+    "Vwl": 1.1014847520728746,
+    "total": 152.72714203347618
+   },
+   "latency_ps": {
+    "sa_delay": 156.44954243990512,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 544.5688359728978,
+    "wl_to_sae": 388.1192935329927
+   },
+   "op": "SET_TAG",
+   "peak_mA_4col": {
+    "Vdd": 0.6251231199999999,
+    "Vddp": 0.6912413100000001,
+    "Vdds": 1.6914403999999998,
+    "Vddw": 0.043503782,
+    "Vwl": 0.092091378
+   },
+   "precharge_after_fJ_per_col": 23.61127367057471
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": -0.12288033302319806,
+    "Vddp": 18.418934028385923,
+    "Vdds": 0.7593895051291888,
+    "Vddw": 0.0072505621221981105,
+    "Vwl": 0.00014447440560858024,
+    "total": 19.062838237019722
+   },
+   "op": "CLEAR_TAG",
+   "peak_mA_4col": {
+    "Vdd": 0.17657462,
+    "Vddp": 0.63968068,
+    "Vdds": 0.0081812985,
+    "Vddw": 0.016379655,
+    "Vwl": 0.0004968034199999999
+   },
+   "precharge_after_fJ_per_col": 1.260639351760739
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": -0.031001741165145775,
+    "Vddp": 26.84188753989444,
+    "Vdds": 0.1724207480888278,
+    "Vddw": 0.006779329431157559,
+    "Vwl": 0.00014341132323573378,
+    "total": 26.990229287572514
+   },
+   "op": "SET_ALL_TAGS",
+   "peak_mA_4col": {
+    "Vdd": 0.17682859,
+    "Vddp": 0.6322362300000001,
+    "Vdds": 0.0051864117999999996,
+    "Vddw": 0.016226477000000003,
+    "Vwl": 0.00049760735
+   },
+   "precharge_after_fJ_per_col": 1.3522743101383563
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 38.068654647260765,
+    "Vddp": 16.20831481753169,
+    "Vdds": 0.19378002238256817,
+    "Vddw": 16.112935489221787,
+    "Vwl": 1.1792809567023081,
+    "total": 71.76296593309911
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": 225.26378122137064
+   },
+   "op": "WRITE_RESULT",
+   "peak_mA_4col": {
+    "Vdd": 0.65708285,
+    "Vddp": 0.43715954,
+    "Vdds": 0.020170702,
+    "Vddw": 0.39645205,
+    "Vwl": 0.093972546
+   },
+   "precharge_after_fJ_per_col": 36.47670290446738
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 22.7568711337901,
+    "Vddp": 82.71904995724185,
+    "Vdds": 47.868264747008794,
+    "Vddw": -0.008459443910518841,
+    "Vwl": 1.1020853344588222,
+    "total": 154.43781172858905
+   },
+   "latency_ps": {
+    "sa_delay": 157.60247897662356,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 545.7208447705955,
+    "wl_to_sae": 388.118365793972
+   },
+   "op": "SET_TAG",
+   "peak_mA_4col": {
+    "Vdd": 0.62927294,
+    "Vddp": 0.69513922,
+    "Vdds": 1.6913714,
+    "Vddw": 0.045292526,
+    "Vwl": 0.09209326400000001
+   },
+   "precharge_after_fJ_per_col": 23.824895036556907
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 35.70708117607922,
+    "Vddp": 17.466127314901104,
+    "Vdds": 0.9083787353982454,
+    "Vddw": 9.379138939325534,
+    "Vwl": 1.1847895705000642,
+    "total": 64.64551573620416
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": null
+   },
+   "op": "MASKED_WRITE_RESULT",
+   "peak_mA_4col": {
+    "Vdd": 0.66870558,
+    "Vddp": 0.35706316,
+    "Vdds": 0.012932618,
+    "Vddw": 0.2009483,
+    "Vwl": 0.093187138
+   },
+   "precharge_after_fJ_per_col": 36.63644700613788
+  },
+  {
+   "energy_fJ_per_col": {
+    "Vdd": 37.22804625460361,
+    "Vddp": 31.63922557435024,
+    "Vdds": 0.21905046105221146,
+    "Vddw": 16.86400077052469,
+    "Vwl": 1.179538643692827,
+    "total": 87.12986170422359
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": 225.62969136054278
+   },
+   "op": "WRITE",
+   "peak_mA_4col": {
+    "Vdd": 0.65704056,
+    "Vddp": 0.62395628,
+    "Vdds": 0.020331247,
+    "Vddw": 0.3909475,
+    "Vwl": 0.094027866
+   },
+   "precharge_after_fJ_per_col": 36.474522939215184
+  }
+ ],
+ "excluded": [
+  "row decoder",
+  "control/clock generation and distribution",
+  "Vref generation (ideal source)",
+  "data I/O",
+  "leakage of unmodelled rows"
+ ],
+ "ops": {
+  "ADD_BIT": {
+   "energy_fJ_per_col": {
+    "Vdd": 40.128597630114186,
+    "Vddp": 63.672725697614325,
+    "Vdds": 39.52307562037391,
+    "Vddw": 0.9608073275154289,
+    "Vwl": 2.3563961774834077,
+    "total": 146.64160245310126
+   },
+   "latency_ps": {
+    "sa_delay": 155.7676956482775,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 543.8959863138713,
+    "wl_to_sae": 388.1282906655938
+   },
+   "precharge_after_fJ_per_col": 40.781764767347,
+   "samples": 2,
+   "status": "measured"
+  },
+  "CLEAR_CARRY": {
+   "energy_fJ_per_col": {
+    "Vdd": -0.12772981027331076,
+    "Vddp": 13.733918140091678,
+    "Vdds": 0.7595268572076743,
+    "Vddw": 0.019593944737902536,
+    "Vwl": 0.00014445609600017718,
+    "total": 14.385453587859946
+   },
+   "precharge_after_fJ_per_col": 1.2558393177817753,
+   "samples": 1,
+   "status": "measured"
+  },
+  "CLEAR_TAG": {
+   "energy_fJ_per_col": {
+    "Vdd": -0.12288033302319806,
+    "Vddp": 18.418934028385923,
+    "Vdds": 0.7593895051291888,
+    "Vddw": 0.0072505621221981105,
+    "Vwl": 0.00014447440560858024,
+    "total": 19.062838237019722
+   },
+   "precharge_after_fJ_per_col": 1.260639351760739,
+   "samples": 1,
+   "status": "measured"
+  },
+  "LOGIC_1ROW": {
+   "energy_fJ_per_col": {
+    "Vdd": 22.53175524630486,
+    "Vddp": 73.87213201155565,
+    "Vdds": 53.36914218701826,
+    "Vddw": 2.042531458686415,
+    "Vwl": 1.10148614975996,
+    "total": 152.91704705332515
+   },
+   "latency_ps": {
+    "sa_delay": 155.81488468745957,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 543.9341837563982,
+    "wl_to_sae": 388.11929906893863
+   },
+   "precharge_after_fJ_per_col": 23.6044963802656,
+   "samples": 1,
+   "status": "measured"
+  },
+  "LOGIC_2ROW": {
+   "energy_fJ_per_col": {
+    "Vdd": 40.086551997478395,
+    "Vddp": 61.11323000263339,
+    "Vdds": 41.267338967694016,
+    "Vddw": 2.0276956901891303,
+    "Vwl": 2.355939336112577,
+    "total": 146.8507559941075
+   },
+   "latency_ps": {
+    "sa_delay": 175.6454535317292,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 563.7742716202365,
+    "wl_to_sae": 388.12881808850733
+   },
+   "precharge_after_fJ_per_col": 40.74195740860088,
+   "samples": 2,
+   "status": "measured"
+  },
+  "MASKED_WRITE_RESULT": {
+   "energy_fJ_per_col": {
+    "Vdd": 35.70708117607922,
+    "Vddp": 17.466127314901104,
+    "Vdds": 0.9083787353982454,
+    "Vddw": 9.379138939325534,
+    "Vwl": 1.1847895705000642,
+    "total": 64.64551573620416
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": null
+   },
+   "precharge_after_fJ_per_col": 36.63644700613788,
+   "samples": 1,
+   "status": "measured"
+  },
+  "READ": {
+   "energy_fJ_per_col": {
+    "Vdd": 22.874376643178195,
+    "Vddp": 82.27818541129751,
+    "Vdds": 52.97188265936602,
+    "Vddw": -0.15778693448238726,
+    "Vwl": 1.102570286127307,
+    "total": 159.06922806548664
+   },
+   "latency_ps": {
+    "sa_delay": 178.80524062565337,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 566.9241339695541,
+    "wl_to_sae": 388.1188933439007
+   },
+   "precharge_after_fJ_per_col": 23.94799281035514,
+   "samples": 1,
+   "status": "measured"
+  },
+  "RESET": {
+   "reason": "no circuit implementation in V1",
+   "status": "unavailable"
+  },
+  "SET_ALL_TAGS": {
+   "energy_fJ_per_col": {
+    "Vdd": -0.031001741165145775,
+    "Vddp": 26.84188753989444,
+    "Vdds": 0.1724207480888278,
+    "Vddw": 0.006779329431157559,
+    "Vwl": 0.00014341132323573378,
+    "total": 26.990229287572514
+   },
+   "precharge_after_fJ_per_col": 1.3522743101383563,
+   "samples": 1,
+   "status": "measured"
+  },
+  "SET_TAG": {
+   "energy_fJ_per_col": {
+    "Vdd": 22.64775354375169,
+    "Vddp": 81.81280409135596,
+    "Vdds": 48.01888581392264,
+    "Vddw": 0.0012483887364724798,
+    "Vwl": 1.1017850432658483,
+    "total": 153.58247688103262
+   },
+   "latency_ps": {
+    "sa_delay": 156.44954243990512,
+    "sae_to_latch_clock_scheduled": 700.0,
+    "wl_to_sa_output": 544.5688359728978,
+    "wl_to_sae": 388.1192935329927
+   },
+   "precharge_after_fJ_per_col": 23.718084353565807,
+   "samples": 2,
+   "status": "measured"
+  },
+  "WRITE": {
+   "energy_fJ_per_col": {
+    "Vdd": 37.22804625460361,
+    "Vddp": 31.63922557435024,
+    "Vdds": 0.21905046105221146,
+    "Vddw": 16.86400077052469,
+    "Vwl": 1.179538643692827,
+    "total": 87.12986170422359
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": 225.62969136054278
+   },
+   "precharge_after_fJ_per_col": 36.474522939215184,
+   "samples": 1,
+   "status": "measured"
+  },
+  "WRITE_DATA_MASKED": {
+   "reason": "data-masked WRITE not wired",
+   "status": "unavailable"
+  },
+  "WRITE_RESULT": {
+   "energy_fJ_per_col": {
+    "Vdd": 38.068654647260765,
+    "Vddp": 16.20831481753169,
+    "Vdds": 0.19378002238256817,
+    "Vddw": 16.112935489221787,
+    "Vwl": 1.1792809567023081,
+    "total": 71.76296593309911
+   },
+   "latency_ps": {
+    "wl_pulse_scheduled": 1000.0000000000001,
+    "wl_to_cell_flip_max": 225.26378122137064
+   },
+   "precharge_after_fJ_per_col": 36.47670290446738,
+   "samples": 1,
+   "status": "measured"
+  }
+ },
+ "rails": {
+  "Vdd": "bitline precharge + cells",
+  "Vddp": "logic, latches, write control, WL pre-driver",
+  "Vdds": "sense amplifiers",
+  "Vddw": "write drivers",
+  "Vwl": "wordline final stage"
+ },
+ "v0_mismatches": []
+}

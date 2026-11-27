@@ -1,0 +1,14 @@
+* Write driver: two tri-state inverters drive bl = d, blb = not d while en = 1.
+* High impedance while en = 0 (precharge / sensing).
+.subckt tinv a y en vdd vss wn=1.0u wp=2.0u
+XI  en enb vdd vss inv
+XP1 p1 a   vdd vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XP2 y  enb p1  vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XN2 y  en  n1  vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+XN1 n1 a   vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+.ends tinv
+.subckt write_driver d en bl blb vdd vss
+XI  d db vdd vss inv
+XT1 db bl  en vdd vss tinv
+XT2 d  blb en vdd vss tinv
+.ends write_driver

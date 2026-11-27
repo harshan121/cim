@@ -1,0 +1,8 @@
+* Wordline driver: 2-stage buffer, final stage on its own rail vwl so the
+* wordline high level can be underdriven (vwl <= vdd). Active-high input.
+.subckt wldrv in wl vdd vwl vss wn=0.5u wp=1.0u
+XP1 inb in  vdd vdd sg13_lv_pmos w=0.3u l=0.13u mm_ok={mmg}
+XN1 inb in  vss vss sg13_lv_nmos w=0.15u l=0.13u mm_ok={mmg}
+XP2 wl  inb vwl vwl sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XN2 wl  inb vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+.ends wldrv

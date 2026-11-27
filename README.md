@@ -1,6 +1,7 @@
-# Reconfigurable Compute-in-Memory — V0
+# Reconfigurable Compute-in-Memory — V0 + V1
 
-A small Python functional model of a programmable digital compute-in-memory bank. It is bit-accurate but not cycle-accurate. It uses only the standard library (Python ≥ 3.8).
+- **V0**: a small Python functional model of a programmable digital compute-in-memory bank. It is bit-accurate but not cycle-accurate, uses only the standard library (Python ≥ 3.8), and is the golden reference.
+- **V1**: a transistor-level SPICE implementation of one CIM processing column in IHP SG13G2 (6T SRAM), driven by V0 instruction lists and checked against V0. See [docs/v1_circuit.md](docs/v1_circuit.md) for the design and results, [docs/spice_env.md](docs/spice_env.md) for the tool setup, and [results/REPORT.md](results/REPORT.md) for the generated numbers.
 
 ## Research objective
 
@@ -21,7 +22,14 @@ examples/demo.py
 tests/test_core.py, tests/test_arith.py
 docs/architecture.md   block diagram, capability classification, cell dependence
 docs/research.md       references and how each one is used
-docs/spice_plan.md     pending SG13G2 6T two-row sensing experiment
+docs/spice_plan.md     original V0 plan for the 6T experiment (carried out in V1)
+cim/characterization.py   V1: optional SPICE-derived cost model applied to V0 traces
+spice/                 V1 netlists: cells/, periphery/, compute/, column/
+scripts/               V1 harness (simlib, column_tb) and one script per experiment
+characterization/      V1 measured per-operation costs (sg13g2_6t.json)
+results/               V1 result JSON, plots/, REPORT.md (generated)
+docs/v1_circuit.md     V1 circuit, operating point, results, classification
+docs/spice_env.md      ngspice / PDK / OpenVAF versions and install steps
 ```
 
 ## Model
@@ -61,6 +69,21 @@ Invalid rows, non-binary data, wrong lengths, unknown functions, the same source
 ## Run
 
 ```bash
+make test                 # 34 V0 tests + 3 cost-model tests (no SPICE)
+make spice-check          # simulator + SG13G2 models
+make spice-cell           # 6T hold / read / write, SNM
+make spice-sweep          # sense-amp MC, operating region, op selection, Monte Carlo (~20 min)
+make spice-cim            # two-row AND/NOR with real writes
+make spice-column         # logic + latches, writeback, 4-bit addition
+make spice-arith-exhaustive   # all 256 4-bit pairs at transistor level
+make characterize         # per-op energy -> characterization/, kernel estimates
+make report               # results/REPORT.md
+make spice-all            # everything except the exhaustive run
+```
+
+V0 only:
+
+```bash
 python3 examples/demo.py                       # all three kernels
 python3 examples/demo.py --trace-json t.json   # also writes the 4-bit addition trace
 python3 -m unittest discover -s tests -v       # tests
@@ -81,4 +104,4 @@ python3 -m unittest discover -s tests -v       # tests
 2. BL gives a reliable AND and BLB a reliable NOR of the selected cells, sensed in a single access.
 3. The column latches can write back into the same array locally.
 
-None of these has been checked at transistor level. See [docs/spice_plan.md](docs/spice_plan.md) (pending: no simulator or PDK is installed yet).
+V1 checked these at schematic level on SG13G2 6T, in a characterized operating region (wordline underdrive to 1.1 V, 0.45 ns pulse, Vref = VDD − 0.15 V). All four operand pairs were correct, with no corruption across PVT and 200 Monte Carlo samples, and local and masked writeback work. Layout parasitics, Vref generation and large-sample yield are still open. See [docs/v1_circuit.md](docs/v1_circuit.md).
