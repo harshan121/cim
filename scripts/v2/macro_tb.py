@@ -41,7 +41,7 @@ def rtl_trace(program, rows, cols, o, tag="mt"):
     return r
 
 
-def stimulus(ev, rows, cols, o):
+def stimulus(ev, rows, cols, o, done=None):
     """Controller events [(tick, pins)] -> {signal: PWL string}."""
     lv = {}
 
@@ -71,6 +71,19 @@ def stimulus(ev, rows, cols, o):
                 put(s, t, v)
         prev.update(vals)
         prev.update({s: d[s] for s in ("ck_res", "ck_car", "ck_tag")})
+    if getattr(o, "split_wl", False) and done:
+        # adapter decode for the split-wordline array: pair = the command activates two rows
+        # (row a on the left / BL side, row b on the right / BLB side); both = single-row access
+        # also drives the right wordline. Levels change at command boundaries only (stable
+        # >= t_pre ticks before any wordline or SAE edge).
+        lv["pair"], lv["both"] = [(0, 0)], [(0, 1)]
+        start = 0
+        for tick, _ in done:
+            seg = [d for k, d in ev if start <= k <= tick]
+            pr = int(any(d["wl_a_en"] and d["wl_b_en"] for d in seg))
+            lv["pair"].append((start * o.tick, pr))
+            lv["both"].append((start * o.tick, 1 - pr))
+            start = tick + 1
     out = {}
     e = o.edge
     for sig, pts in lv.items():
@@ -93,14 +106,18 @@ def stimulus(ev, rows, cols, o):
     return out
 
 
-def vectors(rows, cols, detail=True):
+def vectors(rows, cols, detail=True, split=False):
     v = ["v(sae)", "v(pchb)", "v(ck_res)", "v(we)"] + [f"i({r})" for r in G.RAILS]
     v += [f"v(wl{r})" for r in range(rows)]
+    if split:
+        v += [f"v(wlr{r})" for r in range(rows)]
     for c in range(cols):
         v += [f"v(bl{c})", f"v(blb{c})", f"v(s_and{c})", f"v(s_nor{c})", f"v(f{c})", f"v(res{c})", f"v(car{c})",
               f"v(tag{c})", f"v(vref{c})", f"v(wen{c})"]
         v += [f"v(q{r}_{c})" for r in range(rows)] + [f"v(qb{r}_{c})" for r in range(rows)]
         v += [f"v(xu{c}.sa1n)", f"v(xu{c}.sa2n)"]          # complementary SA outputs
+        if split:
+            v += [f"v(xu{c}.sa1o)", f"v(xu{c}.sa2o)"]       # raw SA outputs before operand conversion
     return v
 
 
@@ -111,12 +128,12 @@ def powerup(rows, cols, seed=5):
 
 def job(program, rows, cols, o, ic_mem=None, tag="macro", tstep=10e-12):
     tr = rtl_trace(program, rows, cols, o, tag=tag)
-    stim = stimulus(tr["ctl"], rows, cols, o)
+    stim = stimulus(tr["ctl"], rows, cols, o, tr["done"])
     ic_mem = powerup(rows, cols) if ic_mem is None else ic_mem
     body = G.build(rows, cols, o, stim, ic_mem) + "\n.options interp"
     t_end = (tr["done"][-1][0] + 10) * o.tick
     hdr = dict(corner=o.corner, temp=o.temp, mismatch=o.mismatch, seed=o.seed, libs=G.V2_LIBS)
-    return dict(body=body, analysis=f"tran {tstep} {t_end}", vectors=vectors(rows, cols), tag=tag,
+    return dict(body=body, analysis=f"tran {tstep} {t_end}", vectors=vectors(rows, cols, split=o.split_wl), tag=tag,
                 **hdr), {"trace": tr, "ic_mem": ic_mem, "program": program, "rows": rows,
                          "cols": cols, "o": o}
 
@@ -220,6 +237,10 @@ def metrics(w, info, gold_before=None):
             stored = [[mem0[r][c] for r in rows_on] for c in range(cols)]
             exp_and = [int(all(s)) for s in stored]            # no rows: (1,1)
             exp_nor = [int(not any(s)) for s in stored]
+            if o.split_wl and len(rows_on) == 2:
+                # split-WL two-operand access: BL follows a, BLB follows not b
+                exp_and = [mem0[ins.a][c] for c in range(cols)]
+                exp_nor = [1 - mem0[ins.b][c] for c in range(cols)]
             g_hi = [vb[c] - vr[c] for c in range(cols) if exp_and[c]] + \
                    [vbb[c] - vr[c] for c in range(cols) if exp_nor[c]]
             g_lo = [vr[c] - vb[c] for c in range(cols) if not exp_and[c]] + \
@@ -234,6 +255,9 @@ def metrics(w, info, gold_before=None):
             dist = 0.0
             if rows_on:
                 twl = S.cross(t, w[f"v(wl{rows_on[0]})"], o.vwl / 2, True, after=t0)
+                if twl is None and o.split_wl:
+                    twl = min(x for x in (S.cross(t, w[f"v({p}{r})"], o.vwl / 2, True, after=t0)
+                                          for r in rows_on for p in ("wl", "wlr")) if x is not None)
                 tw1 = tsae + 0.4e-9
                 for c in range(cols):
                     for r in rows_on:
@@ -253,7 +277,8 @@ def metrics(w, info, gold_before=None):
             unres = 0
             for c in range(cols):
                 for n, nb_ in (("s_and", "sa1n"), ("s_nor", "sa2n")):
-                    vp, vn = S.at(t, w[f"v({n}{c})"], tcap), S.at(t, w[f"v(xu{c}.{nb_})"], tcap)
+                    pnode = (f"v(xu{c}.sa1o)" if n == "s_and" else f"v(xu{c}.sa2o)") if o.split_wl else f"v({n}{c})"
+                    vp, vn = S.at(t, w[pnode], tcap), S.at(t, w[f"v(xu{c}.{nb_})"], tcap)
                     unres += not ((vp > 0.8 * o.vdd and vn < 0.2 * o.vdd) or (vn > 0.8 * o.vdd and vp < 0.2 * o.vdd))
             m["sa_unresolved"] = unres
             # latch setup slack: last settling of f (function-select output) before the buffered

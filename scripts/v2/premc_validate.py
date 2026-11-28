@@ -12,6 +12,7 @@ Policy from the environment (defaults = candidate B of docs/v2_design_decisions.
   PREMC_VREF_RATIO reference as a fraction of VDD                        (0.70)
   PREMC_TDEV       wordline-enable -> SAE, controller ticks of 50 ps      (40)
   PREMC_WL_WP      wordline driver PMOS width, um                         (3.0)
+  PREMC_SPLIT      1 = architecture I (split-wordline array, column_unit_v2s)  (0)
 Acceptance (functional and provisional electrical) per docs/v2_pre_mc_report.md.
 """
 import json
@@ -39,6 +40,8 @@ D_LIM = 0.30
 def opts(corner, vdd, temp, **kw):
     base = dict(corner=corner, vdd=vdd, temp=temp, vwl=round(WLR * vdd, 4), vref=round(VRR * vdd, 4),
                 t_dev=TDEV, wl_wp=WLWP, wl_wn=WLWP / 2)
+    if os.environ.get("PREMC_SPLIT") == "1":
+        base["split_wl"] = True
     base.update(kw)
     return G.Opts(**base)
 
@@ -118,7 +121,8 @@ def run_jobs(jobs, labels, chunk, partial=None):
 
 
 def main(stage, tag):
-    pol = {"wl_ratio": WLR, "vref_ratio": VRR, "t_dev_ticks": TDEV, "wl_wp_um": WLWP}
+    pol = {"wl_ratio": WLR, "vref_ratio": VRR, "t_dev_ticks": TDEV, "wl_wp_um": WLWP,
+           "split_wl": os.environ.get("PREMC_SPLIT") == "1"}
     jobs, labels = [], []
     if stage == "char45":
         for c, v, t in P.FULL:

@@ -1,0 +1,31 @@
+* V2 column unit for the split-wordline array (architecture I exploration).
+* Identical to column_unit_v2 except for an operand-conversion stage between the sense
+* amplifiers and the full adder / function select:
+*   SA1 = (BL > Vref), SA2 = (BLB > Vref)
+*   pair = 1 (two-operand access: row a on the left / BL side, row b on the right / BLB side):
+*       SA1 = a, SA2 = not b  ->  s_and = SA1 and not SA2 = a.b,  s_nor = SA2 and not SA1 = not a . not b
+*   pair = 0 (single-row read, no-row virtual operand, SAE off): s_and = SA1, s_nor = SA2
+* so the V2 ISA semantics (and the virtual operands (0,0) / (1,1)) are unchanged.
+* Conversion: s_and = SA1 and nand(pair, SA2); s_nor = SA2 and nand(pair, SA1)   (20 devices)
+.subckt column_unit_v2s bl blb pchb sae vref pair
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vdd precharge
+XSA1 bl  vref sae sa1o sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae sa2o sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XC1 pair sa2o y1 vddp vss nand2
+XC2 sa1o y1 y1n vddp vss nand2
+XC3 y1n s_and vddp vss inv
+XC4 pair sa1o y2 vddp vss nand2
+XC5 sa2o y2 y2n vddp vss nand2
+XC6 y2n s_nor vddp vss inv
+XFA s_and s_nor car x sum cout vddp vss full_adder
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vddp vss funcsel
+XRL f ck_res res vddp vss result_latch
+XCL cout clr ck_car car vddp vss carry_latch
+XTL f ck_tag tag vddp vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vddp vddw vss write_driver_masked
+.ends column_unit_v2s

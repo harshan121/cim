@@ -51,6 +51,7 @@ V2_LIBS = [
     "compute/full_adder.spice",
     "compute/column_latches.spice",
     "column/column_unit_v2.spice",
+    "column/column_unit_v2s.spice",
 ]
 
 
@@ -84,6 +85,7 @@ class Opts:
     t_wr: int = 20
     t_gap: int = 4
     edge: float = 20e-12
+    split_wl: bool = False             # architecture I: separate left / right wordlines per row
     obs_rows: tuple = ()               # rows built from the instrumented cell (device currents)
     vwl_pwl: str = None                # optional PWL for the Vwl rail (per-operation levels)
     vref_pwl: str = None               # optional PWL for the Vref pin
@@ -128,6 +130,13 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
     gs = groups(nb)
     a("XB_aen in_aen aen vddc 0 cbuf wn=1.2u wp=2.4u")
     a("XB_ben in_ben ben vddc 0 cbuf wn=1.2u wp=2.4u")
+    if o.split_wl:
+        # pair: two-operand access (column operand conversion); both: single-row access drives
+        # the right wordline from port A as well (reads / writes need both access devices)
+        a("XB_pair in_pair pair vddc 0 cbuf")
+        a("XB_both in_both both vddc 0 cbuf")
+        a("XAB1 aen both aenbn vddc 0 nand2")
+        a("XAB2 aenbn aenb vddc 0 inv wn=1.2u wp=2.4u")
     for port in ("a", "b"):
         for gi, g in enumerate(gs):
             outs = " ".join(f"y{port}{gi}_{i}" for i in range(1 << len(g)))
@@ -136,20 +145,29 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
     for r in range(rows):
         la = [f"ya{gi}_{(r >> g[0]) & ((1 << len(g)) - 1)}" for gi, g in enumerate(gs)]
         lb = [f"yb{gi}_{(r >> g[0]) & ((1 << len(g)) - 1)}" for gi, g in enumerate(gs)]
-        a(f"XRS{r} {' '.join(la)} aen {' '.join(lb)} ben rs{r} vddc 0 rowsel{len(gs)}e")
-        a(f"XWL{r} rs{r} wmode wl{r} vddwl vwl 0 wldrv_dual wp={o.wl_wp}u wn={o.wl_wn}u")
-        # distributed wordline
         rw, cw = (SEG["wl_r_ohm_per_col"], SEG["wl_c_fF_per_col"] * 1e-15) if o.rc else (1e-3, 0)
-        prev = f"wl{r}"
-        for c in range(cols):
-            a(f"RW{r}_{c} {prev} wl{r}_{c} {rw}")
-            if cw:
-                a(f"CW{r}_{c} wl{r}_{c} 0 {cw}")
-            prev = f"wl{r}_{c}"
-        if o.virtual_cols:
-            nv = o.virtual_cols
-            a(f"RWV{r} {prev} wl{r}_v {rw * nv}")
-            a(f"CWV{r} wl{r}_v 0 {nv * (SEG['wl_gate_c_fF_per_col'] + (SEG['wl_c_fF_per_col'] if o.rc else 0)) * 1e-15}")
+        if o.split_wl:
+            a(f"XRS{r} {' '.join(la)} aen {' '.join(lb)} 0 rs{r} vddc 0 rowsel{len(gs)}e")
+            a(f"XRR{r} {' '.join(la)} aenb {' '.join(lb)} ben rsr{r} vddc 0 rowsel{len(gs)}e")
+            a(f"XWL{r} rs{r} wmode wl{r} vddwl vwl 0 wldrv_dual wp={o.wl_wp}u wn={o.wl_wn}u")
+            a(f"XWR{r} rsr{r} wmode wlr{r} vddwl vwl 0 wldrv_dual wp={o.wl_wp}u wn={o.wl_wn}u")
+            lines, gate = (f"wl{r}", f"wlr{r}"), SEG["wl_gate_c_fF_per_col"] / 2
+        else:
+            a(f"XRS{r} {' '.join(la)} aen {' '.join(lb)} ben rs{r} vddc 0 rowsel{len(gs)}e")
+            a(f"XWL{r} rs{r} wmode wl{r} vddwl vwl 0 wldrv_dual wp={o.wl_wp}u wn={o.wl_wn}u")
+            lines, gate = (f"wl{r}",), SEG["wl_gate_c_fF_per_col"]
+        # distributed wordline(s)
+        for wn_ in lines:
+            prev = wn_
+            for c in range(cols):
+                a(f"RW{wn_}_{c} {prev} {wn_}_{c} {rw}")
+                if cw:
+                    a(f"CW{wn_}_{c} {wn_}_{c} 0 {cw}")
+                prev = f"{wn_}_{c}"
+            if o.virtual_cols:
+                nv = o.virtual_cols
+                a(f"RWV{wn_} {prev} {wn_}_v {rw * nv}")
+                a(f"CWV{wn_} {wn_}_v 0 {nv * (gate + (SEG['wl_c_fF_per_col'] if o.rc else 0)) * 1e-15}")
     # cells + distributed bitlines
     cell = f"wpd={o.wpd} wpu={o.wpu} wax={o.wax} l={o.l}"
     rb, cb = (SEG["bl_r_ohm_per_row"], SEG["bl_c_fF_per_row"] * 1e-15) if o.rc else (1e-3, 0)
@@ -172,8 +190,11 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
             if o.c_bl_extra:
                 a(f"CX{line}{c} {line}{c} 0 {o.c_bl_extra}")
         for r in range(rows):
-            kind = "sram6t_obs" if r in o.obs_rows else "sram6t"
-            a(f"XC{r}_{c} bl{c}_{r} blb{c}_{r} wl{r}_{c} q{r}_{c} qb{r}_{c} vdd 0 {kind} {cell}")
+            if o.split_wl:
+                a(f"XC{r}_{c} bl{c}_{r} blb{c}_{r} wl{r}_{c} wlr{r}_{c} q{r}_{c} qb{r}_{c} vdd 0 sram6t_split {cell}")
+            else:
+                kind = "sram6t_obs" if r in o.obs_rows else "sram6t"
+                a(f"XC{r}_{c} bl{c}_{r} blb{c}_{r} wl{r}_{c} q{r}_{c} qb{r}_{c} vdd 0 {kind} {cell}")
         if o.vref_dist:
             a(f"XVT{c} {vref_prev} vref{c} 0 vref_tap rseg={VREFD['r_per_column_ohm']} "
               f"wd={VREFD['decap_nmos_w_um']}u ld={VREFD['decap_nmos_l_um']}u")
@@ -181,9 +202,10 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
             a(f"RVT{c} {vref_prev} vref{c} 1e-3")
         vref_prev = f"vref{c}"
         sa = " ".join(f"{k}={v}u" for k, v in o.sa.items())
-        a(f"XU{c} bl{c} blb{c} pchb sae vref{c} " + " ".join(SELECTS) +
+        cu, pp = ("column_unit_v2s", " pair") if o.split_wl else ("column_unit_v2", "")
+        a(f"XU{c} bl{c} blb{c} pchb sae vref{c}{pp} " + " ".join(SELECTS) +
           f" ck_res ck_car clr ck_tag we wsrc mtag in_ext{c} in_xm{c}"
-          f" s_and{c} s_nor{c} f{c} res{c} car{c} tag{c} wen{c} vdd vdds vddp vddw 0 column_unit_v2 {sa}")
+          f" s_and{c} s_nor{c} f{c} res{c} car{c} tag{c} wen{c} vdd vdds vddp vddw 0 {cu} {sa}")
     ics = []
     for (r, c), b in (ic_mem or {}).items():
         ics += [f"v(q{r}_{c})={vdd * b}", f"v(qb{r}_{c})={vdd * (1 - b)}"]
