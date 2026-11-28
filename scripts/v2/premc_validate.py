@@ -51,11 +51,15 @@ def per_op(mt, prog):
     acc = {}
     for x, ins in zip(mt, prog):
         k = ins.op + ("_2row" if len(x.get("rows", [])) == 2 else "")
-        a = acc.setdefault(k, [0, 0.0, 0.0])
+        a = acc.setdefault(k, [0, 0.0, 0.0, {}])
         a[0] += 1
         a[1] += x["time_ns"]
         a[2] += x["energy_fJ"]["total"]
-    return {k: {"n": n, "time_ns": t / n, "energy_fJ": e / n} for k, (n, t, e) in acc.items()}
+        for rail, e in x["energy_fJ"].items():
+            if rail != "total":
+                a[3][rail] = a[3].get(rail, 0.0) + e
+    return {k: {"n": n, "time_ns": t / n, "energy_fJ": e / n, "rails_fJ": {r: v / n for r, v in rl.items()}}
+            for k, (n, t, e, rl) in acc.items()}
 
 
 def summarize_any(ev, info):
