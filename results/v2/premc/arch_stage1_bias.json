@@ -1,0 +1,32 @@
+{
+ "cm_min_assumed_V": 0.45,
+ "best_by_ratio": [
+  {
+   "wl_ratio": 0.7,
+   "tau_ns": 0.46,
+   "delta_policy": "abs",
+   "delta": 0.01,
+   "u_max_mV": -10.5,
+   "cm_mixed_min_V": 1.133,
+   "cm_ok": true
+  },
+  {
+   "wl_ratio": 0.75,
+   "tau_ns": 0.4,
+   "delta_policy": "abs",
+   "delta": 0.01,
+   "u_max_mV": -11.0,
+   "cm_mixed_min_V": 1.133,
+   "cm_ok": true
+  },
+  {
+   "wl_ratio": 0.8,
+   "tau_ns": 0.4,
+   "delta_policy": "prop",
+   "delta": 0.01,
+   "u_max_mV": -14.6,
+   "cm_mixed_min_V": 1.118,
+   "cm_ok": true
+  }
+ ]
+}

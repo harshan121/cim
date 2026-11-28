@@ -1,0 +1,174 @@
+{
+ "macro": "RM_IHPSG13_1P_1024x64_c2_bm_bist",
+ "provenance": "extracted from foundry GDS (bounding box of drawn geometry) and CDL",
+ "cells": {
+  "RM_IHPSG13_1P_BITKIT_16x2_SRAM": {
+   "w_um": 5.92,
+   "h_um": 18.92,
+   "area_um2": 112.01,
+   "transistors": 180,
+   "um2_per_transistor": 0.62
+  },
+  "RM_IHPSG13_1P_BITKIT_CELL": {
+   "w_um": 3.11,
+   "h_um": 1.99,
+   "area_um2": 6.19,
+   "transistors": 6,
+   "um2_per_transistor": 1.03
+  },
+  "RM_IHPSG13_1P_BITKIT_CELL_2x1": {
+   "w_um": 3.11,
+   "h_um": 3.06,
+   "area_um2": 9.52,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_BITKIT_CELL_CORNER": {
+   "w_um": 1.76,
+   "h_um": 0.88,
+   "area_um2": 1.55,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_BITKIT_CELL_SUB": {
+   "w_um": 1.76,
+   "h_um": 1.99,
+   "area_um2": 3.5,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_BLDRV": {
+   "w_um": 4.08,
+   "h_um": 17.625,
+   "area_um2": 71.91,
+   "transistors": 22,
+   "um2_per_transistor": 3.27
+  },
+  "RM_IHPSG13_1P_COLCTRL2": {
+   "w_um": 12.82,
+   "h_um": 45.69,
+   "area_um2": 585.75,
+   "transistors": 204,
+   "um2_per_transistor": 2.87
+  },
+  "RM_IHPSG13_1P_COLCTRL2_end": {
+   "w_um": 0.67,
+   "h_um": 43.275,
+   "area_um2": 28.99,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_CTRL": {
+   "w_um": 40.8,
+   "h_um": 25.725,
+   "area_um2": 1049.58,
+   "transistors": 242,
+   "um2_per_transistor": 4.34
+  },
+  "RM_IHPSG13_1P_DEC04": {
+   "w_um": 29.58,
+   "h_um": 17.4,
+   "area_um2": 514.69,
+   "transistors": 206,
+   "um2_per_transistor": 2.5
+  },
+  "RM_IHPSG13_1P_ROWDEC0": {
+   "w_um": 28.56,
+   "h_um": 18.14,
+   "area_um2": 518.08,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_ROWDEC8": {
+   "w_um": 29.58,
+   "h_um": 290.26,
+   "area_um2": 8585.89,
+   "transistors": 1500,
+   "um2_per_transistor": 5.72
+  },
+  "RM_IHPSG13_1P_ROWREG0": {
+   "w_um": 40.8,
+   "h_um": 13.425,
+   "area_um2": 547.74,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RM_IHPSG13_1P_ROWREG8": {
+   "w_um": 40.8,
+   "h_um": 13.425,
+   "area_um2": 547.74,
+   "transistors": 298,
+   "um2_per_transistor": 1.84
+  },
+  "RSC_IHPSG13_CBUFX2": {
+   "w_um": 2.55,
+   "h_um": 5.025,
+   "area_um2": 12.81,
+   "transistors": 4,
+   "um2_per_transistor": 3.2
+  },
+  "RSC_IHPSG13_CBUFX8": {
+   "w_um": 4.59,
+   "h_um": 5.025,
+   "area_um2": 23.06,
+   "transistors": 4,
+   "um2_per_transistor": 5.77
+  },
+  "RSC_IHPSG13_CINVX2": {
+   "w_um": 2.04,
+   "h_um": 5.025,
+   "area_um2": 10.25,
+   "transistors": 2,
+   "um2_per_transistor": 5.13
+  },
+  "RSC_IHPSG13_CNAND2X2": {
+   "w_um": 2.55,
+   "h_um": 5.025,
+   "area_um2": 12.81,
+   "transistors": 4,
+   "um2_per_transistor": 3.2
+  },
+  "RSC_IHPSG13_DFNQX2": {
+   "w_um": 8.67,
+   "h_um": 5.025,
+   "area_um2": 43.57,
+   "transistors": 24,
+   "um2_per_transistor": 1.82
+  },
+  "RSC_IHPSG13_DFPQD_MSAFFX2N": {
+   "w_um": 9.69,
+   "h_um": 9.0,
+   "area_um2": 87.21,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RSC_IHPSG13_DFPQD_MSAFFX2N_half": {
+   "w_um": 5.61,
+   "h_um": 9.0,
+   "area_um2": 50.49,
+   "transistors": null,
+   "um2_per_transistor": null
+  },
+  "RSC_IHPSG13_INVX2": {
+   "w_um": 2.04,
+   "h_um": 5.025,
+   "area_um2": 10.25,
+   "transistors": 2,
+   "um2_per_transistor": 5.13
+  },
+  "RSC_IHPSG13_LHPQX2": {
+   "w_um": 5.61,
+   "h_um": 5.025,
+   "area_um2": 28.19,
+   "transistors": 14,
+   "um2_per_transistor": 2.01
+  },
+  "RSC_IHPSG13_NAND2X2": {
+   "w_um": 2.55,
+   "h_um": 5.025,
+   "area_um2": 12.81,
+   "transistors": 4,
+   "um2_per_transistor": 3.2
+  }
+ }
+}

@@ -17,3 +17,15 @@ XPU out in vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
 XPD out in vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
 XAX bl  wl out vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
 .ends sram6t_half
+
+* Split-wordline 6T cell (architecture I/G exploration): same six devices as sram6t, the
+* left access device (BL side, node q) on wll and the right access device (BLB side, qb)
+* on wlr. Requires two wordline tracks per row; drawn area is NOT the sram6t / foundry area.
+.subckt sram6t_split bl blb wll wlr q qb vdd vss wpd=0.30u wpu=0.15u wax=0.15u l=0.13u
+XPU1 q  qb vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD1 q  qb vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XPU2 qb q  vdd vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD2 qb q  vss vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XAX1 bl  wll q  vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+XAX2 blb wlr qb vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+.ends sram6t_split

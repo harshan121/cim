@@ -1,0 +1,65 @@
+[
+ {
+  "inverter": "inv wn.3 wp.6",
+  "wl_ratio": 0.7,
+  "tau_ns": 2.98,
+  "margin_mV": 298.5,
+  "disturb_V": 0.2074
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "wl_ratio": 0.75,
+  "tau_ns": 2.98,
+  "margin_mV": 353.9,
+  "disturb_V": 0.2601
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "wl_ratio": 0.8,
+  "tau_ns": 0.74,
+  "margin_mV": -590.8,
+  "disturb_V": 0.2473
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "wl_ratio": 0.7,
+  "tau_ns": 2.98,
+  "margin_mV": 314.7,
+  "disturb_V": 0.2074
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "wl_ratio": 0.75,
+  "tau_ns": 2.98,
+  "margin_mV": 391.7,
+  "disturb_V": 0.2601
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "wl_ratio": 0.8,
+  "tau_ns": 0.74,
+  "margin_mV": -574.6,
+  "disturb_V": 0.2473
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "wl_ratio": 0.7,
+  "tau_ns": 2.98,
+  "margin_mV": 260.7,
+  "disturb_V": 0.2074
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "wl_ratio": 0.75,
+  "tau_ns": 2.98,
+  "margin_mV": 278.3,
+  "disturb_V": 0.2601
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "wl_ratio": 0.8,
+  "tau_ns": 0.86,
+  "margin_mV": -634.0,
+  "disturb_V": 0.2997
+ }
+]

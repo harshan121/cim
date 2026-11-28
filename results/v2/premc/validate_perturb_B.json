@@ -1,0 +1,2450 @@
+{
+ "policy": {
+  "wl_ratio": 0.75,
+  "vref_ratio": 0.7,
+  "t_dev_ticks": 40,
+  "wl_wp_um": 3.0
+ },
+ "results": [
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "nominal",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 553.4241543244831,
+   "guard_high_min_mV": 397.20229892583336,
+   "guard_high_eval_min_mV": 255.9093400000001,
+   "disturb_max_V": 0.06157720000000011,
+   "disturb_2row_max_V": 0.06157720000000011,
+   "half_select_max_V": 0.10468762,
+   "setup_slack_min_ps": 517.9008368122718,
+   "sa_delay_max_ps": 379.51883807808446,
+   "min_cell_split_V": 1.07955918773,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 783.1829609003964,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1171576339123
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 783.1829609003964
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 658.3925212102596
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 767.1741087928856
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 776.0944064746285
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 723.3927810969307
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "vref-50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 503.41365716373264,
+   "guard_high_min_mV": 447.2133463350675,
+   "guard_high_eval_min_mV": 307.04561000000007,
+   "disturb_max_V": 0.0604171,
+   "disturb_2row_max_V": 0.0604171,
+   "half_select_max_V": 0.1046888,
+   "setup_slack_min_ps": 517.9015031718424,
+   "sa_delay_max_ps": 378.09176582254116,
+   "min_cell_split_V": 1.07955918779,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 782.4758801394021,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.105965286246
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 782.4758801394021
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 658.0316205379511
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 766.9241075105957
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 775.8340432232861
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 723.7453782796355
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "vref+50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 603.4341930344505,
+   "guard_high_min_mV": 347.1920581194464,
+   "guard_high_eval_min_mV": 205.11304000000007,
+   "disturb_max_V": 0.06253480000000011,
+   "disturb_2row_max_V": 0.06253480000000011,
+   "half_select_max_V": 0.10468544,
+   "setup_slack_min_ps": 507.8994367771677,
+   "sa_delay_max_ps": 382.3654117638057,
+   "min_cell_split_V": 1.07955918768,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 783.9038143894519,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1284078116505
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 783.9038143894519
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 658.7646078340213
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 767.4282856660507
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 776.3583851894053
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 723.0287109861514
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "vwl-30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 283.7411852292462,
+   "guard_high_min_mV": 396.92446433841155,
+   "guard_high_eval_min_mV": 255.43899999999996,
+   "disturb_max_V": 0.025801904,
+   "disturb_2row_max_V": 0.025691218,
+   "half_select_max_V": 0.10468434,
+   "setup_slack_min_ps": 507.8999499352159,
+   "sa_delay_max_ps": 380.9169294000837,
+   "min_cell_split_V": 1.0795591885,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 770.5148510431287,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1170997811125
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 770.5148510431287
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 650.3610165372771
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 756.334143237492
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 765.2687187219213
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 717.5357023951648
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "vwl+30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 638.431536297355,
+   "guard_high_min_mV": 397.5533947739698,
+   "guard_high_eval_min_mV": 256.36380000000014,
+   "disturb_max_V": 0.0825136500000001,
+   "disturb_2row_max_V": 0.0825136500000001,
+   "half_select_max_V": 0.10468803,
+   "setup_slack_min_ps": 517.9014254333604,
+   "sa_delay_max_ps": 378.9270311241077,
+   "min_cell_split_V": 1.0795591869799999,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 798.8718566751336,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1172214353486
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 798.8718566751336
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 661.7561660370033
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 770.9949693078282
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 779.9103768603641
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 723.9378661002511
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "tdev-4",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 399.98628019282336,
+   "guard_high_min_mV": 397.10526865205765,
+   "guard_high_eval_min_mV": 255.92163000000002,
+   "disturb_max_V": 0.03845290000000001,
+   "disturb_2row_max_V": 0.03845290000000001,
+   "half_select_max_V": 0.10468652,
+   "setup_slack_min_ps": 517.900275127534,
+   "sa_delay_max_ps": 380.34911083222744,
+   "min_cell_split_V": 1.07955918773,
+   "compute_time_ns": 4.4,
+   "compute_energy_fJ": 778.9470700012653,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1171576339123
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.4,
+     "energy_fJ": 778.9470700012653
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 656.1661165727854
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 765.3117344991305
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.400000000000003,
+     "energy_fJ": 773.2035990718881
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 719.7407526807489
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "tdev+8",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 650.047264797183,
+   "guard_high_min_mV": 397.43459790079726,
+   "guard_high_eval_min_mV": 255.86701999999994,
+   "disturb_max_V": 0.06758900000000012,
+   "disturb_2row_max_V": 0.06758900000000012,
+   "half_select_max_V": 0.10468803,
+   "setup_slack_min_ps": 517.9014775046811,
+   "sa_delay_max_ps": 378.9274735233181,
+   "min_cell_split_V": 1.07955918773,
+   "compute_time_ns": 5.000000000000001,
+   "compute_energy_fJ": 792.1975924688212,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 603.1171576339123
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 5.000000000000001,
+     "energy_fJ": 792.1975924688212
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.999999999999999,
+     "energy_fJ": 659.1456350342376
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 5.000000000000002,
+     "energy_fJ": 769.392666315773
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.999999999999998,
+     "energy_fJ": 777.2535079803687
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1500000000000026,
+     "energy_fJ": 723.9484892827244
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "wldrv_half",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 119.25481187140352,
+   "guard_high_min_mV": 397.05480259717206,
+   "guard_high_eval_min_mV": 254.76794999999996,
+   "disturb_max_V": 0.028879894,
+   "disturb_2row_max_V": 0.028698087,
+   "half_select_max_V": 0.095569835,
+   "setup_slack_min_ps": 507.89899193361543,
+   "sa_delay_max_ps": 382.1591068822163,
+   "min_cell_split_V": 1.0788758554,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 754.0405633073849,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 599.7547977515237
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 754.0405633073849
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 640.7829827274542
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 747.5422338396523
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 756.4815172871823
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 710.8114250166625
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "rows 0,1",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 555.2653675322576,
+   "guard_high_min_mV": 397.20229902339645,
+   "guard_high_eval_min_mV": 255.94382000000004,
+   "disturb_max_V": 0.06177060000000001,
+   "disturb_2row_max_V": 0.06177060000000001,
+   "half_select_max_V": 0.10468768,
+   "setup_slack_min_ps": 517.9008431624397,
+   "sa_delay_max_ps": 379.509308841075,
+   "min_cell_split_V": 1.0795589885999999,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 714.9536279095921,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 589.2566530329681
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 714.9536279095921
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 634.6980368866848
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 724.1166413559222
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 747.5793771432152
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 707.4315826852741
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "char",
+   "perturbation": "rows 14,15",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 553.332489698755,
+   "guard_high_min_mV": 397.20239873070653,
+   "guard_high_eval_min_mV": 255.94530999999998,
+   "disturb_max_V": 0.06178640000000013,
+   "disturb_2row_max_V": 0.06178640000000013,
+   "half_select_max_V": 0.10468722,
+   "setup_slack_min_ps": 517.90083935234,
+   "sa_delay_max_ps": 379.51520042668795,
+   "min_cell_split_V": 1.07956413238,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 740.4508791181886,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 609.2776662807311
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 740.4508791181886
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 648.883977414874
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 724.3533332253893
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 747.6969088479871
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 723.9408087968867
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "nominal",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.4511924616932,
+   "guard_high_min_mV": 367.27950031043775,
+   "guard_high_eval_min_mV": 231.9887599999999,
+   "disturb_max_V": 0.24513280000000015,
+   "disturb_2row_max_V": 0.24513280000000015,
+   "half_select_max_V": 0.18838574,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.91584418906848,
+   "min_cell_split_V": 1.319964805789,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1517.3917195866802,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.7018579171986
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1517.3917195866802
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1159.700808550912
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1311.7092621714453
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1428.3702956860457
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1242.0793273574877
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vref-50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 629.9433759097493,
+   "guard_high_min_mV": 414.9741930258839,
+   "guard_high_eval_min_mV": 282.0324500000001,
+   "disturb_max_V": 0.24591010000000013,
+   "disturb_2row_max_V": 0.24591010000000013,
+   "half_select_max_V": 0.18838559,
+   "setup_slack_min_ps": 999.6915648094239,
+   "sa_delay_max_ps": 112.75711848390111,
+   "min_cell_split_V": 1.319964405446,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1515.5465749417617,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.6772787197522
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1515.5465749417617
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1158.035509593166
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1310.26826099591
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1426.85454298389
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1242.4489482565177
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vref+50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 726.9679523835324,
+   "guard_high_min_mV": 319.91598333171646,
+   "guard_high_eval_min_mV": 181.93111000000007,
+   "disturb_max_V": 0.2443683000000001,
+   "disturb_2row_max_V": 0.2443683000000001,
+   "half_select_max_V": 0.18838588,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 115.4020160805719,
+   "min_cell_split_V": 1.319965306112,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1519.3769691088994,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.735420475908
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1519.3769691088994
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1161.6156031088472
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1313.4026923921604
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1430.1384209393216
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1241.7502147684413
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vwl-30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 690.2522378246736,
+   "guard_high_min_mV": 367.14138788650683,
+   "guard_high_eval_min_mV": 232.13498999999993,
+   "disturb_max_V": 0.2263366,
+   "disturb_2row_max_V": 0.2263366,
+   "half_select_max_V": 0.18838561,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.91386496043329,
+   "min_cell_split_V": 1.3199648054900002,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1492.8019896721544,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.7054394792367
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1492.8019896721544
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1156.2511419583386
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1308.1774574348897
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1424.8370574151654
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1242.084877369211
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vwl+30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 666.3407233667768,
+   "guard_high_min_mV": 367.4206561843242,
+   "guard_high_eval_min_mV": 231.84634000000003,
+   "disturb_max_V": 0.2648526,
+   "disturb_2row_max_V": 0.2648526,
+   "half_select_max_V": 0.18838587,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.917381224453,
+   "min_cell_split_V": 1.319964906076,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1542.022407164149,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.6985421824788
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1542.022407164149
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1163.2697876535497
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1315.3620613354808
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1432.0243111831314
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1242.0747436274582
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "tdev-4",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.4748018336041,
+   "guard_high_min_mV": 369.606527973135,
+   "guard_high_eval_min_mV": 234.38890000000012,
+   "disturb_max_V": 0.2451578000000001,
+   "disturb_2row_max_V": 0.2451578000000001,
+   "half_select_max_V": 0.18838431,
+   "setup_slack_min_ps": 989.6915648094258,
+   "sa_delay_max_ps": 113.85190963875948,
+   "min_cell_split_V": 1.3199648026270001,
+   "compute_time_ns": 4.4,
+   "compute_energy_fJ": 1489.5749152158667,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.7018579171986
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.4,
+     "energy_fJ": 1489.5749152158667
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 1156.0247102782173
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 1319.2854422685352
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.400000000000003,
+     "energy_fJ": 1427.1821315164664
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1233.2457709899486
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "tdev+8",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.4051626177545,
+   "guard_high_min_mV": 362.8739855888472,
+   "guard_high_eval_min_mV": 227.47094,
+   "disturb_max_V": 0.2450831,
+   "disturb_2row_max_V": 0.2450831,
+   "half_select_max_V": 0.18838836,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 114.03424123914027,
+   "min_cell_split_V": 1.319964811785,
+   "compute_time_ns": 5.000000000000001,
+   "compute_energy_fJ": 1573.010435680886,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1137.7018579171986
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 5.000000000000001,
+     "energy_fJ": 1573.010435680886
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.999999999999999,
+     "energy_fJ": 1161.9623416977722
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 5.000000000000002,
+     "energy_fJ": 1322.8310956639186
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.999999999999998,
+     "energy_fJ": 1430.7073767945078
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1500000000000026,
+     "energy_fJ": 1242.207067234537
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "wldrv_half",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.5044404669289,
+   "guard_high_min_mV": 367.4191974619445,
+   "guard_high_eval_min_mV": 232.75881999999993,
+   "disturb_max_V": 0.24503220000000003,
+   "disturb_2row_max_V": 0.24503220000000003,
+   "half_select_max_V": 0.16882717,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.8984421211875,
+   "min_cell_split_V": 1.3199638576663,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1479.827122998619,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1129.4223066040413
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1479.827122998619
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1145.9436383218806
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1298.149955893455
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1414.7985786070094
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1228.3337062232229
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "rows 0,1",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.3157937435437,
+   "guard_high_min_mV": 367.2798330566467,
+   "guard_high_eval_min_mV": 231.98906000000008,
+   "disturb_max_V": 0.24521539999999997,
+   "disturb_2row_max_V": 0.24521539999999997,
+   "half_select_max_V": 0.18839146,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.91583360827535,
+   "min_cell_split_V": 1.319964805789,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1384.8480161633465,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1108.2493708502057
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1384.8480161633465
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1114.8984935051565
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1235.7420520380908
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1367.6054821498417
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1215.8140970938073
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "rows 14,15",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.3451051894561,
+   "guard_high_min_mV": 367.2794347174456,
+   "guard_high_eval_min_mV": 231.98896000000002,
+   "disturb_max_V": 0.24520490000000006,
+   "disturb_2row_max_V": 0.24520490000000006,
+   "half_select_max_V": 0.18841587,
+   "setup_slack_min_ps": 989.6915648094192,
+   "sa_delay_max_ps": 113.9158128863935,
+   "min_cell_split_V": 1.319964805789,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1442.0703805706585,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1146.8481964747887
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1442.0703805706585
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1139.4436782647647
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1235.944468383489
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1367.6880786647912
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1243.8025544414597
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "nominal",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.5746254896757,
+   "guard_high_min_mV": 373.89015092169376,
+   "guard_high_eval_min_mV": 257.34168,
+   "disturb_max_V": 0.29925820000000014,
+   "disturb_2row_max_V": 0.29925820000000014,
+   "half_select_max_V": 0.17084073,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.5132083565769,
+   "min_cell_split_V": 1.31998291708993,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1403.2927022022868,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9453272839783
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1403.2927022022868
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1078.3342086572964
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1224.5194485935974
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1332.0448686190355
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1158.7849741421358
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vref-50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 643.0419176658061,
+   "guard_high_min_mV": 421.3792656823041,
+   "guard_high_eval_min_mV": 307.3639299999999,
+   "disturb_max_V": 0.3003431000000001,
+   "disturb_2row_max_V": 0.3003431000000001,
+   "half_select_max_V": 0.17084059,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 136.06832084509765,
+   "min_cell_split_V": 1.31998284866758,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1401.853980595581,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9262154597461
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1401.853980595581
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1077.2621650781605
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1223.5835859639972
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1331.1133057051643
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1159.181378097392
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vref+50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 740.1853624013327,
+   "guard_high_min_mV": 326.78566726530767,
+   "guard_high_eval_min_mV": 207.32711000000003,
+   "disturb_max_V": 0.29834230000000006,
+   "disturb_2row_max_V": 0.29834230000000006,
+   "half_select_max_V": 0.17084077,
+   "setup_slack_min_ps": 904.7904615285063,
+   "sa_delay_max_ps": 139.2637907411856,
+   "min_cell_split_V": 1.3199829863647101,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1404.7801534611535,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9687035057514
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1404.7801534611535
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1079.5866599878484
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1225.6476946808373
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1333.1594119074095
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1158.4164319437584
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vwl-30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 703.6618145129381,
+   "guard_high_min_mV": 373.628037764306,
+   "guard_high_eval_min_mV": 257.35241999999994,
+   "disturb_max_V": 0.27172759999999996,
+   "disturb_2row_max_V": 0.27172759999999996,
+   "half_select_max_V": 0.17084065,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.5089879104443,
+   "min_cell_split_V": 1.3199828470911399,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1380.710862595417,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9484130455207
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1380.710862595417
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1074.9533532777925
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1221.0437727254198
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1328.5677099953355
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1158.795573606142
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "vwl+30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.8656278704497,
+   "guard_high_min_mV": 374.1520462636702,
+   "guard_high_eval_min_mV": 257.33197000000007,
+   "disturb_max_V": 0.3291202900000001,
+   "disturb_2row_max_V": 0.3291202900000001,
+   "half_select_max_V": 0.17084081,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.51649559524245,
+   "min_cell_split_V": 1.31998299336314,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1425.3230754626677,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9422461724912
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1425.3230754626677
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1081.8253016227402
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1228.1114403819531
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1335.6384023296805
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1158.7756078825455
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "tdev-4",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.5842294172317,
+   "guard_high_min_mV": 374.24121723976555,
+   "guard_high_eval_min_mV": 258.0767599999999,
+   "disturb_max_V": 0.2992745000000001,
+   "disturb_2row_max_V": 0.2992745000000001,
+   "half_select_max_V": 0.17083989,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.46341329568293,
+   "min_cell_split_V": 1.31998291681313,
+   "compute_time_ns": 4.4,
+   "compute_energy_fJ": 1379.8778145637807,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9453272839783
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.4,
+     "energy_fJ": 1379.8778145637807
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 1075.121310345323
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 1229.9411216682734
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.400000000000003,
+     "energy_fJ": 1331.673091060627
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1152.9572191897678
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "tdev+8",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.5556514925929,
+   "guard_high_min_mV": 373.18398437831644,
+   "guard_high_eval_min_mV": 255.93679000000014,
+   "disturb_max_V": 0.2992285000000001,
+   "disturb_2row_max_V": 0.2992285000000001,
+   "half_select_max_V": 0.17084228,
+   "setup_slack_min_ps": 906.3093425296939,
+   "sa_delay_max_ps": 137.60110568902024,
+   "min_cell_split_V": 1.31998291759392,
+   "compute_time_ns": 5.000000000000001,
+   "compute_energy_fJ": 1450.1052200414608,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1035.9453272839783
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 5.000000000000001,
+     "energy_fJ": 1450.1052200414608
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.999999999999999,
+     "energy_fJ": 1078.995951408787
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 5.000000000000002,
+     "energy_fJ": 1231.0251232694652
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.999999999999998,
+     "energy_fJ": 1332.7441697645381
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1500000000000026,
+     "energy_fJ": 1158.8318913004512
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "wldrv_half",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.6217832746511,
+   "guard_high_min_mV": 373.8308012237447,
+   "guard_high_eval_min_mV": 258.0877399999999,
+   "disturb_max_V": 0.29915210000000014,
+   "disturb_2row_max_V": 0.29915210000000014,
+   "half_select_max_V": 0.15026571,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.48109334981464,
+   "min_cell_split_V": 1.3199590216418,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1357.2371372412863,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1031.3577843484818
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1357.2371372412863
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1064.6661769931486
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1212.9400627077164
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1320.4568598904934
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1151.9445705332353
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "rows 0,1",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.5457970434102,
+   "guard_high_min_mV": 373.88910101387984,
+   "guard_high_eval_min_mV": 257.3417800000001,
+   "disturb_max_V": 0.29939059999999995,
+   "disturb_2row_max_V": 0.29939059999999995,
+   "half_select_max_V": 0.17084462,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.51323171181966,
+   "min_cell_split_V": 1.31998291675538,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1276.6775716362486,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1008.003205354491
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1276.6775716362486
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1035.2625565224873
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1151.1521163513894
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1274.1886013381825
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1133.4297267666273
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "char",
+   "perturbation": "rows 14,15",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 691.5720700527721,
+   "guard_high_min_mV": 373.89011399496076,
+   "guard_high_eval_min_mV": 257.3417800000001,
+   "disturb_max_V": 0.29937729999999996,
+   "disturb_2row_max_V": 0.29937729999999996,
+   "half_select_max_V": 0.17086114,
+   "setup_slack_min_ps": 906.3093425296923,
+   "sa_delay_max_ps": 137.51320275037023,
+   "min_cell_split_V": 1.31998291686957,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1330.6413329512088,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 1045.1316810056383
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1330.6413329512088
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 1059.0287970111137
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 1151.3745902081268
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1274.2521017462975
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 1160.2691582378354
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "nominal",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.5945853885548,
+   "guard_high_min_mV": 426.17581723859297,
+   "guard_high_eval_min_mV": 245.87613000000007,
+   "disturb_max_V": 0.15823410000000004,
+   "disturb_2row_max_V": 0.15823410000000004,
+   "half_select_max_V": 0.13758841,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.99215409070334,
+   "min_cell_split_V": 1.1999938854491998,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1074.3974767427424,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8416919047409
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1074.3974767427424
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 849.7948833085362
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 964.2183559049047
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1046.6040331818488
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 905.6712330177905
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "vref-50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 629.5930326079266,
+   "guard_high_min_mV": 476.17120539617076,
+   "guard_high_eval_min_mV": 296.22718000000003,
+   "disturb_max_V": 0.15896719999999998,
+   "disturb_2row_max_V": 0.15896719999999998,
+   "half_select_max_V": 0.13758829,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.08468839795825,
+   "min_cell_split_V": 1.1999937490897001,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1073.4726161888257,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8283226058152
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1073.4726161888257
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 849.2576161589892
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 963.8028034887698
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1046.1942654454992
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 906.0842518659458
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "vref+50mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 729.5934031064155,
+   "guard_high_min_mV": 376.1888758649551,
+   "guard_high_eval_min_mV": 195.70403000000002,
+   "disturb_max_V": 0.15739780000000003,
+   "disturb_2row_max_V": 0.15739780000000003,
+   "half_select_max_V": 0.13758846,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 203.17375909284098,
+   "min_cell_split_V": 1.1999938585657999,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1075.3627394571133,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8553812948975
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1075.3627394571133
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 850.4138270706568
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 964.7148271906568
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1047.0869857607436
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 905.260731377642
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "vwl-30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 690.2659596200017,
+   "guard_high_min_mV": 425.8945603653959,
+   "guard_high_eval_min_mV": 245.81374,
+   "disturb_max_V": 0.13961679999999999,
+   "disturb_2row_max_V": 0.13961679999999999,
+   "half_select_max_V": 0.13758836,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.99427771261324,
+   "min_cell_split_V": 1.1999938133862,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1052.645510988022,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8432180139469
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1052.645510988022
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 846.7750456345351
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 961.1196253869585
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1043.5036242488418
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 905.6879799274051
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "vwl+30mV",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 668.4225691675858,
+   "guard_high_min_mV": 426.45757091582993,
+   "guard_high_eval_min_mV": 245.94494999999995,
+   "disturb_max_V": 0.17838979999999993,
+   "disturb_2row_max_V": 0.17838979999999993,
+   "half_select_max_V": 0.13758846,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.990828762775,
+   "min_cell_split_V": 1.1999938737706999,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1096.3665642000958,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8401166268083
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1096.3665642000958
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 852.9229315177927
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 967.4294367934865
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1049.8166378279725
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 905.6574318203014
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "tdev-4",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.5945974686672,
+   "guard_high_min_mV": 426.19356829058006,
+   "guard_high_eval_min_mV": 245.88682000000006,
+   "disturb_max_V": 0.15823339999999986,
+   "disturb_2row_max_V": 0.15823339999999986,
+   "half_select_max_V": 0.13758875,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.9966849908166,
+   "min_cell_split_V": 1.1999938853738,
+   "compute_time_ns": 4.4,
+   "compute_energy_fJ": 1060.0415304437909,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8416919047409
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.4,
+     "energy_fJ": 1060.0415304437909
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 847.8079523496004
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.3999999999999995,
+     "energy_fJ": 967.9860689360697
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.400000000000003,
+     "energy_fJ": 1046.4457457841374
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 901.614715344879
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "tdev+8",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.5945354029551,
+   "guard_high_min_mV": 426.1302556196052,
+   "guard_high_eval_min_mV": 245.85243,
+   "disturb_max_V": 0.15823520000000002,
+   "disturb_2row_max_V": 0.15823520000000002,
+   "half_select_max_V": 0.13758778,
+   "setup_slack_min_ps": 841.6625837356391,
+   "sa_delay_max_ps": 201.98396659361674,
+   "min_cell_split_V": 1.1999938855813,
+   "compute_time_ns": 5.000000000000001,
+   "compute_energy_fJ": 1103.0990074157328,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 807.8416919047409
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 5.000000000000001,
+     "energy_fJ": 1103.0990074157328
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.999999999999999,
+     "energy_fJ": 850.0398429769369
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 5.000000000000002,
+     "energy_fJ": 968.4300784566193
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.999999999999998,
+     "energy_fJ": 1046.8864980627393
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1500000000000026,
+     "energy_fJ": 905.6805799240885
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "wldrv_half",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.6035201553898,
+   "guard_high_min_mV": 426.1561632510947,
+   "guard_high_eval_min_mV": 249.06595,
+   "disturb_max_V": 0.15811929999999985,
+   "disturb_2row_max_V": 0.15811929999999985,
+   "half_select_max_V": 0.12327137,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.997051178599,
+   "min_cell_split_V": 1.199961552307,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1035.15131324733,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 804.7681121800424
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1035.15131324733
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 838.1982306047324
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 954.8057071637775
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1037.1844309042804
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 901.3049695459398
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "rows 0,1",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.6251938907433,
+   "guard_high_min_mV": 426.1758111328942,
+   "guard_high_eval_min_mV": 245.88133000000002,
+   "disturb_max_V": 0.15829369999999998,
+   "disturb_2row_max_V": 0.15829369999999998,
+   "half_select_max_V": 0.13758525,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.99299492362087,
+   "min_cell_split_V": 1.1999938722304,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 979.8297171903284,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 787.3876467191594
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 979.8297171903284
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 816.6986807158358
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 906.0459159920982
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1004.2137837260248
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 884.966353337763
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "char",
+   "perturbation": "rows 14,15",
+   "commands": 9,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.6326057677016,
+   "guard_high_min_mV": 426.1759003795287,
+   "guard_high_eval_min_mV": 245.88173000000003,
+   "disturb_max_V": 0.1582831,
+   "disturb_2row_max_V": 0.1582831,
+   "half_select_max_V": 0.13756925,
+   "setup_slack_min_ps": 841.6625837356374,
+   "sa_delay_max_ps": 201.99262744610422,
+   "min_cell_split_V": 1.1999938850409,
+   "compute_time_ns": 4.6000000000000005,
+   "compute_energy_fJ": 1016.8905901867622,
+   "per_op": {
+    "WRITE": {
+     "n": 2,
+     "time_ns": 2.25,
+     "energy_fJ": 814.5649034367757
+    },
+    "LOGIC_2row": {
+     "n": 1,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1016.8905901867622
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.6,
+     "energy_fJ": 835.6903516136737
+    },
+    "TAG_SET": {
+     "n": 1,
+     "time_ns": 4.599999999999998,
+     "energy_fJ": 906.4163518329168
+    },
+    "LOGIC": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1004.3955060920825
+    },
+    "WRITEBACK": {
+     "n": 1,
+     "time_ns": 2.1499999999999995,
+     "energy_fJ": 906.3550891255711
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  }
+ ]
+}

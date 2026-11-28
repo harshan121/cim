@@ -1,0 +1,1540 @@
+{
+ "policy": {
+  "wl_ratio": 0.75,
+  "vref_ratio": 0.7,
+  "t_dev_ticks": 40,
+  "wl_wp_um": 3.0
+ },
+ "results": [
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.2129437286186,
+   "guard_high_min_mV": 419.37880580138756,
+   "guard_high_eval_min_mV": 244.44630999999995,
+   "disturb_max_V": 0.15826300000000004,
+   "disturb_2row_max_V": 0.15826300000000004,
+   "half_select_max_V": 0.13770868,
+   "setup_slack_min_ps": 639.9407513038562,
+   "sa_delay_max_ps": 202.1261986013216,
+   "min_cell_split_V": 1.1999938675347999,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 1026.7605989621338,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 737.7726645813619
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 796.3237363072542
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 1080.0949818148858
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 930.5018223215917
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 820.7718607462178
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 937.1347706734554
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 679.5718973387874
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1311.9237747649422
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 695.5097099385305
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 564.3581938398576
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1193.0017281407318
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 1735.376943740192
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 175.61020641824896
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 678.3791853586017,
+   "guard_high_min_mV": 419.44461989398354,
+   "guard_high_eval_min_mV": 244.51404,
+   "disturb_max_V": 0.1582037999999999,
+   "disturb_2row_max_V": 0.1582037999999999,
+   "half_select_max_V": 0.13770793,
+   "setup_slack_min_ps": 631.4562497596328,
+   "sa_delay_max_ps": 199.23361336812115,
+   "min_cell_split_V": 1.1999931447592,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 1104.0301619978236,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 767.1481570429505
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 662.2903557851262
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 419.5822065422558
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1132.3815410874279
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 920.2449236274379
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 912.1424293238333
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 956.6598587513263
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 827.0530085922696
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 882.0758202804782
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 552.937850921795,
+   "guard_high_min_mV": 390.62337038725457,
+   "guard_high_eval_min_mV": 255.8393699999999,
+   "disturb_max_V": 0.06169650000000004,
+   "disturb_2row_max_V": 0.06169650000000004,
+   "half_select_max_V": 0.10476404,
+   "setup_slack_min_ps": 177.21585740828152,
+   "sa_delay_max_ps": 379.586339891898,
+   "min_cell_split_V": 1.07955918772,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 732.2640324702517,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 560.6649927299053
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 598.7269635977009
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 777.1392574099355
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 723.472070156518
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 638.179784588978
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 728.5501818079543
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 536.5825156466752
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 920.3393653161593
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 537.59616245883
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 469.96248559251796
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 818.6353729833687
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 1315.8543307268567
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 151.90752526884637
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 553.486600217577,
+   "guard_high_min_mV": 390.61968053889063,
+   "guard_high_eval_min_mV": 256.25794,
+   "disturb_max_V": 0.06166910000000003,
+   "disturb_2row_max_V": 0.06166910000000003,
+   "half_select_max_V": 0.10475378,
+   "setup_slack_min_ps": 161.31735334575203,
+   "sa_delay_max_ps": 371.15095132119086,
+   "min_cell_split_V": 1.07955899237,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 791.1577774523043,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 580.0973637242051
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 514.1834214971416
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 338.92035938745886
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 805.5800042044038
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 704.0916193007114
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 718.3855190677909
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 740.6702436137417
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 656.1351300388903
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 685.8377060304371
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": 125,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 622.2571261650196,
+   "guard_high_min_mV": 378.9321062279679,
+   "guard_high_eval_min_mV": 242.32455000000007,
+   "disturb_max_V": 0.12134187000000007,
+   "disturb_2row_max_V": 0.12134187000000007,
+   "half_select_max_V": 0.11910547,
+   "setup_slack_min_ps": 223.36417870192733,
+   "sa_delay_max_ps": 328.9543081727822,
+   "min_cell_split_V": 1.07882954172,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 760.3681483608672,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 567.9746934211944
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 606.3399194735454
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 803.9687374265242
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 738.7482799196745
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 650.1235766544496
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 744.1803998021826
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 549.7294099455883
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 959.3947349286866
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 548.1353578216499
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 480.1071335965167
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 855.3119815155753
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 1345.2677370819174
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 155.39219087864063
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": 125,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 622.5411338179546,
+   "guard_high_min_mV": 378.98269096018964,
+   "guard_high_eval_min_mV": 242.8171499999999,
+   "disturb_max_V": 0.12098718000000008,
+   "disturb_2row_max_V": 0.12098718000000008,
+   "half_select_max_V": 0.11903157,
+   "setup_slack_min_ps": 217.36976266634454,
+   "sa_delay_max_ps": 324.4262269689437,
+   "min_cell_split_V": 1.07882907568,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 806.5054041127246,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 588.118880782537
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 520.8680108463852
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 346.80330658631283
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 831.5711095337338
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 718.6707201609167
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 732.8407378691049
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 758.5724652559838
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 669.5439494482839
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 699.7572708572267
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 676.5967076617046,
+   "guard_high_min_mV": 358.45035290832607,
+   "guard_high_eval_min_mV": 224.8310400000001,
+   "disturb_max_V": 0.2452719000000001,
+   "disturb_2row_max_V": 0.2452719000000001,
+   "half_select_max_V": 0.18854668,
+   "setup_slack_min_ps": 839.726057223903,
+   "sa_delay_max_ps": 115.32122076780644,
+   "min_cell_split_V": 1.319951280466,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 1466.452918691991,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 1030.7898362798826
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 1103.3519501054361
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 1570.67896823156
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1274.0157863324137
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 1123.3277402333574
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 1279.5342672006818
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 922.7238310006414
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1855.615893309579
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 958.1217965251152
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 733.6797268493945
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1708.5006362051881
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 2399.212315651662
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 217.2868820296465
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 675.6476215432699,
+   "guard_high_min_mV": 357.76083348239627,
+   "guard_high_eval_min_mV": 224.66313999999988,
+   "disturb_max_V": 0.24570350000000007,
+   "disturb_2row_max_V": 0.24570350000000007,
+   "half_select_max_V": 0.18843421,
+   "setup_slack_min_ps": 830.932274088474,
+   "sa_delay_max_ps": 115.41509538696891,
+   "min_cell_split_V": 1.319956283102,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 1570.6685258027835,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 1062.606716728343
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 906.4276214573986
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 554.5463760535436
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1609.193730668464
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 1248.8619557670834
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1222.3246692931775
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1289.6226653185922
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1126.8465953241375
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1203.2919143076476
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": -40,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 719.0619851143246,
+   "guard_high_min_mV": 445.9242150838977,
+   "guard_high_eval_min_mV": 252.7815,
+   "disturb_max_V": 0.1967540000000001,
+   "disturb_2row_max_V": 0.1967540000000001,
+   "half_select_max_V": 0.16735271,
+   "setup_slack_min_ps": 872.4336166745868,
+   "sa_delay_max_ps": 123.48990015051494,
+   "min_cell_split_V": 1.31999966377018,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 1415.8028833330668,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 972.5381153224172
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 1038.4989309259859
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 1518.784822446364
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1199.858434267728
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 1039.3003071314479
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 1179.5290469016886
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 834.772555306611
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1769.6273615152384
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 877.2528985754358
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 670.5389035468277
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1630.106892033344
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 2221.914212523186
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 193.84046266133936
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "ff",
+   "vdd": 1.32,
+   "temp": -40,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 719.2313399642096,
+   "guard_high_min_mV": 445.9822001877313,
+   "guard_high_eval_min_mV": 252.87877999999998,
+   "disturb_max_V": 0.19679380000000002,
+   "disturb_2row_max_V": 0.19679380000000002,
+   "half_select_max_V": 0.16721087,
+   "setup_slack_min_ps": 872.9216367270661,
+   "sa_delay_max_ps": 123.38932280410609,
+   "min_cell_split_V": 1.319999582831972,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 1528.2361835991821,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 995.5376975701006
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 841.2070027221907
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 496.08468733732116
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1558.770383444309
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 1160.7242591383451
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1123.3813320531651
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1182.993544418914
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1035.59640247561
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1108.4693492882493
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 617.9770332112673,
+   "guard_high_min_mV": 387.5355412304633,
+   "guard_high_eval_min_mV": 227.00321000000002,
+   "disturb_max_V": 0.13521934000000002,
+   "disturb_2row_max_V": 0.13521934000000002,
+   "half_select_max_V": 0.12348717,
+   "setup_slack_min_ps": 450.45567338894665,
+   "sa_delay_max_ps": 293.8863756200833,
+   "min_cell_split_V": 1.079991573347,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 792.0146288374618,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 579.0122703972187
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 620.8624708368877
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 832.5753238857939
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 741.5520439145957
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 650.7718341344047
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 744.8861918333333
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 542.7627007547426
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1008.1653230114858
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 554.1373827513606
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 468.1737924013559
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 883.9403325401901
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 1360.6831765383645
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 150.31485795701693
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 618.0031541290631,
+   "guard_high_min_mV": 387.5749922952566,
+   "guard_high_eval_min_mV": 227.15142,
+   "disturb_max_V": 0.1352849100000001,
+   "disturb_2row_max_V": 0.1352849100000001,
+   "half_select_max_V": 0.12351998,
+   "setup_slack_min_ps": 432.24110867179354,
+   "sa_delay_max_ps": 287.38924374204487,
+   "min_cell_split_V": 1.0799913674615,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 848.1881541398168,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 599.4675845634084
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 526.7254516801106
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 342.9834763568667
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 873.2172190022502
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 729.8118650789016
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 732.4896303063806
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 760.2799443291856
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 665.8573482259346
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 702.1545656757709
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 640.6134973760157,
+   "guard_high_min_mV": 392.1598622429061,
+   "guard_high_eval_min_mV": 239.73243,
+   "disturb_max_V": 0.06486320000000001,
+   "disturb_2row_max_V": 0.06486320000000001,
+   "half_select_max_V": 0.1146926,
+   "setup_slack_min_ps": 418.7433898940362,
+   "sa_delay_max_ps": 285.7012060944541,
+   "min_cell_split_V": 1.0799916848221,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 771.077410053136,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 580.1335897750752
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 619.8510740133125
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 810.75628971873
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 743.3085664724287
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 650.799072517382
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 746.9420356099755
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 547.5442563953616
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 975.7849384120747
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 557.9595850784484
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 470.9383210224304
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 859.8399948890481
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 1359.680762652425
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 152.88883556914882
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 640.5643429751935,
+   "guard_high_min_mV": 392.14496662672724,
+   "guard_high_eval_min_mV": 240.16720999999995,
+   "disturb_max_V": 0.06484029999999996,
+   "disturb_2row_max_V": 0.06484029999999996,
+   "half_select_max_V": 0.11465243,
+   "setup_slack_min_ps": 410.30967602730277,
+   "sa_delay_max_ps": 279.2690502302202,
+   "min_cell_split_V": 1.0799916698209,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 836.1688632413387,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 601.0173191976555
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 528.5839312697112
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 347.212055407495
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 851.6867526761606
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 729.8548769650968
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 732.984229372494
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 761.0399834522462
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 668.7742839818637
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 705.1106132266705
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 689.8015658736823,
+   "guard_high_min_mV": 359.33157364462375,
+   "guard_high_eval_min_mV": 249.4317100000001,
+   "disturb_max_V": 0.2996088000000001,
+   "disturb_2row_max_V": 0.2996088000000001,
+   "half_select_max_V": 0.17098624,
+   "setup_slack_min_ps": 734.7003453410732,
+   "sa_delay_max_ps": 139.13872844655762,
+   "min_cell_split_V": 1.3199779790203,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 1348.1448469892728,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 944.2034074162711
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 1020.8472629255305
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 1425.7551869545068
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1178.7880198603154
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 1050.5578096866507
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 1190.8927687866044
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 865.1892860162891
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1722.3889044339066
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 881.9779165265554
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 702.0975299507056
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1571.293675531454
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 2223.432889005296
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 211.38176883555204
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 688.5062902890345,
+   "guard_high_min_mV": 359.81743332019533,
+   "guard_high_eval_min_mV": 251.34012000000007,
+   "disturb_max_V": 0.2998482,
+   "disturb_2row_max_V": 0.2998482,
+   "half_select_max_V": 0.17081361,
+   "setup_slack_min_ps": 726.1302716037229,
+   "sa_delay_max_ps": 139.25788478089575,
+   "min_cell_split_V": 1.3199806399123,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 1428.9731808652098,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 981.7972023621966
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 843.0494987557831
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 524.7156845053458
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1478.2120410149728
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 1174.7531677258162
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1150.3891448139902
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1212.6108582800875
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1047.1748464012658
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1119.0119437947626
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "primitives",
+   "commands": 49,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 729.9605541046324,
+   "guard_high_min_mV": 429.44238430594663,
+   "guard_high_eval_min_mV": 255.74628999999993,
+   "disturb_max_V": 0.1790771,
+   "disturb_2row_max_V": 0.1790771,
+   "half_select_max_V": 0.16030841,
+   "setup_slack_min_ps": 731.2208881726748,
+   "sa_delay_max_ps": 150.2266634497764,
+   "min_cell_split_V": 1.31999203408812,
+   "compute_time_ns": 4.6,
+   "compute_energy_fJ": 1316.5554339226262,
+   "per_op": {
+    "WRITE": {
+     "n": 3,
+     "time_ns": 2.2166666666666672,
+     "energy_fJ": 947.0446280307325
+    },
+    "BROADCAST": {
+     "n": 2,
+     "time_ns": 2.1500000000000012,
+     "energy_fJ": 1019.8737980138162
+    },
+    "LOGIC_2row": {
+     "n": 6,
+     "time_ns": 4.6,
+     "energy_fJ": 1388.4669142561306
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1186.046265602201
+    },
+    "WRITEBACK": {
+     "n": 4,
+     "time_ns": 2.149999999999994,
+     "energy_fJ": 1052.1956710392658
+    },
+    "READ": {
+     "n": 18,
+     "time_ns": 4.599999999999999,
+     "energy_fJ": 1199.2007156979607
+    },
+    "CARRY_SET": {
+     "n": 2,
+     "time_ns": 3.075000000000006,
+     "energy_fJ": 874.324983484184
+    },
+    "ADD_BIT_2row": {
+     "n": 2,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1684.0986614651063
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 890.3896269443703
+    },
+    "TAG_SET": {
+     "n": 4,
+     "time_ns": 3.0749999999999993,
+     "energy_fJ": 709.7776088782368
+    },
+    "TAG_SET_2row": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1536.3996493926743
+    },
+    "MOVE": {
+     "n": 2,
+     "time_ns": 6.5500000000000025,
+     "energy_fJ": 2229.074779676695
+    },
+    "RESET": {
+     "n": 1,
+     "time_ns": 1.5500000000000105,
+     "energy_fJ": 220.3571070187117
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.32,
+   "temp": 125,
+   "program": "kernel",
+   "commands": 37,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 730.2635933449196,
+   "guard_high_min_mV": 429.18235094668944,
+   "guard_high_eval_min_mV": 256.20036,
+   "disturb_max_V": 0.17905020000000005,
+   "disturb_2row_max_V": 0.17905020000000005,
+   "half_select_max_V": 0.16020565,
+   "setup_slack_min_ps": 722.5195115179904,
+   "sa_delay_max_ps": 150.43013590463258,
+   "min_cell_split_V": 1.31999144029801,
+   "compute_time_ns": 4.599999999999998,
+   "compute_energy_fJ": 1409.691391399463,
+   "per_op": {
+    "BROADCAST": {
+     "n": 3,
+     "time_ns": 2.216666666666667,
+     "energy_fJ": 984.8675907265789
+    },
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.1500000000000004,
+     "energy_fJ": 846.8131674078368
+    },
+    "CARRY_SET": {
+     "n": 3,
+     "time_ns": 2.566666666666664,
+     "energy_fJ": 532.6811828307194
+    },
+    "ADD_BIT_2row": {
+     "n": 8,
+     "time_ns": 4.6000000000000005,
+     "energy_fJ": 1444.7048009105415
+    },
+    "WRITEBACK": {
+     "n": 10,
+     "time_ns": 2.150000000000001,
+     "energy_fJ": 1174.9991946292812
+    },
+    "LOGIC": {
+     "n": 3,
+     "time_ns": 4.599999999999994,
+     "energy_fJ": 1158.482969854035
+    },
+    "CARRY_GET": {
+     "n": 1,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1220.682158637158
+    },
+    "TAG_SET": {
+     "n": 2,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1056.1986313808086
+    },
+    "READ": {
+     "n": 3,
+     "time_ns": 4.600000000000001,
+     "energy_fJ": 1127.264146703262
+    }
+   },
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  }
+ ]
+}
