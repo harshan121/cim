@@ -25,7 +25,7 @@ STAT_KEYS = (
     "write_row_activations", "sense_events", "boolean_ops", "full_adder_ops",
     "carry_updates", "tag_updates", "writebacks", "masked_writebacks", "external_writes",
     "lane_writes", "modified_bits", "data_in_bits", "data_out_bits", "reads",
-    "reduction_ops", "lane_moves",
+    "reduction_ops", "lane_moves", "masked_write_cycles",
 )
 
 
@@ -183,6 +183,8 @@ class Machine:
             st["cycles_" + cy] += 1
             if cy in ("compute2", "compute1", "sense0", "write"):
                 st["precharges"] += 1
+            if cy == "write" and ins.mask is not None:
+                st["masked_write_cycles"] += 1
         out = []
         for b in targets:
             bk = self.banks[b]

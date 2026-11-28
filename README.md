@@ -1,7 +1,37 @@
-# Reconfigurable Compute-in-Memory — V0 + V1
+# Reconfigurable Compute-in-Memory — V0 + V1 + V2
 
 - **V0**: a small Python functional model of a programmable digital compute-in-memory bank. It is bit-accurate but not cycle-accurate, uses only the standard library (Python ≥ 3.8), and is the golden reference.
 - **V1**: a transistor-level SPICE implementation of one CIM processing column in IHP SG13G2 (6T SRAM), driven by V0 instruction lists and checked against V0. See [docs/v1_circuit.md](docs/v1_circuit.md) for the design and results, [docs/spice_env.md](docs/spice_env.md) for the tool setup, and [results/REPORT.md](results/REPORT.md) for the generated numbers.
+- **V2**: a reusable, programmable CIM simulation module at three consistent levels: a Python golden model with a minimum primitive ISA and a kernel library, a synthesizable SystemVerilog controller plus a behavioral macro, and a parameterized SG13G2 transistor-level macro driven by the controller's own control trace. Design: [docs/v2_architecture.md](docs/v2_architecture.md). ASIC path: [docs/v2_asic_path.md](docs/v2_asic_path.md). Generated results: [results/v2/V2_REPORT.md](results/v2/V2_REPORT.md).
+
+## V2: the three simulation levels
+
+| Level | Where | What it is | Run |
+|---|---|---|---|
+| A. Python functional | `cim/v2/` (`isa.py`, `machine.py`, `kernels.py`, `cost.py`) | bit-accurate, cycle-counted golden model; any rows × cols, several banks; kernels from 1 to 32 bits; cost model from characterization tables | `make test` |
+| B. SystemVerilog | `rtl/cim_ctrl.sv` (synthesizable), `rtl/cim_macro_beh.sv` (behavioral, not synthesizable), `rtl/cim_ctrl_sva.sv`, `rtl/tb/` | controller with a command/response interface and configurable phase timing; macro model with the physical control pins | `make test-rtl`, `make synth-check` |
+| C. Transistor level | `spice/` blocks, `scripts/v2/arraygen.py`, `scripts/v2/macro_tb.py` | fully instantiated SG13G2 arrays (2×1 … 64×1, 16×4) with decoder, WL drivers, Vref taps and column units; stimulus = the RTL controller's trace | `make spice-quick`, `make spice-array`, `make spice-characterize`, `make spice-extended` |
+
+Cross-level checks:
+- `make compare-models`: V0 vs V2 Python, Python vs RTL (Verilator and Icarus), and Python vs RTL vs SPICE.
+- `make characterize`: cost tables in `characterization/sg13g2_v2.json`, kernel estimates.
+- `make report`: `results/v2/V2_REPORT.md`.
+
+Most SPICE targets accept `CIM_LEVEL=quick|standard|extended` and `CIM_WORKERS` (default 8).
+
+```python
+from cim.v2 import Machine, kernels as K
+m = Machine(rows=128, cols=128)            # one bank; Machine(banks=4) for lockstep banks
+L = K.Layout(128)
+a, b, p = L.alloc("a", 8, signed=True), L.alloc("b", 8, signed=True), L.alloc("p", 16, signed=True)
+nb = L.alloc("nb", 8, signed=True)
+L.init(m, 0)                               # constant rows via BROADCAST
+K.load_lanes(m, a, range(-64, 64), 0); K.load_lanes(m, b, [3] * 128, 0)
+K.multiply(m, L, a, b, p, nb, 0)           # shift-and-add with TAG predication, primitives only
+print(K.read(m, p)[:4], m.stats["cycles"])
+```
+
+## V0 description (unchanged)
 
 ## Research objective
 

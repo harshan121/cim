@@ -23,7 +23,7 @@ import json
 
 from .isa import cycles as cycle_classes
 
-CLASSES = ("compute2", "compute1", "sense0", "latch", "write")
+CLASSES = ("compute2", "compute1", "sense0", "latch", "write")   # + "write_masked" if characterized
 
 
 class CostModel:
@@ -58,8 +58,14 @@ class CostModel:
         nb = banks_active or len(machine.banks)
         out = {"energy_fJ": {}, "latency_ns": 0.0, "cycles": {}, "provenance": {}}
         tot = 0.0
-        for k in CLASSES:
-            n = st["cycles_" + k]
+        counts = {k: st["cycles_" + k] for k in CLASSES}
+        # writes are characterized unmasked and masked (half-selected columns) separately;
+        # bank-lockstep execution counts each cycle once per bank
+        if "write_masked" in self.t["cycle_classes"]:
+            nm = st["masked_write_cycles"]
+            counts["write_masked"] = nm
+            counts["write"] -= nm
+        for k, n in counts.items():
             out["cycles"][k] = n
             if not n:
                 continue

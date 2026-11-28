@@ -32,6 +32,12 @@ Bibliographic details were checked against public sources on 2026-11-27, except 
 10. **IHP SG13G2 Open PDK.** IHP-Open-PDK (github.com/IHP-GmbH/IHP-Open-PDK), PSP 103.6 compact models, and the SG13G2 process specification.
    *Relevance (V1):* the device models, corners, mismatch models and operating limits behind every V1 simulation (docs/spice_env.md).
 
+11. **BLADE: An in-Cache Computing Architecture for Edge Devices.** W. A. Simon, Y. M. Qureshi, M. Rios, A. Levisse, M. Zapater, D. Atienza. IEEE Transactions on Computers, 2020 (*volume and pages to confirm*).
+   *Relevance (V2):* short local bitlines, each with its own compute periphery, to limit bitline capacitance and disturbance in 6T bitline computing. V2 uses this idea only as a scaling strategy (16-row local segments). It does not implement the cache hierarchy.
+
+12. **Consecutive short wordline activation for 6T bitline computing** (EPFL ESL group, same authors as 11; *exact publication to confirm*).
+   *Relevance (V2):* the "activate the source rows one after another" alternative. V2 compares it with simultaneous underdriven activation on the same macro (`scripts/v2/alt_compare.py`).
+
 ## Principles adopted in V0
 
 Bit-serial computation; vertical bit planes; programmable Boolean functions derived from two sensed signals; per-column carry and tag latches; computation between stored operands; local writeback; configurable precision; reduction and communication costs made explicit; functional model kept separate from physical implementation.

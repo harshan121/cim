@@ -52,3 +52,31 @@ cd /path/to/cim-v0 && make spice-check
 - Monte Carlo seeds: only `.option seed=N` in the netlist gave reproducible `agauss` mismatch samples. `-D rndseed`, `pre_set rndseed` and `.spiceinit` did not.
 - `OMP_NUM_THREADS=1` is set for every ngspice process, because parallelism comes from running many simulations at once.
 - The scripts find tools through `CIM_NGSPICE` (default `~/eda/ngspice/bin/ngspice`, or `ngspice` on PATH) and `PDK_ROOT` (default `~/eda/IHP-Open-PDK`). Netlists are generated into `build/`, which is git-ignored.
+
+## V2 additions
+
+| Tool | Version | Source | Used for |
+|---|---|---|---|
+| Verilator | 5.032 (Debian package) | system | RTL lint, 2-state simulation with assertions, control-trace generation for SPICE |
+| Icarus Verilog | 12.0 (Debian package) | system | 4-state RTL simulation (X propagation) |
+| Yosys (YoWASP build) | 0.71 (`yowasp-yosys` 0.71.0.0.post1285) | `python3 -m venv ~/eda/yowasp && ~/eda/yowasp/bin/pip install yowasp-yosys` | optional `make synth-check` |
+| Python | 3.14 with numpy and matplotlib | system | all scripts |
+
+PDK revision and models are unchanged from V1 (IHP-Open-PDK `e73adb4`, PSP 103.6 OSDI). V2 also reads two kinds of file directly from the PDK git repository, without changing the sparse checkout:
+- the SG13G2 standard-cell Liberty file (`libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib`), for synthesis;
+- the IHP SRAM CDL netlists (`libs.ref/sg13g2_sram/cdl`), used only as a bitcell sizing reference.
+
+Metal sheet resistance and area capacitance for the estimated parasitics come from `libs.doc/doc/SG13G2_os_process_spec.pdf` (see `characterization/parasitics.json`).
+
+Reproduction, from a clean checkout of branch `cim-v2`:
+
+```bash
+make test test-rtl                 # no SPICE
+make synth-check                   # optional, needs yosys or yowasp-yosys
+make spice-quick                   # ~10-20 min
+make spice-characterize            # hours: SA study + selection, V1 audit, V2 characterization
+make spice-array compare-models characterize report
+make spice-extended                # optional, long
+```
+
+`CIM_WORKERS` (default 8) limits parallel ngspice processes. One 16 × 4 macro simulation needs about 0.3–0.5 GB and 1–20 minutes, depending on program length.
