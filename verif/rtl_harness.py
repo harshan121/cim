@@ -20,7 +20,7 @@ from cim.v2.machine import Machine, to_int        # noqa: E402
 
 RTL = os.path.join(REPO, "rtl")
 BUILD = os.path.join(REPO, "build", "rtl")
-SRCS = ["cim_pkg.sv", "cim_ctrl.sv", "cim_macro_beh.sv", "cim_ctrl_sva.sv", "tb/tb_cim.sv"]
+SRCS = ["cim_ctrl.sv", "cim_macro_beh.sv", "cim_ctrl_sva.sv", "tb/tb_cim.sv"]
 
 ERR = {"NONE": 0, "OPCODE": 1, "ADDR": 2, "SAME_ROW": 3, "MASKSRC": 4}
 
@@ -49,7 +49,8 @@ def build(rows, cols, sim="verilator", min_pre=1, min_dev=1, min_wr=1):
     d = os.path.join(BUILD, tag)
     exe = os.path.join(d, "tb" if sim == "verilator" else "tb.vvp")
     srcs = [os.path.join(RTL, s) for s in SRCS]
-    if os.path.exists(exe) and os.path.getmtime(exe) > max(os.path.getmtime(s) for s in srcs):
+    deps = srcs + [os.path.join(RTL, "cim_defs.svh")]
+    if os.path.exists(exe) and os.path.getmtime(exe) > max(os.path.getmtime(s) for s in deps):
         return exe
     os.makedirs(d, exist_ok=True)
     g = [f"-GROWS={rows}", f"-GCOLS={cols}", f"-GMIN_PRE={min_pre}", f"-GMIN_DEV={min_dev}",
@@ -58,7 +59,7 @@ def build(rows, cols, sim="verilator", min_pre=1, min_dev=1, min_wr=1):
         cmd = ["verilator", "--binary", "--timing", "--assert", "-Wno-fatal", "-Wno-lint",
                "-Wno-style", "--top-module", "tb_cim", "-I" + RTL, "-Mdir", d, "-o", "tb"] + g + srcs
     else:
-        cmd = ["iverilog", "-g2012", "-DNO_SVA", "-s", "tb_cim", "-o", exe] + \
+        cmd = ["iverilog", "-g2012", "-DNO_SVA", "-I" + RTL, "-s", "tb_cim", "-o", exe] + \
               [f"-Ptb_cim.{x[2:]}" for x in g] + [os.path.join(RTL, s) for s in SRCS if "sva" not in s]
     p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode != 0:

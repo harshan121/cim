@@ -1,6 +1,7 @@
-// Shared encodings for the V2 CIM controller and macro model.
-// Must match cim/v2/isa.py (OPCODE, FNCODE, TAGSRC, MASKSRC); checked by verif/compare_models.py.
-package cim_pkg;
+// Shared encodings for the V2 CIM controller and macro model, included inside each
+// module body (`include "cim_defs.svh"`). Must match cim/v2/isa.py (OPCODE, FNCODE,
+// TAGSRC, MASKSRC); checked by verif/test_rtl.py. A plain include (rather than a
+// package) keeps the RTL readable by Verilator, Icarus Verilog and Yosys alike.
   // command opcodes
   localparam logic [3:0] OP_NOP = 4'd0, OP_READ = 4'd1, OP_WRITE = 4'd2, OP_LOGIC = 4'd3,
                          OP_ADD_BIT = 4'd4, OP_CARRY_SET = 4'd5, OP_CARRY_GET = 4'd6,
@@ -20,18 +21,18 @@ package cim_pkg;
   localparam logic [2:0] ERR_NONE = 3'd0, ERR_OPCODE = 3'd1, ERR_ADDR = 3'd2,
                          ERR_SAME_ROW = 3'd3, ERR_MASKSRC = 3'd4;
 
+  // (assignment-style functions: accepted by Verilator, Icarus and Yosys)
   function automatic logic two_input(input logic [2:0] fn);
-    return fn <= FN_XNOR;
+    two_input = (fn <= FN_XNOR);
   endfunction
 
   function automatic logic [2:0] fn_to_fsel(input logic [2:0] fn);
     case (fn)
-      FN_AND, FN_COPY: return FS_AND;
-      FN_NOR, FN_NOT:  return FS_NOR;
-      FN_OR:           return FS_OR;
-      FN_NAND:         return FS_NAND;
-      FN_XOR:          return FS_XOR;
-      default:         return FS_XNOR;
+      FN_AND, FN_COPY: fn_to_fsel = FS_AND;
+      FN_NOR, FN_NOT:  fn_to_fsel = FS_NOR;
+      FN_OR:           fn_to_fsel = FS_OR;
+      FN_NAND:         fn_to_fsel = FS_NAND;
+      FN_XOR:          fn_to_fsel = FS_XOR;
+      default:         fn_to_fsel = FS_XNOR;
     endcase
   endfunction
-endpackage

@@ -22,9 +22,7 @@
 //   cout = s_and | (x & CAR)
 //   write: M[addr][c] <= (wsrc ? wdata[c] : RES[c]) where en[c],
 //          en = msrc ALL: 1 | CMD: wmask[c] | TAG: TAG[c]
-module cim_macro_beh
-  import cim_pkg::*;
-#(
+module cim_macro_beh #(
   parameter int ROWS = 16,
   parameter int COLS = 8,
   parameter int RW   = (ROWS > 1) ? $clog2(ROWS) : 1,
@@ -55,6 +53,7 @@ module cim_macro_beh
   output logic [COLS-1:0] tag_q,
   output logic            proto_err
 );
+  `include "cim_defs.svh"
   logic [COLS-1:0] mem [ROWS];         // power-up content undefined (X)
   logic [COLS-1:0] res, car, tag;
   initial begin

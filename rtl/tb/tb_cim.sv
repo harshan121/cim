@@ -5,7 +5,6 @@
 // +tpre= +tdev= +tsa= +twr= +tgap=   timing configuration (controller cycles)
 `timescale 1ns/1ps
 module tb_cim;
-  import cim_pkg::*;
   parameter int ROWS = 16;
   parameter int COLS = 8;
   localparam int RW = (ROWS > 1) ? $clog2(ROWS) : 1;

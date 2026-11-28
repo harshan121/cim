@@ -7,7 +7,8 @@
 // response has been taken, so commands never overlap in the array.
 //
 //   sense micro-cycle  PRE(t_pre) PREOFF WL(t_dev) SAE(t_sa) CAP REL(t_gap) GAP(t_gap)
-//                      (SAE stays high through REL: hold time for the latch inputs)
+//                      (SAE stays high through REL: hold time for the latch inputs;
+//                       RES/TAG strobe at CAP, CAR strobe in mid-REL, after RES/TAG)
 //   write micro-cycle  PRE(t_pre) PREOFF WEN WWL(t_wr) WOFF GAP(t_gap)
 //   latch micro-cycle  LSET(t_sa) LATCH    (LSET: select / clear inputs settle before the strobe)
 //
@@ -27,10 +28,9 @@
 // Safety: source and destination wordlines are separated by REL + GAP
 // (>= 2 cycles); precharge, wordlines, SAE and the write enable are never
 // active together in a conflicting way (checked by rtl/cim_ctrl_sva.sv).
-// All macro control outputs are registered (glitch-free).
-module cim_ctrl
-  import cim_pkg::*;
-#(
+// All macro control outputs are registered (glitch-free); wdata / wmask are driven
+// directly from the command registers.
+module cim_ctrl #(
   parameter int ROWS = 16,
   parameter int COLS = 8,
   parameter int RW   = (ROWS > 1) ? $clog2(ROWS) : 1,
@@ -84,6 +84,7 @@ module cim_ctrl
   output logic [COLS-1:0] wmask,
   input  logic [COLS-1:0] res_q         // RES latches (read data path)
 );
+  `include "cim_defs.svh"
   typedef enum logic [3:0] {
     S_INIT, S_IDLE, S_DEC, S_PRE, S_PREOFF, S_WL, S_SAE, S_CAP, S_REL,
     S_WEN, S_WWL, S_WOFF, S_GAP, S_LSET, S_LATCH, S_RESP
@@ -106,11 +107,11 @@ module cim_ctrl
   logic [2:0]      err;
 
   function automatic logic [TW-1:0] at_least_one(input logic [TW-1:0] v);
-    return (v == '0) ? TW'(1) : v;
+    at_least_one = (v == '0) ? TW'(1) : v;
   endfunction
 
   function automatic logic row_ok(input logic [RW-1:0] r);
-    return 32'(r) < ROWS;
+    row_ok = (32'(r) < ROWS);
   endfunction
 
   // ---- decode (combinational, from the accepted command) ---------------------------
@@ -155,8 +156,8 @@ module cim_ctrl
   end
 
   // legality of an incoming command (checked before any array activity)
+  logic two;
   always_comb begin
-    logic two;
     two = 1'b0;
     chk = ERR_NONE;
     case (cmd_op)
@@ -249,7 +250,6 @@ module cim_ctrl
       pre_en <= 1'b0; wl_a_en <= 1'b0; wl_b_en <= 1'b0; wl_a_addr <= '0; wl_b_addr <= '0;
       wl_wmode <= 1'b0; sae <= 1'b0; fsel <= FS_AND; ck_res <= 1'b0; ck_car <= 1'b0;
       car_clr <= 1'b1; ck_tag <= 1'b0; we <= 1'b0; wsrc <= 1'b0; msrc <= MS_ALL;
-      wdata <= '0; wmask <= '0;
     end else begin
       pre_en   <= (state_n == S_PRE);
       wl_a_en  <= (state_n == S_WL && in_sense && nrows != 2'd0) || (state_n == S_WWL);
@@ -260,17 +260,21 @@ module cim_ctrl
       sae      <= in_sense && (state_n == S_SAE || state_n == S_CAP || state_n == S_REL);
       fsel     <= dec_fsel;
       ck_res   <= (state_n == S_CAP || state_n == S_LATCH) && dec_res;
-      ck_car   <= (state_n == S_CAP || state_n == S_LATCH) && dec_car;
+      // CAR is captured in the middle of REL (SAE still high, cout stable), not with RES/TAG:
+      // RES/TAG <- sum depends on CAR, and a same-edge capture is a hold race (V2 16x4 SPICE)
+      ck_car   <= ((state_n == S_REL && cnt_n == (t_gap >> 1)) || state_n == S_LATCH) && dec_car;
       car_clr  <= dec_clr;                       // level, set up before the ck_car edge
       ck_tag   <= (state_n == S_CAP || state_n == S_LATCH) && dec_tag;
       we       <= (state_n == S_WEN) || (state_n == S_WWL) || (state_n == S_WOFF);
       wsrc     <= dec_wsrc;
       msrc     <= ms;
-      wdata    <= (op == OP_BROADCAST) ? {COLS{imm}} : data;
-      wmask    <= mask;
     end
   end
 
+  // write data / mask come straight from the command registers (flops, stable for the whole
+  // command, so glitch-free at the macro pins); no second COLS-wide register is needed
+  assign wdata     = (op == OP_BROADCAST) ? {COLS{imm}} : data;
+  assign wmask     = mask;
   assign cmd_ready = (state == S_IDLE);
   assign rsp_valid = (state == S_RESP);
   assign busy      = (state != S_IDLE);

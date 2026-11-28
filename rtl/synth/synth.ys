@@ -1,0 +1,12 @@
+# Synthesis check of the V2 controller with the IHP SG13G2 standard-cell library.
+# Used by `make synth-check` (scripts/v2/synth_check.py), which substitutes the geometry
+# and the Liberty path. Reports cell count and summed Liberty cell area (not layout area).
+read_liberty -lib @LIB@
+read_verilog -sv -I@RTL@ @RTL@/cim_ctrl.sv
+chparam -set ROWS @ROWS@ -set COLS @COLS@ cim_ctrl
+synth -top cim_ctrl -flatten
+dfflibmap -liberty @LIB@
+abc -liberty @LIB@
+opt_clean
+check -assert
+stat -liberty @LIB@

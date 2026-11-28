@@ -26,12 +26,12 @@ class Lint(unittest.TestCase):
     @NEED_V
     def test_controller_lint_clean(self):
         p = subprocess.run(["verilator", "--lint-only", "-Wall", "-Wno-UNUSEDPARAM", "--top-module", "cim_ctrl",
-                            os.path.join(H.RTL, "cim_pkg.sv"), os.path.join(H.RTL, "cim_ctrl.sv")],
+                            "-I" + H.RTL, os.path.join(H.RTL, "cim_ctrl.sv")],
                            capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         for geo in ("-GROWS=12 -GCOLS=4", "-GROWS=256 -GCOLS=256", "-GROWS=2 -GCOLS=1"):
             p = subprocess.run(["verilator", "--lint-only", "-Wall", "-Wno-UNUSEDPARAM", "--top-module", "cim_ctrl"]
-                               + geo.split() + [os.path.join(H.RTL, "cim_pkg.sv"), os.path.join(H.RTL, "cim_ctrl.sv")],
+                               + geo.split() + ["-I" + H.RTL, os.path.join(H.RTL, "cim_ctrl.sv")],
                                capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, geo + p.stdout + p.stderr)
 
