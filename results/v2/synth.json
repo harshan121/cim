@@ -1,0 +1,27 @@
+{
+ "configs": {
+  "16x4": {
+   "cell_area_um2": 13005.279,
+   "cells": 822,
+   "flip_flops": 136,
+   "latches_inferred": false,
+   "ok": true
+  },
+  "256x256": {
+   "cell_area_um2": 68690.5002,
+   "cells": 3604,
+   "flip_flops": 912,
+   "latches_inferred": false,
+   "ok": true
+  },
+  "64x64": {
+   "cell_area_um2": 27622.0098,
+   "cells": 1635,
+   "flip_flops": 326,
+   "latches_inferred": false,
+   "ok": true
+  }
+ },
+ "liberty": "ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib",
+ "yosys": "/home/harshan/eda/yowasp/bin/yowasp-yosys"
+}

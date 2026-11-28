@@ -1,0 +1,8 @@
+{
+ "opts": {
+  "t_dev": 14,
+  "vref": 0.9,
+  "vwl": 1.0
+ },
+ "selected_from": "PROVISIONAL (exploration, V1 SA sizing) - overwritten by make spice-characterize"
+}

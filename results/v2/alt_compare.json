@@ -1,0 +1,311 @@
+{
+ "base_opts": {
+  "c_bl_extra": 0.0,
+  "corner": "tt",
+  "dvref": 0.3,
+  "edge": 2e-11,
+  "l": 1.3e-07,
+  "mismatch": false,
+  "rc": true,
+  "sa": {
+   "salin": 0.13,
+   "sallat": 0.13,
+   "sawin": 1.0,
+   "sawl": 0.5,
+   "sawr": 0.3
+  },
+  "seed": null,
+  "strobe_w": 3e-10,
+  "t_dev": 14,
+  "t_gap": 4,
+  "t_pre": 12,
+  "t_sa": 14,
+  "t_wr": 20,
+  "temp": 27,
+  "tick": 5e-11,
+  "vdd": 1.2,
+  "virtual_cols": 60,
+  "virtual_rows": 0,
+  "vref": 0.8999999999999999,
+  "vref_dist": true,
+  "vwl": 1.1,
+  "wax": 1.5e-07,
+  "wl_wn": 1.5,
+  "wl_wp": 3.0,
+  "wpd": 3e-07,
+  "wpu": 1.5e-07
+ },
+ "level": "standard",
+ "points": [
+  {
+   "compute_energy_fJ": 1049.613782771656,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 0.22318978,
+   "extra_periphery": "none (dual-port row select already needed for 2-row ops)",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 374.37291456229474,
+   "guard_low_mV": 652.8614109987104,
+   "mode": "baseline",
+   "t_wl_to_sae_ps": 432.421631163083,
+   "v_bl": [
+    -0.0070364756212780415,
+    0.2296192633357348,
+    0.24307352771043178,
+    1.2716652509274056
+   ],
+   "v_blb": [
+    1.2706934489677733,
+    0.24282450829592106,
+    0.22925054051793542,
+    -0.007040518470237348
+   ],
+   "vwl": 1.0
+  },
+  {
+   "compute_energy_fJ": 1134.5112355345907,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 0.088977997,
+   "extra_periphery": "per-port wordline timing (one more control phase); no new devices",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 1,
+    "write": 0
+   },
+   "functional": false,
+   "guard_high_mV": 363.13919318800913,
+   "guard_low_mV": -296.49108346314233,
+   "mode": "sequential",
+   "t_wl_to_sae_ps": 432.1028259370139,
+   "v_bl": [
+    0.5602620147289328,
+    0.6151734557220302,
+    1.1922221015043746,
+    1.2602509688078882
+   ],
+   "v_blb": [
+    1.259277745996467,
+    1.1915198724453502,
+    0.6140141147051678,
+    0.5601213886224703
+   ],
+   "vwl": 1.0
+  },
+  {
+   "compute_energy_fJ": 1038.7781650883992,
+   "compute_time_ns": 3.4,
+   "disturb_2row_V": 0.1449026,
+   "extra_periphery": "as sequential, plus a second development phase",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 365.4806684759703,
+   "guard_low_mV": 505.09027273323557,
+   "mode": "sequential+",
+   "t_wl_to_sae_ps": 1131.6217911521064,
+   "v_bl": [
+    -0.008753004509265822,
+    0.39103918937884613,
+    0.19368378319986235,
+    1.2635492694928325
+   ],
+   "v_blb": [
+    1.2618429692613424,
+    0.19279135273327402,
+    0.3907177818695318,
+    -0.008767703302075436
+   ],
+   "vwl": 1.0
+  },
+  {
+   "compute_energy_fJ": 1091.0264636481713,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 0.35674017999999996,
+   "extra_periphery": "none (dual-port row select already needed for 2-row ops)",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 376.3064649580031,
+   "guard_low_mV": 642.8165432530146,
+   "mode": "baseline",
+   "t_wl_to_sae_ps": 457.6251144056939,
+   "v_bl": [
+    -0.007796765571037386,
+    0.24299420333619848,
+    0.2532958854918628,
+    1.2737539121605161
+   ],
+   "v_blb": [
+    1.2727848799438195,
+    0.25305763561730327,
+    0.24270177045232025,
+    -0.007805075844077829
+   ],
+   "vwl": 1.1
+  },
+  {
+   "compute_energy_fJ": 1055.3266935391628,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 0.12679915,
+   "extra_periphery": "per-port wordline timing (one more control phase); no new devices",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 364.96757390513034,
+   "guard_low_mV": -159.57643077112692,
+   "mode": "sequential",
+   "t_wl_to_sae_ps": 458.7147429095801,
+   "v_bl": [
+    0.14820499896614886,
+    0.3008442337162915,
+    1.0553206519822664,
+    1.2620918816062534
+   ],
+   "v_blb": [
+    1.2611188174882753,
+    1.054524311539848,
+    0.29987784254683525,
+    0.14830746202927106
+   ],
+   "vwl": 1.1
+  },
+  {
+   "compute_energy_fJ": 1066.4907144367137,
+   "compute_time_ns": 3.4,
+   "disturb_2row_V": 0.2351193199999999,
+   "extra_periphery": "as sequential, plus a second development phase",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 366.54048526800585,
+   "guard_low_mV": 409.38573846717725,
+   "mode": "sequential+",
+   "t_wl_to_sae_ps": 1157.7036895935057,
+   "v_bl": [
+    -0.00872021397299173,
+    0.48682524088698237,
+    0.03887674755463515,
+    1.2646819454553853
+   ],
+   "v_blb": [
+    1.2629775306479094,
+    0.03856429126477629,
+    0.4865151026890516,
+    -0.008733857603398197
+   ],
+   "vwl": 1.1
+  },
+  {
+   "compute_energy_fJ": 1108.635740275859,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 1.2055032518,
+   "extra_periphery": "none (dual-port row select already needed for 2-row ops)",
+   "failures": {
+    "destructive": 3,
+    "latch": 0,
+    "sensing": 1,
+    "write": 0
+   },
+   "functional": false,
+   "guard_high_mV": 378.00502420606705,
+   "guard_low_mV": 385.74050169104333,
+   "mode": "baseline",
+   "t_wl_to_sae_ps": 474.8563789924106,
+   "v_bl": [
+    -0.007765523639821632,
+    0.13042590192770992,
+    0.5103254058510406,
+    1.27541070859109
+   ],
+   "v_blb": [
+    1.2744436977156506,
+    0.508986906275659,
+    0.12636473637834422,
+    -0.007773864711390379
+   ],
+   "vwl": 1.2
+  },
+  {
+   "compute_energy_fJ": 1090.123937530047,
+   "compute_time_ns": 2.7,
+   "disturb_2row_V": 0.39359968,
+   "extra_periphery": "per-port wordline timing (one more control phase); no new devices",
+   "failures": {
+    "destructive": 0,
+    "latch": 0,
+    "sensing": 0,
+    "write": 0
+   },
+   "functional": true,
+   "guard_high_mV": 366.8618094119623,
+   "guard_low_mV": -43.33868336427105,
+   "mode": "sequential",
+   "t_wl_to_sae_ps": 475.72467653296826,
+   "v_bl": [
+    0.010624524699154127,
+    0.2886668581157828,
+    0.939257855983044,
+    1.2641432754330912
+   ],
+   "v_blb": [
+    1.263170241674575,
+    0.9382271249112518,
+    0.2882090359422256,
+    0.010642650159050054
+   ],
+   "vwl": 1.2
+  },
+  {
+   "compute_energy_fJ": 1090.180477197165,
+   "compute_time_ns": 3.4,
+   "disturb_2row_V": 1.2078822525,
+   "extra_periphery": "as sequential, plus a second development phase",
+   "failures": {
+    "destructive": 3,
+    "latch": 0,
+    "sensing": 1,
+    "write": 0
+   },
+   "functional": false,
+   "guard_high_mV": 367.47697529726355,
+   "guard_low_mV": 9.238067827624263,
+   "mode": "sequential+",
+   "t_wl_to_sae_ps": 1175.0685104251882,
+   "v_bl": [
+    -0.008742337774946957,
+    0.0030967826611083553,
+    0.8868079746824239,
+    1.265600042264018
+   ],
+   "v_blb": [
+    1.263897455289571,
+    0.884246097411218,
+    0.0026504041023564084,
+    -0.00875540356881599
+   ],
+   "vwl": 1.2
+  }
+ ]
+}
