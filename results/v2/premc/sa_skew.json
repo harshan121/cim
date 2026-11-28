@@ -1,0 +1,5450 @@
+[
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 6.755878291307703
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 1.834547964737304
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.655029056314769
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 117
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 117
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 11.901967363678155
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 8.008514017276994
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 63
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 63
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 19.998197402026857
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 57
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 57
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 16.336572505913573
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 101
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 101
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 10.916170957760652
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 5
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 5
+   }
+  },
+  "delay_ps": {
+   "-100mV": 276.21396937190144,
+   "+100mV": 291.74758645839745
+  },
+  "energy_per_decision_fJ": 23.949954570976942
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 251.04755365308552,
+   "+100mV": 264.3618989652991
+  },
+  "energy_per_decision_fJ": 19.476954519979238
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 41
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 41
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.52051567425871
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 147.49732738531233,
+   "+100mV": 152.75714198146926
+  },
+  "energy_per_decision_fJ": 25.26735922998842
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 150.74728449943572,
+   "+100mV": 155.9756793001811
+  },
+  "energy_per_decision_fJ": 20.716845648996546
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 3
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 3
+   }
+  },
+  "delay_ps": {
+   "-100mV": 251.83757048173135,
+   "+100mV": 259.1737783038946
+  },
+  "energy_per_decision_fJ": 16.357704403361122
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 111.71858865036822,
+   "+100mV": 115.07141133962476
+  },
+  "energy_per_decision_fJ": 27.097458612500155
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 134.40547726328813,
+   "+100mV": 139.8395678440569
+  },
+  "energy_per_decision_fJ": 22.420247092211667
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 5
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 5
+   }
+  },
+  "delay_ps": {
+   "-100mV": 219.30030273257952,
+   "+100mV": 231.2360222035721
+  },
+  "energy_per_decision_fJ": 17.210239403135702
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 102.96559275886086,
+   "+100mV": 106.12478062856941
+  },
+  "energy_per_decision_fJ": 28.287337605180554
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 138.91912643469834,
+   "+100mV": 145.1282562225631
+  },
+  "energy_per_decision_fJ": 23.003646454557206
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 7
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 253.6599446026764,
+   "+100mV": 273.52481343243414
+  },
+  "energy_per_decision_fJ": 18.159756012702605
+ },
+ {
+  "cfg": "N 1/1",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 102.05416219510366,
+   "+100mV": 105.25443763567395
+  },
+  "energy_per_decision_fJ": 29.342984560163487
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": -25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 8.104257979890805
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 2.0977582099120764
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 15.000000000000014,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": false,
+    "unresolved": 114
+   },
+   "cond_pos": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": false,
+    "unresolved": 114
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 15.574642341779537
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 110
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 110
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 12.750663317372835
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 8.41642273122188
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 55
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 55
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 21.187089918805867
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 50
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 50
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 17.360739783510105
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 94
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 94
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 11.640834911829812
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 2
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 2
+   }
+  },
+  "delay_ps": {
+   "-100mV": 252.42555431760522,
+   "+100mV": 256.57987504497044
+  },
+  "energy_per_decision_fJ": 24.94351706263903
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 226.54893517971627,
+   "+100mV": 240.17214195175956
+  },
+  "energy_per_decision_fJ": 20.385243053448303
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 34
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 34
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 15.385639514422222
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 139.68716862205437,
+   "+100mV": 140.87652690674577
+  },
+  "energy_per_decision_fJ": 26.37971760117041
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 143.48468378893156,
+   "+100mV": 148.23453669686802
+  },
+  "energy_per_decision_fJ": 21.81883709295763
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 3
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 3
+   }
+  },
+  "delay_ps": {
+   "-100mV": 239.89219058515224,
+   "+100mV": 244.93428146720743
+  },
+  "energy_per_decision_fJ": 17.18066646021355
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 109.38454303044799,
+   "+100mV": 109.07514678403211
+  },
+  "energy_per_decision_fJ": 28.50433618823472
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 135.08968374286158,
+   "+100mV": 132.41726811008945
+  },
+  "energy_per_decision_fJ": 23.77179726195062
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 4
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 4
+   }
+  },
+  "delay_ps": {
+   "-100mV": 222.9136085895894,
+   "+100mV": 217.38814457903385
+  },
+  "energy_per_decision_fJ": 18.180711039921466
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 102.73437886748654,
+   "+100mV": 101.81512819724587
+  },
+  "energy_per_decision_fJ": 29.792336167190662
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 141.81935970099227,
+   "+100mV": 138.2344033504715
+  },
+  "energy_per_decision_fJ": 24.428186146965174
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 7
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 267.5265785796857,
+   "+100mV": 254.69128022935152
+  },
+  "energy_per_decision_fJ": 19.26135480336718
+ },
+ {
+  "cfg": "N 1/1.5",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 102.67918201434192,
+   "+100mV": 101.80001698308897
+  },
+  "energy_per_decision_fJ": 30.986702780648237
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": -34.99999999999992,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -34.99999999999992,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -34.99999999999992,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 8.729057717082059
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 2.355571330953866
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 110
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 110
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 16.385518949646173
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 105
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 105
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 13.467414576988682
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -44.99999999999993,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -44.99999999999993,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -44.99999999999993,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 8.784331332250176
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 51
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 51
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 22.21197728529279
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 45
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 45
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 18.24753231032777
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 91
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 91
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 12.260801446379734
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 231.93730505582707,
+   "+100mV": 245.43529846055864
+  },
+  "energy_per_decision_fJ": 25.914757652038762
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 210.77351660504857,
+   "+100mV": 230.5471041067765
+  },
+  "energy_per_decision_fJ": 21.27658802803098
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 30
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 30
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": 466.58350647138275
+  },
+  "energy_per_decision_fJ": 16.14341537578434
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 132.04101085814906,
+   "+100mV": 138.72768990186478
+  },
+  "energy_per_decision_fJ": 27.59335933327781
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 140.39766971989826,
+   "+100mV": 145.19558442054463
+  },
+  "energy_per_decision_fJ": 22.883849568797842
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 3
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 3
+   }
+  },
+  "delay_ps": {
+   "-100mV": 231.4357167932277,
+   "+100mV": 241.62128784774717
+  },
+  "energy_per_decision_fJ": 17.985719282210326
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 106.98054226008605,
+   "+100mV": 108.06169861305455
+  },
+  "energy_per_decision_fJ": 30.03098644488967
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 130.5681136247426,
+   "+100mV": 133.68419303913782
+  },
+  "energy_per_decision_fJ": 25.103167282459175
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 4
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 4
+   }
+  },
+  "delay_ps": {
+   "-100mV": 216.85699258128042,
+   "+100mV": 218.4815442012318
+  },
+  "energy_per_decision_fJ": 19.137642260375152
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 100.7031601648942,
+   "+100mV": 102.12847695742104
+  },
+  "energy_per_decision_fJ": 31.471428707443923
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 139.2345264239099,
+   "+100mV": 139.09914656943033
+  },
+  "energy_per_decision_fJ": 25.83981867817385
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 7
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 266.18561906135494,
+   "+100mV": 253.9610447298389
+  },
+  "energy_per_decision_fJ": 20.34482037210409
+ },
+ {
+  "cfg": "N 1/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 114.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 100.42917951945014,
+   "+100mV": 103.42913809390437
+  },
+  "energy_per_decision_fJ": 32.785686060459426
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": -54.999999999999936,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -54.999999999999936,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -54.999999999999936,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 9.444624506854383
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 2.8664413147625885
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 50.00000000000004,
+  "hysteresis_mV": 10.000000000000007,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 104
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 104
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 17.817855227673057
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 100
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 100
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.728734206054755
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 9.548190429146151
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 45
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 45
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 24.055688610885976
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 40
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 40
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 19.848124623912415
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 86
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 86
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 13.381360056998302
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 208.24984273581765,
+   "+100mV": 236.6042209880606
+  },
+  "energy_per_decision_fJ": 27.861549832752836
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 197.50994992445325,
+   "+100mV": 218.4004971358699
+  },
+  "energy_per_decision_fJ": 23.028889840675728
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 26
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 26
+   }
+  },
+  "delay_ps": {
+   "-100mV": 443.6377658794954,
+   "+100mV": 434.99033395693425
+  },
+  "energy_per_decision_fJ": 17.525942675518518
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 126.39170348809961,
+   "+100mV": 136.29456639537068
+  },
+  "energy_per_decision_fJ": 30.035666335680638
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 137.2854217044035,
+   "+100mV": 144.12785537552227
+  },
+  "energy_per_decision_fJ": 25.039091157321945
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 2
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 2
+   }
+  },
+  "delay_ps": {
+   "-100mV": 223.62646268365674,
+   "+100mV": 240.60493845477643
+  },
+  "energy_per_decision_fJ": 19.573500378085352
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 114.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 103.35409201885162,
+   "+100mV": 109.64908889988267
+  },
+  "energy_per_decision_fJ": 33.054395763581844
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 114.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 128.71240485096595,
+   "+100mV": 134.15456591798102
+  },
+  "energy_per_decision_fJ": 27.740409670701872
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 4
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 4
+   }
+  },
+  "delay_ps": {
+   "-100mV": 215.8722263359309,
+   "+100mV": 217.42877980391444
+  },
+  "energy_per_decision_fJ": 21.062038907585748
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 135.0,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 99.06252728176143,
+   "+100mV": 103.64406845555288
+  },
+  "energy_per_decision_fJ": 34.769382550505675
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 135.0,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 136.55897549688353,
+   "+100mV": 141.2620711094468
+  },
+  "energy_per_decision_fJ": 28.639679441122784
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 114.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 6
+   },
+   "cond_pos": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 252.93718067549472,
+   "+100mV": 264.07279324696856
+  },
+  "energy_per_decision_fJ": 22.483077885514163
+ },
+ {
+  "cfg": "N 1/3",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 155.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 101.65911324564848,
+   "+100mV": 103.29722191850591
+  },
+  "energy_per_decision_fJ": 36.38847346316327
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": -54.999999999999936,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -54.999999999999936,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -54.999999999999936,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 10.122199786115823
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 15.000000000000014,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 3.380733266266611
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 70.00000000000006,
+  "hysteresis_mV": 10.000000000000014,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 100
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": false,
+    "unresolved": 100
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 19.13022318018947
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": false,
+    "unresolved": 97
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": false,
+    "unresolved": 97
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 15.884300085126327
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 10.289400134873167
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 41
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 41
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 25.776055903224446
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 104.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": false,
+    "unresolved": 37
+   },
+   "cond_pos": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": false,
+    "unresolved": 37
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 21.349285354308247
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 90.00000000000009,
+  "hysteresis_mV": -10.000000000000014,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": false,
+    "unresolved": 83
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 83
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.429849342835128
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 200.6013812759181,
+   "+100mV": 228.34816763998202
+  },
+  "energy_per_decision_fJ": 29.823711460927022
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 188.17109919162093,
+   "+100mV": 216.51453224595565
+  },
+  "energy_per_decision_fJ": 24.76393635231795
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 23
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 23
+   }
+  },
+  "delay_ps": {
+   "-100mV": 408.8457446319388,
+   "+100mV": 422.057292721984
+  },
+  "energy_per_decision_fJ": 18.828364061791063
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 114.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 123.0681615569654,
+   "+100mV": 137.3572645780942
+  },
+  "energy_per_decision_fJ": 32.4752692296784
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 104.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 133.75133700041238,
+   "+100mV": 147.19243517269544
+  },
+  "energy_per_decision_fJ": 27.176019854737067
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 2
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 2
+   }
+  },
+  "delay_ps": {
+   "-100mV": 221.01068337611903,
+   "+100mV": 242.02717104263536
+  },
+  "energy_per_decision_fJ": 21.142517589690158
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 135.0,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 135.0,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 103.60788613512734,
+   "+100mV": 110.25695771494881
+  },
+  "energy_per_decision_fJ": 36.057573949333246
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 125.0,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 125.0,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 125.0,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 127.28005784130744,
+   "+100mV": 136.7050304177589
+  },
+  "energy_per_decision_fJ": 30.35825182867763
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 104.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": true,
+    "unresolved": 3
+   },
+   "cond_pos": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": true,
+    "unresolved": 3
+   }
+  },
+  "delay_ps": {
+   "-100mV": 208.54984226886728,
+   "+100mV": 225.61666739295723
+  },
+  "energy_per_decision_fJ": 22.97792122521801
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 155.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 100.86778176400558,
+   "+100mV": 103.30984035440372
+  },
+  "energy_per_decision_fJ": 38.06404046596145
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 155.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 140.04517890463893,
+   "+100mV": 139.17573233099967
+  },
+  "energy_per_decision_fJ": 31.418584787128083
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 125.0,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 125.0,
+    "monotonic": true,
+    "unresolved": 7
+   },
+   "cond_pos": {
+    "threshold_mV": 125.0,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 247.2900677662707,
+   "+100mV": 270.4501206276888
+  },
+  "energy_per_decision_fJ": 24.5889301284397
+ },
+ {
+  "cfg": "N 1/4",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 185.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 185.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 185.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 103.79207469988724,
+   "+100mV": 103.49514366402069
+  },
+  "energy_per_decision_fJ": 39.93717417228229
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 300.5542716572509,
+   "+100mV": 300.5556188499716
+  },
+  "energy_per_decision_fJ": 48.20341981398184
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 484.14417649790875,
+   "+100mV": 484.1480454324919
+  },
+  "energy_per_decision_fJ": 35.918083789137214
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 213.7300658433694,
+   "+100mV": 213.73056884758532
+  },
+  "energy_per_decision_fJ": 63.92157800055587
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 290.8857730705519,
+   "+100mV": 290.8875284680375
+  },
+  "energy_per_decision_fJ": 47.142349769119086
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 480.9713469307623,
+   "+100mV": 487.76767603210874
+  },
+  "energy_per_decision_fJ": 34.47195518348668
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 208.59350575586006,
+   "+100mV": 208.59380602189302
+  },
+  "energy_per_decision_fJ": 62.499424691642155
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 299.2058556394347,
+   "+100mV": 299.1916465237311
+  },
+  "energy_per_decision_fJ": 44.10386034233911
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 31.89463193437699
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 207.27901680090122,
+   "+100mV": 207.2768000944495
+  },
+  "energy_per_decision_fJ": 60.373538109775936
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 9
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 9
+   }
+  },
+  "delay_ps": {
+   "-100mV": 377.9051646612243,
+   "+100mV": 377.8840954862967
+  },
+  "energy_per_decision_fJ": 41.708827010436984
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 26.594177251113123
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 214.60823683286023,
+   "+100mV": 214.60324735203838
+  },
+  "energy_per_decision_fJ": 57.966650307604645
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 67
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 67
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 37.17874215815181
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": -10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 21.539657963153143
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 248.0982925837632,
+   "+100mV": 248.09243895913448
+  },
+  "energy_per_decision_fJ": 54.54827818441614
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 30.54344929693558
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 12.831849430765997
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 11
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 11
+   }
+  },
+  "delay_ps": {
+   "-100mV": 378.36210160286737,
+   "+100mV": 378.3578963545407
+  },
+  "energy_per_decision_fJ": 51.868252888953776
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 24.892787600195735
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 0.0,
+  "hysteresis_mV": 10.000000000000009,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 10.444957996298857
+ },
+ {
+  "cfg": "P 2/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 5.000000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 71
+   },
+   "cond_pos": {
+    "threshold_mV": 5.000000000000004,
+    "monotonic": false,
+    "unresolved": 71
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 45.443935719511245
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 298.0366570663191,
+   "+100mV": 301.5620210412755
+  },
+  "energy_per_decision_fJ": 50.65445447212892
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 484.5082825019614,
+   "+100mV": 477.7537492462394
+  },
+  "energy_per_decision_fJ": 37.515439683551
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 214.9252047288674,
+   "+100mV": 213.66654104953176
+  },
+  "energy_per_decision_fJ": 66.91826815443572
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 288.8003361686884,
+   "+100mV": 289.84492007559055
+  },
+  "energy_per_decision_fJ": 49.44421120456675
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 479.17961352475857,
+   "+100mV": 481.47062200461625
+  },
+  "energy_per_decision_fJ": 35.84943421436242
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 208.20773377895856,
+   "+100mV": 208.92852035012947
+  },
+  "energy_per_decision_fJ": 65.35809546745226
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 295.6410668124099,
+   "+100mV": 296.7956245497812
+  },
+  "energy_per_decision_fJ": 45.946222475976846
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 33.10493686377024
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 206.93847938929127,
+   "+100mV": 206.42058041811404
+  },
+  "energy_per_decision_fJ": 62.99394323296779
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 7
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 7
+   }
+  },
+  "delay_ps": {
+   "-100mV": 365.17537273490603,
+   "+100mV": 365.86842263591905
+  },
+  "energy_per_decision_fJ": 43.219387239038674
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -15.000000000000014,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -15.000000000000014,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -15.000000000000014,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 27.59528857708654
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 211.4269655252973,
+   "+100mV": 213.94228030875138
+  },
+  "energy_per_decision_fJ": 60.3872445829931
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 62
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 62
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 38.58965769064609
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 145.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 145.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 145.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 22.146766577559326
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 240.4197485164431,
+   "+100mV": 243.97184316138407
+  },
+  "energy_per_decision_fJ": 56.43855703925914
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 15.000000000000014,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": false,
+    "unresolved": 119
+   },
+   "cond_pos": {
+    "threshold_mV": 15.000000000000014,
+    "monotonic": false,
+    "unresolved": 119
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 31.654401622542704
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 445.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 445.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 445.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 13.178138927484298
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 6
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 6
+   }
+  },
+  "delay_ps": {
+   "-100mV": 356.44451090994755,
+   "+100mV": 358.76235131882
+  },
+  "energy_per_decision_fJ": 53.425745017593705
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 25.799819344807982
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": null,
+  "hysteresis_mV": null,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {},
+  "energy_per_decision_fJ": 10.460110878061538
+ },
+ {
+  "cfg": "P 3/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 65
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 65
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 47.03705914272815
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 299.68748465382834,
+   "+100mV": 301.32379330501635
+  },
+  "energy_per_decision_fJ": 53.02928433398583
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 490.421372670798,
+   "+100mV": 474.125187878722
+  },
+  "energy_per_decision_fJ": 39.06645202948059
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 215.6687878271377,
+   "+100mV": 215.4742145969928
+  },
+  "energy_per_decision_fJ": 70.00118848915467
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 290.510311563555,
+   "+100mV": 289.18094230096756
+  },
+  "energy_per_decision_fJ": 51.68957284229281
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 481.1474187511126,
+   "+100mV": 481.73879639437274
+  },
+  "energy_per_decision_fJ": 37.16398946803433
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 209.08972216181888,
+   "+100mV": 209.98725223262662
+  },
+  "energy_per_decision_fJ": 68.28929945531065
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 293.5802496598652,
+   "+100mV": 298.5190883213401
+  },
+  "energy_per_decision_fJ": 47.719056147529116
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 60.00000000000006,
+  "hysteresis_mV": -10.000000000000007,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 34.1916593774758
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 207.75474248042002,
+   "+100mV": 207.01581812635771
+  },
+  "energy_per_decision_fJ": 65.70585834686932
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 6
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 6
+   }
+  },
+  "delay_ps": {
+   "-100mV": 356.933666481763,
+   "+100mV": 364.42142347950295
+  },
+  "energy_per_decision_fJ": 44.65375030938574
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -10.000000000000009,
+  "hysteresis_mV": -10.00000000000001,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -5.000000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -15.000000000000014,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 28.46254931247932
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 211.75979408544856,
+   "+100mV": 213.91942275313988
+  },
+  "energy_per_decision_fJ": 62.77516099801258
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 59
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": false,
+    "unresolved": 59
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 39.83814982796692
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 155.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 155.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 22.714207623307644
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 236.186265897237,
+   "+100mV": 244.5782063909507
+  },
+  "energy_per_decision_fJ": 58.37619769451979
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 116
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": false,
+    "unresolved": 116
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 32.60321006382792
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 455.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 455.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 455.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 13.483398560564646
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 5
+   },
+   "cond_pos": {
+    "threshold_mV": 25.00000000000002,
+    "monotonic": true,
+    "unresolved": 5
+   }
+  },
+  "delay_ps": {
+   "-100mV": 334.2472357622547,
+   "+100mV": 361.62378627241105
+  },
+  "energy_per_decision_fJ": 54.971915273792504
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 26.447390238544784
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": null,
+  "hysteresis_mV": null,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {},
+  "energy_per_decision_fJ": 10.461284978985022
+ },
+ {
+  "cfg": "P 4/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 62
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 62
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 48.43667202738406
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 303.94341782132085,
+   "+100mV": 303.0359608455556
+  },
+  "energy_per_decision_fJ": 57.73190429235542
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 489.748105822591,
+   "+100mV": 478.8305227389777
+  },
+  "energy_per_decision_fJ": 42.08294875529352
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 218.9507949244208,
+   "+100mV": 218.8681886978255
+  },
+  "energy_per_decision_fJ": 76.17132289120926
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 291.1585929497213,
+   "+100mV": 293.3822877872763
+  },
+  "energy_per_decision_fJ": 56.07590241448197
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": 482.03585806611903
+  },
+  "energy_per_decision_fJ": 39.712225829779726
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 212.20323265535757,
+   "+100mV": 212.62404539441727
+  },
+  "energy_per_decision_fJ": 74.1561309675338
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 294.6429314231727,
+   "+100mV": 303.02554604533236
+  },
+  "energy_per_decision_fJ": 51.19909745368546
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 36.22189354867715
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 208.8369098653081,
+   "+100mV": 210.87349947035833
+  },
+  "energy_per_decision_fJ": 71.07174504129276
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 6
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 6
+   }
+  },
+  "delay_ps": {
+   "-100mV": 352.4368813315038,
+   "+100mV": 365.7799915663452
+  },
+  "energy_per_decision_fJ": 47.45764255077593
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -25.00000000000002,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -25.00000000000002,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 30.03098197701801
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 212.49667268310145,
+   "+100mV": 217.49011400897894
+  },
+  "energy_per_decision_fJ": 67.63046264591469
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 56
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 56
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 42.13248169675567
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 165.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 165.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 165.00000000000003,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 23.748708997311525
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 236.90561994198828,
+   "+100mV": 245.1530403876549
+  },
+  "energy_per_decision_fJ": 62.18625400529893
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 113
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 113
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 34.29729622167317
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 465.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 465.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 465.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.030469250735024
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 4
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 4
+   }
+  },
+  "delay_ps": {
+   "-100mV": 327.37572569903506,
+   "+100mV": 352.6030517006072
+  },
+  "energy_per_decision_fJ": 58.00175897179969
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 27.465562231421462
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": null,
+  "hysteresis_mV": null,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {},
+  "energy_per_decision_fJ": 10.448810015411622
+ },
+ {
+  "cfg": "P 6/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": false,
+    "unresolved": 59
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": false,
+    "unresolved": 59
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 50.99875953287813
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.15,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 2
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 2
+   }
+  },
+  "delay_ps": {
+   "-100mV": 304.9565936894171,
+   "+100mV": 308.72151352431223
+  },
+  "energy_per_decision_fJ": 62.35927061377533
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.15,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": 497.3727354967412,
+   "+100mV": 482.45922053189804
+  },
+  "energy_per_decision_fJ": 45.00654952319789
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.15,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 95.00000000000009,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 95.00000000000009,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 222.95782273900102,
+   "+100mV": 222.10529833315405
+  },
+  "energy_per_decision_fJ": 82.34662546552548
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.3,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 292.62975086815084,
+   "+100mV": 298.77738578568875
+  },
+  "energy_per_decision_fJ": 60.40509935787953
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.3,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 109.99999999999999,
+  "hysteresis_mV": -10.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 114.99999999999999,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": 488.0076488339044
+  },
+  "energy_per_decision_fJ": 42.18830486461493
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.3,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 85.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 85.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 215.98022516196443,
+   "+100mV": 215.53619748334052
+  },
+  "energy_per_decision_fJ": 80.03434143272982
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.45,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": true,
+    "unresolved": 1
+   }
+  },
+  "delay_ps": {
+   "-100mV": 297.25443934075724,
+   "+100mV": 308.93420693589803
+  },
+  "energy_per_decision_fJ": 54.6246920552591
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.45,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 45.00000000000004,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 45.00000000000004,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 38.15791692191033
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.45,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 75.00000000000007,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 75.00000000000007,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 212.37047369057052,
+   "+100mV": 213.65294996120076
+  },
+  "energy_per_decision_fJ": 76.43231549066424
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.6,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 35.00000000000003,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 6
+   },
+   "cond_pos": {
+    "threshold_mV": 35.00000000000003,
+    "monotonic": true,
+    "unresolved": 6
+   }
+  },
+  "delay_ps": {
+   "-100mV": 348.110018131428,
+   "+100mV": 377.4163209367116
+  },
+  "energy_per_decision_fJ": 50.20552261164837
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.6,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": -34.99999999999992,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": -34.99999999999992,
+    "monotonic": false,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": -34.99999999999992,
+    "monotonic": false,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 31.490876306865104
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.6,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 215.95859783520558,
+   "+100mV": 220.34495284691207
+  },
+  "energy_per_decision_fJ": 72.3615476345775
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.75,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 65.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 57
+   },
+   "cond_pos": {
+    "threshold_mV": 65.00000000000006,
+    "monotonic": false,
+    "unresolved": 57
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 44.295562000566726
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.75,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 175.00000000000006,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 175.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 175.00000000000006,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 24.700790832105255
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.75,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 0
+   }
+  },
+  "delay_ps": {
+   "-100mV": 237.52236573047483,
+   "+100mV": 249.84580074935886
+  },
+  "energy_per_decision_fJ": 65.99019918167664
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.9,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 113
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": false,
+    "unresolved": 113
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 35.86227234385088
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.9,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": 475.0000000000001,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 475.0000000000001,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 475.0000000000001,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 14.527984845957208
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 0.9,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 4
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 4
+   }
+  },
+  "delay_ps": {
+   "-100mV": 326.454665692886,
+   "+100mV": 350.2418998995034
+  },
+  "energy_per_decision_fJ": 61.019003710029416
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 1.05,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "threshold_mV": 55.00000000000005,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": 55.00000000000005,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 28.405533367491095
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 1.05,
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "threshold_mV": null,
+  "hysteresis_mV": null,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   },
+   "cond_pos": {
+    "threshold_mV": null,
+    "monotonic": true,
+    "unresolved": 121
+   }
+  },
+  "delay_ps": {},
+  "energy_per_decision_fJ": 10.433492097148829
+ },
+ {
+  "cfg": "P 8/2",
+  "cm_V": 1.05,
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "threshold_mV": 104.99999999999999,
+  "hysteresis_mV": 0.0,
+  "passes": {
+   "cond_neg": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": false,
+    "unresolved": 57
+   },
+   "cond_pos": {
+    "threshold_mV": 104.99999999999999,
+    "monotonic": false,
+    "unresolved": 57
+   }
+  },
+  "delay_ps": {
+   "-100mV": null,
+   "+100mV": null
+  },
+  "energy_per_decision_fJ": 53.41423528226096
+ }
+]
