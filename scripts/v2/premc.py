@@ -66,7 +66,8 @@ def main(stage):
         pts = [(opts(c, v, t, r), {}) for c, v, t in FULL for r in ratios]
     else:
         raise SystemExit(__doc__)
-    save(stage, E.run(pts, chunk=16))
+    os.makedirs(OUT, exist_ok=True)
+    save(stage, E.run(pts, chunk=16, partial=os.path.join(OUT, f"partial_{stage}.json")))
 
 
 if __name__ == "__main__":

@@ -86,7 +86,9 @@ def analyse(w, vdd):
 
 def main():
     jobs = [job(c, cm, k, v, t) for c in CFG for cm in CMS for k, v, t in PVT]
-    res = run_eval([j for j, _ in jobs], lambda i, w: analyse(w, jobs[i][1][3]), chunk=32)
+    os.makedirs(OUT, exist_ok=True)
+    res = run_eval([j for j, _ in jobs], lambda i, w: analyse(w, jobs[i][1][3]), chunk=32,
+                   partial=os.path.join(OUT, "partial_sa_skew.json"))
     out = []
     for (_, (cfg, cm, corner, vdd, temp)), r in zip(jobs, res):
         out.append({"cfg": cfg, "cm_V": cm, "corner": corner, "vdd": vdd, "temp": temp, **r})

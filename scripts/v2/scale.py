@@ -138,7 +138,9 @@ def rows_screen():
                 for combo in ((0, 0), (0, 1), (1, 0), (1, 1)):
                     pts.append(column_job(n, combo, ra, rb, o))
     pts.sort(key=lambda p: -p[1]["n"])                   # longest first (load balance)
-    res = run_eval([j for j, _ in pts], lambda i, w: reduce_column(w, pts[i][1]), chunk=16)
+    os.makedirs(OUT, exist_ok=True)
+    res = run_eval([j for j, _ in pts], lambda i, w: reduce_column(w, pts[i][1]), chunk=16,
+                   partial=os.path.join(OUT, f"partial_scale_rows_r{ratio:.2f}.json"))
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"scale_rows_r{ratio:.2f}.json"), "w") as f:
         json.dump(res, f)

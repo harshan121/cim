@@ -111,9 +111,9 @@ def early_off_job(o, k, pattern="q0", ra=0, rb=15):
     return j, {"trace": tr, "ic_mem": ic, "program": prog, "rows": 16, "cols": 4, "o": o}
 
 
-def run_jobs(jobs, labels, chunk):
+def run_jobs(jobs, labels, chunk, partial=None):
     res = run_eval([j for j, _ in jobs], lambda i, w: summarize_any(M.evaluate(w, jobs[i][1]), jobs[i][1]),
-                   chunk=chunk)
+                   chunk=chunk, partial=partial)
     return [{**lab, **r} for lab, r in zip(labels, res)]
 
 
@@ -161,7 +161,8 @@ def main(stage, tag):
         chunk = 16
     else:
         raise SystemExit(__doc__)
-    res = run_jobs(jobs, labels, chunk)
+    os.makedirs(OUT, exist_ok=True)
+    res = run_jobs(jobs, labels, chunk, partial=os.path.join(OUT, f"partial_validate_{stage}_{tag}.json"))
     os.makedirs(OUT, exist_ok=True)
     name = f"validate_{stage}_{tag}.json"
     with open(os.path.join(OUT, name), "w") as f:

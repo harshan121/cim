@@ -182,10 +182,10 @@ def reduce(w, info):
     }
 
 
-def run(points, chunk=None):
+def run(points, chunk=None, partial=None):
     """points: list of (Opts, kwargs for job). Returns reduced records."""
     jobs = [job(o, **kw) for o, kw in points]
-    return run_eval([j for j, _ in jobs], lambda i, w: reduce(w, jobs[i][1]), chunk=chunk)
+    return run_eval([j for j, _ in jobs], lambda i, w: reduce(w, jobs[i][1]), chunk=chunk, partial=partial)
 
 
 # ---- analysis helpers -------------------------------------------------------------

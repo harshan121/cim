@@ -27,15 +27,24 @@ def run_many(jobs):
     return S.run_many(jobs, workers=min(WORKERS, max(1, len(jobs))))
 
 
-def run_eval(jobs, fn, chunk=None):
+def run_eval(jobs, fn, chunk=None, partial=None):
     """Run jobs in chunks and reduce each waveform with fn(i, w) right away, so that at most
-    one chunk of waveforms is in memory (long array programs are ~100 MB each)."""
+    one chunk of waveforms is in memory (long array programs are ~100 MB each).
+    partial: optional path; the reduced results so far are written there after every chunk
+    (and reused on restart: already-finished leading results are not re-simulated)."""
     chunk = chunk or max(1, WORKERS)
     out = []
-    for k in range(0, len(jobs), chunk):
+    if partial and os.path.exists(partial):
+        with open(partial) as f:
+            out = json.load(f)[:len(jobs)]
+    for k in range(len(out) - len(out) % chunk if out else 0, len(jobs), chunk):
+        out = out[:k]
         ws = run_many(jobs[k:k + chunk])
         out += [fn(k + i, w) for i, w in enumerate(ws)]
         del ws
+        if partial:
+            with open(partial, "w") as f:
+                json.dump(out, f, default=float)
     return out
 
 
