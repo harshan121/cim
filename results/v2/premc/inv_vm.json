@@ -1,0 +1,1217 @@
+[
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5562,
+  "vm_over_vdd": 0.515,
+  "gain_max": 20.57803611111143
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.558,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 18.515238888888632
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.5652,
+  "vm_over_vdd": 0.5233333333333333,
+  "gain_max": 15.764224999999811
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.618,
+  "vm_over_vdd": 0.515,
+  "gain_max": 19.31524749999997
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.618,
+  "vm_over_vdd": 0.515,
+  "gain_max": 17.77879999999996
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.624,
+  "vm_over_vdd": 0.52,
+  "gain_max": 15.301937499999951
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6798,
+  "vm_over_vdd": 0.5149999999999999,
+  "gain_max": 18.395645454545615
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6776,
+  "vm_over_vdd": 0.5133333333333333,
+  "gain_max": 17.098168181818323
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.6842,
+  "vm_over_vdd": 0.5183333333333333,
+  "gain_max": 14.786309090908844
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5508,
+  "vm_over_vdd": 0.5099999999999999,
+  "gain_max": 25.5626666666671
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5544,
+  "vm_over_vdd": 0.5133333333333333,
+  "gain_max": 21.617369444444194
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.5616,
+  "vm_over_vdd": 0.5199999999999999,
+  "gain_max": 17.78270555555534
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.614,
+  "vm_over_vdd": 0.5116666666666667,
+  "gain_max": 22.276069999999947
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.616,
+  "vm_over_vdd": 0.5133333333333333,
+  "gain_max": 20.110877499999987
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.62,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 17.201734999999985
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6754,
+  "vm_over_vdd": 0.5116666666666666,
+  "gain_max": 20.638686363636054
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6754,
+  "vm_over_vdd": 0.5116666666666666,
+  "gain_max": 19.142611363636036
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.6798,
+  "vm_over_vdd": 0.5149999999999999,
+  "gain_max": 16.62713636363651
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.558,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 18.307394444444213
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5598,
+  "vm_over_vdd": 0.5183333333333333,
+  "gain_max": 16.741738888889216
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.567,
+  "vm_over_vdd": 0.5249999999999999,
+  "gain_max": 14.245516666666902
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.62,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 17.454804999999993
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.62,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 16.114567499999993
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.626,
+  "vm_over_vdd": 0.5216666666666667,
+  "gain_max": 13.77365499999999
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6798,
+  "vm_over_vdd": 0.5149999999999999,
+  "gain_max": 16.712606818181996
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6798,
+  "vm_over_vdd": 0.5149999999999999,
+  "gain_max": 15.486884090909228
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.6864,
+  "vm_over_vdd": 0.52,
+  "gain_max": 13.251670454545575
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.522,
+  "vm_over_vdd": 0.48333333333333334,
+  "gain_max": 20.47473055555588
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5238,
+  "vm_over_vdd": 0.485,
+  "gain_max": 18.482288888888633
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.5292,
+  "vm_over_vdd": 0.49,
+  "gain_max": 15.779038888889175
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.586,
+  "vm_over_vdd": 0.48833333333333334,
+  "gain_max": 19.223182500000007
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.584,
+  "vm_over_vdd": 0.48666666666666664,
+  "gain_max": 17.74664999999999
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.588,
+  "vm_over_vdd": 0.49,
+  "gain_max": 15.291064999999975
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6468,
+  "vm_over_vdd": 0.49,
+  "gain_max": 18.325361363636546
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6446,
+  "vm_over_vdd": 0.4883333333333333,
+  "gain_max": 17.058650000000142
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.6468,
+  "vm_over_vdd": 0.49,
+  "gain_max": 14.755493181818338
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5886,
+  "vm_over_vdd": 0.5449999999999999,
+  "gain_max": 20.98546666666698
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5922,
+  "vm_over_vdd": 0.5483333333333332,
+  "gain_max": 18.798594444444177
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.5994,
+  "vm_over_vdd": 0.555,
+  "gain_max": 15.94412777777805
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.65,
+  "vm_over_vdd": 0.5416666666666667,
+  "gain_max": 19.593242499999974
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.652,
+  "vm_over_vdd": 0.5433333333333333,
+  "gain_max": 18.00025499999998
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.66,
+  "vm_over_vdd": 0.55,
+  "gain_max": 15.472974999999963
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.7106,
+  "vm_over_vdd": 0.5383333333333333,
+  "gain_max": 18.596547727272906
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.7128,
+  "vm_over_vdd": 0.5399999999999999,
+  "gain_max": 17.278322727272894
+ },
+ {
+  "inverter": "inv wn.3 wp.6",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.7194,
+  "vm_over_vdd": 0.545,
+  "gain_max": 14.98213863636343
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5796,
+  "vm_over_vdd": 0.5366666666666666,
+  "gain_max": 20.141852777778098
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5868,
+  "vm_over_vdd": 0.5433333333333333,
+  "gain_max": 18.193880555555864
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.603,
+  "vm_over_vdd": 0.5583333333333332,
+  "gain_max": 15.581463888888692
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.648,
+  "vm_over_vdd": 0.54,
+  "gain_max": 18.64037749999997
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.654,
+  "vm_over_vdd": 0.545,
+  "gain_max": 17.24243999999996
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.67,
+  "vm_over_vdd": 0.5583333333333333,
+  "gain_max": 15.01070249999998
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.7172,
+  "vm_over_vdd": 0.5433333333333332,
+  "gain_max": 17.559738636363335
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.7216,
+  "vm_over_vdd": 0.5466666666666666,
+  "gain_max": 16.451970454545204
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.737,
+  "vm_over_vdd": 0.5583333333333333,
+  "gain_max": 14.462100000000106
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.567,
+  "vm_over_vdd": 0.5249999999999999,
+  "gain_max": 24.762555555555963
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.576,
+  "vm_over_vdd": 0.5333333333333332,
+  "gain_max": 21.173174999999702
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.5922,
+  "vm_over_vdd": 0.5483333333333332,
+  "gain_max": 17.612747222221998
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.636,
+  "vm_over_vdd": 0.53,
+  "gain_max": 21.575850000000003
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.644,
+  "vm_over_vdd": 0.5366666666666667,
+  "gain_max": 19.57622749999996
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.658,
+  "vm_over_vdd": 0.5483333333333333,
+  "gain_max": 16.873444999999975
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.7062,
+  "vm_over_vdd": 0.535,
+  "gain_max": 19.74022727272697
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.7106,
+  "vm_over_vdd": 0.5383333333333333,
+  "gain_max": 18.40961590909106
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.726,
+  "vm_over_vdd": 0.5499999999999999,
+  "gain_max": 16.197422727272908
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5868,
+  "vm_over_vdd": 0.5433333333333333,
+  "gain_max": 17.767411111110846
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.594,
+  "vm_over_vdd": 0.5499999999999999,
+  "gain_max": 16.326583333333105
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.612,
+  "vm_over_vdd": 0.5666666666666667,
+  "gain_max": 14.00666944444427
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.656,
+  "vm_over_vdd": 0.5466666666666667,
+  "gain_max": 16.74821499999996
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.662,
+  "vm_over_vdd": 0.5516666666666667,
+  "gain_max": 15.574334999999962
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.68,
+  "vm_over_vdd": 0.5666666666666668,
+  "gain_max": 13.478984999999994
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.7238,
+  "vm_over_vdd": 0.5483333333333333,
+  "gain_max": 15.9554545454547
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.7282,
+  "vm_over_vdd": 0.5516666666666666,
+  "gain_max": 14.910872727272505
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.748,
+  "vm_over_vdd": 0.5666666666666667,
+  "gain_max": 12.96715227272739
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5454,
+  "vm_over_vdd": 0.505,
+  "gain_max": 20.04774444444479
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5526,
+  "vm_over_vdd": 0.5116666666666666,
+  "gain_max": 18.15167500000038
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.567,
+  "vm_over_vdd": 0.5249999999999999,
+  "gain_max": 15.572563888889164
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.616,
+  "vm_over_vdd": 0.5133333333333333,
+  "gain_max": 18.546719999999993
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.62,
+  "vm_over_vdd": 0.5166666666666667,
+  "gain_max": 17.192394999999976
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.634,
+  "vm_over_vdd": 0.5283333333333333,
+  "gain_max": 14.971467499999989
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6842,
+  "vm_over_vdd": 0.5183333333333333,
+  "gain_max": 17.47380454545427
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6864,
+  "vm_over_vdd": 0.52,
+  "gain_max": 16.39115909090927
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.7018,
+  "vm_over_vdd": 0.5316666666666666,
+  "gain_max": 14.383640909091042
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.6102,
+  "vm_over_vdd": 0.565,
+  "gain_max": 20.48340000000036
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.6192,
+  "vm_over_vdd": 0.5733333333333333,
+  "gain_max": 18.451158333333098
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.6372,
+  "vm_over_vdd": 0.59,
+  "gain_max": 15.75901666666644
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.68,
+  "vm_over_vdd": 0.5666666666666668,
+  "gain_max": 18.878859999999975
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.686,
+  "vm_over_vdd": 0.5716666666666668,
+  "gain_max": 17.44272000000049
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.704,
+  "vm_over_vdd": 0.5866666666666667,
+  "gain_max": 15.187094999999943
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.748,
+  "vm_over_vdd": 0.5666666666666667,
+  "gain_max": 17.741895454545585
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.7546,
+  "vm_over_vdd": 0.5716666666666667,
+  "gain_max": 16.63979772727245
+ },
+ {
+  "inverter": "inv wn.3 wp1.2 (high VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.7722,
+  "vm_over_vdd": 0.585,
+  "gain_max": 14.673481818181585
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5094,
+  "vm_over_vdd": 0.4716666666666666,
+  "gain_max": 20.508558333333696
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5004,
+  "vm_over_vdd": 0.46333333333333326,
+  "gain_max": 18.169041666666402
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.4878,
+  "vm_over_vdd": 0.45166666666666666,
+  "gain_max": 15.363191666666467
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.56,
+  "vm_over_vdd": 0.46666666666666673,
+  "gain_max": 20.135782499999976
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.548,
+  "vm_over_vdd": 0.4566666666666667,
+  "gain_max": 18.251882499999965
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.534,
+  "vm_over_vdd": 0.44500000000000006,
+  "gain_max": 15.588697499999967
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6072,
+  "vm_over_vdd": 0.45999999999999996,
+  "gain_max": 20.359984090908796
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.594,
+  "vm_over_vdd": 0.44999999999999996,
+  "gain_max": 18.484043181817867
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "tt",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.5786,
+  "vm_over_vdd": 0.4383333333333333,
+  "gain_max": 15.697568181817928
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.513,
+  "vm_over_vdd": 0.475,
+  "gain_max": 25.800052777777807
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5058,
+  "vm_over_vdd": 0.4683333333333333,
+  "gain_max": 21.533952777777785
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.4932,
+  "vm_over_vdd": 0.45666666666666667,
+  "gain_max": 17.16485000000003
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.564,
+  "vm_over_vdd": 0.47,
+  "gain_max": 22.854645000000005
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.554,
+  "vm_over_vdd": 0.4616666666666667,
+  "gain_max": 20.254909999999967
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.54,
+  "vm_over_vdd": 0.45000000000000007,
+  "gain_max": 17.020419999999973
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.6138,
+  "vm_over_vdd": 0.46499999999999997,
+  "gain_max": 22.152938636363842
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.6006,
+  "vm_over_vdd": 0.455,
+  "gain_max": 20.10519318181835
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ss",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.5874,
+  "vm_over_vdd": 0.445,
+  "gain_max": 17.13165000000012
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5058,
+  "vm_over_vdd": 0.4683333333333333,
+  "gain_max": 19.067052777778116
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.495,
+  "vm_over_vdd": 0.4583333333333333,
+  "gain_max": 17.23688611111112
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.4824,
+  "vm_over_vdd": 0.44666666666666666,
+  "gain_max": 14.65914722222226
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.554,
+  "vm_over_vdd": 0.4616666666666667,
+  "gain_max": 19.30971999999997
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.542,
+  "vm_over_vdd": 0.4516666666666667,
+  "gain_max": 17.492399999999975
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.528,
+  "vm_over_vdd": 0.44000000000000006,
+  "gain_max": 14.779479999999978
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.5984,
+  "vm_over_vdd": 0.45333333333333337,
+  "gain_max": 19.356868181818356
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.5852,
+  "vm_over_vdd": 0.44333333333333336,
+  "gain_max": 17.529800000000165
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "ff",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.572,
+  "vm_over_vdd": 0.4333333333333333,
+  "gain_max": 14.715043181818316
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.477,
+  "vm_over_vdd": 0.4416666666666666,
+  "gain_max": 20.552383333333353
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.468,
+  "vm_over_vdd": 0.43333333333333335,
+  "gain_max": 18.260141666666726
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.4536,
+  "vm_over_vdd": 0.42,
+  "gain_max": 15.452880555555566
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.528,
+  "vm_over_vdd": 0.44000000000000006,
+  "gain_max": 20.08456499999997
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.514,
+  "vm_over_vdd": 0.42833333333333334,
+  "gain_max": 18.261222499999974
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.498,
+  "vm_over_vdd": 0.41500000000000004,
+  "gain_max": 15.627352499999972
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.5742,
+  "vm_over_vdd": 0.435,
+  "gain_max": 20.307675000000188
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.561,
+  "vm_over_vdd": 0.42500000000000004,
+  "gain_max": 18.4673068181815
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "fs",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.5434,
+  "vm_over_vdd": 0.4116666666666666,
+  "gain_max": 15.717911363636091
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": -40,
+  "vm_V": 0.5418,
+  "vm_over_vdd": 0.5016666666666666,
+  "gain_max": 20.964975000000294
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 27,
+  "vm_V": 0.5346,
+  "vm_over_vdd": 0.49499999999999994,
+  "gain_max": 18.514452777777564
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.08,
+  "temp": 125,
+  "vm_V": 0.522,
+  "vm_over_vdd": 0.48333333333333334,
+  "gain_max": 15.618861111111357
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": -40,
+  "vm_V": 0.592,
+  "vm_over_vdd": 0.49333333333333335,
+  "gain_max": 20.659107499999976
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 27,
+  "vm_V": 0.582,
+  "vm_over_vdd": 0.485,
+  "gain_max": 18.649347499999976
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.2,
+  "temp": 125,
+  "vm_V": 0.568,
+  "vm_over_vdd": 0.47333333333333333,
+  "gain_max": 15.875860000000472
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": -40,
+  "vm_V": 0.638,
+  "vm_over_vdd": 0.48333333333333334,
+  "gain_max": 20.80198863636332
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 27,
+  "vm_V": 0.627,
+  "vm_over_vdd": 0.475,
+  "gain_max": 18.86515454545426
+ },
+ {
+  "inverter": "inv wn.6 wp.3 (low VM)",
+  "corner": "sf",
+  "vdd": 1.32,
+  "temp": 125,
+  "vm_V": 0.6138,
+  "vm_over_vdd": 0.46499999999999997,
+  "gain_max": 15.984204545454332
+ }
+]

@@ -39,6 +39,7 @@ SHARED_RAILS = ["Vwl", "Vddwl", "Vddc", "Vref"]
 
 V2_LIBS = [
     "cells/sram_6t.spice",
+    "cells/sram_6t_obs.spice",
     "periphery/precharge.spice",
     "periphery/wordline_driver.spice",
     "periphery/write_driver.spice",
@@ -83,6 +84,9 @@ class Opts:
     t_wr: int = 20
     t_gap: int = 4
     edge: float = 20e-12
+    obs_rows: tuple = ()               # rows built from the instrumented cell (device currents)
+    vwl_pwl: str = None                # optional PWL for the Vwl rail (per-operation levels)
+    vref_pwl: str = None               # optional PWL for the Vref pin
     strobe_w: float = 0.5e-9           # timing adapter: latch-clock pulse width (DFF min pulse at SS)
 
     def __post_init__(self):
@@ -110,8 +114,8 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
     L = []
     a = L.append
     vdd = o.vdd
-    for name, v in (("Vdd vdd", vdd), ("Vwl vwl", o.vwl), ("Vddwl vddwl", vdd), ("Vdds vdds", vdd),
-                    ("Vddp vddp", vdd), ("Vddw vddw", vdd), ("Vddc vddc", vdd), ("Vref vrefpin", o.vref)):
+    for name, v in (("Vdd vdd", vdd), ("Vwl vwl", o.vwl_pwl or o.vwl), ("Vddwl vddwl", vdd), ("Vdds vdds", vdd),
+                    ("Vddp vddp", vdd), ("Vddw vddw", vdd), ("Vddc vddc", vdd), ("Vref vrefpin", o.vref_pwl or o.vref)):
         a(f"{name} 0 {v}")
     for sig, pw in stim.items():
         a(f"Vin_{sig} in_{sig} 0 {pw}")
@@ -168,7 +172,8 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
             if o.c_bl_extra:
                 a(f"CX{line}{c} {line}{c} 0 {o.c_bl_extra}")
         for r in range(rows):
-            a(f"XC{r}_{c} bl{c}_{r} blb{c}_{r} wl{r}_{c} q{r}_{c} qb{r}_{c} vdd 0 sram6t {cell}")
+            kind = "sram6t_obs" if r in o.obs_rows else "sram6t"
+            a(f"XC{r}_{c} bl{c}_{r} blb{c}_{r} wl{r}_{c} q{r}_{c} qb{r}_{c} vdd 0 {kind} {cell}")
         if o.vref_dist:
             a(f"XVT{c} {vref_prev} vref{c} 0 vref_tap rseg={VREFD['r_per_column_ohm']} "
               f"wd={VREFD['decap_nmos_w_um']}u ld={VREFD['decap_nmos_l_um']}u")

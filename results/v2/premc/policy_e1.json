@@ -1,0 +1,1161 @@
+[
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "replica",
+  "tau_ns": 2.0,
+  "margin_mV": 506.6,
+  "disturb_max_V": 0.2601,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "prop",
+  "tau_ns": 1.48,
+  "margin_mV": 503.4,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.595,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "offset",
+  "tau_ns": 1.62,
+  "margin_mV": 501.9,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.44,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "replica",
+  "tau_ns": 2.0,
+  "margin_mV": 492.3,
+  "disturb_max_V": 0.2893,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "prop",
+  "tau_ns": 2.0,
+  "margin_mV": 489.2,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.6075,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "offset",
+  "tau_ns": 2.0,
+  "margin_mV": 486.0,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.4275,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "trim",
+  "tau_ns": 1.32,
+  "margin_mV": 456.5,
+  "disturb_max_V": 0.2601,
+  "vref_param": {
+   "ff": 0.82,
+   "fs": 0.695,
+   "sf": 0.6775,
+   "ss": 0.685,
+   "tt": 0.7225
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "trim",
+  "tau_ns": 2.0,
+  "margin_mV": 448.8,
+  "disturb_max_V": 0.2893,
+  "vref_param": {
+   "ff": 0.8225,
+   "fs": 0.7,
+   "sf": 0.6825,
+   "ss": 0.655,
+   "tt": 0.7225
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "abs",
+  "tau_ns": 1.28,
+  "margin_mV": 445.4,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.7,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "abs",
+  "tau_ns": 2.0,
+  "margin_mV": 438.1,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.705,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "replica",
+  "tau_ns": 0.62,
+  "margin_mV": 430.6,
+  "disturb_max_V": 0.297,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "abs",
+  "tau_ns": 0.62,
+  "margin_mV": 428.4,
+  "disturb_max_V": 0.297,
+  "vref_param": 0.72,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "offset",
+  "tau_ns": 0.62,
+  "margin_mV": 428.4,
+  "disturb_max_V": 0.297,
+  "vref_param": 0.36,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "trim",
+  "tau_ns": 0.62,
+  "margin_mV": 428.4,
+  "disturb_max_V": 0.297,
+  "vref_param": {
+   "ff": 0.8175,
+   "fs": 0.69,
+   "sf": 0.69,
+   "ss": 0.72,
+   "tt": 0.735
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "prop",
+  "tau_ns": 0.62,
+  "margin_mV": 427.8,
+  "disturb_max_V": 0.297,
+  "vref_param": 0.665,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "replica",
+  "tau_ns": 2.0,
+  "margin_mV": 389.1,
+  "disturb_max_V": 0.2601,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "prop",
+  "tau_ns": 2.0,
+  "margin_mV": 387.3,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.7025,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "abs",
+  "tau_ns": 2.0,
+  "margin_mV": 386.4,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.7575,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "trim",
+  "tau_ns": 2.0,
+  "margin_mV": 386.4,
+  "disturb_max_V": 0.2601,
+  "vref_param": {
+   "ff": 0.8175,
+   "fs": 0.695,
+   "sf": 0.6775,
+   "ss": 0.7575,
+   "tt": 0.7225
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.75",
+  "vref_policy": "offset",
+  "tau_ns": 2.0,
+  "margin_mV": 384.0,
+  "disturb_max_V": 0.2601,
+  "vref_param": 0.3225,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "replica",
+  "tau_ns": 0.42,
+  "margin_mV": 343.0,
+  "disturb_max_V": 0.2832,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "abs",
+  "tau_ns": 0.42,
+  "margin_mV": 341.3,
+  "disturb_max_V": 0.2832,
+  "vref_param": 0.8075,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "offset",
+  "tau_ns": 0.42,
+  "margin_mV": 341.3,
+  "disturb_max_V": 0.2832,
+  "vref_param": 0.2725,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "trim",
+  "tau_ns": 0.42,
+  "margin_mV": 341.3,
+  "disturb_max_V": 0.2832,
+  "vref_param": {
+   "ff": 0.835,
+   "fs": 0.725,
+   "sf": 0.7725,
+   "ss": 0.8075,
+   "tt": 0.775
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "prop",
+  "tau_ns": 0.42,
+  "margin_mV": 341.1,
+  "disturb_max_V": 0.2832,
+  "vref_param": 0.7475,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "replica",
+  "tau_ns": 1.18,
+  "margin_mV": 335.3,
+  "disturb_max_V": 0.2979,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "abs",
+  "tau_ns": 1.18,
+  "margin_mV": 333.1,
+  "disturb_max_V": 0.2979,
+  "vref_param": 0.815,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "offset",
+  "tau_ns": 1.18,
+  "margin_mV": 333.1,
+  "disturb_max_V": 0.2979,
+  "vref_param": 0.265,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "trim",
+  "tau_ns": 1.18,
+  "margin_mV": 333.1,
+  "disturb_max_V": 0.2979,
+  "vref_param": {
+   "ff": 0.815,
+   "fs": 0.6875,
+   "sf": 0.675,
+   "ss": 0.815,
+   "tt": 0.7325
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 0.95",
+  "vref_policy": "prop",
+  "tau_ns": 1.18,
+  "margin_mV": 332.7,
+  "disturb_max_V": 0.2979,
+  "vref_param": 0.755,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "replica",
+  "tau_ns": 2.0,
+  "margin_mV": 252.9,
+  "disturb_max_V": 0.2893,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "prop",
+  "tau_ns": 2.0,
+  "margin_mV": 251.1,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.8275,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "abs",
+  "tau_ns": 2.0,
+  "margin_mV": 250.4,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.895,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "trim",
+  "tau_ns": 2.0,
+  "margin_mV": 250.4,
+  "disturb_max_V": 0.2893,
+  "vref_param": {
+   "ff": 0.825,
+   "fs": 0.7,
+   "sf": 0.6825,
+   "ss": 0.895,
+   "tt": 0.7225
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.3",
+  "vref_policy": "offset",
+  "tau_ns": 2.0,
+  "margin_mV": 249.4,
+  "disturb_max_V": 0.2893,
+  "vref_param": 0.1875,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "replica",
+  "tau_ns": 0.96,
+  "margin_mV": 215.3,
+  "disturb_max_V": 0.2826,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "prop",
+  "tau_ns": 0.96,
+  "margin_mV": 213.3,
+  "disturb_max_V": 0.2826,
+  "vref_param": 0.865,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "abs",
+  "tau_ns": 0.96,
+  "margin_mV": 213.2,
+  "disturb_max_V": 0.2826,
+  "vref_param": 0.935,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "offset",
+  "tau_ns": 0.96,
+  "margin_mV": 213.2,
+  "disturb_max_V": 0.2826,
+  "vref_param": 0.145,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.0",
+  "vref_policy": "trim",
+  "tau_ns": 0.96,
+  "margin_mV": 213.2,
+  "disturb_max_V": 0.2826,
+  "vref_param": {
+   "ff": 0.8275,
+   "fs": 0.7075,
+   "sf": 0.71,
+   "ss": 0.935,
+   "tt": 0.75
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.05",
+  "vref_policy": "replica",
+  "tau_ns": 0.86,
+  "margin_mV": 170.8,
+  "disturb_max_V": 0.2884,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.05",
+  "vref_policy": "abs",
+  "tau_ns": 0.86,
+  "margin_mV": 168.6,
+  "disturb_max_V": 0.2884,
+  "vref_param": 0.98,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.05",
+  "vref_policy": "offset",
+  "tau_ns": 0.86,
+  "margin_mV": 168.6,
+  "disturb_max_V": 0.2884,
+  "vref_param": 0.1,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.05",
+  "vref_policy": "trim",
+  "tau_ns": 0.86,
+  "margin_mV": 168.6,
+  "disturb_max_V": 0.2884,
+  "vref_param": {
+   "ff": 0.8375,
+   "fs": 0.73,
+   "sf": 0.7375,
+   "ss": 0.98,
+   "tt": 0.765
+  },
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "abs 1.05",
+  "vref_policy": "prop",
+  "tau_ns": 0.86,
+  "margin_mV": 168.5,
+  "disturb_max_V": 0.2884,
+  "vref_param": 0.9075,
+  "pvt_points": 9,
+  "passes_149": 1
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "replica",
+  "tau_ns": 0.44,
+  "margin_mV": 146.1,
+  "disturb_max_V": 0.2902,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "prop",
+  "tau_ns": 0.44,
+  "margin_mV": 144.4,
+  "disturb_max_V": 0.2902,
+  "vref_param": 0.9275,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "abs",
+  "tau_ns": 0.44,
+  "margin_mV": 143.7,
+  "disturb_max_V": 0.2902,
+  "vref_param": 1.0025,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "offset",
+  "tau_ns": 0.44,
+  "margin_mV": 143.7,
+  "disturb_max_V": 0.2902,
+  "vref_param": 0.0775,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "trim",
+  "tau_ns": 0.44,
+  "margin_mV": 143.7,
+  "disturb_max_V": 0.2902,
+  "vref_param": {
+   "ff": 0.84,
+   "fs": 0.81,
+   "sf": 0.8875,
+   "ss": 1.0025,
+   "tt": 0.78
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "replica",
+  "tau_ns": 0.42,
+  "margin_mV": 83.9,
+  "disturb_max_V": 0.2969,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "abs",
+  "tau_ns": 0.42,
+  "margin_mV": 81.7,
+  "disturb_max_V": 0.2969,
+  "vref_param": 1.0625,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "prop",
+  "tau_ns": 0.42,
+  "margin_mV": 81.7,
+  "disturb_max_V": 0.2969,
+  "vref_param": 0.985,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "offset",
+  "tau_ns": 0.42,
+  "margin_mV": 81.7,
+  "disturb_max_V": 0.2969,
+  "vref_param": 0.0175,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "wl_referenced",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "trim",
+  "tau_ns": 0.42,
+  "margin_mV": 81.7,
+  "disturb_max_V": 0.2969,
+  "vref_param": {
+   "ff": 0.845,
+   "fs": 0.9025,
+   "sf": 0.9575,
+   "ss": 1.0625,
+   "tt": 0.8125
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "replica",
+  "tau_ns": 0.86,
+  "margin_mV": 0.6,
+  "disturb_max_V": 0.2997,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.85",
+  "vref_policy": "replica",
+  "tau_ns": 0.72,
+  "margin_mV": 0.0,
+  "disturb_max_V": 0.2987,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.9",
+  "vref_policy": "replica",
+  "tau_ns": 0.4,
+  "margin_mV": -0.0,
+  "disturb_max_V": 0.1523,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.95",
+  "vref_policy": "replica",
+  "tau_ns": 0.4,
+  "margin_mV": -0.0,
+  "disturb_max_V": 0.1719,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 1.0",
+  "vref_policy": "replica",
+  "tau_ns": 0.4,
+  "margin_mV": -0.0,
+  "disturb_max_V": 0.1884,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.15",
+  "vref_policy": "replica",
+  "tau_ns": 0.4,
+  "margin_mV": -0.0,
+  "disturb_max_V": 0.1461,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.2",
+  "vref_policy": "replica",
+  "tau_ns": 0.74,
+  "margin_mV": 0.0,
+  "disturb_max_V": 0.2988,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "replica",
+  "tau_ns": 0.82,
+  "margin_mV": 0.0,
+  "disturb_max_V": 0.2948,
+  "vref_param": "Vref=(H+L)/2 of a replica (ideal)",
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "abs",
+  "tau_ns": 0.76,
+  "margin_mV": -0.7,
+  "disturb_max_V": 0.2612,
+  "vref_param": 1.14,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "trim",
+  "tau_ns": 0.76,
+  "margin_mV": -0.7,
+  "disturb_max_V": 0.2612,
+  "vref_param": {
+   "ff": 0.845,
+   "fs": 1.135,
+   "sf": 1.1225,
+   "ss": 1.14,
+   "tt": 0.9725
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "prop",
+  "tau_ns": 0.78,
+  "margin_mV": -0.8,
+  "disturb_max_V": 0.2524,
+  "vref_param": 1.0575,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "prop",
+  "tau_ns": 0.74,
+  "margin_mV": -0.8,
+  "disturb_max_V": 0.2586,
+  "vref_param": 1.055,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "abs",
+  "tau_ns": 0.8,
+  "margin_mV": -1.0,
+  "disturb_max_V": 0.2535,
+  "vref_param": 1.1425,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "trim",
+  "tau_ns": 0.8,
+  "margin_mV": -1.0,
+  "disturb_max_V": 0.2535,
+  "vref_param": {
+   "ff": 0.84,
+   "fs": 1.095,
+   "sf": 1.065,
+   "ss": 1.1425,
+   "tt": 0.895
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.2",
+  "vref_policy": "abs",
+  "tau_ns": 0.7,
+  "margin_mV": -1.0,
+  "disturb_max_V": 0.2939,
+  "vref_param": 1.14,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.2",
+  "vref_policy": "trim",
+  "tau_ns": 0.7,
+  "margin_mV": -1.0,
+  "disturb_max_V": 0.2939,
+  "vref_param": {
+   "ff": 0.8575,
+   "fs": 1.1325,
+   "sf": 1.1175,
+   "ss": 1.14,
+   "tt": 0.975
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.2",
+  "vref_policy": "prop",
+  "tau_ns": 0.68,
+  "margin_mV": -1.1,
+  "disturb_max_V": 0.2888,
+  "vref_param": 1.055,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.85",
+  "vref_policy": "abs",
+  "tau_ns": 0.72,
+  "margin_mV": -1.2,
+  "disturb_max_V": 0.2987,
+  "vref_param": 1.1425,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.85",
+  "vref_policy": "trim",
+  "tau_ns": 0.56,
+  "margin_mV": -1.2,
+  "disturb_max_V": 0.2045,
+  "vref_param": {
+   "ff": 0.905,
+   "fs": 1.1425,
+   "sf": 1.1475,
+   "ss": 1.135,
+   "tt": 1.18
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.15",
+  "vref_policy": "trim",
+  "tau_ns": 0.56,
+  "margin_mV": -1.2,
+  "disturb_max_V": 0.2732,
+  "vref_param": {
+   "ff": 0.895,
+   "fs": 1.145,
+   "sf": 1.1475,
+   "ss": 1.135,
+   "tt": 1.15
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.85",
+  "vref_policy": "prop",
+  "tau_ns": 0.72,
+  "margin_mV": -1.3,
+  "disturb_max_V": 0.2987,
+  "vref_param": 1.0575,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.9",
+  "vref_policy": "trim",
+  "tau_ns": 0.54,
+  "margin_mV": -1.6,
+  "disturb_max_V": 0.2792,
+  "vref_param": {
+   "ff": 0.905,
+   "fs": 1.145,
+   "sf": 1.1475,
+   "ss": 1.135,
+   "tt": 1.1575
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 1.0",
+  "vref_policy": "trim",
+  "tau_ns": 0.44,
+  "margin_mV": -2.3,
+  "disturb_max_V": 0.2631,
+  "vref_param": {
+   "ff": 1.005,
+   "fs": 1.1375,
+   "sf": 1.14,
+   "ss": 1.135,
+   "tt": 1.25
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.95",
+  "vref_policy": "trim",
+  "tau_ns": 0.46,
+  "margin_mV": -2.4,
+  "disturb_max_V": 0.2068,
+  "vref_param": {
+   "ff": 0.995,
+   "fs": 1.14,
+   "sf": 1.14,
+   "ss": 1.135,
+   "tt": 1.245
+  },
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.15",
+  "vref_policy": "prop",
+  "tau_ns": 0.6,
+  "margin_mV": -3.5,
+  "disturb_max_V": 0.295,
+  "vref_param": 1.055,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.15",
+  "vref_policy": "abs",
+  "tau_ns": 0.6,
+  "margin_mV": -3.9,
+  "disturb_max_V": 0.295,
+  "vref_param": 1.1375,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.9",
+  "vref_policy": "prop",
+  "tau_ns": 0.44,
+  "margin_mV": -4.0,
+  "disturb_max_V": 0.1563,
+  "vref_param": 1.0525,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.95",
+  "vref_policy": "prop",
+  "tau_ns": 0.44,
+  "margin_mV": -4.0,
+  "disturb_max_V": 0.1724,
+  "vref_param": 1.0525,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 1.0",
+  "vref_policy": "prop",
+  "tau_ns": 0.42,
+  "margin_mV": -4.0,
+  "disturb_max_V": 0.1884,
+  "vref_param": 1.0525,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.9",
+  "vref_policy": "abs",
+  "tau_ns": 0.56,
+  "margin_mV": -5.6,
+  "disturb_max_V": 0.2989,
+  "vref_param": 1.14,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.95",
+  "vref_policy": "abs",
+  "tau_ns": 0.48,
+  "margin_mV": -12.5,
+  "disturb_max_V": 0.2747,
+  "vref_param": 1.145,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 1.0",
+  "vref_policy": "abs",
+  "tau_ns": 0.44,
+  "margin_mV": -44.8,
+  "disturb_max_V": 0.2631,
+  "vref_param": 1.1775,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 1.0",
+  "vref_policy": "offset",
+  "tau_ns": 0.42,
+  "margin_mV": -58.3,
+  "disturb_max_V": 0.1884,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.95",
+  "vref_policy": "offset",
+  "tau_ns": 0.44,
+  "margin_mV": -59.3,
+  "disturb_max_V": 0.1724,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.2",
+  "vref_policy": "offset",
+  "tau_ns": 0.66,
+  "margin_mV": -59.5,
+  "disturb_max_V": 0.2807,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.15",
+  "vref_policy": "offset",
+  "tau_ns": 0.46,
+  "margin_mV": -59.6,
+  "disturb_max_V": 0.152,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "offset 0.25",
+  "vref_policy": "offset",
+  "tau_ns": 0.72,
+  "margin_mV": -59.7,
+  "disturb_max_V": 0.2544,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.85",
+  "vref_policy": "offset",
+  "tau_ns": 0.64,
+  "margin_mV": -59.8,
+  "disturb_max_V": 0.2709,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.8",
+  "vref_policy": "offset",
+  "tau_ns": 0.7,
+  "margin_mV": -60.3,
+  "disturb_max_V": 0.235,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ },
+ {
+  "timing": "clocked",
+  "wl_policy": "prop 0.9",
+  "vref_policy": "offset",
+  "tau_ns": 0.46,
+  "margin_mV": -60.3,
+  "disturb_max_V": 0.1563,
+  "vref_param": 0.0,
+  "pvt_points": 9,
+  "passes_149": 0
+ }
+]

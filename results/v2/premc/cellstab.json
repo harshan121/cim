@@ -1,0 +1,286 @@
+{
+ "cells_um": {
+  "project (PD .30 PU .15 AX .15)": {
+   "wpd": 0.3,
+   "wpu": 0.15,
+   "wax": 0.15
+  },
+  "foundry (PD .30 PU .15 AX .30)": {
+   "wpd": 0.3,
+   "wpu": 0.15,
+   "wax": 0.3
+  },
+  "AX .20": {
+   "wpd": 0.3,
+   "wpu": 0.15,
+   "wax": 0.2
+  },
+  "AX .25": {
+   "wpd": 0.3,
+   "wpu": 0.15,
+   "wax": 0.25
+  },
+  "PD .40 AX .30": {
+   "wpd": 0.4,
+   "wpu": 0.15,
+   "wax": 0.3
+  }
+ },
+ "results": {
+  "project (PD .30 PU .15 AX .15)": {
+   "tt 1.2 27": {
+    "hold_snm_mV": 485.83250604845625,
+    "read_snm_wl075_mV": 346.6311021490319,
+    "read_snm_wl100_mV": 227.64438220340932,
+    "write_trip_V": 0.4,
+    "hold_leakage_pA": 17.994819
+   },
+   "ss 1.08 -40": {
+    "hold_snm_mV": 486.95251039860574,
+    "read_snm_wl075_mV": 358.0796474567459,
+    "read_snm_wl100_mV": 236.50628548154734,
+    "write_trip_V": 0.2925,
+    "hold_leakage_pA": 3.8531045000000006
+   },
+   "ff 1.32 125": {
+    "hold_snm_mV": 453.5898992921796,
+    "read_snm_wl075_mV": 295.80655004930355,
+    "read_snm_wl100_mV": 183.8402059538154,
+    "write_trip_V": 0.5225,
+    "hold_leakage_pA": 4969.383
+   },
+   "fs 1.32 125": {
+    "hold_snm_mV": 471.31842768620913,
+    "read_snm_wl075_mV": 298.2513879132031,
+    "read_snm_wl100_mV": 182.1094603080985,
+    "write_trip_V": 0.5555,
+    "hold_leakage_pA": 1037.2142000000001
+   },
+   "sf 1.08 -40": {
+    "hold_snm_mV": 460.86483968060134,
+    "read_snm_wl075_mV": 369.02080415759764,
+    "read_snm_wl100_mV": 248.89128994583123,
+    "write_trip_V": 0.261,
+    "hold_leakage_pA": 5.1034058
+   },
+   "fs 1.08 -40": {
+    "hold_snm_mV": 453.98354166338663,
+    "read_snm_wl075_mV": 308.43979892712093,
+    "read_snm_wl100_mV": 195.9970882809557,
+    "write_trip_V": 0.3825,
+    "hold_leakage_pA": 7.1591837
+   },
+   "sf 1.32 125": {
+    "hold_snm_mV": 491.5437292825872,
+    "read_snm_wl075_mV": 360.13125995497774,
+    "read_snm_wl100_mV": 243.10814125090064,
+    "write_trip_V": 0.418,
+    "hold_leakage_pA": 989.3008899999999
+   }
+  },
+  "foundry (PD .30 PU .15 AX .30)": {
+   "tt 1.2 27": {
+    "hold_snm_mV": 485.8324937991138,
+    "read_snm_wl075_mV": 345.2893807927943,
+    "read_snm_wl100_mV": 213.17783430172977,
+    "write_trip_V": 0.42,
+    "hold_leakage_pA": 18.157104
+   },
+   "ss 1.08 -40": {
+    "hold_snm_mV": 486.95251032198837,
+    "read_snm_wl075_mV": 353.5225046346943,
+    "read_snm_wl100_mV": 229.80687639110877,
+    "write_trip_V": 0.3105,
+    "hold_leakage_pA": 3.8663573
+   },
+   "ff 1.32 125": {
+    "hold_snm_mV": 453.58992273215114,
+    "read_snm_wl075_mV": 289.1666143510332,
+    "read_snm_wl100_mV": 154.30798109249153,
+    "write_trip_V": 0.561,
+    "hold_leakage_pA": 4971.4758
+   },
+   "fs 1.32 125": {
+    "hold_snm_mV": 471.31814532462556,
+    "read_snm_wl075_mV": 288.1877861643951,
+    "read_snm_wl100_mV": 148.6406980444582,
+    "write_trip_V": 0.5885,
+    "hold_leakage_pA": 1038.359
+   },
+   "sf 1.08 -40": {
+    "hold_snm_mV": 460.86483968057695,
+    "read_snm_wl075_mV": 368.2800817246598,
+    "read_snm_wl100_mV": 246.07055285558488,
+    "write_trip_V": 0.2745,
+    "hold_leakage_pA": 5.1294528
+   },
+   "fs 1.08 -40": {
+    "hold_snm_mV": 453.9835348533762,
+    "read_snm_wl075_mV": 314.61869904934326,
+    "read_snm_wl100_mV": 195.15550406932113,
+    "write_trip_V": 0.378,
+    "hold_leakage_pA": 7.2598765
+   },
+   "sf 1.32 125": {
+    "hold_snm_mV": 491.5436717221154,
+    "read_snm_wl075_mV": 349.6078831275344,
+    "read_snm_wl100_mV": 212.6565371705893,
+    "write_trip_V": 0.473,
+    "hold_leakage_pA": 989.67684
+   }
+  },
+  "AX .20": {
+   "tt 1.2 27": {
+    "hold_snm_mV": 485.832501724031,
+    "read_snm_wl075_mV": 356.8412830498193,
+    "read_snm_wl100_mV": 234.72835180097877,
+    "write_trip_V": 0.375,
+    "hold_leakage_pA": 18.048914
+   },
+   "ss 1.08 -40": {
+    "hold_snm_mV": 486.9525103362713,
+    "read_snm_wl075_mV": 363.345004063044,
+    "read_snm_wl100_mV": 244.12746779118757,
+    "write_trip_V": 0.2745,
+    "hold_leakage_pA": 3.8575272
+   },
+   "ff 1.32 125": {
+    "hold_snm_mV": 453.5903627692824,
+    "read_snm_wl075_mV": 305.3058131913732,
+    "read_snm_wl100_mV": 186.55648988112003,
+    "write_trip_V": 0.495,
+    "hold_leakage_pA": 4970.0348
+   },
+   "fs 1.32 125": {
+    "hold_snm_mV": 471.31882643764027,
+    "read_snm_wl075_mV": 306.57058252184476,
+    "read_snm_wl100_mV": 183.01002300088228,
+    "write_trip_V": 0.5335,
+    "hold_leakage_pA": 1037.588
+   },
+   "sf 1.08 -40": {
+    "hold_snm_mV": 460.864839680596,
+    "read_snm_wl075_mV": 376.1631705453678,
+    "read_snm_wl100_mV": 258.66002640826446,
+    "write_trip_V": 0.234,
+    "hold_leakage_pA": 5.1120881
+   },
+   "fs 1.08 -40": {
+    "hold_snm_mV": 453.9835413461616,
+    "read_snm_wl075_mV": 321.425683538295,
+    "read_snm_wl100_mV": 208.4894497721993,
+    "write_trip_V": 0.351,
+    "hold_leakage_pA": 7.192750500000001
+   },
+   "sf 1.32 125": {
+    "hold_snm_mV": 491.5437339629909,
+    "read_snm_wl075_mV": 366.37065284202305,
+    "read_snm_wl100_mV": 244.3933472496454,
+    "write_trip_V": 0.407,
+    "hold_leakage_pA": 989.42611
+   }
+  },
+  "AX .25": {
+   "tt 1.2 27": {
+    "hold_snm_mV": 485.8324980666906,
+    "read_snm_wl075_mV": 352.50869434935095,
+    "read_snm_wl100_mV": 225.44541310233404,
+    "write_trip_V": 0.395,
+    "hold_leakage_pA": 18.103009
+   },
+   "ss 1.08 -40": {
+    "hold_snm_mV": 486.95251033625004,
+    "read_snm_wl075_mV": 359.24274351577264,
+    "read_snm_wl100_mV": 238.10716705720515,
+    "write_trip_V": 0.288,
+    "hold_leakage_pA": 3.8619422
+   },
+   "ff 1.32 125": {
+    "hold_snm_mV": 453.5902047233866,
+    "read_snm_wl075_mV": 298.89299513225234,
+    "read_snm_wl100_mV": 171.9548733013846,
+    "write_trip_V": 0.5225,
+    "hold_leakage_pA": 4970.7494
+   },
+   "fs 1.32 125": {
+    "hold_snm_mV": 471.3185643470813,
+    "read_snm_wl075_mV": 298.9752644201633,
+    "read_snm_wl100_mV": 167.2022547385148,
+    "write_trip_V": 0.5555,
+    "hold_leakage_pA": 1037.9724
+   },
+   "sf 1.08 -40": {
+    "hold_snm_mV": 460.86483968058735,
+    "read_snm_wl075_mV": 373.1913130247859,
+    "read_snm_wl100_mV": 253.74368235826262,
+    "write_trip_V": 0.252,
+    "hold_leakage_pA": 5.1207705
+   },
+   "fs 1.08 -40": {
+    "hold_snm_mV": 453.98354039454597,
+    "read_snm_wl075_mV": 319.63253725768584,
+    "read_snm_wl100_mV": 203.6272312889588,
+    "write_trip_V": 0.36,
+    "hold_leakage_pA": 7.226309700000001
+   },
+   "sf 1.32 125": {
+    "hold_snm_mV": 491.5437067059897,
+    "read_snm_wl075_mV": 359.235277899449,
+    "read_snm_wl100_mV": 229.74285542357472,
+    "write_trip_V": 0.4345,
+    "hold_leakage_pA": 989.55146
+   }
+  },
+  "PD .40 AX .30": {
+   "tt 1.2 27": {
+    "hold_snm_mV": 481.46243962108775,
+    "read_snm_wl075_mV": 351.5775380293492,
+    "read_snm_wl100_mV": 229.4278315389765,
+    "write_trip_V": 0.4,
+    "hold_leakage_pA": 23.945021
+   },
+   "ss 1.08 -40": {
+    "hold_snm_mV": 482.3056101167771,
+    "read_snm_wl075_mV": 359.45929962208993,
+    "read_snm_wl100_mV": 242.40462340635744,
+    "write_trip_V": 0.297,
+    "hold_leakage_pA": 4.1412961
+   },
+   "ff 1.32 125": {
+    "hold_snm_mV": 449.45312616556765,
+    "read_snm_wl075_mV": 297.6930958171573,
+    "read_snm_wl100_mV": 175.3682287851912,
+    "write_trip_V": 0.5335,
+    "hold_leakage_pA": 5596.2296
+   },
+   "fs 1.32 125": {
+    "hold_snm_mV": 461.9781239258976,
+    "read_snm_wl075_mV": 297.04293823950155,
+    "read_snm_wl100_mV": 171.5080685074731,
+    "write_trip_V": 0.5665,
+    "hold_leakage_pA": 1360.5981000000002
+   },
+   "sf 1.08 -40": {
+    "hold_snm_mV": 462.76738073751983,
+    "read_snm_wl075_mV": 372.40364530477336,
+    "read_snm_wl100_mV": 256.3476171096891,
+    "write_trip_V": 0.261,
+    "hold_leakage_pA": 5.6921156
+   },
+   "fs 1.08 -40": {
+    "hold_snm_mV": 448.7402451912351,
+    "read_snm_wl075_mV": 321.4448033351395,
+    "read_snm_wl100_mV": 209.48563052949117,
+    "write_trip_V": 0.36,
+    "hold_leakage_pA": 9.6539245
+   },
+   "sf 1.32 125": {
+    "hold_snm_mV": 488.7684308742864,
+    "read_snm_wl075_mV": 356.65730233564676,
+    "read_snm_wl100_mV": 231.90779214168253,
+    "write_trip_V": 0.451,
+    "hold_leakage_pA": 1049.7114
+   }
+  }
+ }
+}

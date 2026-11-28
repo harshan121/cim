@@ -1,0 +1,45 @@
+* Asymmetric (skewed) differential StrongARM sense amplifiers - pre-Monte-Carlo candidate D.
+* Intentional input-pair width imbalance sets a built-in decision threshold:
+*   outp = 1 when V(inp) - V(inn) > T, with T > 0 when the inp device is the weaker one.
+* AND detector: inp = BL, inn = BLB;  NOR detector: inp = BLB, inn = BL (same cell).
+* Reset (clk = 0): outp = outn = 0 for both variants (V2 virtual-operand convention).
+*
+* sense_amp_skew_n: NMOS input pair (as V1), tail NMOS, PMOS reset - needs input common
+*                   mode well above Vtn.
+* sense_amp_skew_p: PMOS input pair, tail PMOS clocked by clkb, NMOS reset - works at low
+*                   input common mode (bitlines near ground).
+.subckt sense_amp_skew_n inp inn clk outp outn vdd vss winp=1.0u winn=2.0u lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=2.0u
+XM7 tail clk vss vss sg13_lv_nmos w={wt} l=0.13u mm_ok={mmg}
+XM1 x  inp tail vss sg13_lv_nmos w={winp} l={lin} mm_ok={mmg}
+XM2 y  inn tail vss sg13_lv_nmos w={winn} l={lin} mm_ok={mmg}
+XM3 a  b   x    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM4 b  a   y    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM5 a  b   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM6 b  a   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XR1 a  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XB1 a outp vdd vss inv
+XB2 b outn vdd vss inv
+.ends sense_amp_skew_n
+
+.subckt sense_amp_skew_p inp inn clk outp outn vdd vss winp=2.0u winn=4.0u lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=4.0u
+XCI clk clkb vdd vss inv
+XM7 tail clkb vdd vdd sg13_lv_pmos w={wt} l=0.13u mm_ok={mmg}
+* the lower input conducts more: inn lower (inp > inn) -> node b rises -> outp
+XM1 x  inp tail vdd sg13_lv_pmos w={winp} l={lin} mm_ok={mmg}
+XM2 y  inn tail vdd sg13_lv_pmos w={winn} l={lin} mm_ok={mmg}
+XM3 a  b   x    vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM4 b  a   y    vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM5 a  b   vss  vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM6 b  a   vss  vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XR1 a  clkb vss vss sg13_lv_nmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clkb vss vss sg13_lv_nmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clkb vss vss sg13_lv_nmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clkb vss vss sg13_lv_nmos w={wr} l=0.13u mm_ok={mmg}
+XB1 b bn vdd vss inv
+XB2 bn outp vdd vss inv
+XB3 a an vdd vss inv
+XB4 an outn vdd vss inv
+.ends sense_amp_skew_p

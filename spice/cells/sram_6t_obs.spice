@@ -1,0 +1,20 @@
+* Instrumented 6T cell for observability runs (identical devices to sram6t).
+* Zero-volt sources measure each device current:
+*   vax1/vax2  access devices, positive = current from the bitline into the cell
+*   vpu1/vpu2  pull-ups,       positive = current from vdd into the storage node
+*   vpd1/vpd2  pull-downs,     positive = current from the storage node into vss
+* Use only for the few cells that are probed; vectors are i(v.x<inst>.vax1) etc.
+.subckt sram6t_obs bl blb wl q qb vdd vss wpd=0.30u wpu=0.15u wax=0.15u l=0.13u
+Vpu1 vdd pu1 0
+Vpu2 vdd pu2 0
+Vpd1 pd1 vss 0
+Vpd2 pd2 vss 0
+Vax1 bl ax1 0
+Vax2 blb ax2 0
+XPU1 q  qb pu1 vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD1 q  qb pd1 vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XPU2 qb q  pu2 vdd sg13_lv_pmos w={wpu} l={l} mm_ok={mmg}
+XPD2 qb q  pd2 vss sg13_lv_nmos w={wpd} l={l} mm_ok={mmg}
+XAX1 ax1 wl q  vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+XAX2 ax2 wl qb vss sg13_lv_nmos w={wax} l={l} mm_ok={mmg}
+.ends sram6t_obs
