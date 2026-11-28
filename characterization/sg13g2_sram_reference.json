@@ -1,0 +1,709 @@
+{
+ "source": "IHP-Open-PDK libs.ref/sg13g2_sram",
+ "pdk_root": "$PDK_ROOT",
+ "macros": [
+  {
+   "macro": "RM_IHPSG13_1P_1024x16_c2_bm_bist",
+   "words": 1024,
+   "bits": 16,
+   "column_mux": 2,
+   "width_um": 236.8,
+   "height_um": 336.46,
+   "area_um2": 79673.728,
+   "provenance": "extracted (LEF)",
+   "bitcells": 16384,
+   "rows_per_bitline": 256,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.618293809472553,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 4.1936,
+     "clk_to_dout_ns_max": 4.4594,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 7.0058,
+     "clk_to_dout_ns_max": 7.4186,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.5832,
+     "clk_to_dout_ns_max": 2.7413,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_1024x32_c2_bm_bist",
+   "words": 1024,
+   "bits": 32,
+   "column_mux": 2,
+   "width_um": 416.64,
+   "height_um": 336.46,
+   "area_um2": 140182.69439999998,
+   "provenance": "extracted (LEF)",
+   "bitcells": 32768,
+   "rows_per_bitline": 256,
+   "physical_columns": 128,
+   "cell_area_fraction": 0.7028224562360817,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 4.2675,
+     "clk_to_dout_ns_max": 4.5334,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 7.1384,
+     "clk_to_dout_ns_max": 7.5512,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.6285,
+     "clk_to_dout_ns_max": 2.7866,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_1024x64_c2_bm_bist",
+   "words": 1024,
+   "bits": 64,
+   "column_mux": 2,
+   "width_um": 784.48,
+   "height_um": 336.46,
+   "area_um2": 263946.1408,
+   "provenance": "extracted (LEF)",
+   "bitcells": 65536,
+   "rows_per_bitline": 256,
+   "physical_columns": 256,
+   "cell_area_fraction": 0.7465428007500537,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 4.2835,
+     "clk_to_dout_ns_max": 4.5488,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 7.1646,
+     "clk_to_dout_ns_max": 7.5803,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.6379,
+     "clk_to_dout_ns_max": 2.7959,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_1024x8_c2_bm_bist",
+   "words": 1024,
+   "bits": 8,
+   "column_mux": 2,
+   "width_um": 146.88,
+   "height_um": 336.46,
+   "area_um2": 49419.24479999999,
+   "provenance": "extracted (LEF)",
+   "bitcells": 8192,
+   "rows_per_bitline": 256,
+   "physical_columns": 32,
+   "cell_area_fraction": 0.49840677452035864,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 4.1566,
+     "clk_to_dout_ns_max": 4.4225,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 6.9395,
+     "clk_to_dout_ns_max": 7.3524,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.5606,
+     "clk_to_dout_ns_max": 2.7186,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_2048x32_c2_bm_bist",
+   "words": 2048,
+   "bits": 32,
+   "column_mux": 2,
+   "width_um": 416.64,
+   "height_um": 626.7,
+   "area_um2": 261108.288,
+   "provenance": "extracted (LEF)",
+   "bitcells": 65536,
+   "rows_per_bitline": 512,
+   "physical_columns": 128,
+   "cell_area_fraction": 0.7546565936658435,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 5.3086,
+     "clk_to_dout_ns_max": 5.5731,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 8.8628,
+     "clk_to_dout_ns_max": 9.2698,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 3.2798,
+     "clk_to_dout_ns_max": 3.4398,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_2048x64_c2_bm_bist",
+   "words": 2048,
+   "bits": 64,
+   "column_mux": 2,
+   "width_um": 784.48,
+   "height_um": 626.7,
+   "area_um2": 491633.61600000004,
+   "provenance": "extracted (LEF)",
+   "bitcells": 131072,
+   "rows_per_bitline": 512,
+   "physical_columns": 256,
+   "cell_area_fraction": 0.8016013746301677,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 5.3319,
+     "clk_to_dout_ns_max": 5.5958,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 8.8843,
+     "clk_to_dout_ns_max": 9.2941,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 3.2919,
+     "clk_to_dout_ns_max": 3.4518,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_256x16_c2_bm_bist",
+   "words": 256,
+   "bits": 16,
+   "column_mux": 2,
+   "width_um": 236.8,
+   "height_um": 118.78,
+   "area_um2": 28127.104000000003,
+   "provenance": "extracted (LEF)",
+   "bitcells": 4096,
+   "rows_per_bitline": 64,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.4378496698415877,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 2.9148,
+     "clk_to_dout_ns_max": 3.1758,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 4.8838,
+     "clk_to_dout_ns_max": 5.303,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.7969,
+     "clk_to_dout_ns_max": 1.9569,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_256x32_c2_bm_bist",
+   "words": 256,
+   "bits": 32,
+   "column_mux": 2,
+   "width_um": 416.64,
+   "height_um": 118.78,
+   "area_um2": 49488.4992,
+   "provenance": "extracted (LEF)",
+   "bitcells": 8192,
+   "rows_per_bitline": 64,
+   "physical_columns": 128,
+   "cell_area_fraction": 0.4977093021240782,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 2.9889,
+     "clk_to_dout_ns_max": 3.25,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 5.0161,
+     "clk_to_dout_ns_max": 5.4353,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.8415,
+     "clk_to_dout_ns_max": 2.0015,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_256x48_c2_bm_bist",
+   "words": 256,
+   "bits": 48,
+   "column_mux": 2,
+   "width_um": 596.48,
+   "height_um": 118.78,
+   "area_um2": 70849.8944,
+   "provenance": "extracted (LEF)",
+   "bitcells": 12288,
+   "rows_per_bitline": 64,
+   "physical_columns": 192,
+   "cell_area_fraction": 0.5214733192319339,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.0631,
+     "clk_to_dout_ns_max": 3.3241,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 5.1484,
+     "clk_to_dout_ns_max": 5.5676,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.886,
+     "clk_to_dout_ns_max": 2.0461,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_256x64_c2_bm_bist",
+   "words": 256,
+   "bits": 64,
+   "column_mux": 2,
+   "width_um": 784.48,
+   "height_um": 118.78,
+   "area_um2": 93180.5344,
+   "provenance": "extracted (LEF)",
+   "bitcells": 16384,
+   "rows_per_bitline": 64,
+   "physical_columns": 256,
+   "cell_area_fraction": 0.5286702111895165,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.0108,
+     "clk_to_dout_ns_max": 3.2707,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 5.0408,
+     "clk_to_dout_ns_max": 5.46,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.8495,
+     "clk_to_dout_ns_max": 2.0095,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_256x8_c3_bm_bist",
+   "words": 256,
+   "bits": 8,
+   "column_mux": 3,
+   "width_um": 236.8,
+   "height_um": 74.1,
+   "area_um2": 17546.88,
+   "provenance": "extracted (LEF)",
+   "bitcells": 2048,
+   "rows_per_bitline": 32,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.35092971514024146,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 2.8967,
+     "clk_to_dout_ns_max": 3.1577,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 4.8517,
+     "clk_to_dout_ns_max": 5.2709,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.7837,
+     "clk_to_dout_ns_max": 1.9437,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_4096x16_c3_bm_bist",
+   "words": 4096,
+   "bits": 16,
+   "column_mux": 3,
+   "width_um": 416.64,
+   "height_um": 618.3,
+   "area_um2": 257608.51199999996,
+   "provenance": "extracted (LEF)",
+   "bitcells": 65536,
+   "rows_per_bitline": 512,
+   "physical_columns": 128,
+   "cell_area_fraction": 0.7649090849917259,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 5.2683,
+     "clk_to_dout_ns_max": 5.5328,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 8.7838,
+     "clk_to_dout_ns_max": 9.1931,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 3.2511,
+     "clk_to_dout_ns_max": 3.4111,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_4096x8_c3_bm_bist",
+   "words": 4096,
+   "bits": 8,
+   "column_mux": 3,
+   "width_um": 236.8,
+   "height_um": 618.3,
+   "area_um2": 146413.44,
+   "provenance": "extracted (LEF)",
+   "bitcells": 32768,
+   "rows_per_bitline": 512,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.6729132626075858,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 5.2131,
+     "clk_to_dout_ns_max": 5.4776,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 8.6972,
+     "clk_to_dout_ns_max": 9.1065,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 3.2208,
+     "clk_to_dout_ns_max": 3.3808,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_512x16_c2_bm_bist",
+   "words": 512,
+   "bits": 16,
+   "column_mux": 2,
+   "width_um": 236.8,
+   "height_um": 191.34,
+   "area_um2": 45309.312000000005,
+   "provenance": "extracted (LEF)",
+   "bitcells": 8192,
+   "rows_per_bitline": 128,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.5436164292232025,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.6705,
+     "clk_to_dout_ns_max": 3.9312,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 6.1398,
+     "clk_to_dout_ns_max": 6.5555,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.2577,
+     "clk_to_dout_ns_max": 2.4183,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_512x32_c2_bm_bist",
+   "words": 512,
+   "bits": 32,
+   "column_mux": 2,
+   "width_um": 416.64,
+   "height_um": 191.34,
+   "area_um2": 79719.8976,
+   "provenance": "extracted (LEF)",
+   "bitcells": 16384,
+   "rows_per_bitline": 128,
+   "physical_columns": 128,
+   "cell_area_fraction": 0.6179357259987249,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.7464,
+     "clk_to_dout_ns_max": 4.0071,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 6.272,
+     "clk_to_dout_ns_max": 6.6876,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.3033,
+     "clk_to_dout_ns_max": 2.4639,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_512x64_c2_bm_bist",
+   "words": 512,
+   "bits": 64,
+   "column_mux": 2,
+   "width_um": 784.48,
+   "height_um": 191.34,
+   "area_um2": 150102.4032,
+   "provenance": "extracted (LEF)",
+   "bitcells": 32768,
+   "rows_per_bitline": 128,
+   "physical_columns": 256,
+   "cell_area_fraction": 0.6563755376302997,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.7663,
+     "clk_to_dout_ns_max": 4.0264,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 6.3067,
+     "clk_to_dout_ns_max": 6.7252,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 2.316,
+     "clk_to_dout_ns_max": 2.4765,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_512x8_c3_bm_bist",
+   "words": 512,
+   "bits": 8,
+   "column_mux": 3,
+   "width_um": 236.8,
+   "height_um": 110.38,
+   "area_um2": 26137.984,
+   "provenance": "extracted (LEF)",
+   "bitcells": 4096,
+   "rows_per_bitline": 64,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.4711703549898876,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 2.8979,
+     "clk_to_dout_ns_max": 3.1589,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 4.8463,
+     "clk_to_dout_ns_max": 5.2678,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.7832,
+     "clk_to_dout_ns_max": 1.9433,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_64x16_c2",
+   "words": 64,
+   "bits": 16,
+   "column_mux": 2,
+   "width_um": 236.8,
+   "height_um": 64.36,
+   "area_um2": 15240.448,
+   "provenance": "extracted (LEF)",
+   "bitcells": 1024,
+   "rows_per_bitline": 16,
+   "physical_columns": 64,
+   "cell_area_fraction": 0.20201904825894884,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 2.9113,
+     "clk_to_dout_ns_max": 3.1724,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 4.8773,
+     "clk_to_dout_ns_max": 5.2965,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.7936,
+     "clk_to_dout_ns_max": 1.9536,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_64x64_c2_bm_bist",
+   "words": 64,
+   "bits": 64,
+   "column_mux": 2,
+   "width_um": 784.48,
+   "height_um": 64.36,
+   "area_um2": 50489.1328,
+   "provenance": "extracted (LEF)",
+   "bitcells": 4096,
+   "rows_per_bitline": 16,
+   "physical_columns": 256,
+   "cell_area_fraction": 0.24392265259901635,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 3.0115,
+     "clk_to_dout_ns_max": 3.2719,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 5.0425,
+     "clk_to_dout_ns_max": 5.4644,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 1.8477,
+     "clk_to_dout_ns_max": 2.0077,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  },
+  {
+   "macro": "RM_IHPSG13_1P_8192x32_c4",
+   "words": 8192,
+   "bits": 32,
+   "column_mux": 4,
+   "width_um": 1520.16,
+   "height_um": 618.3,
+   "area_um2": 939914.928,
+   "provenance": "extracted (LEF)",
+   "bitcells": 262144,
+   "rows_per_bitline": 512,
+   "physical_columns": 512,
+   "cell_area_fraction": 0.8385741531705944,
+   "gds_provenance": "extracted (GDS reference counts)",
+   "liberty": {
+    "typ_1p20V_25C": {
+     "clk_to_dout_ns_min": 5.5345,
+     "clk_to_dout_ns_max": 5.8048,
+     "leakage_power_lib_units": 0.0
+    },
+    "slow_1p08V_125C": {
+     "clk_to_dout_ns_min": 9.2587,
+     "clk_to_dout_ns_max": 9.6611,
+     "leakage_power_lib_units": 0.0
+    },
+    "fast_1p32V_m55C": {
+     "clk_to_dout_ns_min": 3.4233,
+     "clk_to_dout_ns_max": 3.5816,
+     "leakage_power_lib_units": 0.0
+    }
+   }
+  }
+ ],
+ "pdk_commit": "e73adb4045731ddec21634146d536380057f6a26",
+ "bitcell_pitch": {
+  "x_um_along_wordline": 2.81,
+  "y_um_along_bitline": 1.07,
+  "provenance": "extracted (GDS placement pitch of BITKIT_CELL inside 16x2 tile)"
+ },
+ "bitcell_area_um2": 3.0067000000000004,
+ "bitcell_devices": {
+  "MN0": {
+   "d": "NC",
+   "g": "NT",
+   "s": "VSS",
+   "model": "sg13_lv_nmos",
+   "w_um": 0.3,
+   "l_um": 0.13
+  },
+  "MN1": {
+   "d": "NT",
+   "g": "NC",
+   "s": "VSS",
+   "model": "sg13_lv_nmos",
+   "w_um": 0.3,
+   "l_um": 0.13
+  },
+  "MN3": {
+   "d": "NC",
+   "g": "RWL",
+   "s": "BLC_TOP",
+   "model": "sg13_lv_nmos",
+   "w_um": 0.3,
+   "l_um": 0.13
+  },
+  "MN2": {
+   "d": "BLT_BOT",
+   "g": "LWL",
+   "s": "NT",
+   "model": "sg13_lv_nmos",
+   "w_um": 0.3,
+   "l_um": 0.13
+  },
+  "MP1": {
+   "d": "NT",
+   "g": "NC",
+   "s": "VDD",
+   "model": "sg13_lv_pmos",
+   "w_um": 0.15,
+   "l_um": 0.13
+  },
+  "MP0": {
+   "d": "NC",
+   "g": "NT",
+   "s": "VDD",
+   "model": "sg13_lv_pmos",
+   "w_um": 0.15,
+   "l_um": 0.13
+  }
+ },
+ "bitcell_devices_provenance": "extracted (CDL) RM_IHPSG13_1P_1024x64_c2_bm_bist.cdl",
+ "notes": [
+  "physical columns = bitcells / rows_per_bitline; logical words x bits differ (column mux, split arrays)",
+  "conventional read: one wordline, differential sensing (BLT/BLC into an MSAFF-style sense amplifier); not evidence that two-row computation works in these macros",
+  "clock-to-DOUT is the foundry Liberty model value over its slew/load table; not re-simulated here"
+ ]
+}

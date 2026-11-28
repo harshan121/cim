@@ -9,9 +9,11 @@ Rule (applied to results/v2/sa_study.json, no manual choice):
      expected near-trip metastability from defects - recorded in docs/v2_architecture.md.)
   2. among the rest take the lowest offset sigma; if two are within 10 %, take the
      smaller gate area
-Final Monte Carlo (CIM_LEVEL: quick 50, standard 300, extended 1000 samples per condition) of
-the selected sizing at three input common-mode levels, and of V1 (same seeds) at 1.05 V.
-Guard band used by the robust criterion: |mean| + 4 sigma at the worst common mode.
+Final characterization of the selected sizing (CIM_LEVEL quick | standard | extended):
+  offset Monte Carlo vs input common mode 0.60 ... 1.05 V (30 | 150 | 500 samples, tt 1.2 V 27 C);
+  offset at SS 1.08 V and FF 1.32 V, -40 / 125 C, common mode 0.55 and 0.80 x VDD (20 | 80 | 300);
+  resolution time vs input (2 ... 100 mV) and kickback at the same conditions (nominal devices).
+Guard band: |mean| + 4 sigma, worst over all of these conditions.
 """
 import os
 import sys
@@ -25,7 +27,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import LEVEL, save, load, plots       # noqa: E402
 import sa_study as A                              # noqa: E402
 
-CMS = (0.85, 0.95, 1.05)
+CMS = (0.60, 0.75, 0.90, 1.05)                       # input common mode (V), tt / 1.2 V / 27 C
+PVT = (("ss", 1.08, -40), ("ss", 1.08, 125), ("ff", 1.32, -40), ("ff", 1.32, 125))
+CM_FRAC = (0.55, 0.80)                                 # common mode / VDD at the PVT extremes
+DVS = (-0.1, -0.05, -0.02, -0.01, -0.005, -0.002, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1)
 
 
 def eligible(v):
@@ -68,36 +73,55 @@ def main():
     best = min(ok, key=lambda k: table[k]["sigma_mV"])
     close = [k for k in ok if table[k]["sigma_mV"] <= 1.1 * table[best]["sigma_mV"]]
     sel = min(close, key=lambda k: table[k]["gate_area_um2"])
-    n = {"quick": 50, "standard": 300, "extended": 1000}[LEVEL]
-    final = {}
-    for name in ("V1", sel) if sel != "V1" else ("V1",):
-        final[name] = {}
-        for cm in (CMS if name == sel else (1.05,)):     # V1 only at its own reference level
-            rs = A.offset_mc(var[name]["params_um"], cm, n, seed0=1001)
-            final[name][str(cm)] = {"summary": A.summarize(rs),
-                                    "offsets_mV": [None if r["offset_V"] is None else r["offset_V"] * 1e3 for r in rs]}
-            print(name, cm, final[name][str(cm)]["summary"])
+    n = {"quick": 30, "standard": 150, "extended": 500}[LEVEL]
+    n_pvt = {"quick": 20, "standard": 80, "extended": 300}[LEVEL]
+    P = var[sel]["params_um"]
+    # 1. offset vs input common mode (tt, 1.2 V, 27 C)
+    final = {sel: {}}
+    for cm in CMS:
+        rs = A.offset_mc(P, cm, n, seed0=1001)
+        final[sel][str(cm)] = {"summary": A.summarize(rs),
+                               "offsets_mV": [None if r["offset_V"] is None else r["offset_V"] * 1e3 for r in rs]}
+        print(sel, cm, final[sel][str(cm)]["summary"], flush=True)
+    # 2. offset at PVT extremes, common mode as a fraction of VDD
+    pvt = []
+    for corner, vdd, temp in PVT:
+        for frac in CM_FRAC:
+            rs = A.offset_mc(P, round(frac * vdd, 4), n_pvt, seed0=3001, vdd=vdd, corner=corner, temp=temp)
+            sm = A.summarize(rs)
+            pvt.append({"corner": corner, "vdd": vdd, "temp": temp, "cm_V": round(frac * vdd, 4),
+                        "cm_over_vdd": frac, "summary": sm,
+                        "guard_mV": abs(sm["mean_mV"]) + 4 * sm["sigma_mV"] if sm["sigma_mV"] else None})
+            print(corner, vdd, temp, frac, sm, flush=True)
+    # 3. resolution time vs input, kickback (nominal devices)
+    dyn = []
+    for corner, vdd, temp in (("tt", 1.2, 27),) + PVT:
+        for frac in CM_FRAC:
+            d = A.dynamics(P, round(frac * vdd, 4), vdd=vdd, corner=corner, temp=temp, dvs=DVS)
+            dyn.append({"corner": corner, "vdd": vdd, "temp": temp, "cm_over_vdd": frac, **d})
+            print("dyn", corner, vdd, temp, frac, d["delay_ps"], round(d["kickback_20fF_mV"], 1), flush=True)
     fs = final[sel]
-    worst = max(CMS, key=lambda cm: abs(fs[str(cm)]["summary"]["mean_mV"]) + 4 * fs[str(cm)]["summary"]["sigma_mV"])
-    sw = fs[str(worst)]["summary"]
-    guard = abs(sw["mean_mV"]) + 4 * sw["sigma_mV"]
+    per_cm = {cm: abs(fs[str(cm)]["summary"]["mean_mV"]) + 4 * fs[str(cm)]["summary"]["sigma_mV"] for cm in CMS}
+    worst = max(per_cm, key=per_cm.get)
+    guard_pvt = max(x["guard_mV"] for x in pvt if x["guard_mV"] is not None)
+    guard = max(per_cm[worst], guard_pvt)
     out = {"level": LEVEL, "variants": table, "selected": sel, "selected_params": {
-        "sawin": var[sel]["params_um"]["win"], "salin": var[sel]["params_um"]["lin"],
-        "sawl": var[sel]["params_um"]["wl"], "sallat": var[sel]["params_um"]["llat"],
-        "sawr": var[sel]["params_um"]["wr"]},
-        "final_mc": {k: {cm: v["summary"] for cm, v in d.items()} for k, d in final.items()},
-        "final_offsets_mV": {k: {cm: v["offsets_mV"] for cm, v in d.items()} for k, d in final.items()},
+        "sawin": P["win"], "salin": P["lin"], "sawl": P["wl"], "sallat": P["llat"], "sawr": P["wr"]},
+        "final_mc": {sel: {cm: v["summary"] for cm, v in fs.items()}},
+        "final_offsets_mV": {sel: {cm: v["offsets_mV"] for cm, v in fs.items()}},
+        "guard_by_cm_mV": {str(k): v for k, v in per_cm.items()},
+        "pvt_offset": pvt, "dynamics": dyn,
         "worst_cm_V": worst, "guard_band_mV": guard,
-        "guard_rule": "|mean| + 4 sigma of the input-referred offset at the worst common mode",
-        "statistics_note": f"{n} samples per condition: a failure rate below ~{300 / n:.1f} % (95 % confidence) "
-                           "is all that zero failures can show; this is not a yield figure",
+        "guard_rule": "|mean| + 4 sigma of the input-referred offset, worst over the common-mode sweep "
+                      "(tt) and the PVT/common-mode matrix",
+        "statistics_note": f"{n} (common-mode sweep) / {n_pvt} (PVT) samples per condition; 4 sigma is "
+                           "extrapolated from the sample sigma - not a measured tail, not a yield figure",
         "dvref_screen": 0.30}
     print("selected", sel, "guard", guard)
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-    for k in final:
-        cmk = str(worst) if str(worst) in final[k] else "1.05"
-        o = [x for x in final[k][cmk]["offsets_mV"] if x is not None]
-        ax[0].hist(o, bins=30, alpha=.6, label=f"{k} @ {cmk} V: sigma {np.std(o, ddof=1):.1f} mV (n={len(o)})")
+    for cm in CMS:
+        o = [x for x in fs[str(cm)]["offsets_mV"] if x is not None]
+        ax[0].hist(o, bins=30, alpha=.45, label=f"{sel} @ {cm} V: sigma {np.std(o, ddof=1):.1f} mV (n={len(o)})")
     ax[0].set_xlabel("input-referred offset (mV)"); ax[0].legend(fontsize=8)
     ks = list(table)
     ax[1].bar(ks, [table[k]["sigma_mV"] for k in ks], color=["tab:green" if k == sel else "tab:gray" for k in ks])

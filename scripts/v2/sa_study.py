@@ -42,8 +42,8 @@ def sa_inst(p, inp="inp", inn="inn", clk="clk", outp="outp", outn="outn", vdd="v
     return f"XSA {inp} {inn} {clk} {outp} {outn} {vdd} 0 sense_amp {pr}"
 
 
-def clock(n):
-    return f"PULSE(0 {VDD} {PERIOD/2} 30p 30p {TEVAL} {PERIOD})", n * PERIOD + PERIOD / 2
+def clock(n, vdd=VDD):
+    return f"PULSE(0 {vdd} {PERIOD/2} 30p 30p {TEVAL} {PERIOD})", n * PERIOD + PERIOD / 2
 
 
 # ---- 1. mismatch check ----------------------------------------------------------
@@ -85,23 +85,23 @@ def mismatch_check(n_dev=20, seeds=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)):
 STEPS = np.round(np.arange(-SPAN, SPAN + 1e-9, STEP), 6)
 
 
-def offset_job(p, vref, seed, tag="sa_off"):
+def offset_job(p, vref, seed, tag="sa_off", vdd=VDD, corner="tt", temp=27):
     seq = []
     for pol in (-1, +1):
         for dv in STEPS:
             seq += [pol * COND, dv]
-    c, tstop = clock(len(seq))
+    c, tstop = clock(len(seq), vdd)
     pts = [(0.0, vref + seq[0])]
     for k, dv in enumerate(seq):
         tk = PERIOD * (k + 0.1)
         pts += [(tk, pts[-1][1]), (tk + 20e-12, vref + dv)]
-    body = "\n".join([f"Vdds vdds 0 {VDD}", f"Vclk clk 0 {c}", f"Vinp inp 0 {S.pwl(pts)}",
+    body = "\n".join([f"Vdds vdds 0 {vdd}", f"Vclk clk 0 {c}", f"Vinp inp 0 {S.pwl(pts)}",
                       f"Vinn inn 0 {vref}", sa_inst(p), "Clp outp 0 3f", "Cln outn 0 3f"])
     return dict(body=body, analysis=f"tran 5p {tstop}", vectors=["v(outp)", "v(outn)"], tag=tag,
-                mismatch=seed is not None, seed=seed)
+                mismatch=seed is not None, seed=seed, corner=corner, temp=temp)
 
 
-def analyse_offset(w):
+def analyse_offset(w, vdd=VDD):
     t = w["time"]
     n = len(STEPS)
     out = {"passes": {}}
@@ -111,7 +111,7 @@ def analyse_offset(w):
             k = ip * 2 * n + 2 * j + 1                     # test decision index
             ts = PERIOD * k + PERIOD / 2 + TEVAL - 50e-12
             vp, vn = S.at(t, w["v(outp)"], ts), S.at(t, w["v(outn)"], ts)
-            ok = (vp > 0.9 * VDD and vn < 0.1 * VDD) or (vn > 0.9 * VDD and vp < 0.1 * VDD)
+            ok = (vp > 0.9 * vdd and vn < 0.1 * vdd) or (vn > 0.9 * vdd and vp < 0.1 * vdd)
             unres += not ok
             if not ok:
                 bad.append(j)
@@ -136,9 +136,9 @@ def analyse_offset(w):
     return out
 
 
-def offset_mc(p, vref, n, seed0=1):
-    res = run_many([offset_job(p, vref, s) for s in range(seed0, seed0 + n)])
-    return [analyse_offset(w) for w in res]
+def offset_mc(p, vref, n, seed0=1, vdd=VDD, corner="tt", temp=27):
+    res = run_many([offset_job(p, vref, s, vdd=vdd, corner=corner, temp=temp) for s in range(seed0, seed0 + n)])
+    return [analyse_offset(w, vdd) for w in res]
 
 
 def summarize(rs):
@@ -159,33 +159,32 @@ def summarize(rs):
 
 
 # ---- 3. delay / energy / kickback ----------------------------------------------
-def dynamics(p, vref):
+def dynamics(p, vref, vdd=VDD, corner="tt", temp=27, dvs=(-0.1, -0.02, -0.005, 0.005, 0.02, 0.1)):
     jobs = []
-    dvs = (-0.1, -0.02, -0.005, 0.005, 0.02, 0.1)
     for dv in dvs:
-        c, tstop = clock(2)
-        body = "\n".join([f"Vdds vdds 0 {VDD}", f"Vclk clk 0 {c}", f"Vinp inp 0 {vref + dv}",
+        c, tstop = clock(2, vdd)
+        body = "\n".join([f"Vdds vdds 0 {vdd}", f"Vclk clk 0 {c}", f"Vinp inp 0 {vref + dv}",
                           f"Vinn inn 0 {vref}", sa_inst(p), "Clp outp 0 3f", "Cln outn 0 3f"])
         jobs.append(dict(body=body, analysis=f"tran 2p {tstop}",
-                         vectors=["v(clk)", "v(outp)", "v(outn)", "i(Vdds)"], tag="sa_dyn"))
-    c, tstop = clock(2)
-    kb = "\n".join([f"Vdds vdds 0 {VDD}", f"Vclk clk 0 {c}", f"Vinn inn 0 {vref}",
-                    f"Vpre pre 0 PWL(0 0 {PERIOD*1.2} 0 {PERIOD*1.2+30e-12} {VDD})",
+                         vectors=["v(clk)", "v(outp)", "v(outn)", "i(Vdds)"], tag="sa_dyn", corner=corner, temp=temp))
+    c, tstop = clock(2, vdd)
+    kb = "\n".join([f"Vdds vdds 0 {vdd}", f"Vclk clk 0 {c}", f"Vinn inn 0 {vref}",
+                    f"Vpre pre 0 PWL(0 0 {PERIOD*1.2} 0 {PERIOD*1.2+30e-12} {vdd})",
                     "XPS bl pre vdds vdds sg13_lv_pmos w=0.6u l=0.13u mm_ok=0", "Cbl bl 0 20f",
                     sa_inst(p, inp="bl"), "Clp outp 0 3f", "Cln outn 0 3f"])
-    jobs.append(dict(body=kb, analysis=f"tran 2p {tstop}", vectors=["v(bl)", "v(clk)"], tag="sa_kb"))
+    jobs.append(dict(body=kb, analysis=f"tran 2p {tstop}", vectors=["v(bl)", "v(clk)"], tag="sa_kb", corner=corner, temp=temp))
     res = run_many(jobs)
     out = {"delay_ps": {}, "energy_fJ": {}}
     for dv, w in zip(dvs, res[:-1]):
         t = w["time"]
-        t_ck = S.cross(t, w["v(clk)"], VDD / 2, True, after=PERIOD)
+        t_ck = S.cross(t, w["v(clk)"], vdd / 2, True, after=PERIOD)
         node = "v(outp)" if dv > 0 else "v(outn)"
-        t_o = S.cross(t, w[node], VDD / 2, True, after=t_ck)
-        out["delay_ps"][f"{dv*1e3:+.0f}mV"] = None if t_o is None else (t_o - t_ck) * 1e12
-        out["energy_fJ"][f"{dv*1e3:+.0f}mV"] = S.energy(t, w["i(Vdds)"], VDD, PERIOD, 2 * PERIOD) * 1e15
+        t_o = S.cross(t, w[node], vdd / 2, True, after=t_ck)
+        out["delay_ps"][f"{dv*1e3:+g}mV"] = None if t_o is None else (t_o - t_ck) * 1e12
+        out["energy_fJ"][f"{dv*1e3:+g}mV"] = S.energy(t, w["i(Vdds)"], vdd, PERIOD, 2 * PERIOD) * 1e15
     w = res[-1]
     t = w["time"]
-    t_ck = S.cross(t, w["v(clk)"], VDD / 2, True, after=1.3 * PERIOD)
+    t_ck = S.cross(t, w["v(clk)"], vdd / 2, True, after=1.3 * PERIOD)
     before = S.at(t, w["v(bl)"], t_ck - 20e-12)
     seg = S.window(t, w["v(bl)"], t_ck, t_ck + TEVAL)
     out["kickback_20fF_mV"] = float(np.max(np.abs(seg - before)) * 1e3)
