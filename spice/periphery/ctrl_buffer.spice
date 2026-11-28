@@ -1,0 +1,12 @@
+* Control-line buffer: two-stage inverter chain (non-inverting) and an inverting
+* variant. Drives a shared control line (precharge, SAE, latch clocks, write enable,
+* select lines) across all columns of the array with finite slope.
+.subckt cbuf a y vdd vss wn=0.6u wp=1.2u
+XI1 a m vdd vss inv wn={wn/2} wp={wp/2}
+XI2 m y vdd vss inv wn={wn} wp={wp}
+.ends cbuf
+.subckt cbufi a y vdd vss wn=0.6u wp=1.2u
+XI1 a m1 vdd vss inv wn={wn/4} wp={wp/4}
+XI2 m1 m2 vdd vss inv wn={wn/2} wp={wp/2}
+XI3 m2 y vdd vss inv wn={wn} wp={wp}
+.ends cbufi

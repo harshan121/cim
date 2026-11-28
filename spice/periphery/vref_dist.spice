@@ -1,0 +1,9 @@
+* Reference input distribution. Vref comes from an external pin (no on-chip
+* generator); it is routed along the sense-amplifier row as a resistive line with a
+* local MOS decoupling capacitor at every column tap.
+*   in  -> rseg -> out ; out has an NMOS-gate decap (wd x ld) to vss.
+* Resistance and decap size are estimates (characterization/parasitics.json).
+.subckt vref_tap in out vss rseg=20 wd=2u ld=2u
+R1 in out {rseg}
+XC vss out vss vss sg13_lv_nmos w={wd} l={ld} mm_ok=0
+.ends vref_tap

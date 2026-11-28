@@ -1,18 +1,21 @@
 * StrongARM latch-type voltage sense amplifier (gate-input, no static current).
 * clk = 0: reset, outp = outn = 0.   clk = 1: evaluate, outp = (inp > inn), outn = not outp.
 * Single-ended CIM use: inp = BL (or BLB), inn = vref.
-.subckt sense_amp inp inn clk outp outn vdd vss win=1.0u lin=0.13u wl=0.5u llat=0.13u
-XM7 tail clk vss vss sg13_lv_nmos w={2*win} l=0.13u mm_ok={mmg}
+* Parameters (defaults = V1 sizing, unchanged):
+*   win/lin   input pair       wl/llat  cross-coupled latch (N and P)
+*   wr        reset PMOS (a, b, x, y)   wt  tail NMOS (default 2*win)
+.subckt sense_amp inp inn clk outp outn vdd vss win=1.0u lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=-1
+XM7 tail clk vss vss sg13_lv_nmos w={wt > 0 ? wt : 2*win} l=0.13u mm_ok={mmg}
 XM1 x  inp tail vss sg13_lv_nmos w={win} l={lin} mm_ok={mmg}
 XM2 y  inn tail vss sg13_lv_nmos w={win} l={lin} mm_ok={mmg}
 XM3 a  b   x    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
 XM4 b  a   y    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
 XM5 a  b   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
 XM6 b  a   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
-XR1 a  clk vdd  vdd sg13_lv_pmos w=0.3u l=0.13u mm_ok={mmg}
-XR2 b  clk vdd  vdd sg13_lv_pmos w=0.3u l=0.13u mm_ok={mmg}
-XR3 x  clk vdd  vdd sg13_lv_pmos w=0.3u l=0.13u mm_ok={mmg}
-XR4 y  clk vdd  vdd sg13_lv_pmos w=0.3u l=0.13u mm_ok={mmg}
+XR1 a  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
 XB1 a outp vdd vss inv
 XB2 b outn vdd vss inv
 .ends sense_amp

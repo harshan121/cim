@@ -6,3 +6,19 @@ XN1 inb in  vss vss sg13_lv_nmos w=0.15u l=0.13u mm_ok={mmg}
 XP2 wl  inb vwl vwl sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
 XN2 wl  inb vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
 .ends wldrv
+
+* V2 dual-level wordline driver (normal / underdriven).
+*   in = 1, wmode = 1 : wl = vdd  (write: full wordline level)
+*   in = 1, wmode = 0 : wl = vwl  (compute / read: underdriven level, external supply)
+*   in = 0            : wl = 0
+* Two PMOS final stages share the wordline; the unused one has gate = vdd >= its source.
+* Both PMOS bodies are tied to vdd (vwl <= vdd) so no junction is forward biased.
+.subckt wldrv_dual in wmode wl vdd vwl vss wn=0.5u wp=1.0u
+XIW wmode wmb vdd vss inv
+XNH in wmode gh vdd vss nand2
+XNL in wmb   gl vdd vss nand2
+XI0 in inb vdd vss inv wn=0.3u wp=0.6u
+XPH wl gh  vdd vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XPL wl gl  vwl vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XN  wl inb vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+.ends wldrv_dual

@@ -23,3 +23,18 @@ XA s_and trow tone tagdb vdd vss aoi21
 XI2 tagdb tag_d vdd vss inv
 XT tag_d ck_tag tag vdd vss dff
 .ends column_latches
+
+* V2 latches (separate blocks). All are positive-edge static flip-flops.
+*   result_latch: RES <- f            tag_latch: TAG <- f
+*   carry_latch:  CAR <- cout & ~clr  (clr is a level, set up before the ck edge)
+.subckt result_latch f ck q vdd vss
+XF f ck q vdd vss dff
+.ends result_latch
+.subckt tag_latch f ck q vdd vss
+XF f ck q vdd vss dff
+.ends tag_latch
+.subckt carry_latch cout clr ck q vdd vss
+XI cout coutb vdd vss inv
+XN coutb clr d vdd vss nor2
+XF d ck q vdd vss dff
+.ends carry_latch

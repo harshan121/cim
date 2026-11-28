@@ -1,0 +1,22 @@
+* V2 column processing unit (everything below one BL/BLB pair).
+*   precharge (rail vdd) | 2 StrongARM SAs vs Vref (rail vdds) | full adder | function
+*   select | result, carry and tag latches | masked write driver (logic vddp, drivers vddw)
+* TAG and RES both load f (the function-select output); the constants and the carry
+* access of the V2 ISA come from the SA states (SAE off: (0,0); SAE, no WL: (1,1)).
+* SA sizing is passed through (sawin, salin, sawl, sallat, sawr).
+.subckt column_unit_v2 bl blb pchb sae vref
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vdd precharge
+XSA1 bl  vref sae s_and sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae s_nor sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XFA s_and s_nor car x sum cout vddp vss full_adder
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vddp vss funcsel
+XRL f ck_res res vddp vss result_latch
+XCL cout clr ck_car car vddp vss carry_latch
+XTL f ck_tag tag vddp vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vddp vddw vss write_driver_masked
+.ends column_unit_v2

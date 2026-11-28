@@ -12,3 +12,17 @@ XI  d db vdd vss inv
 XT1 db bl  en vdd vss tinv
 XT2 d  blb en vdd vss tinv
 .ends write_driver
+
+* V2 tag/column-masked write driver.
+*   wd  = wsrc ? ext : res                  (data source: external data or RES)
+*   en  = mtag ? tag : xm                   (column enable: TAG, or command mask / all)
+*   wen = we & en ; drivers are tri-stated (high impedance) when wen = 0.
+* A masked-off column with an active destination wordline is a half-selected cell:
+* its bitlines float at the precharge level (verified in scripts/v2/macro_tests.py).
+.subckt write_driver_masked res ext wsrc tag xm mtag we bl blb wen vddp vddw vss
+XMD res ext wsrc wd vddp vss mux2
+XME xm tag mtag en vddp vss mux2
+XN  we en wenb vddp vss nand2
+XI  wenb wen vddp vss inv
+XWD wd wen bl blb vddw vss write_driver
+.ends write_driver_masked

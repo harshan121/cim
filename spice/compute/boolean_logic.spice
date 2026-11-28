@@ -66,3 +66,21 @@ XT7 sum    m sel_sum  b7 vdd vss tg
 XB1 m mb vdd vss inv
 XB2 mb f vdd vss inv
 .ends funcsel
+.subckt nand3 a b c y vdd vss
+XPA y a vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPB y b vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPC y c vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XNA y a n1 vss sg13_lv_nmos w=0.9u l=0.13u mm_ok={mmg}
+XNB n1 b n2 vss sg13_lv_nmos w=0.9u l=0.13u mm_ok={mmg}
+XNC n2 c vss vss sg13_lv_nmos w=0.9u l=0.13u mm_ok={mmg}
+.ends nand3
+.subckt nand4 a b c d y vdd vss
+XPA y a vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPB y b vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPC y c vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XPD y d vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XNA y a n1 vss sg13_lv_nmos w=1.2u l=0.13u mm_ok={mmg}
+XNB n1 b n2 vss sg13_lv_nmos w=1.2u l=0.13u mm_ok={mmg}
+XNC n2 c n3 vss sg13_lv_nmos w=1.2u l=0.13u mm_ok={mmg}
+XND n3 d vss vss sg13_lv_nmos w=1.2u l=0.13u mm_ok={mmg}
+.ends nand4

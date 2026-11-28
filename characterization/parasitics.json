@@ -1,0 +1,29 @@
+{
+ "status": "ESTIMATED, not extracted. No layout exists; replace with PEX results when available.",
+ "technology": "IHP SG13G2 (open PDK commit e73adb4), schematic-level",
+ "sources": {
+  "metal_sheet_resistance": "SG13G2_os_process_spec.pdf rev 1.2, sec. 2.13: RSMET1 110 mOhm/sq, RSMET2..5 88 mOhm/sq (typ)",
+  "metal_area_capacitance": "same, sec. 2.17: Metal1-Metal2 / Metal2-Metal3 68 aF/um^2 (typ); fringe and lateral coupling are not given in the spec",
+  "via_resistance": "same, sec. 2.14: RVIA1/RVIA2 9 Ohm/via (typ)",
+  "wordline_gate_load": "measured in ngspice with the PSP models: 0.39 fF per column (two access gates W/L 0.15/0.13 um, cell holding 1, bitlines precharged)",
+  "foundry_bitcell_reference": "IHP-Open-PDK libs.ref/sg13g2_sram CDL (RM_IHPSG13_*_BITKIT_CELL): PD 0.30/0.13, PU 0.15/0.13, access 0.30/0.13 um"
+ },
+ "assumptions": {
+  "row_pitch_um": 1.2,
+  "column_pitch_um": 2.4,
+  "bitline_layer": "Metal2, 0.2 um wide",
+  "wordline_layer": "Metal1 strap over poly, 0.2 um wide",
+  "wire_cap_fF_per_um": 0.15,
+  "wire_cap_note": "area term 2 x 68 aF/um^2 x 0.2 um = 0.027 fF/um plus an assumed fringe/lateral term; 0.15 fF/um is a typical dense-array value for 130 nm-class Al metals. Treat as +/-50 %.",
+  "pitch_note": "assumed 6T cell of ~2.9 um^2 for the V1/V2 device sizes; the IHP SRAM macros (1024x64 vs 64x64 c2) suggest a smaller pitch along one axis, so wire terms are an upper-range estimate"
+ },
+ "per_segment": {
+  "bl_r_ohm_per_row": 0.53,
+  "bl_c_fF_per_row": 0.18,
+  "wl_r_ohm_per_col": 1.3,
+  "wl_c_fF_per_col": 0.36,
+  "wl_gate_c_fF_per_col": 0.39
+ },
+ "vref_distribution": {"r_pin_ohm": 200, "r_per_column_ohm": 20, "decap_nmos_w_um": 2.0, "decap_nmos_l_um": 2.0,
+                       "note": "pin + routing resistance and a 2x2 um NMOS-gate decap per column tap (estimates)"}
+}
