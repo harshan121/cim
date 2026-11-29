@@ -104,10 +104,22 @@ def mixed(cols):
     return p
 
 
+# 9-corner screening (results/v2/premc/validate_fa9_*): the slowest RES capture is ADD_BIT with
+# a = b (x must fall after SAE in the s / r / g units) and a sum transition in either direction,
+# i.e. states (1,1,1), (0,0,1), (1,1,0), (0,0,0); the slowest for the direct units (d / e / h) is
+# a != b. WORST_WALK enters every one of the eight states, each a = b state from both carry
+# values and from a != b predecessors, with repeats (state indices into STATES).
+WORST_WALK = [7, 7, 1, 0, 0, 6, 7, 3, 1, 5, 6, 2, 0, 4, 7, 1, 6, 0]
+
+
 def worst(cols):
-    """Short sequence of the transitions that stress the sum path most (for the 45-PVT matrix):
-    every state entered from its timing-worst predecessor class; filled in after screening."""
-    raise NotImplementedError
+    """Short worst-case sequence for the 45-PVT matrix: WORST_WALK (back-to-back ADD_BITs, CARRY_SET
+    only where the carry chain cannot reach the next state), then capture -> immediate writeback,
+    Boolean / arithmetic alternation and read-back."""
+    p, meta = transitions(cols, walk=WORST_WALK)
+    p += [I.WRITEBACK(8), I.LOGIC("XOR", 1, 0), I.ADD_BIT(1, 3), I.WRITEBACK(9), I.LOGIC("AND", 8, 9),
+          I.CARRY_GET(), I.READ(8), I.READ(9)]
+    return p, meta
 
 
 if __name__ == "__main__":
@@ -119,3 +131,5 @@ if __name__ == "__main__":
     print(f"transitions: {len(p)} commands, {sum(i.op == 'ADD_BIT' for i in p)} ADD_BIT, "
           f"{len(seen)}/64 ordered transitions, {sum(m['back_to_back'] for m in meta)} back-to-back")
     print(f"mixed: {len(mixed(4))} commands")
+    p, meta = worst(4)
+    print(f"worst: {len(p)} commands, {len(meta)} transitions, {sum(m['back_to_back'] for m in meta)} back-to-back")

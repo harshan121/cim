@@ -188,7 +188,7 @@ def main(stage, tag):
         if os.environ.get("PREMC_CORNERS") == "slow":           # setup-critical corners only
             pts = [p for p in pts if p in [("ss", 1.08, -40), ("ss", 1.08, 125), ("fs", 1.08, -40), ("sf", 1.08, -40)]]
         progs = [("fa_tr1", FT.transitions(4, part=(0, 2))[0]), ("fa_tr2", FT.transitions(4, part=(1, 2))[0]),
-                 ("fa_mixed", FT.mixed(4))]
+                 ("fa_mixed", FT.mixed(4))] if stage == "fa9" else [("fa_worst", FT.worst(4)[0])]
         if os.environ.get("PREMC_FA_PROGS"):
             progs = [x for x in progs if x[0] in os.environ["PREMC_FA_PROGS"].split(",")]
         for c, v, t in pts:
