@@ -1,0 +1,9 @@
+timing (t_pre,t_dev,t_sa,t_wr,t_gap) = (12, 26, 28, 20, 4)  tick = 50.0 ps; first event tick 1
+WRITE d=0 data=1010         47 ticks: idlex4 +CKRES+CKCAR+CKTAGx1 idlex2 PREx12 idlex1 WEx1 WE+WWLx20 WEx1 idlex5
+LOGIC fn=AND a=0 b=15       80 ticks: idlex3 PREx12 idlex1 WLx26 SAEx28 SAE+CKRESx1 SAEx4 idlex5
+ADD_BIT a=0 b=15            80 ticks: idlex3 PREx12 idlex1 WLx26 SAEx28 SAE+CKRESx1 SAEx1 SAE+CKCARx1 SAEx2 idlex5
+WRITEBACK d=3               43 ticks: idlex3 PREx12 idlex1 WEx1 WE+WWLx20 WEx1 idlex5
+CARRY_SET imm=0             33 ticks: idlex31 +CKCARx1 idlex1
+CARRY_SET imm=1             80 ticks: idlex3 PREx12 idlex27 SAEx30 SAE+CKCARx1 SAEx2 idlex5
+RESET                       33 ticks: idlex31 +CKRES+CKCAR+CKTAGx1 idlex1
+MOVE a=0 d=4               119 ticks: idlex3 PREx12 idlex1 WLx26 SAEx28 SAE+CKRESx1 SAEx4 idlex4 PREx12 idlex1 WEx1 WE+WWLx20 WEx1 idlex5

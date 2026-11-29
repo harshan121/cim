@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 build/
 *.raw
+
+# V2.1 raw waveforms are shipped in the review archive, not in git (size)
+results/v2.1/evidence/**/waveforms.npz

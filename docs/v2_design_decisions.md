@@ -93,7 +93,7 @@ Operand latches and a custom full adder were not implemented. The simpler option
   - The x NOR NMOS in `full_adder_r` at 0.9 µm.
   - **Zero added transistors** relative to s.
 - **Timing change:** the `t_sa` configuration register goes from 26 to 28 ticks. No RTL change is needed: the value reaches the controller through `cfg_t_sa` (the `+tsa` plusarg in the trace generator).
-- **Two-row sense command:** PRE 12 + PREOFF 1 + WL 26 + SAE 28 + CAP 1 + REL 6 + GAP 6 = **80 ticks = 4.0 ns**. This compares with 3.9 ns for s at t_sa 26, 4.15 ns for s at t_sa 31, and 4.6 ns for A.
+- **Two-row sense command:** IDLE/DEC 3 + PRE 12 + PREOFF 1 + WL 26 + SAE 28 + CAP 1 + REL 4 + GAP 4 + RESP 1 = **80 ticks = 4.0 ns** *(corrected in V2.1, verified against the RTL trace `results/v2.1/regression/controller_tick_breakdown.txt`); earlier text gave REL 6 + GAP 6*. This compares with 3.9 ns for s at t_sa 26, 4.15 ns for s at t_sa 31, and 4.6 ns for A.
 - **Minimum initiation interval:**
   - one command at a time, so the two-row command is 4.0 ns;
   - WRITEBACK is 2.15 ns;

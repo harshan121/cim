@@ -1,0 +1,6 @@
+mismatches 0 []
+('WRITE', 0, (0, 0, 1, 1), None) 2.15 536.0 {'Vcell': 19.6, 'Vpre': 7.3, 'Vsa': 3.0, 'Vwc': 68.1, 'Vddw': 67.5, 'Vwldrv': 125.9, 'Vrow': 96.0, 'Vdec': 9.2, 'Vcbg': 138.9}
+('WRITE', 15, (0, 1, 0, 1), None) 2.15 752.0 {'Vcell': 20.2, 'Vpre': 55.7, 'Vwc': 83.4, 'Vddw': 72.0, 'Vwldrv': 162.8, 'Vrow': 133.2, 'Vdec': 86.8, 'Vcbg': 137.7}
+('OP2', 0, 15, 'AND', 'logic') 4.0 1187.9 {'Vpre': 56.1, 'Vsa': 79.8, 'Vlog': 42.7, 'Vcar': 33.9, 'Vamux': 41.6, 'Vlat': 90.0, 'Vddw': 5.6, 'Vwldrv': 200.9, 'Vrow': 93.8, 'Vdec': 178.9, 'Vcbg': 353.6, 'Vref': 9.7}
+('READ', 0) 4.0 1132.7 {'Vpre': 57.5, 'Vsa': 154.6, 'Vlog': 41.5, 'Vcar': 122.6, 'Vamux': 124.1, 'Vlat': 101.8, 'Vwldrv': 164.0, 'Vrow': 121.0, 'Vdec': 2.8, 'Vcbg': 243.1}
+('READ', 15) 4.0 1325.8 {'Vpre': 56.6, 'Vsa': 150.8, 'Vlog': 55.9, 'Vcar': 177.4, 'Vamux': 109.0, 'Vlat': 163.2, 'Vwldrv': 164.0, 'Vrow': 135.4, 'Vdec': 82.7, 'Vcbg': 230.4}

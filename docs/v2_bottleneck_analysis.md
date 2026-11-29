@@ -31,7 +31,7 @@ The "benefit" column is the ideal effect if the cost were removed, an **analytic
 
 | Command | Time | Useful phase | Overhead |
 |---|---|---|---|
-| Two-row sense, 80 ticks | 4.0 ns | development 1.3 ns, of which **0.92 ns** is effective at SS; SA + capture 1.4 ns | precharge 0.6 ns; REL + GAP 0.6 ns; decode inside t_dev |
+| Two-row sense, 80 ticks | 4.0 ns | development 1.3 ns, of which **0.92 ns** is effective at SS; SA + capture 1.4 ns | precharge 0.6 ns; REL + GAP 0.4 ns + 0.2 ns accept / decode / response *(corrected in V2.1)*; decode inside t_dev |
 | Write, about 43 ticks | 2.1 ns | write wordline 1.0 ns | precharge 0.6 ns; gaps 0.4 ns |
 
 The write is required by the ISA, because RES has to be written back. The sense phase t_sa = 1.4 ns is set by the SS full-adder path: SA → conversion → x → sum → 7:1 mux → flip-flop setup.

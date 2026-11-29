@@ -96,12 +96,18 @@ def run(body, analysis, vectors, tag="sim", keep=False, **hdr):
         with open(log, "w") as f:
             f.write(p.stdout + p.stderr)
         raise RuntimeError(f"ngspice failed ({tag}); see {log}")
+    if keep:                                     # V2.1: keep the simulator log with the netlist
+        with open(os.path.join(d, "ngspice.log"), "w") as f:
+            f.write(p.stdout + p.stderr)
     with open(out) as f:
         names = f.readline().split()
     data = np.loadtxt(out, skiprows=1, ndmin=2)
     if not keep:
         shutil.rmtree(d, ignore_errors=True)
-    return {n: data[:, i] for i, n in enumerate(names)}
+    res = {n: data[:, i] for i, n in enumerate(names)}
+    if keep:
+        res["__dir__"] = d                       # V2.1: where the netlist / log / raw output are kept
+    return res
 
 
 def run_many(jobs, workers=None):

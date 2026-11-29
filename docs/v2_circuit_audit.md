@@ -23,7 +23,7 @@ Measured energy is in [v2_energy_area_audit.md](v2_energy_area_audit.md). The co
 | Full-VDD wordline | yes | `vwl = VDD`. The dual-level driver `wldrv_dual` is kept, but both of its pull-ups now go to VDD. |
 | Vref = 0.70 × VDD | yes | external pin → 200 Ω → 20 Ω per column tap with a 2 × 2 µm NMOS decap |
 | t_dev 26 ticks, t_sa 28 ticks | yes | `PREMC_TDEV=26`, `PREMC_TSA=28`, tick 50 ps (`Opts.tick`) |
-| Two-row operation 4.0 ns | yes | 80 ticks: PRE 12 + PREOFF 1 + WL 26 + SAE 28 + CAP 1 + REL 6 + GAP 6. The measured command window is 4.00 ns. |
+| Two-row operation 4.0 ns | yes | 80 ticks: IDLE/DEC 3 + PRE 12 + PREOFF 1 + WL 26 + SAE 28 + CAP 1 + REL 4 + GAP 4 + RESP 1 (corrected in V2.1, verified against the RTL trace `results/v2.1/regression/controller_tick_breakdown.txt`). The measured command window is 4.00 ns. |
 | TT command energy about 1.283 pJ | yes, **with a qualification** | 1283.4 fJ is the first two-row command (`LOGIC AND`) of the characterization program, all rails, on the **16 × 4 macro whose wordlines carry 64 columns of load** (4 explicit + 60 virtual). It is not a per-column or per-array figure (§4). |
 | Minimum result-latch setup slack 202 ps | yes | `validate_prim9_I3.json` (+202.2 ps, SS 1.08 V −40 °C, kernel program); 45-PVT worst sequence +208.9 ps |
 | Maximum storage disturbance 204 mV | yes | `validate_perturb_I3.json`, VWL +30 mV at FF 1.32 V 125 °C; nominal 45-PVT maximum 0.196 V |
@@ -197,16 +197,18 @@ The columns of each table below:
 **Command timing diagram (two-row sense, ticks of 50 ps):**
 
 ```
-tick      0         12 13                  39                     67 68     74      80
-pchb  ‾‾‾\__________/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\___   (precharge active low)
-wl_a/wlr_b ___________/‾‾‾‾‾‾‾ 26 ticks ‾‾‾‾‾‾\__________________________________________   (+ decoder delay)
-sae   _____________________________________/‾‾‾‾‾‾‾‾‾ 28 ticks ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾\______
-ck_res/ck_tag ______________________________________________________________/‾‾\________   (0.5 ns pulse)
-ck_car ___________________________________________________________________/‾‾\_____   (mid-REL)
-           PRE        PREOFF  WL (t_dev)    SAE (t_sa)               CAP REL    GAP
+tick  0  3          15 16                  42                    70 71  75   79 80
+pchb  ‾‾‾\__________/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾   (precharge active low)
+wl_a/wlr_b ________________/‾‾‾‾ 26 ticks ‾‾‾‾‾\___________________________________   (+ decoder delay)
+sae   __________________________________________/‾‾‾‾‾‾‾ 28 + 1 + 4 ticks ‾‾‾‾\_____
+ck_res/ck_tag _________________________________________________________/‾\_________   (tick 70; 0.5 ns pulse)
+ck_car ___________________________________________________________/‾\_______   (tick 72, mid-REL; ADD_BIT)
+      IDLE/DEC   PRE    PREOFF   WL (t_dev)        SAE (t_sa)         CAP REL   GAP+RESP
 ```
 
-**Write micro-cycle:** PRE 12 → PREOFF 1 → WEN 1 → WWL 20 (both wordlines of the destination at VDD) → WOFF 1 → GAP 6.
+*(Corrected in V2.1 against the RTL trace: REL and GAP are t_gap = 4 ticks each, with 3 ticks of accept/decode before PRE and 1 tick of response.)*
+
+**Write micro-cycle:** IDLE/DEC 3 → PRE 12 → PREOFF 1 → WEN 1 → WWL 20 (both wordlines of the destination at VDD) → WOFF 1 → GAP 4 + RESP 1 = 43 ticks (2.15 ns) *(corrected in V2.1; previously given as GAP 6)*.
 
 ## 4. What executes where
 

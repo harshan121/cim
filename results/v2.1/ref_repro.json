@@ -1,0 +1,188 @@
+[
+ {
+  "case": "ref_I_tt_char",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.563601535048,
+   "guard_high_min_mV": 427.45681151081993,
+   "disturb_max_V": 0.14290541,
+   "res_setup_slack_min_ps": 813.4554027125928,
+   "car_setup_slack_min_ps": 4950.7,
+   "ff_hold_slack_min_ps": 252.46514582438869,
+   "compute_energy_fJ": 1283.3589511355726,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.563601535048,
+   "guard_high_min_mV": 427.45681151081993,
+   "disturb_max_V": 0.14290541,
+   "res_setup_slack_min_ps": 813.4554027125928,
+   "car_setup_slack_min_ps": 4950.7,
+   "ff_hold_slack_min_ps": 252.46514582438869,
+   "compute_energy_fJ": 1283.3589511355726,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_char45_I3.json",
+  "identical": true
+ },
+ {
+  "case": "ref_I_tt_prim",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.4656439274384,
+   "guard_high_min_mV": 419.0454321981999,
+   "disturb_max_V": 0.14297678,
+   "res_setup_slack_min_ps": 698.0614893189951,
+   "car_setup_slack_min_ps": 906.3022187338921,
+   "ff_hold_slack_min_ps": 252.46514582438869,
+   "compute_energy_fJ": 1221.8648527144487,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.4656439274384,
+   "guard_high_min_mV": 419.0454321981999,
+   "disturb_max_V": 0.14297678,
+   "res_setup_slack_min_ps": 698.0614893189951,
+   "car_setup_slack_min_ps": 906.3022187338921,
+   "ff_hold_slack_min_ps": 252.46514582438869,
+   "compute_energy_fJ": 1221.8648527144487,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_prim9_I3.json",
+  "identical": true
+ },
+ {
+  "case": "ref_I_tt_kernel",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.5265754161203,
+   "guard_high_min_mV": 419.1041147196024,
+   "disturb_max_V": 0.14284392,
+   "res_setup_slack_min_ps": 692.8886455544922,
+   "car_setup_slack_min_ps": 905.0227653357525,
+   "ff_hold_slack_min_ps": 252.28144224287433,
+   "compute_energy_fJ": 1179.1521735394276,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 843.5265754161203,
+   "guard_high_min_mV": 419.1041147196024,
+   "disturb_max_V": 0.14284392,
+   "res_setup_slack_min_ps": 692.8886455544922,
+   "car_setup_slack_min_ps": 905.0227653357525,
+   "ff_hold_slack_min_ps": 252.28144224287433,
+   "compute_energy_fJ": 1179.1521735394276,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_prim9_I3.json",
+  "identical": true
+ },
+ {
+  "case": "ref_I_ss_faworst",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 752.9809324095514,
+   "guard_high_min_mV": 389.0573357492273,
+   "disturb_max_V": 0.1075385,
+   "res_setup_slack_min_ps": 208.88134507216927,
+   "car_setup_slack_min_ps": 470.50651615747597,
+   "ff_hold_slack_min_ps": 324.67637225081376,
+   "compute_energy_fJ": 1292.9772083301095,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 752.9809324095514,
+   "guard_high_min_mV": 389.0573357492273,
+   "disturb_max_V": 0.1075385,
+   "res_setup_slack_min_ps": 208.88134507216927,
+   "car_setup_slack_min_ps": 470.50651615747597,
+   "ff_hold_slack_min_ps": 324.67637225081376,
+   "compute_energy_fJ": 1292.9772083301095,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_fa45_I3.json",
+  "identical": true
+ },
+ {
+  "case": "ref_I_ff_char",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 931.4852743910784,
+   "guard_high_min_mV": 373.2750105940648,
+   "disturb_max_V": 0.19620366,
+   "res_setup_slack_min_ps": 1003.8531440960189,
+   "car_setup_slack_min_ps": 4963.4,
+   "ff_hold_slack_min_ps": 201.98823002982155,
+   "compute_energy_fJ": 1813.0536607926824,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 931.4852743910784,
+   "guard_high_min_mV": 373.2750105940648,
+   "disturb_max_V": 0.19620366,
+   "res_setup_slack_min_ps": 1003.8531440960189,
+   "car_setup_slack_min_ps": 4963.4,
+   "ff_hold_slack_min_ps": 201.98823002982155,
+   "compute_energy_fJ": 1813.0536607926824,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_char45_I3.json",
+  "identical": true
+ },
+ {
+  "case": "ref_A_tt_char",
+  "reproduced": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.5945853885548,
+   "guard_high_min_mV": 426.17581723859297,
+   "disturb_max_V": 0.15823410000000004,
+   "res_setup_slack_min_ps": 758.5569387300184,
+   "car_setup_slack_min_ps": 4950.7,
+   "ff_hold_slack_min_ps": 252.46513911334762,
+   "compute_energy_fJ": 1074.3974767427424,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated": {
+   "mismatches": 0,
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 679.5945853885548,
+   "guard_high_min_mV": 426.17581723859297,
+   "disturb_max_V": 0.15823410000000004,
+   "res_setup_slack_min_ps": null,
+   "car_setup_slack_min_ps": null,
+   "ff_hold_slack_min_ps": null,
+   "compute_energy_fJ": 1074.3974767427424,
+   "functional_pass": 1,
+   "electrical_pass_149": 1
+  },
+  "validated_file": "validate_char45_B.json",
+  "identical": true
+ }
+]

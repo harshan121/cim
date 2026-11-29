@@ -1,0 +1,62 @@
+{
+ "case": "ref_A_tt_char",
+ "arch": "A",
+ "pvt": [
+  "tt",
+  1.2,
+  27
+ ],
+ "program": "char",
+ "program_text": [
+  "WRITE d=0 data=0011",
+  "WRITE d=15 data=0101",
+  "LOGIC fn=AND a=0 b=15",
+  "READ a=0",
+  "READ a=15",
+  "TAG_SET src=LOGIC fn=COPY a=0",
+  "LOGIC fn=NOT a=15",
+  "WRITEBACK d=8 mask=TAG",
+  "READ a=8"
+ ],
+ "opts": {
+  "vdd": 1.2,
+  "vwl": 0.9,
+  "vref": 0.84,
+  "dvref": 0.15,
+  "wpd": 3e-07,
+  "wpu": 1.5e-07,
+  "wax": 1.5e-07,
+  "l": 1.3e-07,
+  "sa": {
+   "sawin": 1.0,
+   "salin": 0.13,
+   "sawl": 0.5,
+   "sallat": 0.13,
+   "sawr": 0.3
+  },
+  "rc": true,
+  "c_bl_extra": 0.0,
+  "virtual_rows": 0,
+  "virtual_cols": 60,
+  "wl_wp": 3.0,
+  "wl_wn": 1.5,
+  "vref_dist": true,
+  "corner": "tt",
+  "temp": 27,
+  "mismatch": false,
+  "seed": null,
+  "tick": 5e-11,
+  "t_pre": 12,
+  "t_dev": 40,
+  "t_sa": 26,
+  "t_wr": 20,
+  "t_gap": 4,
+  "edge": 2e-11,
+  "split_wl": false,
+  "col_variant": "s",
+  "obs_rows": [],
+  "vwl_pwl": null,
+  "vref_pwl": null,
+  "strobe_w": 5e-10
+ }
+}
