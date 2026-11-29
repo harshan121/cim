@@ -1,0 +1,1501 @@
+{
+ "policy": {
+  "wl_ratio": 1.0,
+  "vref_ratio": 0.7,
+  "t_dev_ticks": 26,
+  "wl_wp_um": 3.0,
+  "t_sa_ticks": 26,
+  "col_variant": "r",
+  "split_wl": true
+ },
+ "results": [
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr1",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 752.9890662161812,
+   "guard_high_min_mV": 393.7490177788965,
+   "guard_high_eval_min_mV": 253.0282100000001,
+   "disturb_max_V": 0.10753528,
+   "disturb_2row_max_V": 0.10753528,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 197.3662664412174,
+   "sa_delay_max_ps": 483.1964132582178,
+   "min_cell_split_V": 0.9726382099999997,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 883.5231123023459,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 797.1951219003125,
+     "rails_fJ": {
+      "Vdd": 51.48653835188842,
+      "Vwl": 39.58229006087997,
+      "Vddwl": 162.1559029248146,
+      "Vdds": 0.6697638802206496,
+      "Vddp": 129.74843673217276,
+      "Vddw": 55.38288725012704,
+      "Vddc": 358.09029611452803,
+      "Vref": 0.07900658568108351
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 3.0705882352941196,
+     "energy_fJ": 662.0550355357999,
+     "rails_fJ": {
+      "Vdd": 32.104789111466886,
+      "Vwl": 2.478137712276494e-05,
+      "Vddwl": 8.107057478482677,
+      "Vdds": 105.74933397876032,
+      "Vddp": 362.86155854477863,
+      "Vddw": 2.4672654297998613,
+      "Vddc": 152.62296280766887,
+      "Vref": -1.857956596534541
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 1054.2436483419679,
+     "rails_fJ": {
+      "Vdd": 36.10108649757203,
+      "Vwl": 103.13893907386303,
+      "Vddwl": 27.458962168004465,
+      "Vdds": 107.4699867325546,
+      "Vddp": 422.1290001923594,
+      "Vddw": 5.231504368083361,
+      "Vddc": 351.5381840048953,
+      "Vref": 1.1759853046357536
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 99.87850974339244,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -44.48523310240318,
+   "car_hold_slack_min_ps": 325.1307178663974,
+   "tag_setup_slack_min_ps": 255.26861399764155,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -44.48523310240318,
+   "ff_hold_slack_min_ps": 325.1307178663974,
+   "worst_setup": [
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 361.1,
+      "s_and": null,
+      "s_nor": 471.1,
+      "x": 541.1,
+      "sum": 721.1,
+      "cout": null,
+      "f": 1011.1,
+      "f_final": 0,
+      "ck_res": 1234.9
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 1,
+     "path_ps": {
+      "sa": 361.1,
+      "s_and": null,
+      "s_nor": 471.1,
+      "x": 541.1,
+      "sum": 721.1,
+      "cout": null,
+      "f": 1011.1,
+      "f_final": 0,
+      "ck_res": 1234.9
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 2,
+     "path_ps": {
+      "sa": 361.1,
+      "s_and": null,
+      "s_nor": 471.1,
+      "x": 541.1,
+      "sum": 721.1,
+      "cout": null,
+      "f": 1011.1,
+      "f_final": 0,
+      "ck_res": 1234.9
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 3,
+     "path_ps": {
+      "sa": 361.1,
+      "s_and": null,
+      "s_nor": 471.1,
+      "x": 541.1,
+      "sum": 721.1,
+      "cout": null,
+      "f": 1011.1,
+      "f_final": 0,
+      "ck_res": 1234.9
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 21,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 361.1,
+      "s_and": null,
+      "s_nor": 471.1,
+      "x": 541.1,
+      "sum": 721.1,
+      "cout": null,
+      "f": 1011.1,
+      "f_final": 0,
+      "ck_res": 1235.0
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr2",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 752.9853331986294,
+   "guard_high_min_mV": 393.7480180685945,
+   "guard_high_eval_min_mV": 255.27292000000003,
+   "disturb_max_V": 0.10755061,
+   "disturb_2row_max_V": 0.10755061,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 197.18104742802814,
+   "sa_delay_max_ps": 482.8091435430344,
+   "min_cell_split_V": 0.9726382099999997,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 767.5053052427502,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 797.1951219003125,
+     "rails_fJ": {
+      "Vdd": 51.48653835188842,
+      "Vwl": 39.58229006087997,
+      "Vddwl": 162.1559029248146,
+      "Vdds": 0.6697638802206496,
+      "Vddp": 129.74843673217276,
+      "Vddw": 55.38288725012704,
+      "Vddc": 358.09029611452803,
+      "Vref": 0.07900658568108351
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 2.2411764705882367,
+     "energy_fJ": 532.5193564907071,
+     "rails_fJ": {
+      "Vdd": 10.557674552938549,
+      "Vwl": -5.420411869806671e-06,
+      "Vddwl": 8.106139213088698,
+      "Vdds": 84.60461371049242,
+      "Vddp": 293.70542706105977,
+      "Vddw": 7.677977035755724,
+      "Vddc": 132.06548234788866,
+      "Vref": -4.197952010104802
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 955.1224121240781,
+     "rails_fJ": {
+      "Vdd": 35.85167652730998,
+      "Vwl": 102.997232556059,
+      "Vddwl": 27.458121856512584,
+      "Vdds": 96.66204778199983,
+      "Vddp": 330.80358012488006,
+      "Vddw": 3.4848482997140455,
+      "Vddc": 355.481019213471,
+      "Vref": 2.3838857641316693
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 99.87850857952282,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -44.48523310240318,
+   "car_hold_slack_min_ps": 325.1307178663974,
+   "tag_setup_slack_min_ps": 255.26861399764155,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -44.48523310240318,
+   "ff_hold_slack_min_ps": 325.1307178663974,
+   "worst_setup": [
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 360.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1231.5
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 1,
+     "path_ps": {
+      "sa": 360.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1231.5
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 2,
+     "path_ps": {
+      "sa": 360.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1231.5
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 3,
+     "path_ps": {
+      "sa": 360.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1231.5
+     }
+    },
+    {
+     "slack_ps": -44.5,
+     "latch": "car",
+     "i": 13,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 360.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1231.5
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": 125,
+   "program": "fa_tr1",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 755.8994114516205,
+   "guard_high_min_mV": 381.2908721487183,
+   "guard_high_eval_min_mV": 240.63712000000004,
+   "disturb_max_V": 0.12261898,
+   "disturb_2row_max_V": 0.12261898,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 242.82706362503075,
+   "sa_delay_max_ps": 430.13664614000066,
+   "min_cell_split_V": 0.9619818199999997,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 895.0351762151515,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 807.8358926032142,
+     "rails_fJ": {
+      "Vdd": 49.25747167024697,
+      "Vwl": 26.048937749121304,
+      "Vddwl": 189.62228442150604,
+      "Vdds": 0.6783204311399437,
+      "Vddp": 130.48445744216264,
+      "Vddw": 55.56698175719491,
+      "Vddc": 356.1019414120232,
+      "Vref": 0.07549771981914298
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 3.0705882352941196,
+     "energy_fJ": 672.6534935291617,
+     "rails_fJ": {
+      "Vdd": 32.17377981808959,
+      "Vwl": 0.08711896617370918,
+      "Vddwl": 8.861719844183195,
+      "Vdds": 110.61870644685311,
+      "Vddp": 366.19712993349253,
+      "Vddw": 2.641525060852086,
+      "Vddc": 154.0502803339307,
+      "Vref": -1.9767668744131361
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 1072.7330078411717,
+     "rails_fJ": {
+      "Vdd": 36.28398064672363,
+      "Vwl": 104.3516978546366,
+      "Vddwl": 27.627331395511646,
+      "Vdds": 111.69378204838254,
+      "Vddp": 430.23435534986413,
+      "Vddw": 5.519253888207083,
+      "Vddc": 355.77232467939876,
+      "Vref": 1.2502819784471058
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 154.13249084406382,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -31.769416204135283,
+   "car_hold_slack_min_ps": 313.7177402883327,
+   "tag_setup_slack_min_ps": 267.99245776292867,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -31.769416204135283,
+   "ff_hold_slack_min_ps": 313.7177402883327,
+   "worst_setup": [
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 261.2,
+      "s_and": null,
+      "s_nor": 411.2,
+      "x": 481.2,
+      "sum": 671.2,
+      "cout": null,
+      "f": 951.2,
+      "f_final": 0,
+      "ck_res": 1217.9
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 1,
+     "path_ps": {
+      "sa": 261.2,
+      "s_and": null,
+      "s_nor": 411.2,
+      "x": 481.2,
+      "sum": 671.2,
+      "cout": null,
+      "f": 951.2,
+      "f_final": 0,
+      "ck_res": 1217.9
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 2,
+     "path_ps": {
+      "sa": 261.2,
+      "s_and": null,
+      "s_nor": 411.2,
+      "x": 481.2,
+      "sum": 671.2,
+      "cout": null,
+      "f": 951.2,
+      "f_final": 0,
+      "ck_res": 1217.9
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 3,
+     "path_ps": {
+      "sa": 261.2,
+      "s_and": null,
+      "s_nor": 411.2,
+      "x": 481.2,
+      "sum": 671.2,
+      "cout": null,
+      "f": 951.2,
+      "f_final": 0,
+      "ck_res": 1217.9
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 21,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 270.8,
+      "s_and": null,
+      "s_nor": 410.8,
+      "x": 490.8,
+      "sum": 670.8,
+      "cout": null,
+      "f": 950.8,
+      "f_final": 0,
+      "ck_res": 1217.5
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": 125,
+   "program": "fa_tr2",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 755.8837779009011,
+   "guard_high_min_mV": 380.5397793763562,
+   "guard_high_eval_min_mV": 241.87373999999994,
+   "disturb_max_V": 0.1226175,
+   "disturb_2row_max_V": 0.1226175,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 242.85625765243208,
+   "sa_delay_max_ps": 429.86797216675757,
+   "min_cell_split_V": 0.9619818199999997,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 781.846606218852,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 807.8358926032142,
+     "rails_fJ": {
+      "Vdd": 49.25747167024697,
+      "Vwl": 26.048937749121304,
+      "Vddwl": 189.62228442150604,
+      "Vdds": 0.6783204311399437,
+      "Vddp": 130.48445744216264,
+      "Vddw": 55.56698175719491,
+      "Vddc": 356.1019414120232,
+      "Vref": 0.07549771981914298
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 2.2411764705882367,
+     "energy_fJ": 541.927676276204,
+     "rails_fJ": {
+      "Vdd": 10.56356937404252,
+      "Vwl": 0.06353600169688944,
+      "Vddwl": 8.80983746769484,
+      "Vdds": 89.22186138566468,
+      "Vddp": 296.459681084162,
+      "Vddw": 8.274781557392448,
+      "Vddc": 132.988761553722,
+      "Vref": -4.454352148171367
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 973.6717692993473,
+     "rails_fJ": {
+      "Vdd": 35.99806848945251,
+      "Vwl": 104.21075352628623,
+      "Vddwl": 27.62666650765855,
+      "Vdds": 100.0145925464806,
+      "Vddp": 339.9659804331057,
+      "Vddw": 3.6077578860706656,
+      "Vddc": 359.7208841863415,
+      "Vref": 2.527065723951583
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 154.13249783172168,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -31.769416204122052,
+   "car_hold_slack_min_ps": 313.7177402883327,
+   "tag_setup_slack_min_ps": 267.99245776292867,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -31.769416204122052,
+   "ff_hold_slack_min_ps": 313.7177402883327,
+   "worst_setup": [
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 261.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1216.4
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 1,
+     "path_ps": {
+      "sa": 261.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1216.4
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 2,
+     "path_ps": {
+      "sa": 261.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1216.4
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 3,
+     "path_ps": {
+      "sa": 261.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1216.4
+     }
+    },
+    {
+     "slack_ps": -31.8,
+     "latch": "car",
+     "i": 13,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 261.7,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1216.6
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr1",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 756.097991279845,
+   "guard_high_min_mV": 390.2143027612218,
+   "guard_high_eval_min_mV": 225.77789000000004,
+   "disturb_max_V": 0.12835014,
+   "disturb_2row_max_V": 0.12835014,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 447.9040938491074,
+   "sa_delay_max_ps": 372.2734429026384,
+   "min_cell_split_V": 1.07567011668,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 908.5104914938775,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 836.5802997625565,
+     "rails_fJ": {
+      "Vdd": 46.07763093188889,
+      "Vwl": 47.20370697110259,
+      "Vddwl": 161.53840350090908,
+      "Vdds": 0.7006774809667019,
+      "Vddp": 132.9975473285112,
+      "Vddw": 65.34545361282915,
+      "Vddc": 382.6283766738555,
+      "Vref": 0.08850326249341527
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 3.0705882352941196,
+     "energy_fJ": 672.1599689110585,
+     "rails_fJ": {
+      "Vdd": 31.664576646782326,
+      "Vwl": -0.002133666679430974,
+      "Vddwl": 8.21054332690963,
+      "Vdds": 108.02604938407822,
+      "Vddp": 365.9236619643872,
+      "Vddw": 1.0559936915701484,
+      "Vddc": 159.39588363629923,
+      "Vref": -2.114606072288778
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 1074.0638093821256,
+     "rails_fJ": {
+      "Vdd": 35.57489946016752,
+      "Vwl": 103.67639181712374,
+      "Vddwl": 28.076223467189003,
+      "Vdds": 110.58571507734707,
+      "Vddp": 423.7781787937522,
+      "Vddw": 5.9261918332435135,
+      "Vddc": 365.0893447463235,
+      "Vref": 1.356864186978963
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 259.62433142747534,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -40.221818387690874,
+   "car_hold_slack_min_ps": 298.85001830415564,
+   "tag_setup_slack_min_ps": 259.6254443806046,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -40.221818387690874,
+   "ff_hold_slack_min_ps": 298.85001830415564,
+   "worst_setup": [
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 235.3,
+      "s_and": null,
+      "s_nor": 355.3,
+      "x": 415.3,
+      "sum": 555.3,
+      "cout": null,
+      "f": 765.3,
+      "f_final": 0,
+      "ck_res": 1226.7
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 1,
+     "path_ps": {
+      "sa": 235.3,
+      "s_and": null,
+      "s_nor": 355.3,
+      "x": 415.3,
+      "sum": 555.3,
+      "cout": null,
+      "f": 765.3,
+      "f_final": 0,
+      "ck_res": 1226.7
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 2,
+     "path_ps": {
+      "sa": 235.3,
+      "s_and": null,
+      "s_nor": 355.3,
+      "x": 415.3,
+      "sum": 555.3,
+      "cout": null,
+      "f": 755.3,
+      "f_final": 0,
+      "ck_res": 1226.7
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 3,
+     "path_ps": {
+      "sa": 235.3,
+      "s_and": null,
+      "s_nor": 355.3,
+      "x": 415.3,
+      "sum": 555.3,
+      "cout": null,
+      "f": 755.3,
+      "f_final": 0,
+      "ck_res": 1226.7
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 21,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 235.2,
+      "s_and": null,
+      "s_nor": 355.2,
+      "x": 415.2,
+      "sum": 555.2,
+      "cout": null,
+      "f": 765.2,
+      "f_final": 0,
+      "ck_res": 1226.5
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "fs",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr2",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 756.0975028808272,
+   "guard_high_min_mV": 390.12445112571703,
+   "guard_high_eval_min_mV": 226.48337000000006,
+   "disturb_max_V": 0.12837776,
+   "disturb_2row_max_V": 0.12837776,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 437.9041698544279,
+   "sa_delay_max_ps": 371.876288130157,
+   "min_cell_split_V": 1.07567011668,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 811.6435741295095,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 836.5802997625565,
+     "rails_fJ": {
+      "Vdd": 46.07763093188889,
+      "Vwl": 47.20370697110259,
+      "Vddwl": 161.53840350090908,
+      "Vdds": 0.7006774809667019,
+      "Vddp": 132.9975473285112,
+      "Vddw": 65.34545361282915,
+      "Vddc": 382.6283766738555,
+      "Vref": 0.08850326249341527
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 2.2411764705882367,
+     "energy_fJ": 525.6358329872924,
+     "rails_fJ": {
+      "Vdd": 10.405142973545427,
+      "Vwl": -0.0021364447979687643,
+      "Vddwl": 8.206773640182355,
+      "Vdds": 84.64116319579728,
+      "Vddp": 281.7939744576613,
+      "Vddw": 7.550119846828255,
+      "Vddc": 137.80523406157474,
+      "Vref": -4.764438743499075
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 983.4510247402375,
+     "rails_fJ": {
+      "Vdd": 35.35748701421523,
+      "Vwl": 103.51790440182704,
+      "Vddwl": 28.074961983402325,
+      "Vdds": 100.51805461937958,
+      "Vddp": 340.59665505838507,
+      "Vddw": 3.8461007760159522,
+      "Vddc": 368.8213227587213,
+      "Vref": 2.718538128291081
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 259.62433142747534,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -40.221818387690874,
+   "car_hold_slack_min_ps": 298.85001830415564,
+   "tag_setup_slack_min_ps": 259.6254443806046,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -40.221818387690874,
+   "ff_hold_slack_min_ps": 298.85001830415564,
+   "worst_setup": [
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 235.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1230.4
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 1,
+     "path_ps": {
+      "sa": 235.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1230.4
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 2,
+     "path_ps": {
+      "sa": 235.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1230.4
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 3,
+     "path_ps": {
+      "sa": 235.5,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1230.4
+     }
+    },
+    {
+     "slack_ps": -40.2,
+     "latch": "car",
+     "i": 13,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 235.6,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1230.5
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr1",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 753.1046480646112,
+   "guard_high_min_mV": 395.124084776044,
+   "guard_high_eval_min_mV": 238.31803000000008,
+   "disturb_max_V": 0.11751951,
+   "disturb_2row_max_V": 0.11751951,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 436.4559453249012,
+   "sa_delay_max_ps": 371.60162173551095,
+   "min_cell_split_V": 1.076521805593,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 905.3643529837256,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 824.1183657739857,
+     "rails_fJ": {
+      "Vdd": 47.23842557594537,
+      "Vwl": 24.02140108356829,
+      "Vddwl": 180.6459870452747,
+      "Vdds": 0.6816295400258934,
+      "Vddp": 133.8358893959933,
+      "Vddw": 55.728038115308834,
+      "Vddc": 381.8845818422593,
+      "Vref": 0.08241317561005712
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 3.0705882352941196,
+     "energy_fJ": 679.0469869637958,
+     "rails_fJ": {
+      "Vdd": 31.87171776476341,
+      "Vwl": -0.00105133979703074,
+      "Vddwl": 8.543798944839521,
+      "Vdds": 107.54573617673485,
+      "Vddp": 371.28508744139094,
+      "Vddw": 2.050364411803961,
+      "Vddc": 159.68458270632152,
+      "Vref": -1.9332491422612221
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 1074.1281666970917,
+     "rails_fJ": {
+      "Vdd": 35.659922740096796,
+      "Vwl": 103.54374856304759,
+      "Vddwl": 28.29719547004281,
+      "Vdds": 109.49956052786213,
+      "Vddp": 426.332922717446,
+      "Vddw": 5.591441653454227,
+      "Vddc": 363.9604610742817,
+      "Vref": 1.2429139508604456
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 261.4167872334848,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -38.600570146916155,
+   "car_hold_slack_min_ps": 268.6837930221852,
+   "tag_setup_slack_min_ps": 261.4181581443574,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -38.600570146916155,
+   "ff_hold_slack_min_ps": 268.6837930221852,
+   "worst_setup": [
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 268.0,
+      "s_and": null,
+      "s_nor": 358.0,
+      "x": 418.0,
+      "sum": 568.0,
+      "cout": null,
+      "f": 788.0,
+      "f_final": 0,
+      "ck_res": 1247.5
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 1,
+     "path_ps": {
+      "sa": 268.0,
+      "s_and": null,
+      "s_nor": 358.0,
+      "x": 418.0,
+      "sum": 568.0,
+      "cout": null,
+      "f": 788.0,
+      "f_final": 0,
+      "ck_res": 1247.5
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 2,
+     "path_ps": {
+      "sa": 268.0,
+      "s_and": null,
+      "s_nor": 358.0,
+      "x": 418.0,
+      "sum": 568.0,
+      "cout": null,
+      "f": 788.0,
+      "f_final": 0,
+      "ck_res": 1247.5
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 15,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 3,
+     "path_ps": {
+      "sa": 268.0,
+      "s_and": null,
+      "s_nor": 358.0,
+      "x": 418.0,
+      "sum": 568.0,
+      "cout": null,
+      "f": 788.0,
+      "f_final": 0,
+      "ck_res": 1247.5
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 21,
+     "instr": "ADD_BIT a=0 b=2",
+     "col": 0,
+     "path_ps": {
+      "sa": 278.0,
+      "s_and": null,
+      "s_nor": 358.0,
+      "x": 428.0,
+      "sum": 568.0,
+      "cout": null,
+      "f": 798.0,
+      "f_final": 0,
+      "ck_res": 1247.5
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  },
+  {
+   "corner": "sf",
+   "vdd": 1.08,
+   "temp": -40,
+   "program": "fa_tr2",
+   "commands": 54,
+   "mismatches": 0,
+   "failures": {
+    "sensing": 0,
+    "destructive": 0,
+    "write": 0,
+    "latch": 0
+   },
+   "sa_unresolved": 0,
+   "guard_low_min_mV": 753.1081363519997,
+   "guard_high_min_mV": 395.1214060493757,
+   "guard_high_eval_min_mV": 239.45919999999998,
+   "disturb_max_V": 0.11753661,
+   "disturb_2row_max_V": 0.11753661,
+   "half_select_max_V": null,
+   "setup_slack_min_ps": 429.51553086924287,
+   "sa_delay_max_ps": 371.38006129820855,
+   "min_cell_split_V": 1.076521805593,
+   "compute_time_ns": 3.9000000000000004,
+   "compute_energy_fJ": 810.2436339806487,
+   "per_op": {
+    "WRITE": {
+     "n": 4,
+     "time_ns": 2.2,
+     "energy_fJ": 824.1183657739857,
+     "rails_fJ": {
+      "Vdd": 47.23842557594537,
+      "Vwl": 24.02140108356829,
+      "Vddwl": 180.6459870452747,
+      "Vdds": 0.6816295400258934,
+      "Vddp": 133.8358893959933,
+      "Vddw": 55.728038115308834,
+      "Vddc": 381.8845818422593,
+      "Vref": 0.08241317561005712
+     }
+    },
+    "CARRY_SET": {
+     "n": 17,
+     "time_ns": 2.2411764705882367,
+     "energy_fJ": 531.1653094699566,
+     "rails_fJ": {
+      "Vdd": 10.489245860360304,
+      "Vwl": -0.0013127565117482213,
+      "Vddwl": 8.541760845759283,
+      "Vdds": 84.85133968013125,
+      "Vddp": 284.2678116195315,
+      "Vddw": 9.10633665118641,
+      "Vddc": 138.27690520304978,
+      "Vref": -4.366777633550221
+     }
+    },
+    "ADD_BIT_2row": {
+     "n": 33,
+     "time_ns": 3.9000000000000004,
+     "energy_fJ": 982.6514677032137,
+     "rails_fJ": {
+      "Vdd": 35.43882094620324,
+      "Vwl": 103.39721007248187,
+      "Vddwl": 28.295776231821513,
+      "Vdds": 99.30649692166355,
+      "Vddp": 342.86360769988966,
+      "Vddw": 3.1048404143165227,
+      "Vddc": 367.7510697247098,
+      "Vref": 2.49364569212752
+     }
+    }
+   },
+   "res_setup_slack_min_ps": 261.4167872334848,
+   "res_hold_slack_min_ps": null,
+   "car_setup_slack_min_ps": -38.60057014692939,
+   "car_hold_slack_min_ps": 268.6837930221852,
+   "tag_setup_slack_min_ps": 261.4181581443574,
+   "tag_hold_slack_min_ps": null,
+   "ff_setup_slack_min_ps": -38.60057014692939,
+   "ff_hold_slack_min_ps": 268.6837930221852,
+   "worst_setup": [
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 267.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1250.6
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 1,
+     "path_ps": {
+      "sa": 267.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1250.6
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 2,
+     "path_ps": {
+      "sa": 267.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1250.6
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 10,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 3,
+     "path_ps": {
+      "sa": 267.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1250.6
+     }
+    },
+    {
+     "slack_ps": -38.6,
+     "latch": "car",
+     "i": 13,
+     "instr": "ADD_BIT a=0 b=1",
+     "col": 0,
+     "path_ps": {
+      "sa": 267.9,
+      "s_and": null,
+      "s_nor": null,
+      "x": null,
+      "sum": null,
+      "cout": null,
+      "f": null,
+      "f_final": 1,
+      "ck_res": 1250.6
+     }
+    }
+   ],
+   "causal_bits": {
+    "sensing": 0,
+    "capture_timing": 0,
+    "arithmetic": 0,
+    "latch": 0,
+    "writeback": 0,
+    "storage_retention": 0
+   },
+   "first_causal": null,
+   "causal_commands": [],
+   "propagated_mismatch_commands": 0,
+   "functional_pass": 1,
+   "electrical_pass_149": 0
+  }
+ ]
+}

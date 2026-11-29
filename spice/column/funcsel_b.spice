@@ -1,0 +1,29 @@
+* Column function select, variant b: same logic and one-hot selects as funcsel
+* (spice/compute/boolean_logic.spice); widths only:
+*   SUM transmission gate (the arithmetic path) 2x (NMOS 0.6 / PMOS 1.2 um)
+*   output buffer XB1 2x (0.6 / 1.2 um), XB2 3x (0.9 / 1.8 um): drives f -> RES and TAG flip-flops
+.subckt tg_x2 a b en enb vdd vss
+XN a en  b vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XP a enb b vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+.ends tg_x2
+.subckt funcsel_b s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vdd vss
+XI1 s_and nand_o vdd vss inv
+XI2 s_nor or_o   vdd vss inv
+XI3 x     xnor_o vdd vss inv
+XS1 sel_and  b1 vdd vss inv
+XS2 sel_nor  b2 vdd vss inv
+XS3 sel_or   b3 vdd vss inv
+XS4 sel_nand b4 vdd vss inv
+XS5 sel_xor  b5 vdd vss inv
+XS6 sel_xnor b6 vdd vss inv
+XS7 sel_sum  b7 vdd vss inv
+XT1 s_and  m sel_and  b1 vdd vss tg
+XT2 s_nor  m sel_nor  b2 vdd vss tg
+XT3 or_o   m sel_or   b3 vdd vss tg
+XT4 nand_o m sel_nand b4 vdd vss tg
+XT5 x      m sel_xor  b5 vdd vss tg
+XT6 xnor_o m sel_xnor b6 vdd vss tg
+XT7 sum    m sel_sum  b7 vdd vss tg_x2
+XB1 m mb vdd vss inv wn=0.6u wp=1.2u
+XB2 mb f vdd vss inv wn=0.9u wp=1.8u
+.ends funcsel_b

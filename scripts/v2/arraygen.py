@@ -55,6 +55,9 @@ V2_LIBS = [
     "column/column_unit_v2d.spice",
     "column/column_unit_v2r.spice",
     "column/column_unit_v2e.spice",
+    "column/funcsel_b.spice",
+    "column/column_unit_v2g.spice",
+    "column/column_unit_v2h.spice",
 ]
 
 
@@ -89,7 +92,7 @@ class Opts:
     t_gap: int = 4
     edge: float = 20e-12
     split_wl: bool = False             # architecture I: separate left / right wordlines per row
-    col_variant: str = "s"             # split-WL column unit: s (v2s), d (direct x), r (resized), e (d + resized)
+    col_variant: str = "s"             # split-WL column unit: s (v2s), d (direct x), r (resized), e (d + resized), g (r + funcsel_b), h (e + funcsel_b)
     obs_rows: tuple = ()               # rows built from the instrumented cell (device currents)
     vwl_pwl: str = None                # optional PWL for the Vwl rail (per-operation levels)
     vref_pwl: str = None               # optional PWL for the Vref pin

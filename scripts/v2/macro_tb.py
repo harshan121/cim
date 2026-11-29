@@ -284,6 +284,7 @@ def command_windows(info):
 
 
 _LT = None
+LATE_WIN = 0.15e-9           # s; see capture_slack
 
 
 def latch_requirements(o):
@@ -302,6 +303,18 @@ def latch_requirements(o):
     su = {v: _LT.get(k + ("setup", v)) for v in (0, 1)}
     ho = {v: _LT.get(k + ("hold", v)) for v in (0, 1)}
     return (su, ho) if all(x is not None for x in list(su.values()) + list(ho.values())) else (None, None)
+
+
+def crossings(t, d, ta, tb):
+    """Interpolated zero crossings of d within [ta, tb] (a crossing between two samples that
+    straddle a boundary is included)."""
+    i0 = max(int(np.searchsorted(t, ta)) - 1, 0)
+    i1 = min(int(np.searchsorted(t, tb)) + 1, len(t) - 1)
+    tt, dd = t[i0:i1 + 1], d[i0:i1 + 1]
+    ix = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+    out = [float(tt[i] + (tt[i + 1] - tt[i]) * (-dd[i]) / (dd[i + 1] - dd[i])) if dd[i + 1] != dd[i] else float(tt[i])
+           for i in ix]
+    return [x for x in out if ta <= x <= tb]
 
 
 def capture_slack(w, info, t0, t1):
@@ -333,21 +346,20 @@ def capture_slack(w, info, t0, t1):
         any_hold = False
         for tck in edges:
             for c in range(cols):
-                d = w[dn.format(c=c)] - o.vdd / 2
-                v = int(S.at(t, w[dn.format(c=c)], tck) > o.vdd / 2)
-                # last data edge before the strobe, looking back up to 5 ns (no edge: stable)
-                sg = (t >= tck - 5e-9) & (t <= tck)
-                ts, dd = t[sg], d[sg]
-                xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
-                tl = ts[xs[-1] + 1] if len(xs) else tck - 5e-9
+                y = w[dn.format(c=c)]
+                xc = crossings(t, y - o.vdd / 2, tck - 5e-9, tck + 2e-9)
+                # setup: last data edge up to LATE_WIN after the strobe (an edge just after the
+                # strobe is data still settling); none within 5 ns before: stable
+                pre = [x for x in xc if x <= tck + LATE_WIN]
+                tl = pre[-1] if pre else tck - 5e-9
+                v = int(S.at(t, y, max(tl, tck) + 1e-12) > o.vdd / 2)
                 arr[c] = min(arr[c], (tck - tl) * 1e12)
                 if su is not None:
                     setup[c] = min(setup[c], (tck - tl) * 1e12 - su[v])
-                sg = (t > tck) & (t <= tck + 2e-9)
-                ts, dd = t[sg], d[sg]
-                xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
-                if len(xs) and ho is not None:
-                    hold[c] = min(hold[c], (ts[xs[0] + 1] - tck) * 1e12 - ho[v])
+                # hold: first later edge (a post-capture change) relative to the strobe
+                post = [x for x in xc if x > tck + LATE_WIN]
+                if post and ho is not None:
+                    hold[c] = min(hold[c], (post[0] - tck) * 1e12 - ho[v])
                     any_hold = True
         out[f"{name}_arrival_margin_ps"] = arr
         out[f"{name}_strobe_edges"] = len(edges)
