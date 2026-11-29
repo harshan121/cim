@@ -107,7 +107,7 @@ def stimulus(ev, rows, cols, o, done=None):
 
 
 def vectors(rows, cols, detail=True, split=False):
-    v = ["v(sae)", "v(pchb)", "v(ck_res)", "v(we)"] + [f"i({r})" for r in G.RAILS]
+    v = ["v(sae)", "v(pchb)", "v(ck_res)", "v(ck_car)", "v(ck_tag)", "v(we)"] + [f"i({r})" for r in G.RAILS]
     v += [f"v(wl{r})" for r in range(rows)]
     if split:
         v += [f"v(wlr{r})" for r in range(rows)]
@@ -116,8 +116,10 @@ def vectors(rows, cols, detail=True, split=False):
               f"v(tag{c})", f"v(vref{c})", f"v(wen{c})"]
         v += [f"v(q{r}_{c})" for r in range(rows)] + [f"v(qb{r}_{c})" for r in range(rows)]
         v += [f"v(xu{c}.sa1n)", f"v(xu{c}.sa2n)"]          # complementary SA outputs
+        v += [f"v(xu{c}.xcl.d)"]                             # carry flip-flop D input (cout and not clr)
         if split:
             v += [f"v(xu{c}.sa1o)", f"v(xu{c}.sa2o)"]       # raw SA outputs before operand conversion
+            v += [f"v(xu{c}.x)", f"v(xu{c}.sum)", f"v(xu{c}.cout)"]   # propagate, sum, carry-out (path timing)
     return v
 
 
@@ -189,6 +191,78 @@ def compare(states, info):
     return mism
 
 
+WRITE_OPS = ("WRITE", "WRITEBACK", "BROADCAST", "MOVE")
+
+
+def causal(states, info, mt=None):
+    """First-causal versus propagated mismatches.
+
+    For each command i the golden model is restarted from the SPICE state after command i-1
+    (memory and RES / CAR / TAG as decoded) and executes only command i; bits where SPICE then
+    differs are causal errors of command i. Mismatches against the from-power-up golden run that
+    are not causal are propagated (a wrong value carried forward, including a wrong result that
+    a later WRITEBACK / MOVE correctly writes as commanded - not a cell upset).
+    Causal bit classes:
+      sensing            SA decision at the capture strobe differs from the stored operands
+      capture_timing     SA correct, destination flip-flop setup or hold slack < 0
+      arithmetic         SA correct, capture timing met, latched value still wrong
+      latch              latch-only command (CARRY_SET / TAG_SET without sensing / RESET) wrong
+      writeback          destination row of a write-type command holds the wrong value
+      storage_retention  a row the command must not write changed (physical disturbance / upset)
+    """
+    rows, cols, prog = info["rows"], info["cols"], info["program"]
+    cls = {k: 0 for k in ("sensing", "capture_timing", "arithmetic", "latch", "writeback", "storage_retention")}
+    events = []
+    gold = golden(info)
+    m = Machine(rows=rows, cols=cols)
+    for (r, c), b in info["ic_mem"].items():
+        m.banks[0].mem[r] |= b << c
+    for i, ins in enumerate(prog):
+        if i:
+            bk, st = m.banks[0], states[i - 1]
+            bk.mem = [sum(b << c for c, b in enumerate(st["mem"][r])) for r in range(rows)]
+            for n in ("res", "car", "tag"):
+                setattr(bk, n, sum(b << c for c, b in enumerate(st[n])))
+        m.execute(ins, 0)
+        exp = {"mem": [m.peek(r) for r in range(rows)], **m.latches()}
+        st = states[i]
+        mi = (mt or [{}] * len(prog))[i]
+        for f in ("mem", "res", "car", "tag"):
+            if st[f] == exp[f]:
+                continue
+            if f == "mem":
+                for r in range(rows):
+                    for c in range(cols):
+                        if st["mem"][r][c] != exp["mem"][r][c]:
+                            k = "writeback" if ins.op in WRITE_OPS and r == ins.d else "storage_retention"
+                            cls[k] += 1
+                            events.append({"i": i, "instr": ins.text(), "field": "mem", "row": r, "col": c, "class": k})
+                continue
+            for c in range(cols):
+                if st[f][c] == exp[f][c]:
+                    continue
+                sl = [x[c] for x in (mi.get(f"{f}_setup_slack_ps"), mi.get(f"{f}_hold_slack_ps")) if x]
+                late = bool(sl) and min(sl) < 0
+                if "sa_wrong_cols" not in mi:
+                    k = "capture_timing" if late else "latch"
+                elif c in mi["sa_wrong_cols"]:
+                    k = "sensing"
+                else:
+                    k = "capture_timing" if late else "arithmetic"
+                cls[k] += 1
+                ev = {"i": i, "instr": ins.text(), "field": f, "col": c, "class": k}
+                for q in ("setup", "hold"):
+                    x = mi.get(f"{f}_{q}_slack_ps")
+                    if x:
+                        ev[f"{q}_slack_ps"] = round(x[c], 1)
+                events.append(ev)
+    full = compare(states, info)
+    causal_cmds = {e["i"] for e in events}
+    return {"causal_bits": cls, "first_causal": events[0] if events else None, "causal_events": events[:40],
+            "causal_commands": sorted(causal_cmds),
+            "propagated_mismatch_commands": sorted({x["i"] for x in full if "i" in x} - causal_cmds)}
+
+
 def command_windows(info):
     """Per command: tick ranges and event ticks from the controller trace."""
     ev, done = info["trace"]["ctl"], info["trace"]["done"]
@@ -206,6 +280,68 @@ def command_windows(info):
                     "rows": sorted({d["wl_a_addr"] for k, d in seg if d["wl_a_en"] and not d["we"]} |
                                    {d["wl_b_addr"] for k, d in seg if d["wl_b_en"]})})
         start = tick + 1
+    return out
+
+
+_LT = None
+
+
+def latch_requirements(o):
+    """Setup / hold requirement of the column flip-flop at this PVT point, per captured value,
+    from results/v2/premc/latch_timing.json (scripts/v2/latch_timing.py). None if absent."""
+    global _LT
+    if _LT is None:
+        path = os.path.join(REPO, "results", "v2", "premc", "latch_timing.json")
+        _LT = {}
+        if os.path.exists(path):
+            import json
+            with open(path) as f:
+                for p in json.load(f)["points"]:
+                    _LT[(p["corner"], round(p["vdd"], 3), p["temp"], p["kind"], p["v"])] = p["required_ps"]
+    k = (o.corner, round(o.vdd, 3), o.temp)
+    su = {v: _LT.get(k + ("setup", v)) for v in (0, 1)}
+    ho = {v: _LT.get(k + ("hold", v)) for v in (0, 1)}
+    return (su, ho) if all(x is not None for x in list(su.values()) + list(ho.values())) else (None, None)
+
+
+def capture_slack(w, info, t0, t1):
+    """Setup and hold slack at the destination flip-flops of every strobe edge in [t0, t1].
+    Data pins: RES and TAG <- f{c}; CAR <- xu{c}.xcl.d. Times at 50 % crossings at the pins.
+      setup slack = t_ck - t_last_data_edge_before_ck - t_su(captured value)
+      hold slack  = t_first_data_edge_after_ck - t_ck - t_hold(captured value)
+    Without a latch_timing table only the arrival margin (t_ck - t_last_edge) is reported."""
+    o, cols = info["o"], info["cols"]
+    t = w["time"]
+    su, ho = latch_requirements(o)
+    out = {}
+    for name, ck, dn in (("res", "v(ck_res)", "v(f{c})"), ("car", "v(ck_car)", "v(xu{c}.xcl.d)"),
+                         ("tag", "v(ck_tag)", "v(f{c})")):
+        if ck not in w:
+            continue
+        tck = S.cross(t, w[ck], o.vdd / 2, True, after=t0)
+        if tck is None or tck > t1:
+            continue
+        setup, hold, arr = [], [], []
+        for c in range(cols):
+            d = w[dn.format(c=c)] - o.vdd / 2
+            v = int(S.at(t, w[dn.format(c=c)], tck) > o.vdd / 2)
+            seg = (t >= t0) & (t <= tck)
+            tt, dd = t[seg], d[seg]
+            xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+            tl = tt[xs[-1] + 1] if len(xs) else t0
+            arr.append((tck - tl) * 1e12)
+            if su is not None:
+                setup.append((tck - tl) * 1e12 - su[v])
+            seg = (t > tck) & (t <= t1)
+            tt, dd = t[seg], d[seg]
+            xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+            if len(xs) and ho is not None:
+                hold.append((tt[xs[0] + 1] - tck) * 1e12 - ho[v])
+        out[f"{name}_arrival_margin_ps"] = arr
+        if setup:
+            out[f"{name}_setup_slack_ps"] = setup
+        if hold:
+            out[f"{name}_hold_slack_ps"] = hold
     return out
 
 
@@ -255,9 +391,12 @@ def metrics(w, info, gold_before=None):
             dist = 0.0
             if rows_on:
                 twl = S.cross(t, w[f"v(wl{rows_on[0]})"], o.vwl / 2, True, after=t0)
-                if twl is None and o.split_wl:
-                    twl = min(x for x in (S.cross(t, w[f"v({p}{r})"], o.vwl / 2, True, after=t0)
-                                          for r in rows_on for p in ("wl", "wlr")) if x is not None)
+                if o.split_wl:
+                    # split WL: row a uses its left, row b its right wordline (a > b possible), so take
+                    # the earliest onset of any wordline of the accessed rows before SAE
+                    cand = [x for x in (S.cross(t, w[f"v({p}{r})"], o.vwl / 2, True, after=t0)
+                                        for r in rows_on for p in ("wl", "wlr")) if x is not None and x < tsae]
+                    twl = min(cand) if cand else twl
                 tw1 = tsae + 0.4e-9
                 for c in range(cols):
                     for r in rows_on:
@@ -281,6 +420,32 @@ def metrics(w, info, gold_before=None):
                     vp, vn = S.at(t, w[pnode], tcap), S.at(t, w[f"v(xu{c}.{nb_})"], tcap)
                     unres += not ((vp > 0.8 * o.vdd and vn < 0.2 * o.vdd) or (vn > 0.8 * o.vdd and vp < 0.2 * o.vdd))
             m["sa_unresolved"] = unres
+            # per-column SA decision at the capture strobe versus the stored operands
+            wrong = []
+            for c in range(cols):
+                for n, e in (("s_and", exp_and[c]), ("s_nor", exp_nor[c])):
+                    pnode = (f"v(xu{c}.sa1o)" if n == "s_and" else f"v(xu{c}.sa2o)") if o.split_wl else f"v({n}{c})"
+                    if (S.at(t, w[pnode], tcap) > o.vdd / 2) != bool(e):
+                        wrong.append(c)
+            m["sa_wrong_cols"] = sorted(set(wrong))
+            # path timing: last 50 % edge of each node after SAE, up to the RES strobe (ps after SAE)
+            tck = S.cross(t, w["v(ck_res)"], o.vdd / 2, True, after=tsae)
+            if o.split_wl and tck is not None and tck < t1:
+                def last_edge(node):
+                    seg = (t >= tsae) & (t <= tck)
+                    tt, dd = t[seg], w[node][seg] - o.vdd / 2
+                    xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+                    return round((tt[xs[-1] + 1] - tsae) * 1e12, 1) if len(xs) else None
+                path = []
+                for c in range(cols):
+                    sa = [last_edge(f"v(xu{c}.{n})") for n in ("sa1o", "sa1n", "sa2o", "sa2n")]
+                    sa = [x for x in sa if x is not None]
+                    path.append({"sa": max(sa) if sa else None, "s_and": last_edge(f"v(s_and{c})"),
+                                 "s_nor": last_edge(f"v(s_nor{c})"), "x": last_edge(f"v(xu{c}.x)"),
+                                 "sum": last_edge(f"v(xu{c}.sum)"), "cout": last_edge(f"v(xu{c}.cout)"),
+                                 "f": last_edge(f"v(f{c})"), "f_final": int(S.at(t, w[f"v(f{c})"], tck) > o.vdd / 2),
+                                 "ck_res": round((tck - tsae) * 1e12, 1)})
+                m["path_ps"] = path
             # latch setup slack: last settling of f (function-select output) before the buffered
             # RES strobe edge; negative = f still moving at/after the edge (setup violation)
             tck = S.cross(t, w["v(ck_res)"], o.vdd / 2, True, after=tsae)
@@ -298,6 +463,7 @@ def metrics(w, info, gold_before=None):
                       "guard_high_min_during_eval_mV": min(kick) * 1e3 if kick else None,
                       "disturb_max_V": dist, "sa_delay_max_ps": max(sa_t) * 1e12 if sa_t else None,
                       "rows": rows_on})
+        m.update(capture_slack(w, info, t0, t1))
         if cw["wwl_on"] is not None:
             twl = S.cross(t, w[f"v(wl{ins.d})"], o.vdd / 2, True, after=t0)
             t_off = t1
@@ -334,4 +500,5 @@ def evaluate(w, info, with_metrics=True):
            "min_cell_split_V": min(s["min_cell_split_V"] for s in st)}
     if with_metrics:
         out["metrics"] = metrics(w, info)
+    out["causal"] = causal(st, info, out.get("metrics"))
     return out

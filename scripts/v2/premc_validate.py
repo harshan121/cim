@@ -12,6 +12,8 @@ Policy from the environment (defaults = candidate B of docs/v2_design_decisions.
   PREMC_VREF_RATIO reference as a fraction of VDD                        (0.70)
   PREMC_TDEV       wordline-enable -> SAE, controller ticks of 50 ps      (40)
   PREMC_WL_WP      wordline driver PMOS width, um                         (3.0)
+  PREMC_TSA        SAE -> capture strobe (t_sa), controller ticks              (Opts default 26)
+  PREMC_COLVAR     split-WL column unit variant: s | d | r                    (s)
   PREMC_SPLIT      1 = architecture I (split-wordline array, column_unit_v2s)  (0)
 Acceptance (functional and provisional electrical) per docs/v2_pre_mc_report.md.
 """
@@ -33,6 +35,7 @@ WLR = float(os.environ.get("PREMC_WL_RATIO", "0.75"))
 VRR = float(os.environ.get("PREMC_VREF_RATIO", "0.70"))
 TDEV = int(os.environ.get("PREMC_TDEV", "40"))
 WLWP = float(os.environ.get("PREMC_WL_WP", "3.0"))
+TSA = int(os.environ["PREMC_TSA"]) if os.environ.get("PREMC_TSA") else None
 GUARD = 149.0
 D_LIM = 0.30
 
@@ -40,6 +43,10 @@ D_LIM = 0.30
 def opts(corner, vdd, temp, **kw):
     base = dict(corner=corner, vdd=vdd, temp=temp, vwl=round(WLR * vdd, 4), vref=round(VRR * vdd, 4),
                 t_dev=TDEV, wl_wp=WLWP, wl_wn=WLWP / 2)
+    if TSA is not None:
+        base["t_sa"] = TSA
+    if os.environ.get("PREMC_COLVAR"):
+        base["col_variant"] = os.environ["PREMC_COLVAR"]
     if os.environ.get("PREMC_SPLIT") == "1":
         base["split_wl"] = True
     base.update(kw)
@@ -88,10 +95,38 @@ def summarize_any(ev, info):
         "compute_energy_fJ": two[0]["energy_fJ"]["total"] if two else None,
         "per_op": per_op(mt, info["program"]),
     }
+    # setup / hold slack at the destination flip-flop pins (includes the flip-flop's own setup
+    # and hold requirement from latch_timing.json); per latch, minimum over columns and commands
+    for n in ("res", "car", "tag"):
+        for q in ("setup", "hold"):
+            v = [min(x[f"{n}_{q}_slack_ps"]) for x in mt if x.get(f"{n}_{q}_slack_ps")]
+            s[f"{n}_{q}_slack_min_ps"] = min(v) if v else None
+    s["ff_setup_slack_min_ps"] = min((s[f"{n}_setup_slack_min_ps"] for n in ("res", "car", "tag")
+                                      if s[f"{n}_setup_slack_min_ps"] is not None), default=None)
+    s["ff_hold_slack_min_ps"] = min((s[f"{n}_hold_slack_min_ps"] for n in ("res", "car", "tag")
+                                     if s[f"{n}_hold_slack_min_ps"] is not None), default=None)
+    # the five tightest capture events (any latch, any column) with their path timing
+    worst = []
+    for x in mt:
+        for n in ("res", "car", "tag"):
+            for c, v in enumerate(x.get(f"{n}_setup_slack_ps") or []):
+                e = {"slack_ps": round(float(v), 1), "latch": n, "i": x["i"], "instr": x["instr"], "col": c}
+                if x.get("path_ps"):
+                    e["path_ps"] = x["path_ps"][c]
+                worst.append(e)
+    s["worst_setup"] = sorted(worst, key=lambda e: e["slack_ps"])[:5]
+    cz = ev.get("causal")
+    if cz:
+        s["causal_bits"] = cz["causal_bits"]
+        s["first_causal"] = cz["first_causal"]
+        s["causal_commands"] = cz["causal_commands"]
+        s["propagated_mismatch_commands"] = len(cz["propagated_mismatch_commands"])
     s["functional_pass"] = int(s["mismatches"] == 0 and unres == 0)
     s["electrical_pass_149"] = int(s["functional_pass"] and (s["guard_low_min_mV"] or -1) >= GUARD
                                    and (s["guard_high_min_mV"] or -1) >= GUARD and s["disturb_max_V"] <= D_LIM
-                                   and (s["setup_slack_min_ps"] or -1) > 0)
+                                   and (s["setup_slack_min_ps"] or -1) > 0
+                                   and (s["ff_setup_slack_min_ps"] is None or s["ff_setup_slack_min_ps"] > 0)
+                                   and (s["ff_hold_slack_min_ps"] is None or s["ff_hold_slack_min_ps"] > 0))
     return s
 
 
@@ -126,6 +161,8 @@ def run_jobs(jobs, labels, chunk, partial=None):
 
 def main(stage, tag):
     pol = {"wl_ratio": WLR, "vref_ratio": VRR, "t_dev_ticks": TDEV, "wl_wp_um": WLWP,
+           "t_sa_ticks": TSA if TSA is not None else G.Opts().t_sa,
+           "col_variant": os.environ.get("PREMC_COLVAR", "s") if os.environ.get("PREMC_SPLIT") == "1" else None,
            "split_wl": os.environ.get("PREMC_SPLIT") == "1"}
     jobs, labels = [], []
     if stage == "char45":
@@ -142,6 +179,26 @@ def main(stage, tag):
                 jobs.append(M.job(prog, 16, 4, o, tag="vp9"))
                 labels.append({"corner": c, "vdd": v, "temp": t, "program": pn})
         chunk = 6
+    elif stage in ("fa9", "fa45"):
+        # full-adder transitions (all 64 ordered state pairs) and mixed Boolean / arithmetic /
+        # writeback sequence, 16 x 4 macro (identical operands in every column)
+        import fa_transitions as FT
+        pts = P.SCREEN if stage == "fa9" else P.FULL
+        progs = [("fa_transitions", FT.transitions(4)[0]), ("fa_mixed", FT.mixed(4))]
+        if os.environ.get("PREMC_FA_PROGS"):
+            progs = [x for x in progs if x[0] in os.environ["PREMC_FA_PROGS"].split(",")]
+        for c, v, t in pts:
+            o = opts(c, v, t)
+            for pn, prog in progs:
+                jobs.append(M.job(prog, 16, 4, o, tag="vfa"))
+                labels.append({"corner": c, "vdd": v, "temp": t, "program": pn})
+        chunk = 10
+    elif stage == "orig":
+        # the original failing 49-command primitives program at SS / 1.08 V / -40 C
+        o = opts("ss", 1.08, -40)
+        jobs.append(M.job(A.primitives(16, 4), 16, 4, o, tag="vor"))
+        labels.append({"corner": "ss", "vdd": 1.08, "temp": -40, "program": "primitives"})
+        chunk = 1
     elif stage == "perturb":
         # deterministic sensitivity at the extreme corners: reference error, WL level error,
         # timing error, weaker wordline driver, reference-pin impedance, source-row position

@@ -52,6 +52,9 @@ V2_LIBS = [
     "compute/column_latches.spice",
     "column/column_unit_v2.spice",
     "column/column_unit_v2s.spice",
+    "column/column_unit_v2d.spice",
+    "column/column_unit_v2r.spice",
+    "column/column_unit_v2e.spice",
 ]
 
 
@@ -86,6 +89,7 @@ class Opts:
     t_gap: int = 4
     edge: float = 20e-12
     split_wl: bool = False             # architecture I: separate left / right wordlines per row
+    col_variant: str = "s"             # split-WL column unit: s (v2s), d (direct x), r (resized), e (d + resized)
     obs_rows: tuple = ()               # rows built from the instrumented cell (device currents)
     vwl_pwl: str = None                # optional PWL for the Vwl rail (per-operation levels)
     vref_pwl: str = None               # optional PWL for the Vref pin
@@ -202,7 +206,7 @@ def build(rows, cols, o, stim, ic_mem=None, ic_latch=None):
             a(f"RVT{c} {vref_prev} vref{c} 1e-3")
         vref_prev = f"vref{c}"
         sa = " ".join(f"{k}={v}u" for k, v in o.sa.items())
-        cu, pp = ("column_unit_v2s", " pair") if o.split_wl else ("column_unit_v2", "")
+        cu, pp = (f"column_unit_v2{o.col_variant}", " pair") if o.split_wl else ("column_unit_v2", "")
         a(f"XU{c} bl{c} blb{c} pchb sae vref{c}{pp} " + " ".join(SELECTS) +
           f" ck_res ck_car clr ck_tag we wsrc mtag in_ext{c} in_xm{c}"
           f" s_and{c} s_nor{c} f{c} res{c} car{c} tag{c} wen{c} vdd vdds vddp vddw 0 {cu} {sa}")

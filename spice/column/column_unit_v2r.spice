@@ -1,0 +1,37 @@
+* V2 column unit for the split-wordline array, column_unit_v2s with SELECTIVE RESIZING (variant r):
+* the two devices that dominate the sum critical path at SS are strengthened, nothing else changes.
+*   s_and / s_nor drivers (XC3, XC6): inv wn 0.3 -> 0.6 um, wp 0.6 -> 1.2 um
+*   full-adder x NOR (falling x through a 0.3 um NMOS into five loads): NMOS 0.3 -> 0.9 um
+* (+0 devices; larger widths only)
+.subckt column_unit_v2r bl blb pchb sae vref pair
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vdd precharge
+XSA1 bl  vref sae sa1o sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae sa2o sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XC1 pair sa2o y1 vddp vss nand2
+XC2 sa1o y1 y1n vddp vss nand2
+XC3 y1n s_and vddp vss inv wn=0.6u wp=1.2u
+XC4 pair sa1o y2 vddp vss nand2
+XC5 sa2o y2 y2n vddp vss nand2
+XC6 y2n s_nor vddp vss inv wn=0.6u wp=1.2u
+XFA s_and s_nor car x sum cout vddp vss full_adder_r
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vddp vss funcsel
+XRL f ck_res res vddp vss result_latch
+XCL cout clr ck_car car vddp vss carry_latch
+XTL f ck_tag tag vddp vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vddp vddw vss write_driver_masked
+.ends column_unit_v2r
+
+.subckt full_adder_r s_and s_nor cin x sum cout vdd vss
+XPA p1 s_and vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPB x  s_nor p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XNA x s_and vss vss sg13_lv_nmos w=0.9u l=0.13u mm_ok={mmg}
+XNB x s_nor vss vss sg13_lv_nmos w=0.9u l=0.13u mm_ok={mmg}
+XS x cin sum vdd vss xor2
+XA x cin s_and coutb vdd vss aoi21
+XI coutb cout vdd vss inv
+.ends full_adder_r

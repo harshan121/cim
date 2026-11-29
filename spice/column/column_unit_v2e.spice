@@ -1,0 +1,48 @@
+* V2 column unit, split-wordline array, variant e: column_unit_v2d (direct, hazard-free propagate x)
+* plus the selective resizing of column_unit_v2r on the s_and / s_nor drivers (XC3, XC6: inv 0.6 / 1.2 um).
+* Same logic as column_unit_v2d / v2s; widths only.
+* Propagate x is computed from the sense-amplifier
+* output rails, which reset to (0, 0) while SAE is low and rise monotonically (exactly one rail of
+* each SA rises when it decides):
+*   pair = 1:  x = sa1o.sa2o + sa1n.sa2n        (= XNOR(SA1, SA2) = A xor B, since SA2 = not B)
+*              hazard-free; x stays 0 through reset when A = B, rises in two gate delays when A != B
+*   pair = 0:  x = NOR(sa1o, sa2o)               (= NOR(s_and, s_nor) of column_unit_v2s)
+* s_and / s_nor (AND / NOR / OR / NAND selects, carry generate) are unchanged, so every Boolean,
+* virtual-operand, carry, tag and masked-writeback behaviour is the same as column_unit_v2s.
+* Added: 28 devices; removed: the full adder's x NOR (4 devices).
+.subckt column_unit_v2e bl blb pchb sae vref pair
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vdd precharge
+XSA1 bl  vref sae sa1o sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae sa2o sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XC1 pair sa2o y1 vddp vss nand2
+XC2 sa1o y1 y1n vddp vss nand2
+XC3 y1n s_and vddp vss inv wn=0.6u wp=1.2u
+XC4 pair sa1o y2 vddp vss nand2
+XC5 sa2o y2 y2n vddp vss nand2
+XC6 y2n s_nor vddp vss inv wn=0.6u wp=1.2u
+* direct propagate x
+XP0 pair npair vddp vss inv
+XG1 pair sa1o sa2o g1 vddp vss nand3
+XG2 pair sa1n sa2n g2 vddp vss nand3
+XG3 sa1o sa2o nsa vddp vss nor2
+XG4 npair nsa g3 vddp vss nand2
+XG5 g1 g2 g3 x vddp vss nand3
+XFA x s_and car sum cout vddp vss full_adder_xe
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vddp vss funcsel
+XRL f ck_res res vddp vss result_latch
+XCL cout clr ck_car car vddp vss carry_latch
+XTL f ck_tag tag vddp vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vddp vddw vss write_driver_masked
+.ends column_unit_v2e
+
+* full adder taking the propagate x directly:  sum = x xor cin,  cout = s_and or (x and cin)
+.subckt full_adder_xe x s_and cin sum cout vdd vss
+XS x cin sum vdd vss xor2
+XA x cin s_and coutb vdd vss aoi21
+XI coutb cout vdd vss inv
+.ends full_adder_xe
