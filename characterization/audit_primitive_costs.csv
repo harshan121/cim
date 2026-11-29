@@ -1,0 +1,67 @@
+arch,operation,class,micro_cycle,commands,active_wordlines,row_accesses,precharge_phases,sensing_phases,latch_updates,memory_writes,active_columns,temp_rows,latency_ns,energy_fJ_16x4_macro,column_dependent_fJ_per_col,wordline_fJ_64col,shared_fJ,energy_fJ_64col_extrap,energy_fJ_per_col_64col_extrap,energy_fJ_128col_extrap,evidence
+I,READ,native,sense (compute1),1,2,1,1,1,RES,0,all (masks gate writes only),0,4.0,1231.1,160.9,180.9,406.5,13465.0,210.4,26631.9,"measured (16x4) / extrapolated (64, 128 columns)"
+A,READ,native,sense (compute1),1,1,1,1,1,RES,0,all (masks gate writes only),0,4.6,919.3,141.1,68.8,286.3,11965.5,187.0,23790.0,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_COPY_1row,native,sense (compute1),1,2,1,1,1,RES,0,all (masks gate writes only),0,4.0,1278.2,136.7,258.2,473.5,12060.5,188.4,23728.8,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_COPY_1row,native,sense (compute1),1,1,1,1,1,RES,0,all (masks gate writes only),0,4.6,907.0,120.6,95.6,328.9,10722.9,167.5,21251.8,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_NOT_1row,native,sense (compute1),1,2,1,1,1,RES,0,all (masks gate writes only),0,4.0,1291.8,158.7,201.8,455.3,13393.9,209.3,26433.6,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_NOT_1row,native,sense (compute1),1,1,1,1,1,RES,0,all (masks gate writes only),0,4.6,952.1,138.0,75.3,324.8,11812.1,184.6,23442.2,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_AND_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1252.7,79.2,350.1,585.7,8584.6,134.1,16632.5,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_AND_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1050.6,93.8,189.9,485.3,9258.4,144.7,18129.9,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_OR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1105.4,142.5,164.1,371.6,12235.7,191.2,24214.1,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_OR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1079.3,145.9,125.7,369.8,12413.1,194.0,24579.7,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_NOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1148.5,154.3,164.0,367.1,12986.3,202.9,25719.9,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_NOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1131.0,160.2,125.7,364.6,13323.1,208.2,26404.9,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_NAND_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1105.1,142.5,164.0,371.1,12235.1,191.2,24213.5,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_NAND_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1083.3,147.1,125.6,369.3,12489.3,195.1,24732.6,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_XOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1063.0,132.8,164.0,367.8,11611.0,181.4,22968.6,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_XOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1035.6,136.0,125.6,366.0,11775.6,184.0,23308.5,"measured (16x4) / extrapolated (64, 128 columns)"
+I,LOGIC_XNOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.0,1154.9,155.5,164.0,368.9,13064.9,204.1,25875.3,"measured (16x4) / extrapolated (64, 128 columns)"
+A,LOGIC_XNOR_2row,native,sense (compute2),1,2,2,1,1,RES,0,all (masks gate writes only),0,4.6,1124.7,158.1,125.6,366.8,13190.8,206.1,26138.1,"measured (16x4) / extrapolated (64, 128 columns)"
+I,ADD_BIT_2row,native,sense (compute2),1,2,2,1,1,"RES, CAR",0,all (masks gate writes only),0,4.0,1320.5,117.7,276.3,573.3,10962.4,171.3,21426.4,"measured (16x4) / extrapolated (64, 128 columns)"
+A,ADD_BIT_2row,native,sense (compute2),1,2,2,1,1,"RES, CAR",0,all (masks gate writes only),0,4.6,1168.3,128.1,165.1,490.7,11434.2,178.7,22485.7,"measured (16x4) / extrapolated (64, 128 columns)"
+I,CARRY_SET_0,native,latch,1,0,0,0,0,CAR,0,all (masks gate writes only),0,1.6,407.0,65.4,62.1,83.3,5879.0,91.9,11756.1,"measured (16x4) / extrapolated (64, 128 columns)"
+A,CARRY_SET_0,native,latch,1,0,0,0,0,CAR,0,all (masks gate writes only),0,1.6,315.4,56.7,21.7,67.1,5265.6,82.3,10558.9,"measured (16x4) / extrapolated (64, 128 columns)"
+I,CARRY_SET_1,native,sense0 (no WL),1,0,0,1,1,CAR,0,all (masks gate writes only),0,4.0,1050.5,173.5,93.1,263.4,14040.5,219.4,27956.9,"measured (16x4) / extrapolated (64, 128 columns)"
+A,CARRY_SET_1,native,sense0 (no WL),1,0,0,1,1,CAR,0,all (masks gate writes only),0,4.6,835.8,144.8,30.2,226.4,12103.8,189.1,24141.5,"measured (16x4) / extrapolated (64, 128 columns)"
+I,CARRY_GET,native,sense0 (no WL),1,0,0,1,1,RES,0,all (masks gate writes only),0,4.0,1042.1,169.4,93.1,271.1,13785.8,215.4,27439.8,"measured (16x4) / extrapolated (64, 128 columns)"
+A,CARRY_GET,native,sense0 (no WL),1,0,0,1,1,RES,0,all (masks gate writes only),0,4.6,826.1,140.8,32.5,230.6,11854.3,185.2,23637.4,"measured (16x4) / extrapolated (64, 128 columns)"
+I,TAG_SET_ZERO,native,latch,1,0,0,0,0,TAG,0,all (masks gate writes only),0,1.6,393.7,14.9,186.0,148.2,3867.8,60.4,7694.0,"measured (16x4) / extrapolated (64, 128 columns)"
+A,TAG_SET_ZERO,native,latch,1,0,0,0,0,TAG,0,all (masks gate writes only),0,1.6,218.1,14.3,60.3,100.5,3656.0,57.1,7360.1,"measured (16x4) / extrapolated (64, 128 columns)"
+I,TAG_SET_ONE,native,latch,1,0,0,0,0,TAG,0,all (masks gate writes only),0,1.6,455.2,27.8,186.0,158.1,4703.3,73.5,9355.1,"measured (16x4) / extrapolated (64, 128 columns)"
+A,TAG_SET_ONE,native,latch,1,0,0,0,0,TAG,0,all (masks gate writes only),0,1.6,279.8,27.5,60.3,109.4,4509.7,70.5,9058.6,"measured (16x4) / extrapolated (64, 128 columns)"
+I,TAG_SET_CARRY,native,sense0 (no WL),1,0,0,1,1,TAG,0,all (masks gate writes only),0,4.0,1123.0,202.2,0.2,314.2,15835.2,247.4,31528.1,"measured (16x4) / extrapolated (64, 128 columns)"
+A,TAG_SET_CARRY,native,sense0 (no WL),1,0,0,1,1,TAG,0,all (masks gate writes only),0,4.6,955.4,171.1,0.1,270.7,13801.2,215.6,27503.7,"measured (16x4) / extrapolated (64, 128 columns)"
+I,TAG_SET_LOGIC,native,sense (compute1),1,2,1,1,1,TAG,0,all (masks gate writes only),0,4.0,1209.5,133.4,257.9,418.0,11793.5,184.3,23250.4,"measured (16x4) / extrapolated (64, 128 columns)"
+A,TAG_SET_LOGIC,native,sense (compute1),1,1,1,1,1,TAG,0,all (masks gate writes only),0,4.6,855.6,117.0,95.6,291.9,10455.5,163.4,20754.0,"measured (16x4) / extrapolated (64, 128 columns)"
+I,TAG_SET_LOGIC_2row,native,sense (compute2),1,2,2,1,1,TAG,0,all (masks gate writes only),0,4.0,1300.3,162.6,164.8,485.3,13636.5,213.1,26901.8,"measured (16x4) / extrapolated (64, 128 columns)"
+A,TAG_SET_LOGIC_2row,native,sense (compute2),1,2,2,1,1,TAG,0,all (masks gate writes only),0,4.6,1193.0,159.6,126.4,428.2,13349.0,208.6,26392.8,"measured (16x4) / extrapolated (64, 128 columns)"
+I,WRITE,native,write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.2,1078.5,70.9,286.5,508.3,6880.4,107.5,13255.0,"measured (16x4) / extrapolated (64, 128 columns)"
+A,WRITE,native,write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.2,732.0,66.5,152.5,313.5,6270.0,98.0,12270.6,"measured (16x4) / extrapolated (64, 128 columns)"
+I,WRITE_masked,native,write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.1,996.7,46.3,333.4,477.9,5322.5,83.2,10153.2,"measured (16x4) / extrapolated (64, 128 columns)"
+A,WRITE_masked,native,write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.1,622.2,43.0,169.6,280.7,4750.3,74.2,9257.3,"measured (16x4) / extrapolated (64, 128 columns)"
+I,WRITEBACK,native,write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.1,1226.5,135.3,147.6,537.8,10892.6,170.2,21298.7,"measured (16x4) / extrapolated (64, 128 columns)"
+A,WRITEBACK,native,write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.1,923.9,119.4,104.5,341.8,9635.9,150.6,18992.7,"measured (16x4) / extrapolated (64, 128 columns)"
+I,WRITEBACK_masked,native,write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.1,1141.2,111.8,178.9,515.2,9397.3,146.8,18319.7,"measured (16x4) / extrapolated (64, 128 columns)"
+A,WRITEBACK_masked,native,write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.1,846.0,101.4,114.8,325.6,8478.0,132.5,16689.1,"measured (16x4) / extrapolated (64, 128 columns)"
+I,BROADCAST,derived (= WRITE),write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.2,1095.7,69.9,286.9,529.2,6837.7,106.8,13148.6,"measured (16x4) / extrapolated (64, 128 columns)"
+A,BROADCAST,derived (= WRITE),write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.2,748.6,66.5,153.1,329.4,6286.5,98.2,12287.4,"measured (16x4) / extrapolated (64, 128 columns)"
+I,BROADCAST_masked,derived (= WRITE),write,1,2,0,1,0,-,1,all (masks gate writes only),0,2.1,1140.1,103.4,147.1,579.5,8892.2,138.9,17256.4,"measured (16x4) / extrapolated (64, 128 columns)"
+A,BROADCAST_masked,derived (= WRITE),write,1,1,0,1,0,-,1,all (masks gate writes only),0,2.1,899.7,101.3,104.4,390.4,8526.0,133.2,16724.3,"measured (16x4) / extrapolated (64, 128 columns)"
+I,MOVE,derived (COPY + WRITEBACK),sense + write,2,4,1,2,1,RES,1,all (masks gate writes only),0,6.0,2108.2,244.7,313.3,816.1,19370.2,302.7,37986.2,"measured (16x4) / extrapolated (64, 128 columns)"
+A,MOVE,derived (COPY + WRITEBACK),sense + write,2,2,1,2,1,RES,1,all (masks gate writes only),0,6.5,1571.5,217.2,168.0,534.8,17183.6,268.5,33939.3,"measured (16x4) / extrapolated (64, 128 columns)"
+I,MOVE_masked,derived (COPY + WRITEBACK),sense + write,2,4,1,2,1,RES,1,all (masks gate writes only),0,6.0,2507.2,300.9,313.7,990.1,23141.4,361.6,45354.5,"measured (16x4) / extrapolated (64, 128 columns)"
+A,MOVE_masked,derived (COPY + WRITEBACK),sense + write,2,2,1,2,1,RES,1,all (masks gate writes only),0,6.5,1899.2,266.6,168.3,664.4,20475.1,319.9,40392.5,"measured (16x4) / extrapolated (64, 128 columns)"
+I,RESET,native,latch,1,0,0,0,0,"RES, CAR, TAG",0,all (masks gate writes only),0,1.6,330.4,2.4,186.1,134.8,2022.5,31.6,3948.0,"measured (16x4) / extrapolated (64, 128 columns)"
+A,RESET,native,latch,1,0,0,0,0,"RES, CAR, TAG",0,all (masks gate writes only),0,1.6,175.6,2.3,65.0,101.3,1861.5,29.1,3699.7,"measured (16x4) / extrapolated (64, 128 columns)"
+I,add_bit_with_writeback,sequence of primitives,ADD_BIT+WRITEBACK,2,,,,,,1,,0,6.1,2547.0,,,,21855.0,341.5,,sum of measured primitives
+A,add_bit_with_writeback,sequence of primitives,ADD_BIT+WRITEBACK,2,,,,,,1,,0,6.7,2092.2,,,,21070.1,329.2,,sum of measured primitives
+I,"sub_bit (NOT, WB tmp, ADD, WB)",sequence of primitives,LOGIC+WRITEBACK+ADD_BIT+WRITEBACK,4,,,,,,2,,1,12.2,5065.3,,,,46141.5,721.0,,sum of measured primitives
+A,"sub_bit (NOT, WB tmp, ADD, WB)",sequence of primitives,LOGIC+WRITEBACK+ADD_BIT+WRITEBACK,4,,,,,,2,,1,13.4,3968.2,,,,42518.1,664.3,,sum of measured primitives
+I,xor_bit_with_writeback,sequence of primitives,LOGIC+WRITEBACK,2,,,,,,1,,0,6.1,2289.5,,,,22503.6,351.6,,sum of measured primitives
+A,xor_bit_with_writeback,sequence of primitives,LOGIC+WRITEBACK,2,,,,,,1,,0,6.7,1959.5,,,,21411.5,334.6,,sum of measured primitives
+I,masked_add_bit (TAG mask),sequence of primitives,ADD_BIT+WRITEBACK,2,,,,,,1,,0,6.1,2461.7,,,,20359.7,318.1,,sum of measured primitives
+A,masked_add_bit (TAG mask),sequence of primitives,ADD_BIT+WRITEBACK,2,,,,,,1,,0,6.7,2014.3,,,,19912.2,311.1,,sum of measured primitives
+I,3-input AND (a&b&c),sequence of primitives,LOGIC+WRITEBACK+LOGIC,3,,,,,,1,,1,10.1,3731.9,,,,28061.8,438.5,,sum of measured primitives
+A,3-input AND (a&b&c),sequence of primitives,LOGIC+WRITEBACK+LOGIC,3,,,,,,1,,1,11.3,3025.1,,,,28152.7,439.9,,sum of measured primitives
+I,RES reuse: res -> next op,sequence of primitives,WRITEBACK+LOGIC,2,,,,,,1,,1,6.1,2479.2,,,,19477.2,304.3,,sum of measured primitives
+A,RES reuse: res -> next op,sequence of primitives,WRITEBACK+LOGIC,2,,,,,,1,,1,6.7,1974.5,,,,18894.3,295.2,,sum of measured primitives

@@ -5,6 +5,13 @@ V2 turns the V0 functional bank and the V1 transistor-level column into one reus
 - a synthesizable controller with a behavioral macro (`rtl/`);
 - a parameterized transistor-level macro (`spice/`, `scripts/v2`).
 
+> **Status (circuit audit, branch `cim-v2-circuit-audit`).** This document describes the original V2 macro, which is architecture A: two-row bitline computing with an underdriven wordline. It is kept as the historical baseline. The **selected** physical architecture is **I**: split-wordline 6T, full-VDD wordline, operand-converting column unit `column_unit_v2r`, t_dev 26, t_sa 28 ticks. I is documented in [v2_design_decisions.md](v2_design_decisions.md), [v2_circuit_audit.md](v2_circuit_audit.md) and [v2_audit_summary.md](v2_audit_summary.md).
+>
+> Values in this document that are superseded:
+> - §4: the "selected stabilization technique" (A's policy is now the fallback);
+> - §7: the characterized timing t_dev 14 / t_sa 14 (A was validated at t_dev 40 / t_sa 26; I at t_dev 26 / t_sa 28);
+> - §10: the cost-model energies (16 × 4 macro with a 64-column wordline; see [v2_energy_area_audit.md](v2_energy_area_audit.md) for the component split and per-column normalization).
+
 Measured numbers are generated into [results/v2/V2_REPORT.md](../results/v2/V2_REPORT.md). This document explains the mechanisms and decisions. Every circuit statement is schematic-level ngspice with SG13G2 PSP models and **estimated** wire parasitics. Nothing here has been extracted from a layout or measured on silicon.
 
 ## 1. Architecture

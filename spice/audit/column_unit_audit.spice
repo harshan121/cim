@@ -1,0 +1,47 @@
+* AUDIT INSTRUMENTATION ONLY (docs/v2_energy_area_audit.md). Exact copies of column_unit_v2r
+* (architecture I, selected) and column_unit_v2 (architecture A): same instances, devices and
+* sizes; the only difference is that each sub-block has its own supply pin so that its energy
+* can be integrated separately (all pins are tied to ideal VDD sources):
+*   vpre  bitline precharge (was vdd)        vconv operand conversion (was vddp)
+*   vfa   full adder (was vddp)              vfs   function select (was vddp)
+*   vlat  RES / CAR / TAG flip-flops (vddp)  vwc   write control: data / enable mux (vddp)
+* The validated netlists are not modified.
+.subckt column_unit_v2r_audit bl blb pchb sae vref pair
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss vpre vconv vfa vfs vlat vwc
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vpre precharge
+XSA1 bl  vref sae sa1o sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae sa2o sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XC1 pair sa2o y1 vconv vss nand2
+XC2 sa1o y1 y1n vconv vss nand2
+XC3 y1n s_and vconv vss inv wn=0.6u wp=1.2u
+XC4 pair sa1o y2 vconv vss nand2
+XC5 sa2o y2 y2n vconv vss nand2
+XC6 y2n s_nor vconv vss inv wn=0.6u wp=1.2u
+XFA s_and s_nor car x sum cout vfa vss full_adder_r
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vfs vss funcsel
+XRL f ck_res res vlat vss result_latch
+XCL cout clr ck_car car vlat vss carry_latch
+XTL f ck_tag tag vlat vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vwc vddw vss write_driver_masked
+.ends column_unit_v2r_audit
+
+.subckt column_unit_v2_audit bl blb pchb sae vref
++ sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum
++ ck_res ck_car clr ck_tag we wsrc mtag ext xm
++ s_and s_nor f res car tag wen
++ vdd vdds vddp vddw vss vpre vconv vfa vfs vlat vwc
++ sawin=1.0u salin=0.13u sawl=0.5u sallat=0.13u sawr=0.3u
+XPRE bl blb pchb vpre precharge
+XSA1 bl  vref sae s_and sa1n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XSA2 blb vref sae s_nor sa2n vdds vss sense_amp win={sawin} lin={salin} wl={sawl} llat={sallat} wr={sawr}
+XFA s_and s_nor car x sum cout vfa vss full_adder
+XFS s_and s_nor x sum f sel_and sel_nor sel_or sel_nand sel_xor sel_xnor sel_sum vfs vss funcsel
+XRL f ck_res res vlat vss result_latch
+XCL cout clr ck_car car vlat vss carry_latch
+XTL f ck_tag tag vlat vss tag_latch
+XWD res ext wsrc tag xm mtag we bl blb wen vwc vddw vss write_driver_masked
+.ends column_unit_v2_audit

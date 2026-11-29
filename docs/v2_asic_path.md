@@ -103,4 +103,21 @@ Counts come from `scripts/v2/arraygen.py:transistor_count` for the instantiated 
 | Row periphery per row (row gate + dual-level driver; 16 rows) | 31 |
 | Representative 16 × 4 macro (cells 384, column units 772, rows 496, predecoders + buffers) | 1878 |
 
-For a 256 × 256 bank built from 16-row segments, the transistor ratio of periphery to cells is high: one column unit (193 T) per 16 cells (96 T). This is the main efficiency trade-off of 16-row segmentation, and the reason the layout plan considers sharing column units. The SG13G2 standard-cell library (`sg13g2_stdcell`) can implement the controller. Its size has not been estimated, because no synthesis was run: yosys is not installed. The RTL is lint-clean with Verilator `-Wall` and uses only synthesizable constructs.
+For a 256 × 256 bank built from 16-row segments, the transistor ratio of periphery to cells is high: one column unit (193 T) per 16 cells (96 T). This is the main efficiency trade-off of 16-row segmentation, and the reason the layout plan considers sharing column units. The SG13G2 standard-cell library (`sg13g2_stdcell`) can implement the controller. *(Corrected in the circuit audit:)* the controller has since been synthesized with Yosys/abc and the SG13G2 Liberty (`scripts/v2/synth_check.py`): 13 005 / 27 622 / 68 690 µm² of cell area at 16 × 4 / 64 × 64 / 256 × 256. This is RTL synthesis only, without placement or routing. The RTL is lint-clean with Verilator `-Wall` and uses only synthesizable constructs.
+
+## 9. Addendum: selected architecture I (circuit audit)
+
+The partition, pin list and plans above were written for architecture A. They differ for the selected architecture I (see [v2_circuit_audit.md](v2_circuit_audit.md)):
+
+- **Bitcell:** split-wordline 6T (`sram6t_split`), with two wordline tracks per row and no layout yet. The area range is 1.00–1.20 × the foundry tile (analytical).
+- **Row periphery:**
+  - two row gates (`XRS`, `XRR`) and two `wldrv_dual` drivers per row, plus the `aen·both` gate;
+  - 62 T per row at 16 rows, against 31 T for A.
+- **Column unit:** `column_unit_v2r`, **213 T**, which adds a 20 T operand conversion to A's 193 T.
+- **Pins:**
+  - `VWL` is not needed: the compute and read wordline runs at VDD, and the dual-level driver stage is redundant.
+  - Two control lines are added: `pair` and `both`, derived by the macro from the command.
+- **Timing constraints:** t_dev 26 and t_sa 28 ticks. The 50 ps phase tick still needs the timing adapter; a timing generator has not been designed.
+- **Layout risks:**
+  - The column unit is about 620 µm² (analytical) against a 1.07–2.81 µm bitline pitch.
+  - The control-line buffers are sized for 4 columns ([v2_scalability_audit.md](v2_scalability_audit.md)).

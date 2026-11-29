@@ -1,5 +1,12 @@
 # V2 physical architecture: design decisions
 
+> **Circuit-audit corrections** (branch `cim-v2-circuit-audit`; see [v2_audit_summary.md](v2_audit_summary.md)). The original text is kept below; these statements are corrected:
+> 1. **Wordline.** The validated macro always carried a 64-column lumped wordline, so it was not "simulated only on the 4-column macro". Explicit split-WL rows of 4–256 cells now settle to VDD (TL-measured).
+> 2. **Width limit.** The shared control-line buffers are sized for 4 columns. With the estimated control-line load of 16 columns the macro **fails** at SS; at 64–128 columns SAE never reaches VDD. **Only 16 × 4 is electrically validated**, and the recommended 128 × 64 subarray requires a control-buffer redesign first.
+> 3. **Rows.** The measured development window (WL 50 % → SAE 50 %, plus the driver delay) is 1.10 ns at SS, not the nominal 1.30 ns. 128 rows therefore has **+60 ps** margin at SS (marginal); 64 rows has +0.40 ns.
+> 4. **Energy.** "I uses 16–19 % more energy than A" holds only for the 16 × 4 macro, where per-command wordline / row-gate overhead dominates. Per column the two are about equal (ADD 117.7 against 128.1 fJ), and at 64 columns the kernels differ by about 4 %.
+> 5. **Kernel CSV.** `v2_kernel_comparison.csv` combined 4-column macro energy with 64-lane throughput; it is superseded by `audit_kernel_comparison.csv`.
+
 This document records which physical computational architecture was selected for V2, which were rejected, and why. Measured values are in [v2_pre_mc_report.md](v2_pre_mc_report.md) and the `characterization/v2_*.csv` files.
 
 **Evidence level.** Every result is a deterministic schematic-level ngspice simulation:
@@ -144,7 +151,7 @@ Leakage compensation (R5) is not needed. On the longest bitline studied, the cel
   - The I bitline split meets 149 mV within t_dev at TT/SS/FF up to 128 rows (`split_rows_summary.json`).
   - 256 rows would need t_dev ≥ 35 ticks (+0.45 ns per sense command).
   - 512 rows gives no 149 mV split within 3 ns at SS.
-  - The column count is limited by evidence, not by a measured failure. The I wordline has only been simulated on the 4-column macro. A's 0.75 × VDD driver was too weak at SS beyond 64–128 columns. I drives a full-VDD wordline that loads one access device per cell, so it should scale better, but this is **not yet simulated**.
+  - *(Circuit audit: superseded. The control-line buffers fail at ≥ 16 columns; the wordline itself scales to 256 columns. See the note at the top.)* The column count is limited by evidence, not by a measured failure. The I wordline has only been simulated on the 4-column macro. A's 0.75 × VDD driver was too weak at SS beyond 64–128 columns. I drives a full-VDD wordline that loads one access device per cell, so it should scale better, but this is **not yet simulated**.
 - **Bank:** several subarrays sharing one controller and broadcasting the same command (SIMD across subarrays). The model already supports banks.
   - The synthesized controller is 27 600 µm² at 64 × 64, comparable to one subarray's periphery.
   - Sharing it across 4 subarrays (512 lanes) brings array efficiency from about 0.2 toward the 0.4–0.5 of a 256 × 256 single array, without long bitlines. This is an estimate from `v2_scalability.csv`, not a simulation.

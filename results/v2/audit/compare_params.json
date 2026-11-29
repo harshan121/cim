@@ -1,0 +1,17 @@
+{
+ "same_methodology_sram": {
+  "read_fJ_per_bit": 47.78515625,
+  "write_fJ_per_bit": 62.7078125,
+  "cycle_ns": 3.1,
+  "area_um2_per_bit": 4.375,
+  "capacity_bits": 8192,
+  "note": "precharge + array + 1 SA + 1 FF per bit, + WL / decode / control over a 64-bit row",
+  "area_um2": {
+   "64": 108798.504,
+   "128": 164302.008
+  },
+  "area_note": "A area model minus 131 T / column of compute logic (2.87 um2/T x 1.2)"
+ },
+ "ctl_slope_fJ_per_col": null,
+ "E_CTL_EST": 43.0
+}

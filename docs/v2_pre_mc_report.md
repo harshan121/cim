@@ -1,5 +1,12 @@
 # V2 pre-Monte-Carlo report: deterministic characterization and architecture selection
 
+> **Circuit-audit corrections** (branch `cim-v2-circuit-audit`; see [v2_audit_summary.md](v2_audit_summary.md)). The original text is kept below; these statements are corrected:
+> 1. **Wordline.** The validated macro always carried a 64-column lumped wordline, so it was not "simulated only on the 4-column macro". Explicit split-WL rows of 4–256 cells now settle to VDD (TL-measured).
+> 2. **Width limit.** The shared control-line buffers are sized for 4 columns. With the estimated control-line load of 16 columns the macro **fails** at SS; at 64–128 columns SAE never reaches VDD. **Only 16 × 4 is electrically validated**, and the recommended 128 × 64 subarray requires a control-buffer redesign first.
+> 3. **Rows.** The measured development window (WL 50 % → SAE 50 %, plus the driver delay) is 1.10 ns at SS, not the nominal 1.30 ns. 128 rows therefore has **+60 ps** margin at SS (marginal); 64 rows has +0.40 ns.
+> 4. **Energy.** "I uses 16–19 % more energy than A" holds only for the 16 × 4 macro, where per-command wordline / row-gate overhead dominates. Per column the two are about equal (ADD 117.7 against 128.1 fJ), and at 64 columns the kernels differ by about 4 %.
+> 5. **Kernel CSV.** `v2_kernel_comparison.csv` combined 4-column macro energy with 64-lane throughput; it is superseded by `audit_kernel_comparison.csv`.
+
 This report covers the deterministic (no Monte Carlo) characterization behind the V2 physical-architecture selection. The decisions and their rationale are in [v2_design_decisions.md](v2_design_decisions.md). The literature review is in [v2_research.md](v2_research.md).
 
 **Evidence level.** Everything here is schematic-level ngspice:
@@ -180,7 +187,7 @@ The development window is 1.30 ns for I (t_dev 26) and 2.0 ns for A (t_dev 40).
 
 **Columns.**
 - A's 0.75 × VDD wordline driver is too weak at SS beyond 64–128 columns: the far end reaches only 0.455 V at 256 columns.
-- I's wordline has not been simulated beyond the 4-column macro.
+- I's wordline was simulated with a 64-column lumped load in the macro *(corrected by the circuit audit: explicit split-WL rows of 4–256 cells settle to VDD; the control lines, not the wordline, limit the width)*.
 
 **Area** (`v2_area_energy.csv`, `v2_scalability.csv`). Component-specific densities from foundry GDS, not one µm²/transistor factor:
 
