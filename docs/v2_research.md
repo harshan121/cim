@@ -70,7 +70,7 @@ Organization (quotations from the ESSCIRC text):
 **Relevance (architecture, not numbers).**
 1. **16-cell local bitlines with global switches** are a physically demonstrated organization. This is candidate G and the segmented organization.
 2. **Single-ended logic readout with threshold-skewed gates** replaces a reference-based sense amplifier on short bitlines. We test the SG13G2 equivalent with inverter readout, whose switching threshold we measured across PVT.
-3. **Split wordlines,** one access device per wordline, turn "two-row" access into one cell per bitline. Each operand is then read single-ended without a two-cell fight on one bitline. In 6T this changes the cell wiring: two wordlines per row, with the same transistors but different area and routing. It is fallback step 6, not adopted.
+3. **Split wordlines,** one access device per wordline, turn "two-row" access into one cell per bitline. Each operand is then read single-ended without a two-cell fight on one bitline. In 6T this changes the cell wiring: two wordlines per row, with the same transistors but different area and routing. **Adopted as architecture I, the selected V2 architecture** (see [v2_design_decisions.md](v2_design_decisions.md)). It is our own adaptation, not a reproduction of D6CIM: precharged bitlines, a full-VDD wordline, the V2 StrongARM SAs against a 0.70 × VDD reference, an operand-converting column unit that keeps the V2 ISA, and bitlines of 16–128 cells instead of 16-cell local bitlines with skewed NOR readout.
 4. **No MAC datapath.** D6CIM's adder trees and multiplication are application-specific and are not reproduced.
 
 ### A1: X-SRAM (45 nm PTM, schematic simulation)
@@ -137,3 +137,23 @@ This supports the bit-serial, banked, transposed organization that our ISA alrea
 Sources consulted (November 2026):
 - full texts: the arXiv 1712.05096 HTML; the NSF PAR PDFs 10389143 (R8) and 10526026 (R9);
 - abstracts and records: the APCCAS 2021 conference PDF; dblp/researchr records for R1, R2, R4, R6 and R9; NSF PAR and cvtisr records for R7; the computer.org listing for R5; aggregator abstracts for A4 and R12-related; MDPI fragments for A5.
+
+## 5. Outcome of the study
+
+How each literature mechanism fared in SG13G2. Deterministic schematic simulation only, no Monte Carlo; details are in [v2_pre_mc_report.md](v2_pre_mc_report.md).
+
+| Mechanism | Source | Outcome |
+|---|---|---|
+| Split-wordline dual-operand access (one cell per bitline) | R9 (full text), split-WL patents (R11 not found) | **Selected (architecture I).** 45-PVT macro validation, perturbations, all 64 full-adder transitions. Disturbance ≤ 0.20 V. |
+| Reduced-voltage simultaneous activation | R6 lineage, V1/V2 | **Fallback (architecture A).** Passes 45 PVT, but disturbance sits at the 0.30 V limit at FS and fails 3/40 perturbations. |
+| Asymmetric / reconfigurable differential sensing | A1, A2, R1–R3 (concepts only) | Rejected. The intentional threshold window is narrower than the offset uncertainty, even with early sensing. |
+| Non-precharged short local bitlines with threshold-skewed readout | R9 | Rejected in SG13G2. Charge-sharing disturbance exceeds 0.30 V, and there are no HVT/LVT devices to skew the readout gate. |
+| Shared SA, two phases | brief | Not pursued: it adds 0.6–1.3 ns per command to save about 7 % of column periphery. |
+| Two-read local digital computation | R7, R9 | Dominated by split-WL access, which gets both operands in one access. |
+| Read-isolated 8T / dual read ports | R7, R8 | Not selected. Storage disturbance is about 3 mV, but each port gives one polarity and the cell is larger. Kept as the statistical fallback. |
+| Replica timing | R4 | Not needed. Fixed controller timing (t_dev, t_sa) has deterministic margin at 45 PVT. |
+| Leakage compensation | R5 | Not needed: at least 13 000 unselected cells per cell current. |
+
+**Column peripheral timing (no literature source).** The full-adder result path of architecture I had a deterministic setup violation at SS 1.08 V −40 °C. It was corrected by resizing the x-node gate and its drivers, plus two ticks of delayed capture.
+
+A direct-XOR adder variant (P = A ⊕ B, SUM = P ⊕ Cin) was tried and was slower in this column. With SA outputs that reset low and rise monotonically, it must wait for both SAs.
