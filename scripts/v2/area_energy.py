@@ -103,6 +103,19 @@ def energy(path, fallback=None):
     return out
 
 
+def rows_status(a, n, srow):
+    if a == "A":
+        return "column screen 16-128 rows (macro 16 rows)" if n <= 128 else "extrapolated"
+    e = srow.get(str(n))
+    if not e:
+        return "extrapolated"
+    if e.get("meets_tdev26_all"):
+        return "column screen TT/SS/FF meets t_dev 26 (macro 16 rows)"
+    if e.get("t149_ss_ns") is None:
+        return "column screen: no 149 mV split within 3 ns at SS - not supported"
+    return f"column screen: needs t_dev >= {math.ceil(e['t149_ss_ns'] / 0.05)} ticks at SS (t_dev 26 insufficient)"
+
+
 def main():
     rows_out = []
     for a, d in ARCH.items():
@@ -155,8 +168,7 @@ def main():
                            "array_um2": round(cells), "periphery_um2": round(per),
                            "total_um2": round(cells + per), "array_efficiency": round(cells / (cells + per), 3),
                            "um2_per_bit": round((cells + per) / (R_ * C_), 2),
-                           "rows_status": ("validated (macro 16 rows; column " + ("16-128 rows" if a == "A" else "16-512 rows") + ")")
-                           if (a == "A" and R_ <= 128) or (a != "A" and str(R_) in srow) else "extrapolated",
+                           "rows_status": rows_status(a, R_, srow),
                            "cols_status": "WL screen 4-256 columns (A drivers)" if C_ <= 256 else "extrapolated",
                            "t149_ss_ns_rows": (a_rows.get(R_) if a == "A" else (srow.get(str(R_)) or {}).get("t149_ss_ns"))})
     with open(os.path.join(CHAR, "v2_scalability.csv"), "w", newline="") as f:
