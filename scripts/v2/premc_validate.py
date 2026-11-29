@@ -99,7 +99,8 @@ def summarize_any(ev, info):
     # and hold requirement from latch_timing.json); per latch, minimum over columns and commands
     for n in ("res", "car", "tag"):
         for q in ("setup", "hold"):
-            v = [min(x[f"{n}_{q}_slack_ps"]) for x in mt if x.get(f"{n}_{q}_slack_ps")]
+            v = [min(y for y in x[f"{n}_{q}_slack_ps"] if y is not None) for x in mt
+                 if x.get(f"{n}_{q}_slack_ps") and any(y is not None for y in x[f"{n}_{q}_slack_ps"])]
             s[f"{n}_{q}_slack_min_ps"] = min(v) if v else None
     s["ff_setup_slack_min_ps"] = min((s[f"{n}_setup_slack_min_ps"] for n in ("res", "car", "tag")
                                       if s[f"{n}_setup_slack_min_ps"] is not None), default=None)
@@ -184,7 +185,10 @@ def main(stage, tag):
         # writeback sequence, 16 x 4 macro (identical operands in every column)
         import fa_transitions as FT
         pts = P.SCREEN if stage == "fa9" else P.FULL
-        progs = [("fa_transitions", FT.transitions(4)[0]), ("fa_mixed", FT.mixed(4))]
+        if os.environ.get("PREMC_CORNERS") == "slow":           # setup-critical corners only
+            pts = [p for p in pts if p in [("ss", 1.08, -40), ("ss", 1.08, 125), ("fs", 1.08, -40), ("sf", 1.08, -40)]]
+        progs = [("fa_tr1", FT.transitions(4, part=(0, 2))[0]), ("fa_tr2", FT.transitions(4, part=(1, 2))[0]),
+                 ("fa_mixed", FT.mixed(4))]
         if os.environ.get("PREMC_FA_PROGS"):
             progs = [x for x in progs if x[0] in os.environ["PREMC_FA_PROGS"].split(",")]
         for c, v, t in pts:

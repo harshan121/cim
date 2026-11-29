@@ -241,7 +241,7 @@ def causal(states, info, mt=None):
             for c in range(cols):
                 if st[f][c] == exp[f][c]:
                     continue
-                sl = [x[c] for x in (mi.get(f"{f}_setup_slack_ps"), mi.get(f"{f}_hold_slack_ps")) if x]
+                sl = [x[c] for x in (mi.get(f"{f}_setup_slack_ps"), mi.get(f"{f}_hold_slack_ps")) if x and x[c] is not None]
                 late = bool(sl) and min(sl) < 0
                 if "sa_wrong_cols" not in mi:
                     k = "capture_timing" if late else "latch"
@@ -253,7 +253,7 @@ def causal(states, info, mt=None):
                 ev = {"i": i, "instr": ins.text(), "field": f, "col": c, "class": k}
                 for q in ("setup", "hold"):
                     x = mi.get(f"{f}_{q}_slack_ps")
-                    if x:
+                    if x and x[c] is not None:
                         ev[f"{q}_slack_ps"] = round(x[c], 1)
                 events.append(ev)
     full = compare(states, info)
@@ -318,30 +318,43 @@ def capture_slack(w, info, t0, t1):
                          ("tag", "v(ck_tag)", "v(f{c})")):
         if ck not in w:
             continue
-        tck = S.cross(t, w[ck], o.vdd / 2, True, after=t0)
-        if tck is None or tck > t1:
+        # every rising strobe edge of this command: a latch micro-cycle launches its strobe on the
+        # command's last tick, so its buffered edge can fall up to ~0.3 ns after the done tick
+        ckw = w[ck] - o.vdd / 2
+        seg = (t >= t0) & (t <= t1 + 0.3e-9)
+        tt, cc = t[seg], ckw[seg]
+        ix = np.nonzero((cc[:-1] < 0) & (cc[1:] >= 0))[0]
+        edges = [float(tt[i] + (tt[i + 1] - tt[i]) * (-cc[i]) / (cc[i + 1] - cc[i])) for i in ix]
+        # an edge already attributed to the previous command (it started before t0) is skipped
+        edges = [e for e in edges if e >= t0 + 0.05e-9]
+        if not edges:
             continue
-        setup, hold, arr = [], [], []
-        for c in range(cols):
-            d = w[dn.format(c=c)] - o.vdd / 2
-            v = int(S.at(t, w[dn.format(c=c)], tck) > o.vdd / 2)
-            seg = (t >= t0) & (t <= tck)
-            tt, dd = t[seg], d[seg]
-            xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
-            tl = tt[xs[-1] + 1] if len(xs) else t0
-            arr.append((tck - tl) * 1e12)
-            if su is not None:
-                setup.append((tck - tl) * 1e12 - su[v])
-            seg = (t > tck) & (t <= t1)
-            tt, dd = t[seg], d[seg]
-            xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
-            if len(xs) and ho is not None:
-                hold.append((tt[xs[0] + 1] - tck) * 1e12 - ho[v])
+        setup, hold, arr = [9e9] * cols, [9e9] * cols, [9e9] * cols
+        any_hold = False
+        for tck in edges:
+            for c in range(cols):
+                d = w[dn.format(c=c)] - o.vdd / 2
+                v = int(S.at(t, w[dn.format(c=c)], tck) > o.vdd / 2)
+                # last data edge before the strobe, looking back up to 5 ns (no edge: stable)
+                sg = (t >= tck - 5e-9) & (t <= tck)
+                ts, dd = t[sg], d[sg]
+                xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+                tl = ts[xs[-1] + 1] if len(xs) else tck - 5e-9
+                arr[c] = min(arr[c], (tck - tl) * 1e12)
+                if su is not None:
+                    setup[c] = min(setup[c], (tck - tl) * 1e12 - su[v])
+                sg = (t > tck) & (t <= tck + 2e-9)
+                ts, dd = t[sg], d[sg]
+                xs = np.nonzero(np.sign(dd[1:]) != np.sign(dd[:-1]))[0]
+                if len(xs) and ho is not None:
+                    hold[c] = min(hold[c], (ts[xs[0] + 1] - tck) * 1e12 - ho[v])
+                    any_hold = True
         out[f"{name}_arrival_margin_ps"] = arr
-        if setup:
+        out[f"{name}_strobe_edges"] = len(edges)
+        if su is not None:
             out[f"{name}_setup_slack_ps"] = setup
-        if hold:
-            out[f"{name}_hold_slack_ps"] = hold
+        if any_hold:
+            out[f"{name}_hold_slack_ps"] = [h if h < 9e9 else None for h in hold]
     return out
 
 

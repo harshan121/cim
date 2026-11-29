@@ -62,11 +62,22 @@ def init(cols):
     return [I.WRITE(0, [0] * cols), I.WRITE(1, [1] * cols), I.WRITE(2, [0] * cols), I.WRITE(3, [1] * cols)]
 
 
-def transitions(cols, walk=None):
-    """ADD_BIT walk through the given state indices (default: closed de Bruijn walk)."""
+def full_walk():
+    w = de_bruijn(8, 2)
+    return w + w[:1]                       # 65 states, 64 ordered transitions
+
+
+def transitions(cols, walk=None, part=None):
+    """ADD_BIT walk through the given state indices (default: closed de Bruijn walk).
+    part = (k, n): the k-th of n consecutive segments of the walk, overlapping by one state so
+    that the n programs together contain every transition (shorter transients, less memory)."""
     if walk is None:
-        walk = de_bruijn(8, 2)
-        walk = walk + walk[:1]
+        walk = full_walk()
+    if part is not None:
+        k, n = part
+        L = len(walk) - 1
+        a, b = k * L // n, (k + 1) * L // n
+        walk = walk[a:b + 1]
     p, carry, meta = init(cols), None, []
     for k, si in enumerate(walk):
         a, b, c = STATES[si]
@@ -102,6 +113,9 @@ def worst(cols):
 if __name__ == "__main__":
     p, meta = transitions(4)
     seen = {(m["from"], m["to"]) for m in meta}
+    parts = [transitions(4, part=(k, 2)) for k in range(2)]
+    seen2 = {(m["from"], m["to"]) for _, mm in parts for m in mm}
+    print(f"two parts: {[len(x[0]) for x in parts]} commands, {len(seen2)}/64 transitions")
     print(f"transitions: {len(p)} commands, {sum(i.op == 'ADD_BIT' for i in p)} ADD_BIT, "
           f"{len(seen)}/64 ordered transitions, {sum(m['back_to_back'] for m in meta)} back-to-back")
     print(f"mixed: {len(mixed(4))} commands")
