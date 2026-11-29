@@ -1,0 +1,91 @@
+* V2.1 column datapath building blocks (new candidates; reference circuits are unchanged).
+* All devices SG13G2 LV, L = 0.13 um. Gates from spice/compute/boolean_logic.spice (inv, nand2,
+* nand3, nand4, nor2, aoi21, tg, dff in column_latches.spice) plus the new gates below.
+*
+* Dual-rail operand convention (from the StrongARM outputs, both rails 0 while SAE is low and
+* exactly one rail rising after SAE):
+*   A: at (true), af (false)      B: bt, bf
+* Minterms m3 = A.B, m2 = A.~B, m1 = ~A.B, m0 = ~A.~B.
+
+* y = not((a and b) or (c and d))
+.subckt aoi22 a b c d y vdd vss
+XPA p1 a vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPB p1 b vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPC y  c p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPD y  d p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XNA y  a n1  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNB n1 b vss vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNC y  c n2  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XND n2 d vss vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+.ends aoi22
+
+* y = not((a or b) and c)
+.subckt oai21 a b c y vdd vss
+XPA y  a p1  vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPB p1 b vdd vdd sg13_lv_pmos w=1.2u l=0.13u mm_ok={mmg}
+XPC y  c vdd vdd sg13_lv_pmos w=0.6u l=0.13u mm_ok={mmg}
+XNA y  a n1  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNB y  b n1  vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+XNC n1 c vss vss sg13_lv_nmos w=0.6u l=0.13u mm_ok={mmg}
+.ends oai21
+
+* XNOR = OAI21(a, b, NAND(a, b))     (10 T, dual of xor2 in boolean_logic.spice)
+.subckt xnor2 a b y vdd vss
+XN a b n vdd vss nand2
+XO a b n y vdd vss oai21
+.ends xnor2
+
+* Programmable two-input truth table, F(A,B) = T[2A+B]   (32 T)
+*   F = NAND4( NAND3(t3,at,bt), NAND3(t2,at,bf), NAND3(t1,af,bt), NAND3(t0,af,bf) )
+* With both operand rails at 0 (SA reset / local operations) every minterm is 0 -> F = 0.
+.subckt lut4 at af bt bf t0 t1 t2 t3 f vdd vss
+X3 t3 at bt n3 vdd vss nand3
+X2 t2 at bf n2 vdd vss nand3
+X1 t1 af bt n1 vdd vss nand3
+X0 t0 af bf n0 vdd vss nand3
+XF n3 n2 n1 n0 f vdd vss nand4
+.ends lut4
+
+* Carry with native operand inversion   (22 T)
+*   G = k3.A.B + k2.A.~B   (k3 = 1: ADD, B; k2 = 1: SUB, ~B)
+*   P = F   (LUT configured as XOR for ADD, XNOR for SUB)
+*   COUT = G + P.CAR = NAND3( NAND3(k3,at,bt), NAND3(k2,at,bf), NAND2(F,car) )
+.subckt carry21 at af bt bf k2 k3 f car cout vdd vss
+XG3 k3 at bt g3 vdd vss nand3
+XG2 k2 at bf g2 vdd vss nand3
+XP f car pc vdd vss nand2
+XC g3 g2 pc cout vdd vss nand3
+.ends carry21
+
+* Result select   (18 T)
+*   c  = arith ? CAR : K           (AOI22 gives ~c)
+*   R  = F xor c = XNOR(F, ~c)
+* arith = 1: R = F xor CAR (SUM).  arith = 0: R = F xor K (K = 0: F; K = 1: ~F).
+* Local transfers (operand rails at 0 -> F = 0): R = CAR (arith = 1) or K (arith = 0).
+.subckt rsel21 f car arith arithb k r vdd vss
+XA arith car arithb k cb vdd vss aoi22
+XX f cb r vdd vss xnor2
+.ends rsel21
+
+* Carry flip-flop input: CAR_d = COUT or cset   (6 T) ; CAR <- 0 is COUT with zero operands
+.subckt carry_latch21 cout cset ck q vdd vss
+XN cout cset nb vdd vss nor2
+XI nb d vdd vss inv
+XF d ck q vdd vss dff
+.ends carry_latch21
+
+* Operand-A source select for local result feedback   (22 T)
+*   at = selr ? RES : sat      af = selr ? ~RES : saf
+.subckt amux21 sat saf res selr selrb at af vdd vss
+XR res resb vdd vss inv
+XT selrb sat selr res nt vdd vss aoi22
+XIT nt at vdd vss inv
+XF selrb saf selr resb nf vdd vss aoi22
+XIF nf af vdd vss inv
+.ends amux21
+
+* Minimal full-voltage wordline driver (4 T): two inverters, final stage wp / wn
+.subckt wldrv2 in wl vdd vss wn=1.5u wp=3.0u w1n=0.3u w1p=0.6u
+XI1 in inb vdd vss inv wn={w1n} wp={w1p}
+XI2 inb wl vdd vss inv wn={wn} wp={wp}
+.ends wldrv2

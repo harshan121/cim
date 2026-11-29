@@ -1,0 +1,114 @@
+* V2.1 column units (new candidates). The validated reference column_unit_v2r (I_ref) and
+* column_unit_v2 (A) are NOT modified; they stay in spice/column/.
+*
+* Every sub-block has its own supply pin so that the energy split is measured directly:
+*   vpre precharge | vsa sense amps | vlog LUT / direct logic | vcar carry | vrsel result select
+*   vamux operand mux / operand register | vlat RES / CAR / TAG flip-flops | vwc write control
+*   vddw bitline write drivers
+* Operand rails: A = (at, af), B = (bt, bf), both 0 while the sense amplifiers are in reset.
+
+* ---------------------------------------------------------------- lean masked write path (32 T)
+* data:   wdb = not(wsrc.ext + wsrcb.res) -> drivers bl <- ~wdb, blb <- wdb
+* enable: enb = not(mtag.tag + mtagb.xm) ; wen = we . en = NOR(web, enb)
+.subckt wpath21 res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vdd vddw vss
+XD wsrc ext wsrcb res wdb vdd vss aoi22
+XE mtag tag mtagb xm enb vdd vss aoi22
+XW web enb wen vdd vss nor2
+XI wen wenb vdd vss inv
+* bl driven to ~wdb (= data), blb driven to wdb
+XP1 p1 wdb  vddw vddw sg13_lv_pmos w=2.0u l=0.13u mm_ok={mmg}
+XP2 bl wenb p1   vddw sg13_lv_pmos w=2.0u l=0.13u mm_ok={mmg}
+XN2 bl wen  n1   vss  sg13_lv_nmos w=1.0u l=0.13u mm_ok={mmg}
+XN1 n1 wdb  vss  vss  sg13_lv_nmos w=1.0u l=0.13u mm_ok={mmg}
+XI2 wdb wd vdd vss inv
+XP3 p2 wd   vddw vddw sg13_lv_pmos w=2.0u l=0.13u mm_ok={mmg}
+XP4 blb wenb p2  vddw sg13_lv_pmos w=2.0u l=0.13u mm_ok={mmg}
+XN4 blb wen  n2  vss  sg13_lv_nmos w=1.0u l=0.13u mm_ok={mmg}
+XN3 n2 wd   vss  vss  sg13_lv_nmos w=1.0u l=0.13u mm_ok={mmg}
+.ends wpath21
+
+* ---------------------------------------------------------------- I_lut (split WL, 2 SAs)
+* SA1: BL vs Vref -> sa1o = A ; SA2: BLB vs Vref, BLB carries ~q(b) -> sa2o = ~B, sa2n = B
+* Single-row access (both wordlines of row a): BL = q(a), BLB = ~q(a) -> operands (a, a).
+.subckt col_i21 bl blb pchb sae1 sae2 vref t0 t1 t2 t3 k2 k3 arith arithb kk
++ ck_res ck_car cset ck_tag ext xm wsrc wsrcb mtag mtagb web f r res car tag wen
++ vpre vsa vlog vcar vrsel vlat vwc vddw vss
+XPRE bl blb pchb vpre precharge
+XSA1 bl  vref sae1 sa1o sa1n vsa vss sense_amp
+XSA2 blb vref sae2 sa2o sa2n vsa vss sense_amp
+XL sa1o sa1n sa2n sa2o t0 t1 t2 t3 f vlog vss lut4
+XC sa1o sa1n sa2n sa2o k2 k3 f car cout vcar vss carry21
+XR f car arith arithb kk r vrsel vss rsel21
+XRL r ck_res res vlat vss dff
+XCL cout cset ck_car car vlat vss carry_latch21
+XTL r ck_tag tag vlat vss dff
+XW res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vwc vddw vss wpath21
+.ends col_i21
+
+* ---------------------------------------------------------------- I+ = I_lut + RES feedback
+* selr = 1: operand A = RES (no SA1 activation, one right wordline for B).
+.subckt col_i21fb bl blb pchb sae1 sae2 vref t0 t1 t2 t3 k2 k3 arith arithb kk selr selrb
++ ck_res ck_car cset ck_tag ext xm wsrc wsrcb mtag mtagb web f r res car tag wen
++ vpre vsa vlog vcar vrsel vamux vlat vwc vddw vss
+XPRE bl blb pchb vpre precharge
+XSA1 bl  vref sae1 sa1o sa1n vsa vss sense_amp
+XSA2 blb vref sae2 sa2o sa2n vsa vss sense_amp
+XM sa1o sa1n res selr selrb at af vamux vss amux21
+XL at af sa2n sa2o t0 t1 t2 t3 f vlog vss lut4
+XC at af sa2n sa2o k2 k3 f car cout vcar vss carry21
+XR f car arith arithb kk r vrsel vss rsel21
+XRL r ck_res res vlat vss dff
+XCL cout cset ck_car car vlat vss carry_latch21
+XTL r ck_tag tag vlat vss dff
+XW res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vwc vddw vss wpath21
+.ends col_i21fb
+
+* ---------------------------------------------------------------- I_direct (fixed functions)
+*   G = A.B   P = A xor B   O = G + P (= A or B)
+*   F = NAND3( NAND2(sg,G), NAND2(sp,P), NAND2(so,O) )   (one-hot sg / sp / so)
+*   COUT = G + P.CAR (ADD only, no native inversion)
+*   R = F xor (arith ? CAR : K)  (rsel21; K = 1 gives NAND / NOR / XNOR)
+.subckt col_i21d bl blb pchb sae1 sae2 vref sg sp so arith arithb kk
++ ck_res ck_car cset ck_tag ext xm wsrc wsrcb mtag mtagb web f r res car tag wen
++ vpre vsa vlog vcar vrsel vlat vwc vddw vss
+XPRE bl blb pchb vpre precharge
+XSA1 bl  vref sae1 sa1o sa1n vsa vss sense_amp
+XSA2 blb vref sae2 sa2o sa2n vsa vss sense_amp
+XG sa1o sa2n ng vlog vss nand2
+XGI ng g vlog vss inv
+XPX sa1o sa2o sa1n sa2n np vlog vss aoi22
+XPI np p vlog vss inv
+XO ng np o vlog vss nand2
+XS1 sg g s1 vlog vss nand2
+XS2 sp p s2 vlog vss nand2
+XS3 so o s3 vlog vss nand2
+XF s1 s2 s3 f vlog vss nand3
+XPC p car pc vcar vss nand2
+XCO ng pc cout vcar vss nand2
+XR f car arith arithb kk r vrsel vss rsel21
+XRL r ck_res res vlat vss dff
+XCL cout cset ck_car car vlat vss carry_latch21
+XTL r ck_tag tag vlat vss dff
+XW res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vwc vddw vss wpath21
+.ends col_i21d
+
+* ---------------------------------------------------------------- B2: conventional 6T column
+* One differential SA (BL vs BLB) -> do = q, dn = ~q. Operand register OPA <- do (ck_opa).
+* Operand A = OPA (or RES with selr = 1); operand B = the sensed row. Same LUT / carry / result
+* select / latches / write path as I_lut + feedback.
+.subckt col_conv21 bl blb pchb sae t0 t1 t2 t3 k2 k3 arith arithb kk selr selrb ck_opa
++ ck_res ck_car cset ck_tag ext xm wsrc wsrcb mtag mtagb web f r res car tag wen
++ vpre vsa vlog vcar vrsel vamux vlat vwc vddw vss
+XPRE bl blb pchb vpre precharge
+XSA bl blb sae do dn vsa vss sense_amp
+XOA do ck_opa opa vamux vss dff
+XOI opa opab vamux vss inv
+XM opa opab res selr selrb at af vamux vss amux21
+XL at af do dn t0 t1 t2 t3 f vlog vss lut4
+XC at af do dn k2 k3 f car cout vcar vss carry21
+XR f car arith arithb kk r vrsel vss rsel21
+XRL r ck_res res vlat vss dff
+XCL cout cset ck_car car vlat vss carry_latch21
+XTL r ck_tag tag vlat vss dff
+XW res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vwc vddw vss wpath21
+.ends col_conv21

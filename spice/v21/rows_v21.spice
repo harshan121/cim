@@ -1,0 +1,14 @@
+* V2.1 single-port row gates for the conventional baseline B2 (one wordline per row):
+*   rs = AND(predecoded group lines, en) = INV(NAND(k+1))
+.subckt rowsp1 a1 en rs vdd vss
+XN a1 en n vdd vss nand2
+XI n rs vdd vss inv
+.ends rowsp1
+.subckt rowsp2 a1 a2 en rs vdd vss
+XN a1 a2 en n vdd vss nand3
+XI n rs vdd vss inv
+.ends rowsp2
+.subckt rowsp3 a1 a2 a3 en rs vdd vss
+XN a1 a2 a3 en n vdd vss nand4
+XI n rs vdd vss inv
+.ends rowsp3
