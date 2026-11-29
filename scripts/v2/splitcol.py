@@ -13,6 +13,7 @@ Precharged (I1) or non-precharged (G: bitlines start at their previous state pre
 
   python3 splitcol.py screen     I1 / same-row / positions at the screening PVT points
   python3 splitcol.py g          G: short bitlines, non-precharged, previous-state stress
+  python3 splitcol.py rows       I: row scaling 16 ... 512 cells per bitline (3 PVT points)
 Results: results/v2/premc/split_<what>.json
 """
 import json
@@ -177,5 +178,23 @@ def gshort():
     print(len(res))
 
 
+def rows():
+    """Architecture I row scaling: precharged split-WL access, WL = VDD, Vref = 0.70 VDD, operand
+    rows at the far end / near end, N = 16 ... 512 cells per bitline (deterministic)."""
+    pts = []
+    for c, v, t in [("tt", 1.2, 27), ("ss", 1.08, -40), ("ff", 1.32, 125)]:
+        o = G.Opts(corner=c, vdd=v, temp=t, vwl=v, vref=round(0.70 * v, 4))
+        for n in (16, 32, 64, 128, 256, 512):
+            for va in (0, 1):
+                for vb in (0, 1):
+                    pts.append(job(n, va, vb, n - 1, 0, o, t_wl=3.0e-9, inv=False))     # a far, b near
+                    pts.append(job(n, va, vb, 0, n - 1, o, t_wl=3.0e-9, inv=False))     # a near, b far
+    res = run_eval([j for j, _ in pts], lambda i, w: reduce(w, pts[i][1]), chunk=12,
+                   partial=os.path.join(OUT, "partial_split_rows.json"))
+    with open(os.path.join(OUT, "split_rows.json"), "w") as f:
+        json.dump(res, f)
+    print(len(res))
+
+
 if __name__ == "__main__":
-    {"screen": screen, "g": gshort}[sys.argv[1]]()
+    {"screen": screen, "g": gshort, "rows": rows}[sys.argv[1]]()

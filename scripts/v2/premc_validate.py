@@ -167,7 +167,11 @@ def main(stage, tag):
            "split_wl": os.environ.get("PREMC_SPLIT") == "1"}
     jobs, labels = [], []
     if stage == "char45":
-        for c, v, t in P.FULL:
+        pts = P.FULL
+        if os.environ.get("PREMC_PTS"):          # e.g. "tt/1.2/27,ss/1.08/-40" (subset of the 45 points)
+            want = [tuple(x.split("/")) for x in os.environ["PREMC_PTS"].split(",")]
+            pts = [p for p in pts if (p[0], str(p[1]), str(p[2])) in want]
+        for c, v, t in pts:
             o = opts(c, v, t)
             for pat in ("q0", "q1"):
                 jobs.append(C.point_job(o, pattern=pat, tag="v45"))
