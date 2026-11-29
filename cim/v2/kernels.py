@@ -124,25 +124,71 @@ def broadcast_value(m, f, value, bank=None, mask=None):
 
 
 # ---- Boolean -------------------------------------------------------------------------
+_SAME = {"AND": "COPY", "OR": "COPY", "NAND": "NOT", "NOR": "NOT", "XOR": 0, "XNOR": 1}
+
+
 def logic(m, fn, a, b, d, bank=None):
-    """Bitwise d <- fn(a, b) over fields (b ignored for NOT / COPY)."""
+    """Bitwise d <- fn(a, b) over fields (b ignored for NOT / COPY).
+
+    A repeated operand row (a[k] == b[k], e.g. a XOR a) is executed as its exact single-input
+    equivalent: AND / OR -> COPY, NAND / NOR -> NOT, XOR -> constant 0, XNOR -> constant 1
+    (BROADCAST, no sensing; RES is then not updated for that bit). V2.1 fix: the ISA rejects
+    two-source instructions with a == b, so the kernel previously raised for a XOR a.
+    """
     for k in range(d.width):
-        m.execute(LOGIC(fn, a[k], None if fn in ("NOT", "COPY") else b[k]), bank)
+        if fn in ("NOT", "COPY"):
+            m.execute(LOGIC(fn, a[k]), bank)
+        elif a[k] == b[k]:
+            eq = _SAME[fn]
+            if isinstance(eq, int):
+                m.execute(BROADCAST(d[k], eq), bank)
+                continue
+            m.execute(LOGIC(eq, a[k]), bank)
+        else:
+            m.execute(LOGIC(fn, a[k], b[k]), bank)
         m.execute(WRITEBACK(d[k]), bank)
 
 
 # ---- arithmetic -----------------------------------------------------------------------
-def add(m, L, a, b, d, bank=None, mask=None):
+def _check_tmp(tmp, *fields):
+    """A scratch row must not be one of the operand rows (it would be overwritten)."""
+    if tmp is not None and any(tmp in f.rows for f in fields if f is not None):
+        raise ValueError(f"tmp row {tmp} aliases an operand row")
+
+
+def _two_rows(m, L, ra, rb, tmp, bank):
+    """Physical rows for a two-source primitive whose logical operands are rows ra, rb.
+
+    The ISA (and architecture A physically) rejects the same row twice. Two cases reach here:
+      * both operands extended through the SAME constant zero row (e.g. shift views filled
+        with L.Z0): the operand values are both 0 -> use the two distinct zero rows Z0, Z1;
+      * a genuine repeated operand (A + A, a shared sign row, the same field twice): copy one
+        operand into the scratch row tmp first. Without tmp this is an error, never a silent
+        substitution (V2.1 fix: the former code replaced any repeated row by Z0 / Z1, i.e.
+        A + A was computed as 0 + 0).
+    MOVE (COPY + WRITEBACK) does not touch CAR, so carry chains are preserved.
+    """
+    if ra != rb:
+        return ra, rb
+    if ra in (L.Z0, L.Z1):
+        return L.Z0, L.Z1
+    if tmp is None:
+        raise ValueError(f"operands alias row {ra}: pass tmp=<scratch row> (repeated operand)")
+    m.execute(MOVE(ra, tmp), bank)
+    return ra, tmp
+
+
+def add(m, L, a, b, d, bank=None, mask=None, tmp=None):
     """d <- a + b (mod 2^d.width). Operands are extended (zero or sign) to d.width.
 
     mask="TAG" makes the update conditional per lane (masked accumulation when d is a).
     Final CAR = carry out of bit d.width-1 (unsigned overflow flag).
+    tmp: scratch row, required only when a and b share a physical (non-zero-constant) row.
     """
+    _check_tmp(tmp, a, b, d)
     m.execute(CARRY_SET(0), bank)
     for k in range(d.width):
-        ra, rb = a.bit(k, L.Z0), b.bit(k, L.Z1)
-        if ra == rb:                       # both zero-extended
-            ra, rb = L.Z0, L.Z1
+        ra, rb = _two_rows(m, L, a.bit(k, L.Z0), b.bit(k, L.Z1), tmp, bank)
         m.execute(ADD_BIT(ra, rb), bank)
         m.execute(WRITEBACK(d[k], mask), bank)
 
@@ -166,6 +212,7 @@ def add_signed(m, L, a, b, d, ovf=None, tmp=None, bank=None):
 
 def sub(m, L, a, b, d, tmp, bank=None, mask=None):
     """d <- a - b (mod 2^w) = a + NOT b + 1. Final CAR = 1 iff no borrow (a >= b unsigned)."""
+    _check_tmp(tmp, a, b, d)
     m.execute(CARRY_SET(1), bank)
     for k in range(d.width):
         rb = b.bit(k, L.Z1)
@@ -182,14 +229,13 @@ def compare_ge(m, L, a, b, tmp, signed=False, width=None, bank=None):
     unsigned order: at the MSB the chain adds NOT a_msb and b_msb.
     """
     w = width or max(a.width, b.width)
+    _check_tmp(tmp, a, b)
     m.execute(CARRY_SET(1), bank)
     for k in range(w):
         ra, rb = a.bit(k, L.Z0), b.bit(k, L.Z1)
         if signed and k == w - 1:
             m.execute(NOT(ra), bank)
             m.execute(WRITEBACK(tmp), bank)
-            if rb == tmp:
-                raise ValueError("tmp aliases an operand")
             m.execute(ADD_BIT(tmp, rb), bank)
         else:
             m.execute(NOT(rb), bank)
