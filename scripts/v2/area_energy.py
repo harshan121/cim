@@ -38,12 +38,14 @@ PRE = os.path.join(REPO, "results", "v2", "premc")
 CELL_TILE = 112.01 / 32                          # BITKIT_16x2_SRAM bbox / 32 cells
 D_COL, D_BL, D_ROW = 2.87, 3.27, 5.72
 CTRL = [(16 * 4, 13005), (64 * 64, 27622), (256 * 256, 68690)]
+A_ROWS = {16: 1.06, 32: 1.22, 64: 1.51, 128: 2.1, 256: None, 512: None}    # A: t149 at SS, 0.75 VDD WL
 STD = {"inv": 5.4432, "inv_x2": 7.2576, "nand2": 7.2576, "nand3": 9.072, "nor2": 7.2576, "aoi21": 9.072,
        "xor2": 14.5152, "tg": 5.4432, "dff": 48.9888, "mux2": 18.144}
 
 ARCH = {
     "A": {"col": "column_unit_v2", "wl_per_row": 1, "cell_factor": (1.0, 1.0), "t_op_ns": 4.6,
-          "energy": os.path.join(MAIN, "results/v2/premc/validate_char45_B.json"), "vwl_ratio": 0.75},
+          "energy": os.path.join(MAIN, "results/v2/premc/validate_char45_B.json"), "vwl_ratio": 0.75,
+          "rails": os.path.join(PRE, "validate_char45_A_rails.json")},
     "I_s_t26": {"col": "column_unit_v2s", "wl_per_row": 2, "cell_factor": (1.0, 1.2), "t_op_ns": 3.9,
                 "energy": os.path.join(PRE, "validate_char45_I2.json"), "vwl_ratio": 1.0},
     "I_r_t28": {"col": "column_unit_v2r", "wl_per_row": 2, "cell_factor": (1.0, 1.2), "t_op_ns": 4.0,
@@ -104,8 +106,12 @@ def energy(path, fallback=None):
 
 
 def rows_status(a, n, srow):
-    if a == "A":
-        return "column screen 16-128 rows (macro 16 rows)" if n <= 128 else "extrapolated"
+    if a == "A":                                   # scale_rows_r0.75 (cim-v2): t149 at SS vs t_dev 40 = 2.0 ns
+        t = A_ROWS.get(n)
+        if t is None:
+            return "column screen: no 149 mV window within 2.5 ns at SS - not supported" if n in A_ROWS else "extrapolated"
+        return ("column screen meets t_dev 40 at SS (macro 16 rows)" if t <= 2.0
+                else f"column screen: needs t_dev >= {math.ceil(t / 0.05)} ticks at SS (t_dev 40 insufficient)")
     e = srow.get(str(n))
     if not e:
         return "extrapolated"
@@ -121,6 +127,11 @@ def main():
     for a, d in ARCH.items():
         col = column(d["col"])
         e = energy(d["energy"], d.get("energy_fallback"))
+        if e and "rails_tt_fJ" not in e and d.get("rails"):
+            er = energy(d["rails"])              # same policy re-run at 3 PVT points with the rail breakdown
+            if er and er.get("rails_tt_fJ"):
+                e["rails_tt_fJ"] = er["rails_tt_fJ"]
+                e["source"] += " (rails: " + er["source"] + ")"
         r = {"arch": a, "note": NOTES[a], "column_unit": d["col"], "column_transistors": col["transistors"],
              "column_area_um2_foundry_density": round(col["area_um2"], 1),
              "column_logic_delta_um2_stdcell": round(std_logic_delta()[a], 1),
@@ -155,7 +166,6 @@ def main():
     # subarray scalability: area (estimate) + validation status
     split_rows = os.path.join(PRE, "split_rows_summary.json")
     srow = json.load(open(split_rows)) if os.path.exists(split_rows) else {}
-    a_rows = {16: 1.06, 32: 1.22, 64: 1.51, 128: 2.1, 256: None, 512: None}    # A: t149 at SS, 0.75 VDD WL
     sc = []
     for R_, C_ in ((32, 64), (64, 64), (128, 64), (128, 128), (256, 128), (256, 256), (512, 256)):
         for a in ("A", "I_r_t28"):
@@ -169,8 +179,10 @@ def main():
                            "total_um2": round(cells + per), "array_efficiency": round(cells / (cells + per), 3),
                            "um2_per_bit": round((cells + per) / (R_ * C_), 2),
                            "rows_status": rows_status(a, R_, srow),
-                           "cols_status": "WL screen 4-256 columns (A drivers)" if C_ <= 256 else "extrapolated",
-                           "t149_ss_ns_rows": (a_rows.get(R_) if a == "A" else (srow.get(str(R_)) or {}).get("t149_ss_ns"))})
+                           "cols_status": ("WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns"
+                                           if a == "A" else
+                                           "not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)"),
+                           "t149_ss_ns_rows": (A_ROWS.get(R_) if a == "A" else (srow.get(str(R_)) or {}).get("t149_ss_ns"))})
     with open(os.path.join(CHAR, "v2_scalability.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(sc[0]))
         w.writeheader()

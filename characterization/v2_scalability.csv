@@ -1,29 +1,29 @@
 arch,rows,cols,cell_estimate,array_um2,periphery_um2,total_um2,array_efficiency,um2_per_bit,rows_status,cols_status,t149_ss_ns_rows
-A,32,64,low,7169,66679,73848,0.097,36.06,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),1.22
-A,32,64,high,7169,66679,73848,0.097,36.06,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),1.22
-I_r_t28,32,64,low,7169,75295,82463,0.087,40.27,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),0.53
-I_r_t28,32,64,high,8602,75295,83897,0.103,40.97,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),0.53
-A,64,64,low,14337,74057,88394,0.162,21.58,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),1.51
-A,64,64,high,14337,74057,88394,0.162,21.58,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),1.51
-I_r_t28,64,64,low,14337,87615,101952,0.141,24.89,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),0.7
-I_r_t28,64,64,high,17205,87615,104820,0.164,25.59,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),0.7
-A,128,64,low,28675,94208,122883,0.233,15.0,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),2.1
-A,128,64,high,28675,94208,122883,0.233,15.0,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),2.1
-I_r_t28,128,64,low,28675,117650,146325,0.196,17.86,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),1.04
-I_r_t28,128,64,high,34409,117650,152060,0.226,18.56,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),1.04
-A,128,128,low,57349,141026,198376,0.289,12.11,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),2.1
-A,128,128,high,57349,141026,198376,0.289,12.11,column screen 16-128 rows (macro 16 rows),WL screen 4-256 columns (A drivers),2.1
-I_r_t28,128,128,low,57349,168142,225491,0.254,13.76,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),1.04
-I_r_t28,128,128,high,68819,168142,236961,0.29,14.46,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),WL screen 4-256 columns (A drivers),1.04
-A,256,128,low,114698,171062,285760,0.401,8.72,extrapolated,WL screen 4-256 columns (A drivers),
-A,256,128,high,114698,171062,285760,0.401,8.72,extrapolated,WL screen 4-256 columns (A drivers),
-I_r_t28,256,128,low,114698,217946,332644,0.345,10.15,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),WL screen 4-256 columns (A drivers),1.74
-I_r_t28,256,128,high,137638,217946,355583,0.387,10.85,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),WL screen 4-256 columns (A drivers),1.74
-A,256,256,low,229396,254431,483827,0.474,7.38,extrapolated,WL screen 4-256 columns (A drivers),
-A,256,256,high,229396,254431,483827,0.474,7.38,extrapolated,WL screen 4-256 columns (A drivers),
-I_r_t28,256,256,low,229396,308662,538058,0.426,8.21,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),WL screen 4-256 columns (A drivers),1.74
-I_r_t28,256,256,high,275276,308662,583938,0.471,8.91,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),WL screen 4-256 columns (A drivers),1.74
-A,512,256,low,458793,304234,763027,0.601,5.82,extrapolated,WL screen 4-256 columns (A drivers),
-A,512,256,high,458793,304234,763027,0.601,5.82,extrapolated,WL screen 4-256 columns (A drivers),
-I_r_t28,512,256,low,458793,398002,856795,0.535,6.54,column screen: no 149 mV split within 3 ns at SS - not supported,WL screen 4-256 columns (A drivers),
-I_r_t28,512,256,high,550552,398002,948554,0.58,7.24,column screen: no 149 mV split within 3 ns at SS - not supported,WL screen 4-256 columns (A drivers),
+A,32,64,low,7169,66679,73848,0.097,36.06,column screen meets t_dev 40 at SS (macro 16 rows),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,1.22
+A,32,64,high,7169,66679,73848,0.097,36.06,column screen meets t_dev 40 at SS (macro 16 rows),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,1.22
+I_r_t28,32,64,low,7169,75295,82463,0.087,40.27,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",0.53
+I_r_t28,32,64,high,8602,75295,83897,0.103,40.97,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",0.53
+A,64,64,low,14337,74057,88394,0.162,21.58,column screen meets t_dev 40 at SS (macro 16 rows),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,1.51
+A,64,64,high,14337,74057,88394,0.162,21.58,column screen meets t_dev 40 at SS (macro 16 rows),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,1.51
+I_r_t28,64,64,low,14337,87615,101952,0.141,24.89,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",0.7
+I_r_t28,64,64,high,17205,87615,104820,0.164,25.59,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",0.7
+A,128,64,low,28675,94208,122883,0.233,15.0,column screen: needs t_dev >= 42 ticks at SS (t_dev 40 insufficient),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,2.1
+A,128,64,high,28675,94208,122883,0.233,15.0,column screen: needs t_dev >= 42 ticks at SS (t_dev 40 insufficient),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,2.1
+I_r_t28,128,64,low,28675,117650,146325,0.196,17.86,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.04
+I_r_t28,128,64,high,34409,117650,152060,0.226,18.56,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.04
+A,128,128,low,57349,141026,198376,0.289,12.11,column screen: needs t_dev >= 42 ticks at SS (t_dev 40 insufficient),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,2.1
+A,128,128,high,57349,141026,198376,0.289,12.11,column screen: needs t_dev >= 42 ticks at SS (t_dev 40 insufficient),WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,2.1
+I_r_t28,128,128,low,57349,168142,225491,0.254,13.76,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.04
+I_r_t28,128,128,high,68819,168142,236961,0.29,14.46,column screen TT/SS/FF meets t_dev 26 (macro 16 rows),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.04
+A,256,128,low,114698,171062,285760,0.401,8.72,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+A,256,128,high,114698,171062,285760,0.401,8.72,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+I_r_t28,256,128,low,114698,217946,332644,0.345,10.15,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.74
+I_r_t28,256,128,high,137638,217946,355583,0.387,10.85,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.74
+A,256,256,low,229396,254431,483827,0.474,7.38,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+A,256,256,high,229396,254431,483827,0.474,7.38,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+I_r_t28,256,256,low,229396,308662,538058,0.426,8.21,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.74
+I_r_t28,256,256,high,275276,308662,583938,0.471,8.91,column screen: needs t_dev >= 35 ticks at SS (t_dev 26 insufficient),"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",1.74
+A,512,256,low,458793,304234,763027,0.601,5.82,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+A,512,256,high,458793,304234,763027,0.601,5.82,column screen: no 149 mV window within 2.5 ns at SS - not supported,WL screen 4-256 columns at 0.75 VDD: driver too weak at SS beyond 64-128 columns,
+I_r_t28,512,256,low,458793,398002,856795,0.535,6.54,column screen: no 149 mV split within 3 ns at SS - not supported,"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",
+I_r_t28,512,256,high,550552,398002,948554,0.58,7.24,column screen: no 149 mV split within 3 ns at SS - not supported,"not screened beyond the 4-column macro (split WL: half the gate load per line, full-VDD drive)",
