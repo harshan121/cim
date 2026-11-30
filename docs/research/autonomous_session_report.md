@@ -59,36 +59,39 @@
 
 **Every invalid result is recorded and excluded.** None was used for a conclusion.
 
-## 4. Answers (current evidence; final version at session end)
+## 4. Answers (evidence as of 17:55)
 
-1. **Command timing:** an explicit completion contract.
-   - Preferred: **dependency-aware issue (M3)**, a static valid-by table per command class. It keeps the present throughput: no stalls occur at 64 columns.
-   - Fallback: fixed in-window completion (M2), +13 ticks per local transfer at SS.
-   - An earlier launch is limited to ≤ 210 ps at zero setup margin.
-   - *Sweeps pending to confirm.*
-2. **Register:** retain `dff`; `dff_q2` if M2 is chosen or for ≥ 256 columns.
+1. **Best command timing strategy:** an explicit completion contract; the circuit is unchanged.
+   - **Dependency-aware issue (M3):** a static valid-by table per command class (`architecture_tradeoff_study.md` §2.1). It keeps today's throughput. Measured: no stall at 64 columns; the tightest real pair (sense-produced CAR → immediate local consumer) has 187 ps setup at SS [M-red].
+   - **Simplest alternative (M2-lite):** +4 ticks per local transfer. It removes every completion violation at SS / 64 columns [M-red] for +0.8 % workload latency.
+   - **Rejected:** an earlier strobe launch (setup failures at t_lset 6 [M-red]) and a narrower strobe (pulse-width failures at 200 ps [M-red]).
+2. **Register:** retain `dff`. `dff_q2` (2× output inverter) is the only worthwhile upgrade: −70 ps clk → valid at SS, same clock pin, setup unchanged, +1.8 % column gate width. Worth adopting only for M2-strict or ≥ 256 columns [M-char, validated method].
 3. **Control distribution:**
-   - the existing 2-level tree (G = 16) up to 64–128 columns;
-   - from 128 columns, a logical-effort-sized global driver (2 stages, final NMOS 4–9 µm) [A, check queued];
-   - no local pulse generation or replica timing needed.
-4. **Monolithic 128 / 256 columns:** sufficient for timing with the global-driver resize at the schematic wire model. Dependency slack at SS stays positive to about 1024 columns [X]. With pessimistic extracted wiring (R × 10, C × 2.5), 256 columns roughly doubles the tree delay, and banking is then preferable [A].
-5. **Hierarchical / banked organization:** beyond about 256 columns, or earlier if extracted wire RC is ≥ 3× the schematic model. The published precedent uses 4 × 128 × 256 arrays per bank with a central controller [P].
-6. **Largest credible subarray:**
-   - 16 × 64 verified (TT full array; SS completion is a contract issue);
-   - 64 × 64 credible from separate row and column evidence (not simulated as a whole);
-   - 128 rows marginal for I+ (single-ended).
-7. **I+ against B2:** pending the B2 64-column measurement.
-   - 4-column debug data: I+ about 0.88× energy, 0.62× latency, 0.55× EDP.
-   - The structural density question (rows per column unit: B2 differential) is open; the row study is queued.
+   - existing 2-level tree, G = 16, up to 128 columns;
+   - from about 128 columns, size the global driver by logical effort (2 stages, final NMOS 4–9 µm) [A; reduced-circuit check queued];
+   - local pulse generation and replica timing are not needed: the causes they address are not the measured ones.
+4. **Monolithic 128 / 256 columns:** timing-sufficient with the global-driver resize at the schematic wire model; dependency slack at SS is +394 ps at 256 columns [A]. With pessimistic extracted wires (R × 10, C × 2.5) the 256-column tree delay roughly doubles [A], and **banking (4 × 64) is then preferable**.
+5. **Hierarchy / banking:** beyond about 256 columns, or earlier if extraction gives ≥ 3× the schematic wire R. Precedent: 4 × 128 × 256 arrays per bank with a central controller and shared logic [P, Wang JSSC 2020].
+6. **Largest credible subarray (current evidence):**
+   - I+: 64 rows × 64 columns verified (16 × 64 full array at TT; row evidence to 64 rows); 64 × 256 with the global-driver resize [A];
+   - B2: 256 rows per column unit is supported by differential sensing (+0.40 ns at SS [M, single column]).
+   - Neither combined macro was simulated as a whole.
+7. **I+ against B2: yes, for compute; no, for storage density.**
+   - Measured 64-column costs, 42 workloads, both all-correct: I+ / B2 = **energy 0.83, latency 0.78, EDP 0.65** (geomean) [M-arr costs].
+   - B2 is faster on feedback chains (latency 1.09–1.16).
+   - B2 supports **≈ 4× the rows per column unit** (256 vs 64 within the same SS window [M]), which is **≈ 2.3–2.6× storage density** [E].
+   - **I+ is the better architecture for compute-dense use; B2 for capacity.** I+ can trade +0.64 ns per two-operand access for 256 rows [A].
 8. **Column simplification:**
-   - keep the feedback mux (halves chained workloads);
-   - fused compute + writeback is not worth it (≈ 3 %);
-   - skipping precharge before writes (≈ −10 % add latency) is a candidate [H];
-   - column-unit sharing is a density option, a layout question.
+   - keep the feedback mux (halves chained commands);
+   - fused compute + writeback ≈ 3 %: reject;
+   - skipping precharge before writes: screening at SS / TT / FF in progress;
+   - column-unit sharing between bitline pairs: a density option needing layout.
 9. **Needs layout / extraction:**
-   - column-unit area and pitch (periphery is ≈ 90 % of the area at 16 rows);
-   - RES-net capacitance (clk → Q);
-   - control and bitline wire C (row limit; 128-row margin ±50 %);
-   - IR drop;
-   - Vref coupling (I+).
-10. **Next experiment:** shortened 16 × 64 contract validation at SS and FF (about 1 h each), **pending approval**, then the first layout slice.
+   - column-unit area and pitch (periphery ≈ 90 % of area at 16 rows; the main density uncertainty);
+   - RES-net capacitance (the dominant register delay);
+   - control-wire R / C (decides monolithic vs banked beyond 128 columns);
+   - bitline C (row limits ±50 %);
+   - IR drop and Vref coupling (I+).
+10. **Next highest-value experiment:**
+    - shortened 16 × 64 contract validation at SS and FF (about 1 h each, **pending approval**);
+    - then the first layout slice (one column of each architecture, 16 rows), which fixes the density and wire-dependent conclusions.
