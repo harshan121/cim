@@ -138,7 +138,23 @@ It must be replaced by a Monte Carlo-derived value.
 - Cost: 2 ticks per arithmetic sense command (≤ 2.3 % each) [A].
 - Confirmation on the full array is deferred to the full regression and the 2 × 128 run (user decision 1: no extra expensive run now).
 
-**FF 1.32 V 125 °C:** *running (started 23:06).*
+**FF 1.32 V 125 °C: PASSED** (`contract21_i21fb_ff_1.32_125_l16_s8.json`, 93 min) [M-arr]
+
+| Criterion | Result |
+|---|---|
+| Architectural mismatches | **0** |
+| Incorrect captures / missing strobes / setup / hold / pulse-width / dependency failures | **0** (all 11 events × 64 columns `correct_in_window`) |
+| Writebacks and read-back | correct |
+| Completion slack (own window, every group) | ≥ **460 ps** |
+| Setup slack minimum | 456 ps |
+| **Hold slack minimum** | **98 ps** (`LOCAL CAR ← 1`, all groups), identical to the reduced circuit (98 ps) and to the existing schedule (99 ps): **no new fast-corner failure** |
+| Clock width | ≥ 515 ps |
+| Sense margin / disturbance | 415 mV / 0.194 V (FF baseline disturbance 0.196 V) |
+
+**Conclusion [M-arr]:**
+- The k_local 16 / k_sense 8 contract passes the shortened worst-path program on the complete I+ 16 × 64 macro at SS and FF.
+- This is not a complete regression and not signoff.
+- The proposed `t_carq = 2` is validated on the reduced circuit only; its full-array confirmation is part of the full regression.
 
 Program (`contract21.PROG`, 11 commands):
 - CAR ← 1;

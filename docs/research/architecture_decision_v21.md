@@ -84,7 +84,7 @@ The defect is in the **shared** local-transfer and control path. It is not speci
   - SS dependency program: all captures valid in their own window; slack ≥ 110 ps (sense) / 140 ps (local); 0 failures.
   - SS tight producer → consumer program: the same.
   - FF: 0 failures; hold ≥ 98 ps (unchanged: the worst hold path is intra-command).
-- **Full array:** see §2.1 (pending at the time of writing).
+- **Full array:** shortened worst-path program **passed at SS and FF** (§2.1).
 - **Guard:** 100 ps, deterministic and interim; it must be replaced by a Monte Carlo value.
 
 ### 2.1 Full-array contract test (I+ 16 × 64, shortened worst-path program, SS then FF)
@@ -97,9 +97,16 @@ The defect is in the **shared** local-transfer and control path. It is not speci
 - hold ≥ 143 ps;
 - clock width ≥ 503 ps.
 
-**The smallest margin is the CAR setup in ADD: 38 ps** (group 3), pre-existing and contract-independent. A one-tick remedy (`t_carq`) is under test.
+**The smallest margin is the CAR setup in ADD: 38 ps** (group 3), pre-existing and contract-independent.
+- Remedy: `t_carq = 2`, a schedule-only change of two ticks before the CAR strobe.
+- On the reduced circuit at SS / FF: +51 ps per tick, hold unchanged. Array projection ≈ 141 ps. **Proposed.** Full-array confirmation is deferred to the full regression.
 
-**FF:** running.
+**FF: PASSED** [M-arr]:
+- 0 mismatches, all captures in window;
+- completion slack ≥ 460 ps, setup ≥ 456 ps;
+- **hold ≥ 98 ps** (unchanged from the existing schedule: no new fast-corner failure);
+- width ≥ 515 ps;
+- disturbance 0.194 V (baseline 0.196 V).
 
 This is a shortened worst-path program, not a complete regression and not manufacturing signoff.
 
