@@ -1,0 +1,96 @@
+{
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "clock_high_ps": 500.00000000000006,
+ "method": "scripts/v2/latch_timing.py job()/reduce() (clock high time as the only parameter)",
+ "dut": {
+  "dff@3f": {
+   "setup_v0_ps": 75.3,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.4,
+   "hold_v0_ps": -136.9,
+   "hold_v1_ps": -40.3,
+   "t_setup_ps": 162.4,
+   "t_hold_ps": -40.3
+  },
+  "dff@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.4,
+   "hold_v0_ps": -136.9,
+   "hold_v1_ps": -40.3,
+   "t_setup_ps": null,
+   "t_hold_ps": -40.3
+  },
+  "dff_q2@3f": {
+   "setup_v0_ps": 75.3,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.4,
+   "hold_v0_ps": -136.9,
+   "hold_v1_ps": -30.5,
+   "t_setup_ps": 162.4,
+   "t_hold_ps": -30.5
+  },
+  "dff_q2@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.4,
+   "hold_v0_ps": -136.9,
+   "hold_v1_ps": -30.5,
+   "t_setup_ps": null,
+   "t_hold_ps": -30.5
+  },
+  "dff_q4@3f": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.5,
+   "hold_v0_ps": -124.7,
+   "hold_v1_ps": -30.6,
+   "t_setup_ps": null,
+   "t_hold_ps": -30.6
+  },
+  "dff_q4@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -124.7,
+   "hold_v1_ps": -21.0,
+   "t_setup_ps": null,
+   "t_hold_ps": -21.0
+  },
+  "dff_ob3@3f": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 162.5,
+   "hold_v0_ps": -124.7,
+   "hold_v1_ps": -30.6,
+   "t_setup_ps": null,
+   "t_hold_ps": -30.6
+  },
+  "dff_ob3@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 142.4,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -124.7,
+   "hold_v1_ps": -21.0,
+   "t_setup_ps": null,
+   "t_hold_ps": -21.0
+  }
+ },
+ "gate": {
+  "stored": {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "t_setup_ps": 171.0,
+   "ck_slew_20_80_ps": 143.3,
+   "t_hold_ps": -11.3
+  },
+  "reproduced_setup": 162.4,
+  "reproduced_hold": -40.3,
+  "pass": false
+ }
+}
