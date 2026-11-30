@@ -1,0 +1,95 @@
+{
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "method": "scripts/v2/latch_timing.py job()/reduce() unchanged",
+ "dut": {
+  "dff@3f": {
+   "setup_v0_ps": 87.4,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 171.0,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": -11.3,
+   "t_setup_ps": 171.0,
+   "t_hold_ps": -11.3
+  },
+  "dff@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 171.0,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": -2.0,
+   "t_setup_ps": null,
+   "t_hold_ps": -2.0
+  },
+  "dff_q2@3f": {
+   "setup_v0_ps": 87.4,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 181.1,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": 7.3,
+   "t_setup_ps": 181.1,
+   "t_hold_ps": 7.3
+  },
+  "dff_q2@res": {
+   "setup_v0_ps": null,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": 190.8,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": 7.3,
+   "t_setup_ps": null,
+   "t_hold_ps": 7.3
+  },
+  "dff_q4@3f": {
+   "setup_v0_ps": 97.2,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": null,
+   "t_setup_ps": null,
+   "t_hold_ps": null
+  },
+  "dff_q4@res": {
+   "setup_v0_ps": 97.2,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": null,
+   "t_setup_ps": null,
+   "t_hold_ps": null
+  },
+  "dff_ob3@3f": {
+   "setup_v0_ps": 97.2,
+   "ck_slew_20_80_ps": 143.3,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -128.2,
+   "hold_v1_ps": null,
+   "t_setup_ps": null,
+   "t_hold_ps": null
+  },
+  "dff_ob3@res": {
+   "setup_v0_ps": 1.1,
+   "ck_slew_20_80_ps": 142.4,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -262.8,
+   "hold_v1_ps": null,
+   "t_setup_ps": null,
+   "t_hold_ps": null
+  }
+ },
+ "gate": {
+  "stored": {
+   "corner": "ss",
+   "vdd": 1.08,
+   "temp": -40,
+   "t_setup_ps": 171.0,
+   "ck_slew_20_80_ps": 143.3,
+   "t_hold_ps": -11.3
+  },
+  "reproduced_setup": 171.0,
+  "reproduced_hold": -11.3,
+  "pass": true
+ }
+}

@@ -17,3 +17,10 @@ Reduced-job queue: `~/cim-queue/ctrl/{jobs.txt,done.txt,ctrlq.log,out.log}`. Ful
 | 14:57 | dep21 SS corrected (evaluated from the stored raw data) | 22 captures and 3 writebacks correct, incl. worst-case hazards; local transfers settle 480–660 ps after the window | 5996086 |
 | 14:58 | Writeback check false positive | residual bitline levels (no precharge in the reduced circuit) read as drives; fixed + test | 5996086 |
 | 15:00 | model21 calibrated (κ 0.82) | −5..+9 % at 16–256 columns; variant predictions recorded before simulation | 5996086 |
+| 15:05 | reg21 SS (sampling fixed) | **gate failed**: control dff@3fF gave D→1 setup 279 ps against the validated 171 ps; reg21 setup / hold not used (clk→Q at the RES load is valid: dff 360 / 430, q2 303 / 360, q4 345 / 384, ob3 350 / 390 ps) | 9e1ba4a |
+| 15:12 | regsh21 (validated V2 method imported unchanged) | **gate passed**: dff@3fF reproduces 171.0 / −11.3 ps. q2: t_su 181, t_h +7. q4, ob3: no passing capture of 1 at any offset with a 0.3 ns pulse | – |
+| 15:15 | Hypothesis: q4 / ob3 need wider clock pulses (output stage loads the slave node) | pulse-width sweep queued (regpw21); rejection if min width > 0.5 × the 511 ps array pulse | – |
+| 15:18 | Model extended (1024 columns, LE global driver) | width dependence = global stage 2 (32 → 310 ps, 16 → 256 columns); LE global keeps dependency slack > 0 to ~1024 columns (extrapolation) | 9e1ba4a |
+| 15:25 | rows21: single-ended criterion validated on stored V2 data (12 / 12 exact) | differential (B2-like) row sweep queued: hypothesis ≥ 2× rows | – |
+| 15:25 | B2 local-transfer path = I+ (same rsel / dff / carry_latch / wpath / amux / tree) | the scheduling fix applies to both identically | – |
+| 15:25 | Fused compute + writeback | rejected analytically: saves ≈ 3 % (precharge still needed after the read). Skipping precharge before writes: candidate, untested (needs cells) | – |
