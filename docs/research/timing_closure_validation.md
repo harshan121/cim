@@ -1,0 +1,121 @@
+# Timing closure: the execution contract, quantified and validated
+
+**Labels:**
+
+| Label | Meaning |
+|---|---|
+| [M-arr] | full 16 × 64 array |
+| [M-red] | reduced 64-column transistor-level circuit (within 1 % of the array) |
+| [A] | analytical from measured parts |
+| [E] | estimate |
+| [H] | hypothesis |
+
+**Scripts:**
+- `scripts/v21/ctrl/budget21.py` (budget, diagram)
+- `completion21.py` (architecture-independent completion extraction)
+- `dep21.py` (reduced circuit, now with `t_spost`)
+- `contract21.py` (full-array contract test)
+- `strategy21.py` (cost of closure)
+
+## 1. The question: how can 4 ticks (200 ps) resolve a 640 ps overrun?
+
+**They do not, relative to the window end.** The earlier "M2-lite: t_lpost = 4, 0 violations" result was measured against the old harness criterion. That criterion samples the result at **window end + 10 ticks (500 ps)**, not at the window end. In budget terms [M-arr, M-red]:
+
+| Quantity (SS 1.08 V −40 °C, worst column) | k = 0 | k = 4 |
+|---|---|---|
+| Local-transfer valid time after its own window end | +640 ps (array) / +670 ps (reduced, worst of all local transfers) | +440 / +470 ps |
+| Margin to the old harness check (window end + 500 ps) | −140 / −170 ps | **+60 / +30 ps** |
+| Margin to the command's own window end | −640 / −670 ps | **−440 / −470 ps** |
+
+So M2-lite was a combination of two things:
+- (i) **an implicit redefinition** of completion: valid within 10 ticks after the window, i.e. during the next command;
+- (ii) a 4-tick **delay of the next command**.
+
+Its 30 ps margin at SS is **below** the guard that the experiment plan itself required (≥ 72 ps, 10 % of launch → valid). **M2-lite with k = 4 is withdrawn.** Running the 1 h full-array test with it would have tested an under-guarded, implicitly defined contract.
+
+## 2. Mechanism of the fix
+
+`t_lpost` / `t_spost` (default 0, netlists byte-identical) insert idle ticks **after** the strobe of a local transfer / at the end of a sense command:
+
+| Possible mechanism | Used? |
+|---|---|
+| extends the completion boundary (window end) | **yes**: the window end moves k ticks later |
+| advances the capture strobe | no. An earlier launch was measured to fail: t_lset 6 gives a −13 ps setup slack at SS |
+| delays the next command | **yes**: the next command starts at the new window end (this is the cost) |
+| changes local timing generation | no. Tree, strobe width, clock edges and register are unchanged |
+
+Completion moves exactly one tick per tick [M-red: t_lpost 0 / 4 / 8 → 660 / 460 / 260 ps]. Nothing before the strobe changes, so setup slack is unchanged. Hold slack can only grow, because the next D change moves later.
+
+## 3. Measured timing diagram (command 12, `LOCAL RES ← CAR`, I+ 16 × 64, SS) [M-arr]
+
+![command 12 timing](fig/cmd12_timing.svg)
+
+| Event | Time | Interval |
+|---|---|---|
+| Strobe launch at the source (tick 13 of 15) | 31.520 ns | – |
+| Window end, k = 0 (next command starts) | 31.600 ns | launch + 80 ps |
+| Clock at the flip-flop pins (groups 0 / 3 within 3 ps) | 31.809 ns | **tree 289 ps** |
+| Old harness check (k = 0) | 32.100 ns | – |
+| RES valid (10 / 90 %), worst of 48 switching columns | 32.240 ns | **clk → valid 431 ps** |
+| Window end with k = 16 | 32.400 ns | slack **+160 ps** |
+
+Launch → valid is 720 ps. It is **fixed by the circuit**: 289 ps tree + 431 ps register into the 10 fF RES net. Only 80 ps of it lies inside the existing window, hence the 640 ps overrun.
+
+## 4. Minimum adjustment (from the measured budget, `results/v2.1/ctrl/budget21.json`)
+
+Worst valid time after the own window end at k = 0, over every capture of every program measured:
+- array SS;
+- reduced SS (base and tight);
+- reduced TT and FF.
+
+| Class | Worst | Ticks for own-window completion, guard 0 / 72 / 100 ps | Ticks for "valid by window end + 10 ticks", guard 100 ps |
+|---|---|---|---|
+| Local transfer (RES / CAR / TAG) | 670 ps | 14 / 15 / **16** | 6 |
+| Sense command (OP2 / OPR / READ: RES, CAR) | 290 ps | 6 / 8 / **8** | 0 |
+| Write / writeback | the cell is written while WWL is on, inside the window [A]; read-back verified (§6) | 0 | 0 |
+
+**Chosen for validation (strategy B, primitive-specific): k_local = 16, k_sense = 8.** The 100 ps guard is the interim deterministic guard (`next_experiment_plan.md`):
+- model error ≤ 7 ps;
+- skew ≤ 3 ps;
+- wire uncertainty;
+- ≈ 30 ps for variation.
+
+It must be replaced by a Monte Carlo-derived value.
+
+**Corners.** TT and FF need less: local ≤ 400 / 290 ps, sense ≤ 50 / −60 ps. The tick schedule is corner-independent, so the SS values set the contract.
+
+**B2.** The local-transfer path is the same circuit; at TT it is measured equal (380 ps, I+ and B2). Sense completion at TT is also equal (≤ 50 ps both) [M-arr, `completion21`]. B2's SS sense value comes from its SS run (§7).
+
+## 5. Reduced-circuit confirmation (k_local 16, k_sense 8) [M-red]
+
+**SS 1.08 V −40 °C, dependency program (`dep21 strict_l16_s8`), 64 columns [M-red]:**
+- 0 architectural failures; every capture (22 events × 64 columns) is `correct_in_window`; 3 / 3 writebacks are correct (TAG-masked with TAG 1 → 0 everywhere, masked, unmasked).
+- **Completion slack against the own window end:** local transfers ≥ **140 ps** (the worst was 670 ps late at k = 0, then 670 − 800 = −130 … −140 ps); sense commands ≥ **110 ps** (290 − 400). Both exceed the 100 ps guard. The shift is again exactly one tick per tick.
+- **Setup:** unchanged from the existing schedule, as predicted (nothing before the strobe moved). The minimum is **77 ps**, on the CAR capture inside ADD commands. That is the SA-output → carry path (`dependency_root_cause.md` §1.3), not the contract. It is the smallest deterministic margin in the design and is listed as a Monte Carlo priority.
+- **Hold:** ≥ 143 ps (unchanged or larger).
+
+Pending in the same queue: the tight producer → consumer program at SS, and the FF hold corner, with the same k.
+
+## 6. Full-array contract test (I+ 16 × 64, shortened worst-path program) [M-arr]
+
+*Pending (runs after B2 SS, then SS, then FF).*
+
+Program (`contract21.PROG`, 11 commands):
+- CAR ← 1;
+- ADD (carry-dependent);
+- **RES ← CAR** (the failing path);
+- OPR add (result feedback and carry, back-to-back);
+- TAG ← 1, then TAG ← CAR (consecutive updates, mixed mask);
+- **WB TAG-masked**;
+- RES ← 0;
+- WB unmasked;
+- **READ** of both written rows.
+
+Checks:
+- `M.evaluate` architectural state after every command, including written cells;
+- `checker21` on RES / CAR / TAG of all 64 columns at their own group clock and real D node: class, setup, hold, pulse width, dependency;
+- completion slack against the **own** window end, per group.
+
+## 7. B2 under the same contract
+
+*Pending the B2 SS run.*

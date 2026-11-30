@@ -1,0 +1,315 @@
+{
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "t_lset": 10,
+ "t_lpost": 16,
+ "t_spost": 8,
+ "strobe_w_ps": 500.00000000000006,
+ "local_transfer_ticks": 31,
+ "sa_delay_ps": 657.0,
+ "f_after_sae_src_ps": {
+  "n": 73,
+  "min": 1122.3731895263911,
+  "median": 1163.0357937189513,
+  "max": 1176.387680644875
+ },
+ "f_target_from_array_ps": 1152.0,
+ "runtime_s": 815.3068559169769,
+ "t_su_ps": 171.0,
+ "t_h_ps": -11.3,
+ "architectural_failures": [],
+ "commands": [
+  {
+   "i": 0,
+   "cmd": "('LOCAL', 'CAR', 1)",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -270.0000000000001,
+   "setup_slack_min_ps": Infinity,
+   "hold_slack_min_ps": 143.36360856716377,
+   "harness_check_violation": false
+  },
+  {
+   "i": 1,
+   "cmd": "('OP2', 0, 15, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -120.00000000000041,
+   "setup_slack_min_ps": 77.99268089055249,
+   "hold_slack_min_ps": 567.332000729706,
+   "harness_check_violation": false
+  },
+  {
+   "i": 1,
+   "cmd": "('OP2', 0, 15, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -230.00000000000023,
+   "setup_slack_min_ps": 202.26964107285607,
+   "hold_slack_min_ps": 683.9515883972064,
+   "harness_check_violation": false
+  },
+  {
+   "i": 2,
+   "cmd": "('OP2', 1, 14, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -110.00000000000065,
+   "setup_slack_min_ps": 77.48884807190763,
+   "hold_slack_min_ps": 566.8967791995813,
+   "harness_check_violation": false
+  },
+  {
+   "i": 2,
+   "cmd": "('OP2', 1, 14, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -149.9999999999997,
+   "setup_slack_min_ps": 162.25333412109612,
+   "hold_slack_min_ps": 620.6380848310437,
+   "harness_check_violation": false
+  },
+  {
+   "i": 3,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -160.0000000000011,
+   "setup_slack_min_ps": 585.5202085649927,
+   "hold_slack_min_ps": 1174.4137891640696,
+   "harness_check_violation": false
+  },
+  {
+   "i": 4,
+   "cmd": "('OPR', 2, 'XOR', 'logic')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -150.00000000000134,
+   "setup_slack_min_ps": 398.81976717299983,
+   "hold_slack_min_ps": 804.1211291741242,
+   "harness_check_violation": false
+  },
+  {
+   "i": 5,
+   "cmd": "('LOCAL', 'TAG', 'CAR')",
+   "reg": "tag",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -320.0000000000022,
+   "setup_slack_min_ps": 211.11274943381315,
+   "hold_slack_min_ps": 4870.779290139282,
+   "harness_check_violation": false
+  },
+  {
+   "i": 7,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -139.99999999999994,
+   "setup_slack_min_ps": 3910.6583220244593,
+   "hold_slack_min_ps": 1171.2337175486355,
+   "harness_check_violation": false
+  },
+  {
+   "i": 8,
+   "cmd": "('LOCAL', 'RES', 1)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -210.0000000000032,
+   "setup_slack_min_ps": 213.50499590266423,
+   "hold_slack_min_ps": 1134.5259234906757,
+   "harness_check_violation": false
+  },
+  {
+   "i": 9,
+   "cmd": "('LOCAL', 'RES', 0)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -150.00000000000134,
+   "setup_slack_min_ps": 214.05397336622073,
+   "hold_slack_min_ps": 1180.8002617556726,
+   "harness_check_violation": false
+  },
+  {
+   "i": 10,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -209.9999999999999,
+   "setup_slack_min_ps": 211.36902339570997,
+   "hold_slack_min_ps": 1170.9743757161052,
+   "harness_check_violation": false
+  },
+  {
+   "i": 11,
+   "cmd": "('LOCAL', 'RES', 1)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -209.9999999999999,
+   "setup_slack_min_ps": 214.54439988622426,
+   "hold_slack_min_ps": 1134.5224911689231,
+   "harness_check_violation": false
+  },
+  {
+   "i": 12,
+   "cmd": "('LOCAL', 'CAR', 0)",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -229.9999999999994,
+   "setup_slack_min_ps": 11906.95753069844,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 13,
+   "cmd": "('LOCAL', 'TAG', 1)",
+   "reg": "tag",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -319.9999999999989,
+   "setup_slack_min_ps": 200.91781937837533,
+   "hold_slack_min_ps": 1126.4244406375376,
+   "harness_check_violation": false
+  },
+  {
+   "i": 14,
+   "cmd": "('LOCAL', 'TAG', 'CAR')",
+   "reg": "tag",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -249.99999999999892,
+   "setup_slack_min_ps": 253.94485149117364,
+   "hold_slack_min_ps": 9687.84285460488,
+   "harness_check_violation": false
+  },
+  {
+   "i": 16,
+   "cmd": "('LOCAL', 'RES', 0)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -149.99999999999804,
+   "setup_slack_min_ps": 3953.4342395026524,
+   "hold_slack_min_ps": 5988.357571965863,
+   "harness_check_violation": false
+  },
+  {
+   "i": 18,
+   "cmd": "('OPR', 3, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": null,
+   "setup_slack_min_ps": 25359.532691842876,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 18,
+   "cmd": "('OPR', 3, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -209.9999999999999,
+   "setup_slack_min_ps": 395.67870810790146,
+   "hold_slack_min_ps": 806.3320444289279,
+   "harness_check_violation": false
+  },
+  {
+   "i": 19,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -149.99999999999804,
+   "setup_slack_min_ps": 578.6372825396883,
+   "hold_slack_min_ps": 3836.108261760022,
+   "harness_check_violation": false
+  },
+  {
+   "i": 20,
+   "cmd": "('OPR', 4, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": null,
+   "setup_slack_min_ps": 31309.532676103932,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 20,
+   "cmd": "('OPR', 4, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": -210.0000000000065,
+   "setup_slack_min_ps": 399.2655963052189,
+   "hold_slack_min_ps": 806.1168334510013,
+   "harness_check_violation": false
+  },
+  {
+   "i": 6,
+   "cmd": "('WB', 9, 'TAG')",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  },
+  {
+   "i": 15,
+   "cmd": "('WB', 10, 'TAG')",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  },
+  {
+   "i": 17,
+   "cmd": "('WB', 11, None)",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  }
+ ],
+ "netlist_sha256": "82b2ed01935bc7f421d691c122448580fb2898401b6a0fa427f621f50964048b"
+}

@@ -1,0 +1,91 @@
+{
+ "tick_ps": 50.0,
+ "settle_after_window_ps_k0": {
+  "array_ss": {
+   "sense_res": 260.00026786241403,
+   "local_res": 639.9991148358838,
+   "sense_car": 290.0007244314112,
+   "local_car": 529.9992078793373
+  },
+  "reduced_ss": {
+   "local_car": 569.9999999999978,
+   "sense_car": 279.9999999999999,
+   "sense_res": 250.0000000000006,
+   "local_res": 659.9999999999973,
+   "local_tag": 539.9999999999969
+  },
+  "reduced_ss_tight": {
+   "local_car": 580.0000000000001,
+   "local_res": 669.9999999999987,
+   "local_tag": 540.0000000000002,
+   "sense_car": 290.00000000000125,
+   "sense_res": 260.00000000000034
+  },
+  "reduced_tt": {
+   "local_car": 339.9999999999984,
+   "sense_car": 49.99999999999962,
+   "sense_res": -9.999999999999758,
+   "local_res": 400.0000000000003,
+   "local_tag": 319.9999999999989
+  },
+  "reduced_ff": {
+   "local_car": 229.9999999999994,
+   "sense_car": -60.000000000000206,
+   "sense_res": -110.00000000000065,
+   "local_res": 289.99999999999795,
+   "local_tag": 219.999999999998
+  }
+ },
+ "worst_ps": {
+  "sense": 290.0007244314112,
+  "local": 669.9999999999987
+ },
+ "required_ticks": {
+  "sense": {
+   "G0": {
+    "own_window": 6,
+    "harness_+10": 0
+   },
+   "G72": {
+    "own_window": 8,
+    "harness_+10": 0
+   },
+   "G100": {
+    "own_window": 8,
+    "harness_+10": 0
+   }
+  },
+  "local": {
+   "G0": {
+    "own_window": 14,
+    "harness_+10": 4
+   },
+   "G72": {
+    "own_window": 15,
+    "harness_+10": 5
+   },
+   "G100": {
+    "own_window": 16,
+    "harness_+10": 6
+   }
+  }
+ },
+ "m2_lite": {
+  "k4_margin_to_harness_ps": 30.00000000000125,
+  "k4_margin_to_own_window_ps": -469.99999999999875
+ },
+ "cmd12_events": {
+  "launch_src_ns": 31.51999855041504,
+  "clk_at_pin_ns": 31.80911534172992,
+  "valid_worst_col_ns": 32.23999911483588,
+  "worst_col": 1,
+  "window_end_before_ns": 31.599999999999998,
+  "harness_check_before_ns": 32.099999999999994,
+  "window_end_after_ns": 32.4,
+  "k_local": 16,
+  "tree_ps": 289.11627197265625,
+  "clk_to_valid_ps": 430.88377310596115,
+  "overrun_before_ps": 639.9991148358838,
+  "slack_after_ps": 160.00088516411674
+ }
+}

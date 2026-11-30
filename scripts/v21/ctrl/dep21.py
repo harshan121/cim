@@ -1,6 +1,6 @@
 """B4: back-to-back dependency verification and timing sweeps on the reduced 64-column I+ circuit.
 
-  python3 scripts/v21/ctrl/dep21.py <corner> <vdd> <temp> [t_lset] [t_lpost] [strobe_w_ps] [tag]
+  python3 scripts/v21/ctrl/dep21.py <corner> <vdd> <temp> [t_lset] [t_lpost] [strobe_w_ps] [tag] [t_spost]
       -> results/v2.1/ctrl/dep21_<pvt>_<tag>.json
 
 Program (latches start at 0; operands from the 16 x 64 random memory, seed 7, delivered as ideal SA outputs):
@@ -89,8 +89,9 @@ def main():
     t_lpost = int(argv[5]) if len(argv) > 5 else 0
     sw = float(argv[6]) * 1e-12 if len(argv) > 6 else 0.5e-9
     tag = argv[7] if len(argv) > 7 else f"l{t_lset}_p{t_lpost}_w{int(sw * 1e12)}"
+    t_spost = int(argv[8]) if len(argv) > 8 else 0
     cfg = M.Cfg(arch="i21fb", rows=16, cols=64, corner=corner, vdd=vdd, temp=temp, t_sa=28, t_dev=26,
-                t_lset=t_lset, t_lpost=t_lpost, strobe_w=sw, wl_driver="inv2", group=16, gbuf_wn=2.4, lbuf_wn=2.4,
+                t_lset=t_lset, t_lpost=t_lpost, t_spost=t_spost, strobe_w=sw, wl_driver="inv2", group=16, gbuf_wn=2.4, lbuf_wn=2.4,
                 read_single=True)
     C, tk = cfg.cols, cfg.tick
     global PROG
@@ -216,7 +217,7 @@ def main():
                  if ts < y < ts + 2e-9]
             if x:
                 fd.append((min(x) - ts) * 1e12)
-    res = {"pvt": [corner, vdd, temp], "t_lset": t_lset, "t_lpost": t_lpost, "strobe_w_ps": sw * 1e12,
+    res = {"pvt": [corner, vdd, temp], "t_lset": t_lset, "t_lpost": t_lpost, "t_spost": t_spost, "strobe_w_ps": sw * 1e12,
            "local_transfer_ticks": 3 + t_lset + 2 + t_lpost, "sa_delay_ps": sd * 1e12,
            "f_after_sae_src_ps": stats(fd), "f_target_from_array_ps": F_TARGET_PS.get(corner), "runtime_s": rt, "t_su_ps": t_su * 1e12, "t_h_ps": t_h * 1e12,
            "architectural_failures": arch_fail, "commands": cmds,

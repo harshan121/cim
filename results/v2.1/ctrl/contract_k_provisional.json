@@ -1,0 +1,5 @@
+{"note": "extension ticks (50 ps) per primitive class so that every result is valid by its OWN window end with a 100 ps guard, derived at SS (worst corner; the tick schedule is corner-independent). I+ local / sense: measured (budget21.json: worst local 670 ps reduced / 640 ps array, sense 290 ps). B2 local: same circuit, measured equal at TT (completion21: 380 / 380 ps). B2 sense: PROVISIONAL = I+ value (TT measured equal: 50 / 50 ps); to be replaced by the B2 SS measurement.",
+ "guard_ps": 100,
+ "arch": {"i21fb": {"local": 16, "sense": 8, "wb": 0}, "conv21": {"local": 16, "sense": 8, "wb": 0}},
+ "idle_power_uW_upper": {"i21fb": 200, "conv21": 673},
+ "status": {"i21fb": "measured (SS)", "conv21": "local measured (TT, equal to I+); sense provisional"}}

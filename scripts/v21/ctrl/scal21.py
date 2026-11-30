@@ -1,7 +1,15 @@
 """B5: control-distribution scaling on reduced circuits (pulsed register clock, e.g. ck_res).
 
-  python3 scripts/v21/ctrl/scal21.py <variant> <corner> <vdd> <temp> [wire_r_scale wire_c_scale]
-      -> results/v2.1/ctrl/scal21_<variant>_<pvt>[_wR_C].json
+  python3 scripts/v21/ctrl/scal21.py <variant> <corner> <vdd> <temp> [wire_r_scale wire_c_scale [size_pvt [size_wire]]]
+      -> results/v2.1/ctrl/scal21_<variant>_<pvt>[_wR_C][_s<size_pvt>][_<size_wire>].json
+  size_pvt  : PVT whose calibrated model sizes the gle (G1) driver (default: the simulated corner, as before;
+              a physical design has ONE sizing, so cross-corner runs should pass ss_1.08_-40)
+  size_wire : 'match' (default, as before: G1 sized for the scaled wire) or 'nom' (sized for the nominal wire,
+              then exposed to the scaled wire: the pre-extraction design facing post-extraction parasitics)
+
+Endpoint coverage (added): every receiver toggles on both pulses (q0 = c % 2, D = the opposite value before
+pulse 1, flipped between pulses), so all N flip-flop outputs are checked after each pulse. A point is VALID
+only if every flip-flop captures both pulses AND every group leaf reaches 0.9 VDD with width >= W_MIN(corner).
 
 Receivers: N real `dff` (column_latches.spice) per tree; Q loaded by 10 fF (the measured RES net load,
 char21: 9.9-10.7 fF; the clock pin is the real one, so distribution timing is exact for the modelled
@@ -17,6 +25,8 @@ Variants
   hier3_g16 : global cbuf 2.4 -> one branch cbuf 2.4 per 4 groups -> local cbuf 2.4 (N >= 64)
   gle_g16 : global chain only sized by logical effort (model21.le_global, 2 stages up to 512 columns),
             local cbuf 2.4 unchanged
+  rep4_g16 : existing global cbuf 2.4 + a non-inverting repeater (cbuf 1.2/2.4) on the trunk every 4 groups
+  ctrgle_g16 : G1 driver placed at the trunk centre (segmentation: two half-length trunks)
   regen_g16 : existing tree carries the trigger; each group regenerates a local pulse
             (pulse = trig AND NOT(delay(trig)), 5-inverter delay chain, NAND2 + INV + local cbuf 2.4)
 """
@@ -42,6 +52,9 @@ NS = (16, 32, 64, 128, 256)
 CG_PER_UM = 1.89e-15        # measured (char21, SS: inv 1x 0.9 um -> 1.70 fF; TT 1.99 fF/um)
 C_CK = 4.1e-15              # dff clock pin (char21: 3.0-4.3 fF)
 QLOAD = 10e-15
+W_MIN = {"ss": 290e-12, "tt": 190e-12, "ff": 190e-12}   # minimum clock high width at the dff pin (regpw21)
+SIZE_PVT = None
+SIZE_NOM = False
 
 
 def chain(L, name, a, y, rail, sizes):
@@ -105,12 +118,12 @@ def tree(L, tid, src, N, G, variant, wr, wc):
     if variant.startswith("le"):
         glob, loc, f, n = le_sizes(N, G, wr, wc)
         info["le"] = {"glob_um": glob, "loc_um": loc, "stage_effort": f, "stages": n}
-    elif variant.startswith("gle"):
+    elif "gle" in variant:
         # G1: GLOBAL chain only sized by logical effort as in model21.le_global() (measured C_in; even stage count),
         # local buffers unchanged (cbuf 2.4) - the variant recommended by the model, tested here
         import model21 as MD
-        P = MD.load(PVT_TAG)
-        glob = [round(0.3 * k, 3) for k in MD.le_global(P, N, G, wr, wc)]
+        P = MD.load(SIZE_PVT or PVT_TAG)
+        glob = [round(0.3 * k, 3) for k in (MD.le_global(P, N, G) if SIZE_NOM else MD.le_global(P, N, G, wr, wc))]
         info["gle"] = {"glob_um": glob}
     t, w = chain(L, f"G{tid}", src, f"t{tid}_0", vg, glob)
     nT += t
@@ -146,9 +159,28 @@ def tree(L, tid, src, N, G, variant, wr, wc):
     for g in range(ng):
         if g in branch_of:
             tap = branch_of[g]
+        elif variant.startswith("ctr"):
+            # centre feed: driver output t<id>_0 sits between groups h-1 and h (h = ng // 2); each side is a
+            # half-length trunk; the first tap on each side is half a segment from the driver
+            h = ng // 2
+            if ng == 1:
+                tap = f"t{tid}_0"
+            else:
+                tap = f"c{tid}_{g}"
+                if g in (h, h - 1):
+                    nb, r_, c_ = f"t{tid}_0", R_seg / 2, C_seg / 2
+                else:
+                    nb, r_, c_ = (f"c{tid}_{g + 1}" if g < h else f"c{tid}_{g - 1}"), R_seg, C_seg
+                L.append(f"RT{tid}_{g} {nb} {tap} {r_:.3f}")
+                L.append(f"CT{tid}_{g} {tap} 0 {c_:.4e}")
         else:
             tap = f"t{tid}_{g}"
             if g:
+                if variant.startswith("rep") and g % int(variant[3:variant.index("_")]) == 0:
+                    t, w = chain(L, f"R{tid}_{g}", prev, f"{prev}_r", vl, [1.2, 2.4])
+                    nT += t
+                    W += w
+                    prev = f"{prev}_r"
                 L.append(f"RT{tid}_{g} {prev} {tap} {R_seg:.3f}")
                 L.append(f"CT{tid}_{g} {tap} 0 {C_seg:.4e}")
             prev = tap
@@ -184,11 +216,13 @@ def tree(L, tid, src, N, G, variant, wr, wc):
 
 
 def main():
-    global PVT_TAG
+    global PVT_TAG, SIZE_PVT, SIZE_NOM
     variant, corner, vdd, temp = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(float(sys.argv[4]))
     PVT_TAG = {"ss": "ss_1.08_-40", "tt": "tt_1.2_27"}.get(corner, "tt_1.2_27")
     wr = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
     wc = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
+    SIZE_PVT = sys.argv[7] if len(sys.argv) > 7 else None
+    SIZE_NOM = len(sys.argv) > 8 and sys.argv[8] == "nom"
     G = int(variant.split("_g")[1])
     e = 20e-12
     # trigger / pulse: existing = 0.5 ns pulses (2 pulses, data toggles between them);
@@ -212,8 +246,7 @@ def main():
     vec = ["v(src)"]
     for N in Ns:
         vec += [f"v({leaves_all[N][g]})" for g in leaves_all[N]]
-        vec += [f"i(V{rails[N][0]})", f"i(V{rails[N][1]})", f"v(q{'n%d' % N}_0)", f"v(q{'n%d' % N}_1)",
-                f"v(q{'n%d' % N}_{N - 1})"]
+        vec += [f"i(V{rails[N][0]})", f"i(V{rails[N][1]})"] + [f"v(q{'n%d' % N}_{c})" for c in range(N)]
     t0 = time.time()
     w = S.run(body, "tran 2e-12 6.5e-9", vec, tag="scal", corner=corner, temp=temp, libs=M.LIBS, save_only=True)
     rt = time.time() - t0
@@ -243,7 +276,22 @@ def main():
         ipk = max(float(-w[f"i(V{r})"][m].min()) for r in rails[N]) * 1e3
         q0 = w[f"v(qn{N}_0)"]
         capt = (np.interp(t2 + 2e-9, t, q0) < vdd / 2) and (np.interp(t1 + 1.5e-9, t, q0) > vdd / 2)
+        # endpoint coverage: every flip-flop must take D on both pulses (q: c%2 -> 1-c%2 -> c%2)
+        ok_ff = 0
+        for c in range(N):
+            q = w[f"v(qn{N}_{c})"]
+            a1, a2 = np.interp(t2 - 0.05e-9, t, q), q[-1]
+            ok_ff += int(((a1 > vdd / 2) == (c % 2 == 0)) and ((a2 > vdd / 2) == (c % 2 == 1)))
+        wmin = W_MIN.get(corner, 190e-12) * 1e12
+        ok_leaf = sum(1 for x in rows if x["vmax"] >= 0.9 * vdd and (x["width_ps"] or 0) >= wmin)
+        ng_ = len(rows)
+        pick = {"near": rows[0], "mid": rows[ng_ // 2], "far": rows[-1]}
         res["N"][N] = {**infos[N], "groups_rows": rows,
+                       "endpoints_total": N, "endpoints_captured_both": ok_ff,
+                       "leaves_total": ng_, "leaves_valid_pulse": ok_leaf, "w_min_ps": wmin,
+                       "VALID": bool(ok_ff == N and ok_leaf == ng_),
+                       "delay_near_mid_far_ps": [pick[k]["rise_ps"][0] for k in ("near", "mid", "far")],
+                       "slew_fall_max_ps": max([x["slew_fall_ps"] or 0 for x in rows]),
                        "delay_max_ps": max(rise) if rise else None, "delay_min_ps": min(rise) if rise else None,
                        "skew_ps": (max(rise) - min(rise)) if rise else None,
                        "slew_rise_max_ps": max([x["slew_rise_ps"] or 0 for x in rows]),
@@ -252,13 +300,16 @@ def main():
                        "captures_ok(col0, both pulses)": bool(capt)}
     os.makedirs(OUT, exist_ok=True)
     sfx = f"_w{wr:g}_{wc:g}" if (wr, wc) != (1.0, 1.0) else ""
+    sfx += (f"_s{SIZE_PVT}" if SIZE_PVT else "") + ("_nom" if SIZE_NOM else "")
     json.dump(res, open(os.path.join(OUT, f"scal21_{variant}_{corner}_{vdd}_{temp}{sfx}.json"), "w"), indent=1,
               default=float)
     print(variant, corner, f"runtime {rt:.0f} s")
     for N in Ns:
         r = res["N"][N]
         fmt = lambda x, p=0: "n/a" if x is None else f"{x:.{p}f}"
-        print(f"  N={N:3d} delay {fmt(r['delay_max_ps'])} (min {fmt(r['delay_min_ps'])}) skew {fmt(r['skew_ps'], 1)} slew {fmt(r['slew_rise_max_ps'])}"
+        print(f"  N={N:3d} endpoints {r['endpoints_captured_both']}/{N} leaves {r['leaves_valid_pulse']}/{r['leaves_total']}"
+              f" VALID {r['VALID']} | near/mid/far {[fmt(x) for x in r['delay_near_mid_far_ps']]} |"
+              f" delay {fmt(r['delay_max_ps'])} (min {fmt(r['delay_min_ps'])}) skew {fmt(r['skew_ps'], 1)} slew {fmt(r['slew_rise_max_ps'])}"
               f" width {r['width_min_ps']:.0f} E {r['energy_per_pulse_fJ']:.0f} fJ ({r['energy_per_lane_fJ']:.1f}/lane)"
               f" Ipk {r['peak_current_mA']:.2f} mA  T {r['tree_transistors']} W {r['tree_gate_width_um']:.0f} um"
               f" ok {r['captures_ok(col0, both pulses)']}" + (f" LE {r['le']}" if 'le' in r else "") + (f" GLE {r['gle']}" if 'gle' in r else ""))

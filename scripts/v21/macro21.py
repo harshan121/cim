@@ -77,6 +77,7 @@ class Cfg:
     t_gap: int = 4
     t_lset: int = 8
     t_lpost: int = 0                  # V2.1 control study: extra ticks after a local-transfer strobe (default 0 = unchanged)
+    t_spost: int = 0                  # V2.1 study: extra ticks at the end of a sense command (default 0 = unchanged)
     t_wpre: int = -1                  # V2.1 study: precharge ticks before WRITE / WB (-1 = t_pre, i.e. unchanged)
     t_sa_load: int = 0                # B2 LOADA capture window (0: = t_sa)
     tick: float = 50e-12
@@ -447,6 +448,8 @@ def schedule(cfg, prog):
             emit(cfg.t_gap - 2, ck_car=0)
             emit(cfg.t_gap, **{k: 0 for k in sae})
             emit(1)
+            if cfg.t_spost:
+                emit(cfg.t_spost)
         wins.append((start, len(ticks) - 1))
     return ticks, wins, xp
 

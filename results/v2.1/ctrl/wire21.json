@@ -1,0 +1,59 @@
+{
+ "note": "Physically bounded control-wire R / C for SG13G2 (analytical; no extraction tool is installed here).\n\n  python3 scripts/v21/ctrl/wire21.py -> results/v2.1/ctrl/wire21.json\n\nSources (PDK documents, ihp-sg13g2/libs.doc/doc, read with pdftotext):\n  SG13G2_os_process_spec.pdf rev 1.2: RSMET2..5 = 73 / 88 / 103 mOhm/sq (min / target / max), DWMET2 = -56 / -16 / +24 nm,\n    TMET2..5 = 490 nm, TILD1..4 = 540 nm, eps_r = 4.1, CAMET2/3 = 68 aF/um^2 (area only; no lateral coupling given).\n  SG13G2_os_layout_rules.pdf: Mn.a min width 0.20 um, Mn.b min space 0.21 um.\n  Column pitch: 2.81 um, from the IHP SRAM macro GDS (RM_IHPSG13_1P_BITKIT_CELL placement, 64x64 macro).\nCapacitance: Sakurai & Tamaru, IEEE Trans. Electron Devices 30(2), 1983 (line over a ground plane, and the coupling to\nneighbours at spacing s): Cg = eps [1.15 (w/h) + 2.80 (t/h)^0.222], Cc = eps [0.03 (w/h) + 0.83 (t/h) - 0.07 (t/h)^0.222]\n(s/h)^-1.34. Planes above AND below are approximated as 2 Cg (dense crossing routing), which overestimates C when the\ncrossing layers are sparse. Accuracy of the formulas: about 10 % in their published range; the environment assumption\ndominates. The result is a RANGE for the layout test structure to confirm, not an extraction.\nReference (the scal21 / macro21 wire model): 0.44 Ohm/um, 0.15 fF/um, 2.4 um column pitch.\n",
+ "cases": [
+  {
+   "case": "min-width M2/M3, typical, one plane, no neighbours",
+   "width_um": 0.2,
+   "space_um": 10,
+   "R_ohm_per_um": 0.47826086956521735,
+   "C_fF_per_um": 0.1149366095968381,
+   "R_scale": 1.272644927536232,
+   "C_scale": 0.8971440915753197
+  },
+  {
+   "case": "min-width, typical, planes above+below, quiet min-space neighbours",
+   "width_um": 0.2,
+   "space_um": 0.21,
+   "R_ohm_per_um": 0.47826086956521735,
+   "C_fF_per_um": 0.4089512254602195,
+   "R_scale": 1.272644927536232,
+   "C_scale": 3.1920915098422693
+  },
+  {
+   "case": "min-width, WORST R (max sheet, -56 nm), dense, quiet neighbours",
+   "width_um": 0.2,
+   "space_um": 0.21,
+   "R_ohm_per_um": 0.7152777777777777,
+   "C_fF_per_um": 0.4089512254602195,
+   "R_scale": 1.903343329124579,
+   "C_scale": 3.1920915098422693
+  },
+  {
+   "case": "min-width, worst R, dense, neighbours switching opposite (Miller 2)",
+   "width_um": 0.2,
+   "space_um": 0.21,
+   "R_ohm_per_um": 0.7152777777777777,
+   "C_fF_per_um": 0.5880292317267628,
+   "R_scale": 1.903343329124579,
+   "C_scale": 4.589894836533899
+  },
+  {
+   "case": "designed trunk: 0.6 um wide, 0.6 um space, dense, typical",
+   "width_um": 0.6,
+   "space_um": 0.6,
+   "R_ohm_per_um": 0.1506849315068493,
+   "C_fF_per_um": 0.3369835140211434,
+   "R_scale": 0.4009703196347032,
+   "C_scale": 2.6303435399983695
+  },
+  {
+   "case": "designed trunk: 0.6 um wide, shielded (grounded neighbours 0.6 um), worst R",
+   "width_um": 0.6,
+   "space_um": 0.6,
+   "R_ohm_per_um": 0.18933823529411767,
+   "C_fF_per_um": 0.3369835140211434,
+   "R_scale": 0.5038261753565063,
+   "C_scale": 2.6303435399983695
+  }
+ ]
+}
