@@ -77,6 +77,11 @@ class Cfg:
     t_gap: int = 4
     t_lset: int = 8
     t_lpost: int = 0                  # V2.1 control study: extra ticks after a local-transfer strobe (default 0 = unchanged)
+    gchain: tuple = ()                # V2.2 prep: global driver as an inverter chain (NMOS um, PMOS 2x), e.g. G1 (1.2, 6.432);
+                                      # () = the validated cbuf (default). pchb (inverting) gets one extra leading stage.
+    feed: str = "end"                 # V2.2 prep: "end" (validated) | "centre" (root between groups ng/2-1 and ng/2)
+    wl_w1n: float = 0.0               # V2.2 prep: wldrv2 first-stage widths (0 = subcircuit default, as validated)
+    wl_w1p: float = 0.0
     t_carq: int = 0                   # V2.1 study: extra ticks before the CAR strobe of arithmetic sense commands (default 0)
     t_spost: int = 0                  # V2.1 study: extra ticks at the end of a sense command (default 0 = unchanged)
     t_wpre: int = -1                  # V2.1 study: precharge ticks before WRITE / WB (-1 = t_pre, i.e. unchanged)
@@ -146,15 +151,34 @@ def control_tree(cfg, a, nets=None):
                 colnet[(n, c)] = n
             continue
         ng = (C + cfg.group - 1) // cfg.group
-        a(f"XG_{n} {src} {n}_t0 vcbg 0 cbuf wn={gw}u wp={2 * gw}u")
+        if not cfg.gchain:
+            a(f"XG_{n} {src} {n}_t0 vcbg 0 cbuf wn={gw}u wp={2 * gw}u")
+        else:                                    # G1: inverter chain (scal21 'gle'); pchb keeps its inversion
+            st = ((cfg.gchain[0] / 2,) if n == "pchb" else ()) + tuple(cfg.gchain)
+            prv = src
+            for k, wn in enumerate(st):
+                nxt = f"{n}_t0" if k == len(st) - 1 else f"{n}_gm{k}"
+                a(f"XG_{n}_{k} {prv} {nxt} vcbg 0 inv wn={wn:.3f}u wp={2 * wn:.3f}u")
+                prv = nxt
         seg_um = cfg.group * COL_PITCH_UM
         prev = f"{n}_t0"
+        h = ng // 2
         for g in range(ng):
-            tap = f"{n}_t{g}"
-            if g:
-                a(f"RT_{n}_{g} {prev} {tap} {WIRE_R_PER_UM * seg_um:.3f}")
-                a(f"CT_{n}_{g} {tap} 0 {WIRE_C_PER_UM * seg_um:.4e}")
-            prev = tap
+            if cfg.feed == "centre" and ng > 1:  # scal21 'ctr': half segment from the root to groups h-1 and h
+                tap = f"{n}_c{g}"
+                if g in (h, h - 1):
+                    nb, r_, c_ = f"{n}_t0", WIRE_R_PER_UM * seg_um / 2, WIRE_C_PER_UM * seg_um / 2
+                else:
+                    nb = f"{n}_c{g + 1}" if g < h else f"{n}_c{g - 1}"
+                    r_, c_ = WIRE_R_PER_UM * seg_um, WIRE_C_PER_UM * seg_um
+                a(f"RT_{n}_{g} {nb} {tap} {r_:.3f}")
+                a(f"CT_{n}_{g} {tap} 0 {c_:.4e}")
+            else:
+                tap = f"{n}_t{g}"
+                if g:
+                    a(f"RT_{n}_{g} {prev} {tap} {WIRE_R_PER_UM * seg_um:.3f}")
+                    a(f"CT_{n}_{g} {tap} 0 {WIRE_C_PER_UM * seg_um:.4e}")
+                prev = tap
             ln = f"{n}_g{g}"
             ldrv = "cbufi" if n == "pchb" else "cbuf"
             a(f"XL_{n}_{g} {tap} {ln}_d vcbl 0 {ldrv} wn={lw}u wp={2 * lw}u")
@@ -214,7 +238,8 @@ def build(cfg, stim, ic_mem, ic_latch=None):
             if cfg.wl_driver == "dual":
                 a(f"XWD_{wln} {rsn} one {wln} vwldrv vwldrv 0 wldrv_dual wp={cfg.wl_wp}u wn={cfg.wl_wn}u")
             else:
-                a(f"XWD_{wln} {rsn} {wln} vwldrv 0 wldrv2 wp={cfg.wl_wp}u wn={cfg.wl_wn}u")
+                w1 = f" w1n={cfg.wl_w1n}u w1p={cfg.wl_w1p}u" if cfg.wl_w1n else ""
+                a(f"XWD_{wln} {rsn} {wln} vwldrv 0 wldrv2 wp={cfg.wl_wp}u wn={cfg.wl_wn}u{w1}")
             prev = wln
             for c in range(C):
                 a(f"RW{wln}_{c} {prev} {wln}_{c} {rw}")

@@ -1,0 +1,19 @@
+{
+ "devices_2x128": 5096,
+ "devices_16x64": 1340,
+ "ratio": 3.8029850746268656,
+ "saved_vectors": 4104,
+ "simulated_ns": 31.55,
+ "netlist_sha256": "18dd8671ee71456feefa0c29963068b27c427e9bf1dca046574d83f85071d3cf",
+ "netlist_bytes": 2060802,
+ "memory_estimate_GB": {
+  "basis": "16x64 measured: 1.7 GB base, one jump to 5.55 GB (cause not identified)",
+  "linear_in_devices": 21.1,
+  "note": "ESTIMATE [E]. ngspice sparse-matrix memory grows at least linearly with devices; the jump mechanism is unknown, so the linear value may be exceeded. Cap the unit at 28 GB on a 32 GB VM and treat an OOM there as a measured infeasibility, not something to extrapolate."
+ },
+ "runtime_estimate_h": {
+  "basis": "16x64 SS contract run: 93 min for 30.25 ns",
+  "linear": 6.1,
+  "superlinear_x1.5": 9.2
+ }
+}
