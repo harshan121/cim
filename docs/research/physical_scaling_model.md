@@ -80,7 +80,19 @@ The variant predictions (§3) were recorded **before** their reduced-circuit sim
    - it under-predicts the hierarchy variant (+32 % error: the extra stage's input slew is not modelled);
    - it does not capture pulse collapse (G8 at 256).
 
-TT measurements of the variants are queued (model TT: G0 194 / 248 / 362, G1 192 / 228 / 285 ps).
+**TT 1.2 V 27 °C, measured [M-red]** (tree delay to the slowest leaf, ps; 64 / 128 / 256 columns):
+
+| Variant | Model | Measured | Error |
+|---|---|---|---|
+| G0 existing | 194 / 248 / 362 | **199 / 256 / 369** | +2 … +3 % |
+| G1 (`gle_g16`) | 192 / 228 / 285 | **195 / 234 / 297** | +2 … +4 % |
+| Equal-effort whole path | – | 192 / 237 / 353 | – |
+| Group 8 | – | 209 / 293 / 461 | – |
+| Group 32 | – | 220 / 264 / 349 | – |
+| Extra hierarchy | – | 257 / 295 / 367 | – |
+| Local regeneration | – | 274 / 317 / 402, **capture failure at every width** (≈ 230 ps local pulse, not diagnosed further: already rejected at SS) | – |
+
+The TT ranking matches SS: G1 is the best at 256 columns (−72 ps, −20 %), and nothing beats the existing tree by more than 10 ps at 64 columns. The model's TT error (+2 … +4 %) is smaller than at SS.
 
 ## 4. Wire sensitivity (estimated physical interconnect)
 
@@ -92,7 +104,17 @@ Model, SS, existing tree:
 | 3 / 1.5 (coupling, vias) | 317 | 422 | 652 | 1198 |
 | 10 / 2.5 (narrow upper-bound wires) | 365 | 540 | 986 | 2265 |
 
-Reduced-circuit checks of rows 2 and 3 are queued.
+**Reduced-circuit checks, SS, existing tree [M-red]** (delay; minimum pulse width at the leaves):
+
+| Wire R × / C × | 64 | 128 | 256 |
+|---|---|---|---|
+| 1 / 1 | 301 ps | 392 ps | 569 ps; width 426 ps |
+| 3 / 1.5 (model 317 / 422 / 652) | **324 ps** (+2 %) | **444 ps** (+5 %) | **725 ps; width 249 ps < 290 ps SS minimum → pulse-width failure** |
+| 10 / 2.5 (model 365 / 540 / 986) | **379 ps** (+4 %) | **588 ps** (+9 %), width 437 ps | **pulse collapse** (minimum width 0, energy 481 vs 1993 fJ: the far leaves never switch). The 639 ps reported "delay" is from the leaves that did switch; it is **not** a valid point. "captures ok" checks column 0 only and does not see this |
+
+Readings:
+- At 64 columns the model holds (+2 / +4 %), and even the pessimistic wire costs only +78 ps. **The 64-column conclusion does not depend on extraction.**
+- **At 256 columns the existing tree fails under both wire cases**: pulse width at 1.5× C, pulse collapse at 2.5× C. Monolithic 256 columns with the existing tree is therefore **not robust to plausible extraction**. G1 has not been measured under wire scaling. It is the next 5-minute check (pending, not queued: the reduced-circuit queue is finished).
 
 - The schematic C (0.15 fF/µm) is itself an estimate (±50 %, `characterization/parasitics.json`).
 - **At 64 columns even the pessimistic case adds < 70 ps. At 256 columns the wire becomes comparable to the gate term, and repeaters or segmented trunks become necessary.**

@@ -71,7 +71,7 @@
    - **from 128 columns, G1**, the global driver sized by logical effort (2 stages, final NMOS 4.5 / 6.4 µm at 128 / 256 columns, local unchanged). Measured at SS: −37 / −120 ps (128 / 256 columns), pulse width at 256 restored 426 → 493 ps, +5 % energy [M-red];
    - **rejected (measured):** equal-effort whole-path tapering (no gain at 256, +47 % energy), an extra hierarchy level (+92 ps at 64), local pulse regeneration (+123 ps at 64), group 8 (pulse collapse at 256);
    - replica timing is not needed.
-4. **Monolithic 128 / 256 columns:** timing-sufficient with G1 at the schematic wire model. At 256 columns, SS: tree 449 ps [M-red], launch → valid ≈ 880 ps, dependency slack ≈ +370 ps [A from measured parts]. The existing tree gives 569 ps and ≈ +250 ps. With pessimistic extracted wires (R × 10, C × 2.5) the 256-column tree delay roughly doubles [A], and **banking (4 × 64) is then preferable**.
+4. **Monolithic 128 / 256 columns:** timing-sufficient with G1 at the schematic wire model. At 256 columns, SS: tree 449 ps [M-red], launch → valid ≈ 880 ps, dependency slack ≈ +370 ps [A from measured parts]. The existing tree gives 569 ps and ≈ +250 ps. **Wire sensitivity, measured since [M-red]:** with the existing tree, 256 columns **fail** under both pessimistic wire cases: pulse width 249 ps < 290 ps at R × 3 / C × 1.5, and a collapsed pulse at R × 10 / C × 2.5. 64 columns hold (+23 / +78 ps). G1 under wire scaling is not yet measured. Until it is, and until extraction exists, **monolithic 256 columns is not credible; 128 columns with G1 is, and banking (4 × 64) is the safe choice for 256**.
 5. **Hierarchy / banking:** beyond about 256 columns, or earlier if extraction gives ≥ 3× the schematic wire R. Precedent: 4 × 128 × 256 arrays per bank with a central controller and shared logic [P, Wang JSSC 2020].
 6. **Largest credible subarray (current evidence):**
    - I+: 64 rows × 64 columns verified (16 × 64 full array at TT; row evidence to 64 rows); 64 × 256 with the global-driver resize [A];
@@ -97,3 +97,16 @@
 10. **Next highest-value experiment:**
     - shortened 16 × 64 contract validation at SS and FF (about 1 h each, **pending approval**);
     - then the first layout slice (one column of each architecture, 16 rows), which fixes the density and wire-dependent conclusions.
+
+## 5. Snapshot 20:20 (latest)
+
+**Completed since 18:59:**
+- TT tree variants: the ranking matches SS; the model is within +2 … +4 % at TT [M-red].
+- Wire sensitivity: 64 columns robust. 256 columns with the existing tree fail at both pessimistic wire cases (pulse width / pulse collapse) [M-red]. This **tightens answer 4**: monolithic 256 is now conditional on G1 passing a wire-scaled check and on extraction.
+- **I+ 16 × 64 SS full array re-run** (123 min, all group clocks saved, full evaluation): 1 mismatch, command 12 RES ← CAR at the window-end check. That is the known completion defect, reproduced deterministically. The waveform checker finds **864 / 864 captures correct** (419 after the window end), with 0 setup / hold / data / glitch failures; command 12 settles 640 ps late [M-arr]. That is the "before" for the contract validation: the failure is reproduced on the complete macro, and its cause is still completion timing only.
+
+**Running:** B2 16 × 64 SS full array (scheduler, started 19:39, about 2 h, ≈ 6 GB at its peak), the last queued full-array job. Nothing else is queued.
+
+**Pending approval:**
+1. Shortened 16 × 64 contract validation, t_lpost = 4, at SS then FF (about 1 h each, ≈ 1.7 GB), after B2 SS finishes.
+2. G1 under wire scaling at 128 / 256 columns (reduced circuit, 2 × 5 min). Cheap, but outside the approved queue.
