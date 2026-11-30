@@ -1,7 +1,9 @@
 """V2.1 Stage B / C screening of the column candidates in the common harness (16 x 4 physical macro,
 64-column wordline, flat control buffers - the validated macro's conditions).
 
-  python3 screen21.py <arch> <corner> <vdd> <temp> [t_sa] [t_dev] [tag] [t_lset] [t_sa_load] [read_single]
+  python3 screen21.py <arch> <corner> <vdd> <temp> [t_sa] [t_dev] [tag] [t_lset] [t_sa_load] [read_single] [dvref_mV]
+
+dvref_mV: Vref perturbation (absolute offset from the nominal 0.70 x VDD; perturbation tests only).
 
 Program (per architecture, only natively supported operations):
   writes of rows 0 / 15 holding all four operand combinations across the 4 columns
@@ -48,8 +50,10 @@ def main():
     tlset = int(sys.argv[8]) if len(sys.argv) > 8 else 8
     tsal = int(sys.argv[9]) if len(sys.argv) > 9 else 0
     rs = len(sys.argv) > 10 and sys.argv[10] == "1"
+    dvref = float(sys.argv[11]) if len(sys.argv) > 11 else 0.0
     cfg = M.Cfg(arch=arch, rows=16, cols=4, corner=corner, vdd=vdd, temp=temp, virtual_cols=60, t_sa=tsa, t_dev=tdev,
-                t_lset=tlset, t_sa_load=tsal, read_single=rs)
+                t_lset=tlset, t_sa_load=tsal, read_single=rs,
+                vref_ratio=0.70 + dvref / 1000.0 / vdd)
     prog = program(arch)
     mem = M.random_mem(16, 4)
     j, info = M.job(cfg, prog, mem, tag="scr")
