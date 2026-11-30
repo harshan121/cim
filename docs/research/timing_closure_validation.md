@@ -104,7 +104,30 @@ It must be replaced by a Monte Carlo-derived value.
 
 ## 6. Full-array contract test (I+ 16 × 64, shortened worst-path program) [M-arr]
 
-*Pending (runs after B2 SS, then SS, then FF).*
+**SS 1.08 V −40 °C: PASSED** (`contract21_i21fb_ss_1.08_-40_l16_s8.json`, 93 min, ≤ 3.6 GB) [M-arr]
+
+| Criterion | Result |
+|---|---|
+| Architectural mismatches (`M.evaluate`: registers, accessed rows incl. written cells, READ results) | **0** |
+| Incorrect captures / missing strobes / setup / hold / pulse-width / dependency failures (checker21, RES / CAR / TAG, all 64 columns, own group clock, real D node) | **0** (all 11 capture events × 64 columns `correct_in_window`) |
+| Writebacks (TAG-masked with a mixed mask; unmasked after RES ← 0) and read-back | correct (0 mismatches in rows 9 / 10 and both READs) |
+| Completion slack vs the **own** window end, every group | ≥ **120 ps** (sense CAR); local RES ← CAR **150–160 ps** in all four groups (was +640 ps late: shift exactly 1:1 on the array) |
+| Clock width at the pins | 503–515 ps (≥ 290 ps) |
+| Hold slack, minimum | 143 ps |
+| **Setup slack, minimum** | **38 ps**: CAR capture in ADD, group 3 (groups 0–3: 66 / 45 / 46 / 38 ps). RES: ≥ 164 ps |
+| Sense margin / disturbance | 371 mV / 0.106 V (unchanged) |
+
+**Uncertainty.**
+- Completion slack is measured on the 10 / 90 % band at a 10 ps time step (±10 ps).
+- The deterministic error terms are: model error (≈ 7 ps), skew ≤ 3 ps, and wire uncertainty (+20 … +68 ps at 64 columns).
+- The 120 ps worst slack therefore covers all deterministic terms, with ≥ 50 ps left for variation. That remainder is not yet quantified (no Monte Carlo).
+
+**New finding: the CAR setup path (38 ps at SS) is the smallest margin in the macro.**
+- It is not created by the contract: nothing before the strobe moved, and the reduced circuit gave 77 ps with ideal SA outputs.
+- It shrinks along the array (66 → 38 ps from group 0 to group 3), so it must be re-checked at 2 × 128.
+- A schedule-only remedy, one extra tick before the CAR strobe in arithmetic sense commands (`Cfg.t_carq`, default 0), is being tested on the reduced circuit (SS, FF). Expected +50 ps setup, cost +1 tick per arithmetic command (≈ +1 %).
+
+**FF 1.32 V 125 °C:** *running (started 23:06).*
 
 Program (`contract21.PROG`, 11 commands):
 - CAR ← 1;

@@ -77,6 +77,7 @@ class Cfg:
     t_gap: int = 4
     t_lset: int = 8
     t_lpost: int = 0                  # V2.1 control study: extra ticks after a local-transfer strobe (default 0 = unchanged)
+    t_carq: int = 0                   # V2.1 study: extra ticks before the CAR strobe of arithmetic sense commands (default 0)
     t_spost: int = 0                  # V2.1 study: extra ticks at the end of a sense command (default 0 = unchanged)
     t_wpre: int = -1                  # V2.1 study: precharge ticks before WRITE / WB (-1 = t_pre, i.e. unchanged)
     t_sa_load: int = 0                # B2 LOADA capture window (0: = t_sa)
@@ -444,6 +445,8 @@ def schedule(cfg, prog):
             emit(1, **st)
             emit(1, **{k: 0 for k in st})
             car = mode in ("add", "sub", "cmp", "cmpsub")
+            if car and cfg.t_carq:          # V2.1 study: extra ticks before the CAR strobe (setup of the carry path)
+                emit(cfg.t_carq)
             emit(1, **({"ck_car": 1} if car else {}))
             emit(cfg.t_gap - 2, ck_car=0)
             emit(cfg.t_gap, **{k: 0 for k in sae})

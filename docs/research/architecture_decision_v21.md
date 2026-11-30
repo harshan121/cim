@@ -68,7 +68,19 @@ The defect is in the **shared** local-transfer and control path. It is not speci
 
 ### 2.1 Full-array contract test (I+ 16 × 64, shortened worst-path program, SS then FF)
 
-*Pending.*
+**SS: PASSED** [M-arr]:
+- 0 mismatches;
+- all captures (RES / CAR / TAG, 64 columns, 11 events) valid inside their own window;
+- completion slack ≥ 120 ps (RES ← CAR: 150–160 ps in every group, from +640 ps late);
+- writebacks and read-back correct;
+- hold ≥ 143 ps;
+- clock width ≥ 503 ps.
+
+**The smallest margin is the CAR setup in ADD: 38 ps** (group 3), pre-existing and contract-independent. A one-tick remedy (`t_carq`) is under test.
+
+**FF:** running.
+
+This is a shortened worst-path program, not a complete regression and not manufacturing signoff.
 
 ## 3. Matched I+ vs B2 results (TT and SS, 64 columns, 42 workloads, both all-correct) [M-arr costs, A]
 
@@ -139,7 +151,7 @@ Timing closure does not change this ranking.
 2. **Column-unit area and the RES-net capacitance:** the dominant register delay (431 ps of the 720 ps) and ≈ 90 % of the area.
 3. **Bitline C** (±50 %): row limits.
 4. **IR drop and Vref coupling** (I+ single-ended sensing: 370 mV margin at SS).
-5. **Local mismatch:** no Monte Carlo. The smallest deterministic margins are setup 77 ps (CAR in ADD, SA path, SS) and hold 98 ps (FF).
+5. **Local mismatch:** no Monte Carlo. The smallest deterministic margins are setup **38 ps on the full array** (CAR in ADD, SA → carry path, SS; reduced circuit 77 ps) and hold 98 ps (FF).
 6. **Wordline RC with extracted coupling** at 128 columns.
 
 ## 8. First recommended layout experiment
@@ -165,7 +177,7 @@ Start Monte Carlo only when all of the following hold:
 2. The organization (§5) and wire assumptions are fixed, at least by the CTS-256 extraction.
 3. The netlist under test is frozen: contract k, G1 and centre feed, the WL driver size.
 4. The statistical targets are defined. The metrics are:
-   - setup slack: CAR in ADD (77 ps) and RES;
+   - setup slack: CAR in ADD (38 ps array / 77 ps reduced, or the `t_carq` value if adopted) and RES;
    - FF hold (98 ps);
    - completion slack (110 ps);
    - I+ sense margin (370 mV);
