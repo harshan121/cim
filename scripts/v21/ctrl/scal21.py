@@ -15,6 +15,8 @@ Variants
   le_g16  : same topology, inverter sizes from logical effort with measured input capacitance
             (equal stage effort over the whole path, even stage count, root input = existing 6.8 fF)
   hier3_g16 : global cbuf 2.4 -> one branch cbuf 2.4 per 4 groups -> local cbuf 2.4 (N >= 64)
+  gle_g16 : global chain only sized by logical effort (model21.le_global, 2 stages up to 512 columns),
+            local cbuf 2.4 unchanged
   regen_g16 : existing tree carries the trigger; each group regenerates a local pulse
             (pulse = trig AND NOT(delay(trig)), 5-inverter delay chain, NAND2 + INV + local cbuf 2.4)
 """
@@ -103,6 +105,13 @@ def tree(L, tid, src, N, G, variant, wr, wc):
     if variant.startswith("le"):
         glob, loc, f, n = le_sizes(N, G, wr, wc)
         info["le"] = {"glob_um": glob, "loc_um": loc, "stage_effort": f, "stages": n}
+    elif variant.startswith("gle"):
+        # G1: GLOBAL chain only sized by logical effort as in model21.le_global() (measured C_in; even stage count),
+        # local buffers unchanged (cbuf 2.4) - the variant recommended by the model, tested here
+        import model21 as MD
+        P = MD.load(PVT_TAG)
+        glob = [round(0.3 * k, 3) for k in MD.le_global(P, N, G, wr, wc)]
+        info["gle"] = {"glob_um": glob}
     t, w = chain(L, f"G{tid}", src, f"t{tid}_0", vg, glob)
     nT += t
     W += w
@@ -175,7 +184,9 @@ def tree(L, tid, src, N, G, variant, wr, wc):
 
 
 def main():
+    global PVT_TAG
     variant, corner, vdd, temp = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(float(sys.argv[4]))
+    PVT_TAG = {"ss": "ss_1.08_-40", "tt": "tt_1.2_27"}.get(corner, "tt_1.2_27")
     wr = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
     wc = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
     G = int(variant.split("_g")[1])
@@ -250,7 +261,7 @@ def main():
         print(f"  N={N:3d} delay {fmt(r['delay_max_ps'])} (min {fmt(r['delay_min_ps'])}) skew {fmt(r['skew_ps'], 1)} slew {fmt(r['slew_rise_max_ps'])}"
               f" width {r['width_min_ps']:.0f} E {r['energy_per_pulse_fJ']:.0f} fJ ({r['energy_per_lane_fJ']:.1f}/lane)"
               f" Ipk {r['peak_current_mA']:.2f} mA  T {r['tree_transistors']} W {r['tree_gate_width_um']:.0f} um"
-              f" ok {r['captures_ok(col0, both pulses)']}" + (f" LE {r['le']}" if 'le' in r else ""))
+              f" ok {r['captures_ok(col0, both pulses)']}" + (f" LE {r['le']}" if 'le' in r else "") + (f" GLE {r['gle']}" if 'gle' in r else ""))
 
 
 if __name__ == "__main__":
