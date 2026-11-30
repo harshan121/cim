@@ -52,6 +52,22 @@ The I+ / B2 ratios are unchanged under every contract (both pay identically).
 - M2 is the fallback if the controller cannot track dependencies. Its cost is up to +13 ticks per local transfer.
 - The queued `t_lpost` sweeps verify that extra post-strobe ticks change only completion, not correctness. That is the property M2 relies on.
 
+### 2.1 Contract specification: I+ and B2, 64 columns, measured on the reduced circuit (SS / TT) [M-red]
+
+Ticks of 50 ps from command start. "Valid-by" = latest receiver-valid (10 / 90 %) time of the result over all 64 columns, plus a guard of 2 ticks (100 ps; interim, pending Monte Carlo: `next_experiment_plan.md` §1).
+
+| Command class | Issue length now | Minimum safe launch | Valid-by, SS (measured + guard) | Valid-by, TT | Earliest consumer of the result (SS) |
+|---|---|---|---|---|---|
+| Local transfer (`RES / TAG / CAR ← CAR / 0 / 1`) | 15 | strobe ≥ tick 11 (t_lset ≥ 8): t_lset = 6 failed setup (−13 ps); t_lset 10 → 184 ps setup | 15 + 13.2 + 2 → **31** | 15 + 8 + 2 → 25 | next local transfer's capture (D pre-set by the K path for constant sources; sense CAR → local consumer: 187 ps setup) |
+| Sense command (OP2 / OPR / READ, I+: 80; B2 OPB: 65) | 80 | unchanged (tuned) | 80 + 5.8 + 2 → **88** | 80 + 1 + 2 → 83 | next local transfer (setup ≥ 153 ps measured) / next sense (SA time) |
+| Writeback / write | 43 | unchanged | cell written within WWL (array-verified at TT; not in the reduced circuit) | – | a later READ of that row (precharge + development: ≥ 0.8 ns) |
+| Strobe pulse | 0.5 ns | ≥ 290 ps at the pin (SS); 200 ps failed by pulse width | – | – | – |
+
+**Execution models (latency cost over 42 workloads, §2 table):**
+- **M3 (recommended):** issue at the present lengths; the controller holds a consumer only if its producer's valid-by has not passed at the consumer's use point. With the measured slacks, **no stall occurs at 64 columns**.
+- **M2-lite:** +4 ticks per local transfer (+0.8 %). This meets the harness criterion (valid ≤ window end + 10 ticks) at SS without dependency tracking.
+- **M2-strict:** local transfers 31 ticks, sense 88 (+8.3 %). Every result is valid inside its own window.
+
 ## 3. Can the computational column be simplified?
 
 I+ column = 219 T [M]: precharge 3, 2 × SA 30, `amux21` 22, `lut4` 32, `carry21` 22, `rsel21` 18, RES / TAG `dff` 18 + 18, CAR `carry_latch21` 24, `wpath21` 32.
