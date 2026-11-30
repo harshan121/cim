@@ -612,6 +612,9 @@ def vectors(cfg, probe):
     last = lambda n: n if not cfg.group else f"{n}_g{(cfg.cols - 1) // cfg.group}"
     for n in ("ck_res", "ck_car", "pchb") + sae_names + (("ck_opa",) if cfg.arch == "conv21" else ()):
         v += [f"v({first(n)})", f"v({last(n)})"]
+    if cfg.group:   # evaluate() times every column against its own group's ck_res / ck_opa
+        for g in range(1, (cfg.cols - 1) // cfg.group):
+            v += [f"v(ck_res_g{g})"] + ([f"v(ck_opa_g{g})"] if cfg.arch == "conv21" else [])
     v += [f"v(wl{r})" for r in range(cfg.rows)]
     if cfg.split:
         v += [f"v(wlr{r})" for r in range(cfg.rows)]

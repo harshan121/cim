@@ -45,10 +45,10 @@ def scale(n, arch, r, c, pvt, t, est, group):
 def jobs():
     J = [
         # 16 x 64 instantiated arrays (matched I+ / B2): TT first (64-column cost table), then slow corner
-        scale("fb16x64ss", "i21fb", 16, 64, "ss 1.08 -40", I, 7.0 * G, "16x64"),
-        scale("fb16x64tt", "i21fb", 16, 64, "tt 1.2 27", I, 7.0 * G, "16x64"),
-        scale("cv16x64tt", "conv21", 16, 64, "tt 1.2 27", B, 7.0 * G, "16x64"),
-        scale("cv16x64ss", "conv21", 16, 64, "ss 1.08 -40", B, 7.0 * G, "16x64"),
+        scale("fb16x64tt", "i21fb", 16, 64, "tt 1.2 27", I, 6.0 * G, "16x64"),
+        scale("cv16x64tt", "conv21", 16, 64, "tt 1.2 27", B, 6.0 * G, "16x64"),
+        scale("fb16x64ss", "i21fb", 16, 64, "ss 1.08 -40", I, 6.0 * G, "16x64"),
+        scale("cv16x64ss", "conv21", 16, 64, "ss 1.08 -40", B, 6.0 * G, "16x64"),
     ]
     # deterministic 45-PVT matrix, both tuned designs (16 x 4 macro, 64-column wordline)
     for corner in ("ss", "ff", "sf", "fs", "tt"):
