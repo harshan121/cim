@@ -1,0 +1,1025 @@
+{
+ "variant": "existing_g8",
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "wire_scale": [
+  1.0,
+  1.0
+ ],
+ "runtime_s": 240.93236827850342,
+ "N": {
+  "16": {
+   "tree_transistors": 12,
+   "tree_gate_width_um": 32.4,
+   "groups": 2,
+   "groups_rows": [
+    {
+     "g": 0,
+     "rise_ps": [
+      216.9582364309738,
+      216.9582364309738
+     ],
+     "fall_ps": [
+      216.59043662092486,
+      216.59043662092571
+     ],
+     "width_ps": 519.632200189951,
+     "slew_rise_ps": 90.97733555266154,
+     "slew_fall_ps": 79.7642398399873,
+     "vmax": 1.1554941
+    },
+    {
+     "g": 1,
+     "rise_ps": [
+      217.0710551191776,
+      217.0710551191779
+     ],
+     "fall_ps": [
+      216.7001324025176,
+      216.70013240251822
+     ],
+     "width_ps": 519.6290772833399,
+     "slew_rise_ps": 90.98024326860084,
+     "slew_fall_ps": 79.76387701188516,
+     "vmax": 1.1554711
+    }
+   ],
+   "delay_max_ps": 217.0710551191776,
+   "delay_min_ps": 216.9582364309738,
+   "skew_ps": 0.11281868820378804,
+   "slew_rise_max_ps": 90.98024326860084,
+   "width_min_ps": 519.6290772833399,
+   "energy_per_pulse_fJ": 197.06561068534137,
+   "energy_per_lane_fJ": 12.316600667833836,
+   "peak_current_mA": 0.90546791,
+   "captures_ok(col0, both pulses)": true
+  },
+  "32": {
+   "tree_transistors": 20,
+   "tree_gate_width_um": 53.99999999999999,
+   "groups": 4,
+   "groups_rows": [
+    {
+     "g": 0,
+     "rise_ps": [
+      252.40144363882996,
+      252.40144363883024
+     ],
+     "fall_ps": [
+      246.90816900731156,
+      246.90816900731195
+     ],
+     "width_ps": 514.5067253684815,
+     "slew_rise_ps": 92.11916510551256,
+     "slew_fall_ps": 80.37072772242678,
+     "vmax": 1.1538141
+    },
+    {
+     "g": 1,
+     "rise_ps": [
+      252.74216355248245,
+      252.74216355248245
+     ],
+     "fall_ps": [
+      247.24007277970796,
+      247.24007277970796
+     ],
+     "width_ps": 514.4979092272255,
+     "slew_rise_ps": 92.11223224728028,
+     "slew_fall_ps": 80.37466541266262,
+     "vmax": 1.1537959
+    },
+    {
+     "g": 2,
+     "rise_ps": [
+      252.9689213142093,
+      252.9689213142096
+     ],
+     "fall_ps": [
+      247.46150909834728,
+      247.4615090983477
+     ],
+     "width_ps": 514.492587784138,
+     "slew_rise_ps": 92.11444775865888,
+     "slew_fall_ps": 80.38497095910424,
+     "vmax": 1.1538234
+    },
+    {
+     "g": 3,
+     "rise_ps": [
+      253.08298109209156,
+      253.08298109209156
+     ],
+     "fall_ps": [
+      247.57206164054014,
+      247.57206164054057
+     ],
+     "width_ps": 514.4890805484486,
+     "slew_rise_ps": 92.12332769973587,
+     "slew_fall_ps": 80.3925066695934,
+     "vmax": 1.1538323
+    }
+   ],
+   "delay_max_ps": 253.08298109209156,
+   "delay_min_ps": 252.40144363882996,
+   "skew_ps": 0.6815374532615976,
+   "slew_rise_max_ps": 92.12332769973587,
+   "width_min_ps": 514.4890805484486,
+   "energy_per_pulse_fJ": 364.15895716576483,
+   "energy_per_lane_fJ": 11.379967411430151,
+   "peak_current_mA": 1.7721550000000001,
+   "captures_ok(col0, both pulses)": true
+  },
+  "64": {
+   "tree_transistors": 36,
+   "tree_gate_width_um": 97.19999999999999,
+   "groups": 8,
+   "groups_rows": [
+    {
+     "g": 0,
+     "rise_ps": [
+      318.71474565811667,
+      318.71474565811644
+     ],
+     "fall_ps": [
+      303.3843691738466,
+      303.38436917384684
+     ],
+     "width_ps": 504.66962351572994,
+     "slew_rise_ps": 95.25673682536838,
+     "slew_fall_ps": 82.24210837241999,
+     "vmax": 1.1517859
+    },
+    {
+     "g": 1,
+     "rise_ps": [
+      319.5373778123223,
+      319.5373778123218
+     ],
+     "fall_ps": [
+      304.17287728099757,
+      304.17287728099757
+     ],
+     "width_ps": 504.6354994686753,
+     "slew_rise_ps": 95.2700875373882,
+     "slew_fall_ps": 82.25394061450397,
+     "vmax": 1.151818
+    },
+    {
+     "g": 2,
+     "rise_ps": [
+      320.24172794690656,
+      320.24172794690605
+     ],
+     "fall_ps": [
+      304.8462737715403,
+      304.8462737715403
+     ],
+     "width_ps": 504.6045458246337,
+     "slew_rise_ps": 95.28216442520835,
+     "slew_fall_ps": 82.2553531126443,
+     "vmax": 1.1517469
+    },
+    {
+     "g": 3,
+     "rise_ps": [
+      320.8272068202682,
+      320.82720682026786
+     ],
+     "fall_ps": [
+      305.40989277080587,
+      305.40989277080627
+     ],
+     "width_ps": 504.58268595053767,
+     "slew_rise_ps": 95.30945620492939,
+     "slew_fall_ps": 82.28693166929153,
+     "vmax": 1.1516215
+    },
+    {
+     "g": 4,
+     "rise_ps": [
+      321.29689764786514,
+      321.29689764786474
+     ],
+     "fall_ps": [
+      305.860736373786,
+      305.86073637378576
+     ],
+     "width_ps": 504.5638387259208,
+     "slew_rise_ps": 95.31422692928086,
+     "slew_fall_ps": 82.29671775800479,
+     "vmax": 1.1516211
+    },
+    {
+     "g": 5,
+     "rise_ps": [
+      321.6493541652003,
+      321.64935416519995
+     ],
+     "fall_ps": [
+      306.19813765149985,
+      306.19813765150025
+     ],
+     "width_ps": 504.54878348629956,
+     "slew_rise_ps": 95.31752809895035,
+     "slew_fall_ps": 82.2951202315055,
+     "vmax": 1.151634
+    },
+    {
+     "g": 6,
+     "rise_ps": [
+      321.88397719248536,
+      321.88397719248496
+     ],
+     "fall_ps": [
+      306.42274012629485,
+      306.42274012629525
+     ],
+     "width_ps": 504.5387629338094,
+     "slew_rise_ps": 95.32046606187082,
+     "slew_fall_ps": 82.28982605943813,
+     "vmax": 1.1516299
+    },
+    {
+     "g": 7,
+     "rise_ps": [
+      322.00119160362397,
+      322.0011916036241
+     ],
+     "fall_ps": [
+      306.53494507938285,
+      306.5349450793835
+     ],
+     "width_ps": 504.53375347575883,
+     "slew_rise_ps": 95.32062220441856,
+     "slew_fall_ps": 82.28591545667693,
+     "vmax": 1.151624
+    }
+   ],
+   "delay_max_ps": 322.00119160362397,
+   "delay_min_ps": 318.71474565811667,
+   "skew_ps": 3.286445945507296,
+   "slew_rise_max_ps": 95.32062220441856,
+   "width_min_ps": 504.53375347575883,
+   "energy_per_pulse_fJ": 695.1668555716129,
+   "energy_per_lane_fJ": 10.861982118306452,
+   "peak_current_mA": 3.3841053000000003,
+   "captures_ok(col0, both pulses)": true
+  },
+  "128": {
+   "tree_transistors": 68,
+   "tree_gate_width_um": 183.60000000000005,
+   "groups": 16,
+   "groups_rows": [
+    {
+     "g": 0,
+     "rise_ps": [
+      439.77617167216124,
+      439.77617167216135
+     ],
+     "fall_ps": [
+      395.84256980553295,
+      395.84256980553295
+     ],
+     "width_ps": 476.0663981333717,
+     "slew_rise_ps": 103.35228405409488,
+     "slew_fall_ps": 87.75134451865753,
+     "vmax": 1.1310125
+    },
+    {
+     "g": 1,
+     "rise_ps": [
+      441.62083502272964,
+      441.62083502272975
+     ],
+     "fall_ps": [
+      397.58465140155005,
+      397.58465140155045
+     ],
+     "width_ps": 475.96381637882035,
+     "slew_rise_ps": 103.43228533703088,
+     "slew_fall_ps": 87.82027126932951,
+     "vmax": 1.1305552
+    },
+    {
+     "g": 2,
+     "rise_ps": [
+      443.34416975341384,
+      443.3441697534142
+     ],
+     "fall_ps": [
+      399.2139641272218,
+      399.2139641272228
+     ],
+     "width_ps": 475.8697943738079,
+     "slew_rise_ps": 103.50153312525461,
+     "slew_fall_ps": 87.87073245373614,
+     "vmax": 1.1302417
+    },
+    {
+     "g": 3,
+     "rise_ps": [
+      444.945454805589,
+      444.9454548055889
+     ],
+     "fall_ps": [
+      400.7308492140374,
+      400.7308492140378
+     ],
+     "width_ps": 475.7853944084483,
+     "slew_rise_ps": 103.5722511349262,
+     "slew_fall_ps": 87.89999491731746,
+     "vmax": 1.1299067
+    },
+    {
+     "g": 4,
+     "rise_ps": [
+      446.4252248133656,
+      446.42522481336596
+     ],
+     "fall_ps": [
+      402.1344128329554,
+      402.134412832956
+     ],
+     "width_ps": 475.7091880195897,
+     "slew_rise_ps": 103.61965071519876,
+     "slew_fall_ps": 87.97009682925095,
+     "vmax": 1.1295211
+    },
+    {
+     "g": 5,
+     "rise_ps": [
+      447.78216281527784,
+      447.7821628152782
+     ],
+     "fall_ps": [
+      403.4216143197156,
+      403.4216143197156
+     ],
+     "width_ps": 475.6394515044377,
+     "slew_rise_ps": 103.64511756320483,
+     "slew_fall_ps": 88.0063346388576,
+     "vmax": 1.1293023
+    },
+    {
+     "g": 6,
+     "rise_ps": [
+      449.0153242141679,
+      449.015324214168
+     ],
+     "fall_ps": [
+      404.593563450474,
+      404.5935634504742
+     ],
+     "width_ps": 475.57823923630605,
+     "slew_rise_ps": 103.69097709111608,
+     "slew_fall_ps": 88.02074721531767,
+     "vmax": 1.1289923
+    },
+    {
+     "g": 7,
+     "rise_ps": [
+      450.1264160121073,
+      450.1264160121074
+     ],
+     "fall_ps": [
+      405.650034358965,
+      405.6500343589656
+     ],
+     "width_ps": 475.52361834685763,
+     "slew_rise_ps": 103.7211293205463,
+     "slew_fall_ps": 88.06626093792953,
+     "vmax": 1.1288062
+    },
+    {
+     "g": 8,
+     "rise_ps": [
+      451.1133527513893,
+      451.1133527513892
+     ],
+     "fall_ps": [
+      406.5890003452586,
+      406.589000345259
+     ],
+     "width_ps": 475.47564759386927,
+     "slew_rise_ps": 103.73809471760839,
+     "slew_fall_ps": 88.06883234984439,
+     "vmax": 1.1285374
+    },
+    {
+     "g": 9,
+     "rise_ps": [
+      451.97765106119425,
+      451.97765106119374
+     ],
+     "fall_ps": [
+      407.4116954365999,
+      407.41169543660055
+     ],
+     "width_ps": 475.4340443754056,
+     "slew_rise_ps": 103.75926731064352,
+     "slew_fall_ps": 88.09829523440985,
+     "vmax": 1.1284111
+    },
+    {
+     "g": 10,
+     "rise_ps": [
+      452.71775133083213,
+      452.7177513308316
+     ],
+     "fall_ps": [
+      408.11764163839547,
+      408.1176416383965
+     ],
+     "width_ps": 475.3998903075633,
+     "slew_rise_ps": 103.78982449475482,
+     "slew_fall_ps": 88.1163134303453,
+     "vmax": 1.1282573
+    },
+    {
+     "g": 11,
+     "rise_ps": [
+      453.3350321688995,
+      453.335032168899
+     ],
+     "fall_ps": [
+      408.70492720385084,
+      408.70492720385107
+     ],
+     "width_ps": 475.3698950349513,
+     "slew_rise_ps": 103.80431996803134,
+     "slew_fall_ps": 88.10490106945338,
+     "vmax": 1.1280881
+    },
+    {
+     "g": 12,
+     "rise_ps": [
+      453.8288099526756,
+      453.8288099526751
+     ],
+     "fall_ps": [
+      409.1753725931877,
+      409.17537259318794
+     ],
+     "width_ps": 475.3465626405121,
+     "slew_rise_ps": 103.7993341119869,
+     "slew_fall_ps": 88.11964084158198,
+     "vmax": 1.1279938
+    },
+    {
+     "g": 13,
+     "rise_ps": [
+      454.1988945852481,
+      454.198894585248
+     ],
+     "fall_ps": [
+      409.529232001938,
+      409.5292320019384
+     ],
+     "width_ps": 475.3303374166898,
+     "slew_rise_ps": 103.81555560819272,
+     "slew_fall_ps": 88.13818206852562,
+     "vmax": 1.1279434
+    },
+    {
+     "g": 14,
+     "rise_ps": [
+      454.4455455463067,
+      454.44554554630616
+     ],
+     "fall_ps": [
+      409.76491354567474,
+      409.76491354567514
+     ],
+     "width_ps": 475.319367999368,
+     "slew_rise_ps": 103.82991421355563,
+     "slew_fall_ps": 88.14567259273775,
+     "vmax": 1.127902
+    },
+    {
+     "g": 15,
+     "rise_ps": [
+      454.56885807145176,
+      454.5688580714515
+     ],
+     "fall_ps": [
+      409.8826907183094,
+      409.8826907183096
+     ],
+     "width_ps": 475.3138326468576,
+     "slew_rise_ps": 103.83562352183483,
+     "slew_fall_ps": 88.14796217285247,
+     "vmax": 1.1278789
+    }
+   ],
+   "delay_max_ps": 454.56885807145176,
+   "delay_min_ps": 439.77617167216124,
+   "skew_ps": 14.792686399290517,
+   "slew_rise_max_ps": 103.83562352183483,
+   "width_min_ps": 475.3138326468576,
+   "energy_per_pulse_fJ": 1342.8105352717323,
+   "energy_per_lane_fJ": 10.490707306810409,
+   "peak_current_mA": 6.146889600000001,
+   "captures_ok(col0, both pulses)": true
+  },
+  "256": {
+   "tree_transistors": 132,
+   "tree_gate_width_um": 356.4000000000002,
+   "groups": 32,
+   "groups_rows": [
+    {
+     "g": 0,
+     "rise_ps": [
+      762.8266353055681,
+      762.592587398577
+     ],
+     "fall_ps": [
+      278.2142429131135,
+      278.82965442092205
+     ],
+     "width_ps": 35.38760760754543,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.54476812
+    },
+    {
+     "g": 1,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.51555781
+    },
+    {
+     "g": 2,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.48806738
+    },
+    {
+     "g": 3,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.46245654
+    },
+    {
+     "g": 4,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.43869701
+    },
+    {
+     "g": 5,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.4166816
+    },
+    {
+     "g": 6,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.39629127
+    },
+    {
+     "g": 7,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.37742316
+    },
+    {
+     "g": 8,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.35994733
+    },
+    {
+     "g": 9,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.34378058
+    },
+    {
+     "g": 10,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.32884867
+    },
+    {
+     "g": 11,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.31504791
+    },
+    {
+     "g": 12,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.30234672
+    },
+    {
+     "g": 13,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.29063469
+    },
+    {
+     "g": 14,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.27989471
+    },
+    {
+     "g": 15,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.27002999
+    },
+    {
+     "g": 16,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.26101673
+    },
+    {
+     "g": 17,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.25278933
+    },
+    {
+     "g": 18,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.24529818
+    },
+    {
+     "g": 19,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.23852645
+    },
+    {
+     "g": 20,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.2324105
+    },
+    {
+     "g": 21,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.2269174
+    },
+    {
+     "g": 22,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.22202984
+    },
+    {
+     "g": 23,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.21771246
+    },
+    {
+     "g": 24,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.2139343
+    },
+    {
+     "g": 25,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.21067417
+    },
+    {
+     "g": 26,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.20791363
+    },
+    {
+     "g": 27,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.20563823
+    },
+    {
+     "g": 28,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.2038399
+    },
+    {
+     "g": 29,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.20250012
+    },
+    {
+     "g": 30,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.20161119
+    },
+    {
+     "g": 31,
+     "rise_ps": [
+      null,
+      null
+     ],
+     "fall_ps": [
+      null,
+      null
+     ],
+     "width_ps": null,
+     "slew_rise_ps": null,
+     "slew_fall_ps": null,
+     "vmax": 0.20116801
+    }
+   ],
+   "delay_max_ps": 762.8266353055681,
+   "delay_min_ps": 762.8266353055681,
+   "skew_ps": 0.0,
+   "slew_rise_max_ps": 0,
+   "width_min_ps": 0,
+   "energy_per_pulse_fJ": 1033.039493850442,
+   "energy_per_lane_fJ": 4.0353105228532895,
+   "peak_current_mA": 2.7380970000000002,
+   "captures_ok(col0, both pulses)": false
+  }
+ }
+}

@@ -83,9 +83,9 @@ def le_sizes(n_cols, G, wr, wc):
     c1_l = c_group / f ** n_l
     loc = [c1_l * f ** k / (3 * CG_PER_UM) * 1e0 for k in range(n_l)]
     glob = [cin_root * f ** k / (3 * CG_PER_UM) for k in range(n_g)]
-    um = lambda c: max(0.15, c / (3 * CG_PER_UM) * 1e6 / 1e6 * 1e6)   # C -> NMOS width (um), floor 0.15
-    loc_um = [max(0.15, c1_l * f ** k / (3 * CG_PER_UM) * 1e6) for k in range(n_l)]
-    glob_um = [max(0.15, cin_root * f ** k / (3 * CG_PER_UM) * 1e6) for k in range(n_g)]
+    # C [F] / (3 * CG [F/um]) is already in um (an earlier version multiplied by 1e6: invalid run, discarded)
+    loc_um = [max(0.15, c1_l * f ** k / (3 * CG_PER_UM)) for k in range(n_l)]
+    glob_um = [max(0.15, cin_root * f ** k / (3 * CG_PER_UM)) for k in range(n_g)]
     return glob_um, loc_um, f, n_g + n_l
 
 
@@ -114,7 +114,8 @@ def tree(L, tid, src, N, G, variant, wr, wc):
         # global trunk to branch points (every 4 groups), branch buffer, sub-trunk to 4 local taps
         bprev = prev
         for b in range(nb):
-            tap = f"t{tid}_b{b}"
+            # branch 0 taps the global driver output directly (an earlier version left it floating: invalid run)
+            tap = bprev if b == 0 else f"t{tid}_b{b}"
             if b:
                 L.append(f"RB{tid}_{b} {bprev} {tap} {R_seg * 4:.3f}")
                 L.append(f"CB{tid}_{b} {tap} 0 {C_seg * 4:.4e}")
@@ -219,7 +220,9 @@ def main():
             c_, d_ = first_after(xings(t, v, 0.9 * vdd, False), sf[0]), first_after(xings(t, v, 0.1 * vdd, False), sf[0])
             rows.append({"g": g, "rise_ps": [(x - s) * 1e12 if x else None for x, s in zip(r, sr)],
                          "fall_ps": [(x - s) * 1e12 if x else None for x, s in zip(f, sf)],
-                         "width_ps": (f[0] - r[0]) * 1e12 if (r[0] and f[0]) else None,
+                         # width = first leaf fall after the leaf rise (local regeneration ends the pulse before
+                         # the source falls; an earlier version anchored the fall to the source fall)
+                         "width_ps": ((first_after(lf, r[0]) - r[0]) * 1e12) if (r[0] and first_after(lf, r[0])) else None,
                          "slew_rise_ps": (b - a) * 1e12 if (a and b) else None,
                          "slew_fall_ps": (d_ - c_) * 1e12 if (c_ and d_) else None,
                          "vmax": float(v[(t > sr[0]) & (t < sr[0] + 2.5e-9)].max())})
@@ -243,7 +246,8 @@ def main():
     print(variant, corner, f"runtime {rt:.0f} s")
     for N in Ns:
         r = res["N"][N]
-        print(f"  N={N:3d} delay {r['delay_max_ps']:.0f} (min {r['delay_min_ps']:.0f}) skew {r['skew_ps']:.1f} slew {r['slew_rise_max_ps']:.0f}"
+        fmt = lambda x, p=0: "n/a" if x is None else f"{x:.{p}f}"
+        print(f"  N={N:3d} delay {fmt(r['delay_max_ps'])} (min {fmt(r['delay_min_ps'])}) skew {fmt(r['skew_ps'], 1)} slew {fmt(r['slew_rise_max_ps'])}"
               f" width {r['width_min_ps']:.0f} E {r['energy_per_pulse_fJ']:.0f} fJ ({r['energy_per_lane_fJ']:.1f}/lane)"
               f" Ipk {r['peak_current_mA']:.2f} mA  T {r['tree_transistors']} W {r['tree_gate_width_um']:.0f} um"
               f" ok {r['captures_ok(col0, both pulses)']}" + (f" LE {r['le']}" if 'le' in r else ""))
