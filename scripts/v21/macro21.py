@@ -76,6 +76,7 @@ class Cfg:
     t_wr: int = 20
     t_gap: int = 4
     t_lset: int = 8
+    t_lpost: int = 0                  # V2.1 control study: extra ticks after a local-transfer strobe (default 0 = unchanged)
     t_sa_load: int = 0                # B2 LOADA capture window (0: = t_sa)
     tick: float = 50e-12
     edge: float = 20e-12
@@ -386,6 +387,8 @@ def schedule(cfg, prog):
             strobe = {"RES": "ck_res", "TAG": "ck_tag", "CAR": "ck_car"}[dest]
             emit(1, **{strobe: 1})
             emit(1, **{strobe: 0, "cset": 0})
+            if cfg.t_lpost:
+                emit(cfg.t_lpost)
         else:
             # sense commands: OP2 (I), OPR, READ, LOADA (B2), OPB (B2)
             if op == "READ":               # ("READ", a[, "COPY"|"NOT"[, "res"|"tag"]])

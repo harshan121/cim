@@ -1,0 +1,38 @@
+* V2.1 control study (B6): result-register variants. Identical to `dff` (spice/compute/column_latches.spice)
+* except where noted. Not used by any macro netlist.
+* dff_q2 / dff_q4: slave output inverter XI3 sized 2x / 4x (keeper XI4 unchanged)
+.subckt dff_q2 d ck q vdd vss
+XI0 ck ckb vdd vss inv
+XT1 d   m1 ckb ck vdd vss tg
+XI1 m1  m2 vdd vss inv
+XI2 m2  mf vdd vss inv
+XT2 mf  m1 ck ckb vdd vss tg
+XT3 m2  s1 ck ckb vdd vss tg
+XI3 s1  q  vdd vss inv wn=0.6u wp=1.2u
+XI4 q   sf vdd vss inv
+XT4 sf  s1 ckb ck vdd vss tg
+.ends dff_q2
+.subckt dff_q4 d ck q vdd vss
+XI0 ck ckb vdd vss inv
+XT1 d   m1 ckb ck vdd vss tg
+XI1 m1  m2 vdd vss inv
+XI2 m2  mf vdd vss inv
+XT2 mf  m1 ck ckb vdd vss tg
+XT3 m2  s1 ck ckb vdd vss tg
+XI3 s1  q  vdd vss inv wn=1.2u wp=2.4u
+XI4 q   sf vdd vss inv
+XT4 sf  s1 ckb ck vdd vss tg
+.ends dff_q4
+* dff_ob3: keeper loop unchanged (internal qi), separate 3x output inverter from the slave node s1
+.subckt dff_ob3 d ck q vdd vss
+XI0 ck ckb vdd vss inv
+XT1 d   m1 ckb ck vdd vss tg
+XI1 m1  m2 vdd vss inv
+XI2 m2  mf vdd vss inv
+XT2 mf  m1 ck ckb vdd vss tg
+XT3 m2  s1 ck ckb vdd vss tg
+XI3 s1  qi vdd vss inv
+XI4 qi  sf vdd vss inv
+XT4 sf  s1 ckb ck vdd vss tg
+XO  s1  q  vdd vss inv wn=0.9u wp=1.8u
+.ends dff_ob3
