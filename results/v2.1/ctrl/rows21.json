@@ -1,0 +1,128 @@
+{
+ "single_ended_from_V2_run": {
+  "tt_16": 0.27,
+  "tt_32": 0.32,
+  "tt_64": 0.43,
+  "tt_128": 0.63,
+  "tt_256": 1.04,
+  "tt_512": 1.86,
+  "ss_16": 0.44,
+  "ss_32": 0.53,
+  "ss_64": 0.7,
+  "ss_128": 1.04,
+  "ss_256": 1.74,
+  "ss_512": null
+ },
+ "differential": {
+  "ss_16": {
+   "t149_ns": 0.3,
+   "disturb_max_V": 0.108
+  },
+  "ss_32": {
+   "t149_ns": 0.33,
+   "disturb_max_V": 0.111
+  },
+  "ss_64": {
+   "t149_ns": 0.38,
+   "disturb_max_V": 0.114
+  },
+  "ss_128": {
+   "t149_ns": 0.49,
+   "disturb_max_V": 0.116
+  },
+  "ss_256": {
+   "t149_ns": 0.7,
+   "disturb_max_V": 0.118
+  },
+  "ss_512": {
+   "t149_ns": 1.12,
+   "disturb_max_V": 0.119
+  },
+  "tt_16": {
+   "t149_ns": 0.18,
+   "disturb_max_V": 0.143
+  },
+  "tt_32": {
+   "t149_ns": 0.2,
+   "disturb_max_V": 0.149
+  },
+  "tt_64": {
+   "t149_ns": 0.23,
+   "disturb_max_V": 0.154
+  },
+  "tt_128": {
+   "t149_ns": 0.29,
+   "disturb_max_V": 0.158
+  },
+  "tt_256": {
+   "t149_ns": 0.41,
+   "disturb_max_V": 0.16
+  },
+  "tt_512": {
+   "t149_ns": 0.64,
+   "disturb_max_V": 0.161
+  }
+ },
+ "gate": {
+  "tt_16": {
+   "recomputed": 0.27,
+   "stored": 0.27,
+   "match": true
+  },
+  "tt_32": {
+   "recomputed": 0.32,
+   "stored": 0.32,
+   "match": true
+  },
+  "tt_64": {
+   "recomputed": 0.43,
+   "stored": 0.43,
+   "match": true
+  },
+  "tt_128": {
+   "recomputed": 0.63,
+   "stored": 0.63,
+   "match": true
+  },
+  "tt_256": {
+   "recomputed": 1.04,
+   "stored": 1.04,
+   "match": true
+  },
+  "tt_512": {
+   "recomputed": 1.86,
+   "stored": 1.86,
+   "match": true
+  },
+  "ss_16": {
+   "recomputed": 0.44,
+   "stored": 0.44,
+   "match": true
+  },
+  "ss_32": {
+   "recomputed": 0.53,
+   "stored": 0.53,
+   "match": true
+  },
+  "ss_64": {
+   "recomputed": 0.7,
+   "stored": 0.7,
+   "match": true
+  },
+  "ss_128": {
+   "recomputed": 1.04,
+   "stored": 1.04,
+   "match": true
+  },
+  "ss_256": {
+   "recomputed": 1.74,
+   "stored": 1.74,
+   "match": true
+  },
+  "ss_512": {
+   "recomputed": null,
+   "stored": null,
+   "match": true
+  }
+ }
+}

@@ -117,7 +117,18 @@ Reduced-circuit checks of rows 2 and 3 are queued.
 
 - Bitline capacitance is ±50 % (estimated). Writeability with longer bitlines was not re-measured.
 - Wordline: driver-limited and full-swing to 256 columns (far-end 10–90 % 602 ps at SS); disturbance falls with width.
-- **B2 rows** (differential, no Vref) were not measured beyond 16. At 16 rows B2 needs only t_dev 14 for 552 mV [M]. A row sweep of B2 is an inexpensive single-column experiment (`next_experiment_plan.md`).
+- **B2 rows (differential, measured, `rows21.py`):** same single-column method, same-row access (an ordinary 6T differential read); criterion |BL − BLB| ≥ 149 mV held to the end of the window.
+
+| Rows | t149 differential SS / TT | t149 single-ended SS / TT | SS margin, differential (1.10 ns window) |
+|---|---|---|---|
+| 64 | 0.38 / 0.23 ns | 0.70 / 0.43 ns | +0.72 ns |
+| 128 | 0.49 / 0.29 ns | 1.04 / 0.63 ns | +0.61 ns |
+| 256 | **0.70** / 0.41 ns | 1.74 / 1.04 ns | **+0.40 ns** |
+| 512 | 1.12 / 0.64 ns | none / 1.86 ns | −0.02 ns |
+
+- Disturbance is identical (≤ 0.119 V SS, ≤ 0.161 V TT).
+- **Differential sensing supports ≈ 4× the rows of single-ended sensing in the same development window** (256 against 64 rows with margin).
+- Approximation: in this setup each access gate has its own wordline driver. B2's real single wordline carries both gates (stated, not quantified).
 
 **Combined macro.** Row and column limits were measured separately. A combined 128 × 256 macro is **not** established by these results:
 - wordline load grows with columns, while bitline development, disturbance and the SA reference distribution (I+) interact with rows;

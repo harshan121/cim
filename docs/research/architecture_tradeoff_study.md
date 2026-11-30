@@ -101,4 +101,10 @@ The same ratios hold under the fixed-completion contract (0.62 / 0.55), because 
 - Periphery is ≈ 90 % of the area at 16 rows for both architectures [E]. Density is decided by rows per column unit:
   - I+ single-ended sensing: 64 rows with margin, 128 marginal at SS [M, V2];
   - B2: differential, about 2× signal per row (row study queued) [H].
-- If B2 supports 2× the rows, its storage density is about 1.6–1.8× that of I+ at equal periphery. Throughput per area of the two then depends on whether the workload is compute-bound (I+ advantage per command) or capacity-bound (B2 advantage) [E].
+- **Measured (`rows21`):** differential sensing reaches the guard 2–2.5× faster, so B2 supports ≈ 256 rows per column unit at SS against 64 for I+ in the same 1.10 ns window.
+- **Density estimate [E]** (periphery ≈ 220 T × 2.5–4 µm²; cells 2.9 µm², I+ split cell × 1.1):
+  - B2 at 256 rows: ≈ 0.16–0.21 bit/µm²;
+  - I+ at 64 rows: ≈ 0.06–0.09 bit/µm²;
+  - **B2 ≈ 2.3–2.6× the storage density.**
+- **I+ can recover density** at a latency cost: about 39 ticks of development for 256 rows (V2 audit) adds ≈ 0.64 ns per two-operand access (4.0 → ≈ 4.65 ns). B2 needs its own longer development at 256 rows too (0.70 ns to guard against its 0.70 ns window at 16 rows: ≈ +0–0.2 ns) [A].
+- **Workload dependence [E]:** for compute-bound work (operands resident in few rows), I+ keeps its per-command advantage at equal area. For capacity-bound work (many operands per column), B2's density dominates.
