@@ -47,7 +47,18 @@ The wider-wordline runs at 128 / 256 columns are queued (`wl21_wide.json`):
 - 1 × 256 needs a 256-column wordline;
 - 4 × 64 keeps the validated 64-column wordline.
 
-If 128-column wordlines need only a driver resize to keep the 64-column rise time, 2 × 128 keeps the validated sense timing. Otherwise `t_dev` must grow for 2 × 128 and 1 × 256, but not for 4 × 64. *Result section below, when available.*
+If 128-column wordlines need only a driver resize to keep the 64-column rise time, 2 × 128 keeps the validated sense timing. Otherwise `t_dev` must grow for 2 × 128 and 1 × 256, but not for 4 × 64. **Result [M, `wl21_wide.json`: split-wordline cells, distributed WL RC, 16-row bitline load]** (far-end 50 % rise / 10–90 % rise at SS 1.08 V −40 °C; disturbance at the far cells):
+
+| WL columns | inv2 1.5 | inv2 3.0 (array driver) | inv2 4.5 | Disturbance (inv2 3.0 / 4.5) |
+|---|---|---|---|---|
+| 64 (validated) | 224 / 272 ps | **224 / 165 ps** | 175 / 116 ps | 0.082 / 0.090 V |
+| 128 | 334 / 569 | 282 / 297 | **215 / 201 ps** | 0.066 / 0.075 V |
+| 256 | 557 / 1095 | 400 / 608 | 297 / 424 ps | 0.047 / 0.056 V |
+
+FF (hold / disturbance corner): 128 columns with inv2 4.5 gives 119 ps rise and 0.132 V disturbance, against 0.144 V for the validated 64-column point.
+
+- **128-column wordline (2 × 128): condition (i) met.** A 1.5× driver (inv2 4.5) gives a far rise of 215 ps, at or below the validated 64-column timing (224 ps). The validated `t_dev` therefore holds, and disturbance stays below the validated level. Cost [E]: driver energy 121 vs 65 fJ per WL pulse.
+- **256-column wordline (1 × 256): needs more.** Even inv2 4.5 is +73 ps (rise) and +259 ps (10–90 %) slower than validated. It needs a ≈ 2–3× driver or a longer `t_dev` (≥ 2 ticks at SS). One more argument against the monolithic 256 form.
 
 ## 4. Recommendation
 
@@ -67,7 +78,7 @@ If 128-column wordlines need only a driver resize to keep the 64-column rise tim
 - **1 × 64 / 1 × 128:** the most robust, but ¼ / ½ of the SIMD throughput at the same area per lane. They remain the right choice for a first silicon test vehicle (1 × 64 is the only fully transistor-validated array).
 
 **Conditions:**
-- **(i)** the 128-column wordline result (§3);
+- **(i)** the 128-column wordline result (§3): **met** (inv2 4.5: 215 ps ≤ 224 ps validated);
 - **(ii)** the CTS-256 test structure confirming C ≤ ×3.2 with design spacing (`layout_test_structure_plan.md`).
 
-If either fails, 4 × 64 becomes the preferred form.
+If (ii) fails, 4 × 64 becomes the preferred form.
