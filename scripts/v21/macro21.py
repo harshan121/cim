@@ -77,6 +77,7 @@ class Cfg:
     t_gap: int = 4
     t_lset: int = 8
     t_lpost: int = 0                  # V2.1 control study: extra ticks after a local-transfer strobe (default 0 = unchanged)
+    t_wpre: int = -1                  # V2.1 study: precharge ticks before WRITE / WB (-1 = t_pre, i.e. unchanged)
     t_sa_load: int = 0                # B2 LOADA capture window (0: = t_sa)
     tick: float = 50e-12
     edge: float = 20e-12
@@ -366,7 +367,9 @@ def schedule(cfg, prog):
                 xm, mt = {f"xm{c}": (1 if mask is None else mask[c]) for c in cols}, 0
             w = {"wsrc": int(op == "WRITE"), "wsrcb": int(op != "WRITE"), "mtag": mt, "mtagb": 1 - mt, "both": 1}
             emit(3, **ext, **xm, **w, **addr("a", d))
-            emit(cfg.t_pre, pchb=1)
+            wpre = cfg.t_pre if cfg.t_wpre < 0 else cfg.t_wpre
+            if wpre:
+                emit(wpre, pchb=1)
             emit(1, pchb=0)
             emit(1, web=0)
             emit(cfg.t_wr, aen=1)

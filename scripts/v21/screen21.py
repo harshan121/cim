@@ -50,10 +50,12 @@ def main():
     tlset = int(sys.argv[8]) if len(sys.argv) > 8 else 8
     tsal = int(sys.argv[9]) if len(sys.argv) > 9 else 0
     rs = len(sys.argv) > 10 and sys.argv[10] == "1"
+    kv = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)          # key=value Cfg overrides (studies)
+    sys.argv = [a for a in sys.argv if "=" not in a]
     dvref = float(sys.argv[11]) if len(sys.argv) > 11 else 0.0
     cfg = M.Cfg(arch=arch, rows=16, cols=4, corner=corner, vdd=vdd, temp=temp, virtual_cols=60, t_sa=tsa, t_dev=tdev,
                 t_lset=tlset, t_sa_load=tsal, read_single=rs,
-                vref_ratio=0.70 + dvref / 1000.0 / vdd)
+                vref_ratio=0.70 + dvref / 1000.0 / vdd, **{k: int(v) for k, v in kv.items()})
     prog = program(arch)
     mem = M.random_mem(16, 4)
     j, info = M.job(cfg, prog, mem, tag="scr")
