@@ -11,6 +11,8 @@ check_capture() classifies one register in one column for one capture event:
   hold_fail             final state wrong and hold slack < 0 (D changed within t_h after the clock)
   wrong_data            final state wrong, setup / hold met: D carried a wrong value (producer / logic issue)
   missing_strobe        no clock edge within max_delay of the launch
+  pulse_width_fail      final state wrong and the local clock pulse (50 %) is narrower than the characterized
+                        minimum high width w_min
   glitch                adds a flag to a correct result: Q left its valid band transiently and returned
                         before the state is sampled (no architectural effect)
 "Final state" = Q sampled just before the NEXT capture event of the same register (or at the end of the trace).
@@ -41,13 +43,17 @@ def capture_time(t, ck, launch, vdd, max_delay=1.5e-9):
 
 
 def check_capture(t, ck, d, q, launch, window_end, prev, new, t_su, t_h, vdd, next_launch=None,
-                  max_delay=1.5e-9, glitch_band=(0.1, 0.9)):
+                  max_delay=1.5e-9, glitch_band=(0.1, 0.9), w_min=None):
+    """w_min: characterized minimum clock-high width (50 %) at the pin; a failed capture with a narrower pulse
+    is classified pulse_width_fail (before setup / hold / wrong data)."""
     r = {"prev": prev, "new": new}
     tc = capture_time(t, ck, launch, vdd, max_delay)
     if tc is None:
         r["category"] = "missing_strobe"
         return r
     r["tc"] = tc
+    tf = first_after(xings(t, ck, vdd / 2, False), tc)
+    r["pulse_width"] = (tf - tc) if tf else None
     dx = sorted(xings(t, d, vdd / 2, True) + xings(t, d, vdd / 2, False))
     before = [x for x in dx if x <= tc]
     after = [x for x in dx if x > tc]
@@ -80,7 +86,9 @@ def check_capture(t, ck, d, q, launch, window_end, prev, new, t_su, t_h, vdd, ne
     else:
         r["settle"] = None
         r["glitch"] = False
-        if r["setup_slack"] < 0:
+        if w_min is not None and r["pulse_width"] is not None and r["pulse_width"] < w_min:
+            r["category"] = "pulse_width_fail"
+        elif r["setup_slack"] < 0:
             r["category"] = "setup_fail"
         elif r["hold_slack"] < 0:
             r["category"] = "hold_fail"

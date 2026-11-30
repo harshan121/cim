@@ -122,3 +122,11 @@ def test_writeback_residual_bitlines_not_a_drive():
     # observed enable takes precedence
     wen = wave(0, [(1.1e-9, 1.15e-9, 1)])
     assert K.check_writeback(T, bl, blb, res, 1.0e-9, 1.8e-9, None, V, wen=wen)["category"] == "writeback_corruption"
+
+
+def test_pulse_width_fail():
+    # timing met, but the clock pulse (120 ps) is narrower than the characterized minimum (290 ps): no capture
+    r = cap(clock(1.3e-9, width=120e-12), wave(0, [(0.5e-9, 0.55e-9, 1)]), wave(0, []), w_min=290e-12)
+    assert r["category"] == "pulse_width_fail"
+    # without w_min the same failure is only 'wrong_data'
+    assert cap(clock(1.3e-9, width=120e-12), wave(0, [(0.5e-9, 0.55e-9, 1)]), wave(0, []))["category"] == "wrong_data"

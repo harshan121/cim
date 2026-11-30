@@ -43,6 +43,9 @@ OUT = os.path.join(REPO, "results", "v2.1", "ctrl")
 SA_DELAY = {"ss": (657e-12, 400e-12), "tt": (340e-12, 250e-12), "ff": (255e-12, 200e-12)}
 F_TARGET_PS = {"ss": 1152.0, "tt": 646.0}
 DEST = {"res": "ck_res", "car": "ck_car", "tag": "ck_tag"}
+# characterized minimum clock-high width at the dff pin with array-like slow edges (regpw21: SS 290 ps, TT 190 ps;
+# FF not characterized -> TT value)
+W_MIN = {"ss": 290e-12, "tt": 190e-12, "ff": 190e-12}
 DNODE = {"res": "r{c}", "tag": "r{c}", "car": "xu{c}.xcl.d"}
 
 PROG = [("LOCAL", "CAR", 1), ("OP2", 0, 15, None, "add"), ("OP2", 1, 14, None, "add"),
@@ -152,7 +155,7 @@ def main():
                 ck = w[f"v({DEST[reg]}_g{c // 16})"]
                 d = w[f"v({DNODE[reg].format(c=c)})"]
                 rows.append(K.check_capture(t, ck, d, w[f"v({reg}{c})"], tl, (wins[i][1] + 1) * tk, prev[c], new[c],
-                                            t_su, t_h, vdd, next_launch=nxt))
+                                            t_su, t_h, vdd, next_launch=nxt, w_min=W_MIN.get(corner)))
             results[(i, reg)] = rows
     # producer -> consumer: RES / TAG captures consume CAR (LOCAL x <- CAR) or RES (OPR feedback); CAR captures in
     # OPR add consume RES and CAR. Producer = the latest earlier capture of that register.
