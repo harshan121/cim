@@ -136,7 +136,7 @@ def main():
     cfg = M.Cfg(arch=arch, rows=16, cols=64, corner=corner, vdd=vdd, temp=temp, wl_driver="inv2", group=16,
                 gbuf_wn=2.4, lbuf_wn=2.4, t_lpost=kl, t_spost=ks, **TIMING[arch])
     mem = M.random_mem(16, 64, seed=7)
-    j, info = M.job(cfg, PROG, mem, tag="ctr")
+    j, info = M.job(cfg, PROG, mem, tag="scl")   # "scl": the reduced-job runner treats it as a full array (memory rule)
     extra = [f"v({n}_g{g})" for n in ("ck_car", "ck_tag") for g in range(4)] + \
             [f"v(xu{c}.xcl.d)" for c in range(64)]
     j["vectors"] = list(dict.fromkeys(j["vectors"] + extra))
