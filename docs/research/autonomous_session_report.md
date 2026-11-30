@@ -67,10 +67,11 @@
    - **Rejected:** an earlier strobe launch (setup failures at t_lset 6 [M-red]) and a narrower strobe (pulse-width failures at 200 ps [M-red]).
 2. **Register:** retain `dff`. `dff_q2` (2× output inverter) is the only worthwhile upgrade: −70 ps clk → valid at SS, same clock pin, setup unchanged, +1.8 % column gate width. Worth adopting only for M2-strict or ≥ 256 columns [M-char, validated method].
 3. **Control distribution:**
-   - existing 2-level tree, G = 16, up to 128 columns;
-   - from about 128 columns, size the global driver by logical effort (2 stages, final NMOS 4–9 µm) [A; reduced-circuit check queued];
-   - local pulse generation and replica timing are not needed: the causes they address are not the measured ones.
-4. **Monolithic 128 / 256 columns:** timing-sufficient with the global-driver resize at the schematic wire model; dependency slack at SS is +394 ps at 256 columns [A]. With pessimistic extracted wires (R × 10, C × 2.5) the 256-column tree delay roughly doubles [A], and **banking (4 × 64) is then preferable**.
+   - existing 2-level tree, G = 16, up to 64 columns;
+   - **from 128 columns, G1**, the global driver sized by logical effort (2 stages, final NMOS 4.5 / 6.4 µm at 128 / 256 columns, local unchanged). Measured at SS: −37 / −120 ps (128 / 256 columns), pulse width at 256 restored 426 → 493 ps, +5 % energy [M-red];
+   - **rejected (measured):** equal-effort whole-path tapering (no gain at 256, +47 % energy), an extra hierarchy level (+92 ps at 64), local pulse regeneration (+123 ps at 64), group 8 (pulse collapse at 256);
+   - replica timing is not needed.
+4. **Monolithic 128 / 256 columns:** timing-sufficient with G1 at the schematic wire model. At 256 columns, SS: tree 449 ps [M-red], launch → valid ≈ 880 ps, dependency slack ≈ +370 ps [A from measured parts]. The existing tree gives 569 ps and ≈ +250 ps. With pessimistic extracted wires (R × 10, C × 2.5) the 256-column tree delay roughly doubles [A], and **banking (4 × 64) is then preferable**.
 5. **Hierarchy / banking:** beyond about 256 columns, or earlier if extraction gives ≥ 3× the schematic wire R. Precedent: 4 × 128 × 256 arrays per bank with a central controller and shared logic [P, Wang JSSC 2020].
 6. **Largest credible subarray (current evidence):**
    - I+: 64 rows × 64 columns verified (16 × 64 full array at TT; row evidence to 64 rows); 64 × 256 with the global-driver resize [A];
