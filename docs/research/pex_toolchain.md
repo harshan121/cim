@@ -35,7 +35,7 @@ The structures are straight victim lines on Metal3 with separately labelled cond
 **Engines:**
 - KPEX 2.5D (analytical-geometric);
 - FasterCap (3-D boundary-element field solver; the reference);
-- Magic `extresist` / CC extraction with the IHP Magic tech file (independent cross-check).
+- Magic CC extraction (area, perimeter and coupling capacitance; no resistance) with the IHP Magic tech file (independent cross-check).
 
 **Convergence:**
 - FasterCap is run at KPEX defaults (tolerance and mesh as recorded in each run log).

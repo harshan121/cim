@@ -125,7 +125,18 @@ It must be replaced by a Monte Carlo-derived value.
 **New finding: the CAR setup path (38 ps at SS) is the smallest margin in the macro.**
 - It is not created by the contract: nothing before the strobe moved, and the reduced circuit gave 77 ps with ideal SA outputs.
 - It shrinks along the array (66 → 38 ps from group 0 to group 3), so it must be re-checked at 2 × 128.
-- A schedule-only remedy, one extra tick before the CAR strobe in arithmetic sense commands (`Cfg.t_carq`, default 0), is being tested on the reduced circuit (SS, FF). Expected +50 ps setup, cost +1 tick per arithmetic command (≈ +1 %).
+- A schedule-only remedy delays the CAR strobe in arithmetic sense commands (`Cfg.t_carq`, default 0; schedules byte-identical by default). Reduced circuit [M-red], k 16 / 8:
+
+| t_carq | SS CAR-in-ADD setup | SS hold / completion | FF CAR-in-ADD setup / hold | FF worst hold | Failures |
+|---|---|---|---|---|---|
+| 0 | 77 ps | 143 / 110 ps | 902 / 366 ps | 98 ps | 0 |
+| 1 | 129 ps | 143 / 110 ps | 952 / 366 ps | 98 ps | 0 |
+| **2** | **180 ps** | 143 / 110 ps | 1002 / 365 ps | 98 ps | 0 |
+
+- Each tick adds +51 ps, linearly. Hold, completion and writebacks are unchanged at both corners.
+- Projected on the array (38 ps at t_carq 0): 1 tick gives ≈ 89 ps (below the 100 ps guard); **2 ticks give ≈ 141 ps. `t_carq = 2` is proposed.**
+- Cost: 2 ticks per arithmetic sense command (≤ 2.3 % each) [A].
+- Confirmation on the full array is deferred to the full regression and the 2 × 128 run (user decision 1: no extra expensive run now).
 
 **FF 1.32 V 125 °C:** *running (started 23:06).*
 
