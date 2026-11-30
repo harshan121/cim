@@ -1,7 +1,7 @@
 """V2.1 Stage B / C screening of the column candidates in the common harness (16 x 4 physical macro,
 64-column wordline, flat control buffers - the validated macro's conditions).
 
-  python3 screen21.py <arch> <corner> <vdd> <temp> [t_sa] [t_dev] [tag] [t_lset]
+  python3 screen21.py <arch> <corner> <vdd> <temp> [t_sa] [t_dev] [tag] [t_lset] [t_sa_load] [read_single]
 
 Program (per architecture, only natively supported operations):
   writes of rows 0 / 15 holding all four operand combinations across the 4 columns
@@ -46,8 +46,10 @@ def main():
     tdev = int(sys.argv[6]) if len(sys.argv) > 6 else 26
     tag = sys.argv[7] if len(sys.argv) > 7 else ""
     tlset = int(sys.argv[8]) if len(sys.argv) > 8 else 8
+    tsal = int(sys.argv[9]) if len(sys.argv) > 9 else 0
+    rs = len(sys.argv) > 10 and sys.argv[10] == "1"
     cfg = M.Cfg(arch=arch, rows=16, cols=4, corner=corner, vdd=vdd, temp=temp, virtual_cols=60, t_sa=tsa, t_dev=tdev,
-                t_lset=tlset)
+                t_lset=tlset, t_sa_load=tsal, read_single=rs)
     prog = program(arch)
     mem = M.random_mem(16, 4)
     j, info = M.job(cfg, prog, mem, tag="scr")
@@ -60,7 +62,7 @@ def main():
     res = EV.run_keep([j], [name], reduce=reduce, workers=1,
                       metas=[{"cfg": cfg.__dict__, "program": [str(x) for x in prog]}])[0]
     print(name, "mismatches", res["n_mismatch"], "setup", res["res_setup_slack_min_ps"], "hold",
-          res["res_hold_slack_min_ps"], "margin", res["sense_margin_min_mV"], "disturb", round(res["disturb_max_V"], 3))
+          res["res_hold_slack_min_ps"], "opa", res.get("opa_setup_slack_min_ps"), "margin", res["sense_margin_min_mV"], "disturb", round(res["disturb_max_V"], 3))
     for m in res["mismatches"][:6]:
         print("   ", m)
 

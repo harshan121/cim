@@ -54,13 +54,27 @@ def rows_for(run):
             a["e"][c] += sum(m["energy_fJ"].get(r, 0.0) for r in rl)
         a["su"] += [x for x in (m.get("res_setup_slack_ps") or []) if x is not None]
         a["dist"] = max(a["dist"], m.get("disturb_V", 0.0))
+    # aggregated kinds (occurrence-weighted): OP2_logic, OPR_logic, OPB_logic, OP2_tag, READ_*
+    agg = {}
+    for k, a in list(acc.items()):
+        for pre in ("OP2_logic", "OPR_logic", "OPB_logic", "OP2_tag", "OPR_tag", "OPB_tag", "READ"):
+            if k.startswith(pre + "_") or (pre == "READ" and k.startswith("READ")):
+                g = agg.setdefault(pre + "*", {"n": 0, "t": 0.0, "e": {c: 0.0 for c in COMP}, "su": [], "dist": 0.0})
+                g["n"] += a["n"]
+                g["t"] += a["t"]
+                for c in COMP:
+                    g["e"][c] += a["e"][c]
+                g["su"] += a["su"]
+                g["dist"] = max(g["dist"], a["dist"])
+    for k, g in agg.items():
+        acc[k.rstrip("*")] = g if k.rstrip("*") not in acc else acc[k.rstrip("*")]
     out = []
     for k, a in sorted(acc.items()):
         n = a["n"]
         e = {c: a["e"][c] / n for c in COMP}
         tot = sum(e.values())
         col = sum(e[c] for c in COLUMN) / cfg["cols"]
-        out.append({"arch": cfg["arch"], "rows": cfg["rows"], "cols": cfg["cols"], "virtual_cols": cfg["virtual_cols"],
+        out.append({"arch": cfg["arch"], "read_single": cfg.get("read_single", False), "rows": cfg["rows"], "cols": cfg["cols"], "virtual_cols": cfg["virtual_cols"],
                     "group": cfg["group"], "wl_driver": cfg["wl_driver"], "corner": cfg["corner"], "vdd": cfg["vdd"],
                     "temp": cfg["temp"], "t_dev": cfg["t_dev"], "t_sa": cfg["t_sa"], "t_lset": cfg["t_lset"],
                     "command": k, "occurrences": n, "time_ns": round(a["t"] / n, 3), "energy_total_fJ": round(tot, 1),

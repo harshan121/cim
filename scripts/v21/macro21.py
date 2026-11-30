@@ -76,6 +76,7 @@ class Cfg:
     t_wr: int = 20
     t_gap: int = 4
     t_lset: int = 8
+    t_sa_load: int = 0                # B2 LOADA capture window (0: = t_sa)
     tick: float = 50e-12
     edge: float = 20e-12
     strobe_w: float = 0.5e-9
@@ -415,7 +416,7 @@ def schedule(cfg, prog):
             emit(cfg.t_pre, pchb=1)
             emit(1, pchb=0)
             emit(cfg.t_dev, **wl_on)
-            emit(cfg.t_sa, aen=0, ben=0, **sae)
+            emit((cfg.t_sa_load or cfg.t_sa) if mode == "load" else cfg.t_sa, aen=0, ben=0, **sae)
             if mode == "load":
                 st = {"ck_opa": 1}
             elif mode == "tag":
@@ -609,7 +610,7 @@ def vectors(cfg, probe):
     v = ["v(in_ck_res)", f"v(in_{sae_names[0]})"] + [f"i({r})" for r in RAILS]
     first = lambda n: n if not cfg.group else f"{n}_g0"
     last = lambda n: n if not cfg.group else f"{n}_g{(cfg.cols - 1) // cfg.group}"
-    for n in ("ck_res", "ck_car", "pchb") + sae_names:
+    for n in ("ck_res", "ck_car", "pchb") + sae_names + (("ck_opa",) if cfg.arch == "conv21" else ()):
         v += [f"v({first(n)})", f"v({last(n)})"]
     v += [f"v(wl{r})" for r in range(cfg.rows)]
     if cfg.split:
@@ -618,6 +619,8 @@ def vectors(cfg, probe):
         v += [f"v(bl{c})", f"v(blb{c})", f"v(r{c})", f"v(res{c})", f"v(car{c})", f"v(tag{c})", f"v(xu{c}.cout)"]
         if cfg.arch != "iref":
             v += [f"v(f{c})"]
+        if cfg.arch == "conv21":
+            v += [f"v(xu{c}.do)", f"v(xu{c}.dn)"]
         if cfg.split:
             v += [f"v(vref{c})"]
     v += [f"v(q{r}_{c})" for r, c in probe] + [f"v(qb{r}_{c})" for r, c in probe]
@@ -695,6 +698,18 @@ def evaluate(w, info):
                 ho.append(((after[0] - tc) - t_h) * 1e12 if after else None)
             m["res_setup_slack_ps"] = su
             m["res_hold_slack_ps"] = ho
+        # B2 operand register: OPA <- do at ck_opa (LOADA)
+        if cfg.arch == "conv21" and p[0] == "LOADA":
+            su = []
+            for c in range(cfg.cols):
+                ckc = "ck_opa" if not cfg.group else f"ck_opa_g{c // cfg.group}"
+                tc = S.cross(t, w[f"v({ckc})"], vdd / 2, True, after=t0)
+                x = w[f"v(xu{c}.do)"] - w[f"v(xu{c}.dn)"]
+                m_ = (t > t0) & (t < (tc or t1))
+                tt = t[m_]
+                idx = np.nonzero(np.diff(np.sign(np.abs(x[m_]) - 0.5 * vdd)) > 0)[0]   # SA output resolved
+                su.append(((tc - tt[idx[-1]]) - t_su) * 1e12 if (tc and len(idx)) else None)
+            m["opa_setup_slack_ps"] = su
         # sense inputs at SAE (I: line - local Vref ; B2: BL - BLB)
         sn = "sae" if cfg.arch in ("iref", "conv21") else "sae1"
         sae_n = sn if not cfg.group else f"{sn}_g0"
@@ -736,10 +751,12 @@ def evaluate(w, info):
         cmds[i]["disturb_V"] = dmax
         dist = max(dist, dmax)
     sus = [x for m in cmds for x in (m.get("res_setup_slack_ps") or []) if x is not None]
+    opas = [x for m in cmds for x in (m.get("opa_setup_slack_ps") or []) if x is not None]
     hos = [x for m in cmds for x in (m.get("res_hold_slack_ps") or []) if x is not None]
     mg = [m["sense_margin_min_mV"] for m in cmds if "sense_margin_min_mV" in m]
     return {"mismatches": mism, "n_mismatch": len(mism), "commands": cmds,
             "res_setup_slack_min_ps": min(sus) if sus else None, "res_hold_slack_min_ps": min(hos) if hos else None,
+            "opa_setup_slack_min_ps": min(opas) if opas else None,
             "sense_margin_min_mV": min(mg) if mg else None, "disturb_max_V": dist,
             "energy_total_fJ": sum(m["energy_fJ"]["total"] for m in cmds)}
 
