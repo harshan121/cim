@@ -80,11 +80,12 @@
    - Measured 64-column costs, 42 workloads, both all-correct: I+ / B2 = **energy 0.83, latency 0.78, EDP 0.65** (geomean) [M-arr costs].
    - B2 is faster on feedback chains (latency 1.09–1.16).
    - B2 supports **≈ 4× the rows per column unit** (256 vs 64 within the same SS window [M]), which is **≈ 2.3–2.6× storage density** [E].
+   - B2 can also skip precharge before writes (measured safe at SS / TT / FF); I+ cannot (disturbance up to 0.337 V at FF). With that B2-only gain, I+ / B2 = latency 0.82, EDP 0.68.
    - **I+ is the better architecture for compute-dense use; B2 for capacity.** I+ can trade +0.64 ns per two-operand access for 256 rows [A].
 8. **Column simplification:**
    - keep the feedback mux (halves chained commands);
    - fused compute + writeback ≈ 3 %: reject;
-   - skipping precharge before writes: screening at SS / TT / FF in progress;
+   - skipping precharge before writes: **rejected for I+** (disturbance +89–141 mV), **accepted for B2** (no change) [M, 16 × 4 screening];
    - column-unit sharing between bitline pairs: a density option needing layout.
 9. **Needs layout / extraction:**
    - column-unit area and pitch (periphery ≈ 90 % of area at 16 rows; the main density uncertainty);
