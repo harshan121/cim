@@ -1,0 +1,119 @@
+workload,arch,supported,correct,commands,op2,opr,reads,writebacks,locals,writes,energy_pJ_per_vector,energy_fJ_per_lane,latency_ns,lanes,throughput_lanes_per_ns,word_layout_extra_pJ,word_layout_extra_ns,missing_costs,evidence
+add1,conv21,True,True,3,1,0,0,1,1,0,26.995,421.8,8.95,64,7.151,15.959,7.55,,measured per-command costs x model command stream
+add1,i21fb_rs,True,True,3,1,0,0,1,1,0,23.428,366.1,6.9,64,9.275,16.471,8.3,,measured per-command costs x model command stream
+add1,B1_word_alu,True,,,,,,,,,32.794,512.4,10.8,64,5.926,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+sub1,conv21,True,True,3,1,0,0,1,1,0,32.2,503.1,8.95,64,7.151,15.959,7.55,,measured per-command costs x model command stream
+sub1,i21fb_rs,True,True,3,1,0,0,1,1,0,29.607,462.6,6.9,64,9.275,16.471,8.3,,measured per-command costs x model command stream
+sub1,B1_word_alu,True,,,,,,,,,32.794,512.4,10.8,64,5.926,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmpu1,conv21,True,True,2,1,0,0,0,1,0,23.618,369.0,6.8,64,9.412,15.959,7.55,,measured per-command costs x model command stream
+cmpu1,i21fb_rs,True,True,2,1,0,0,0,1,0,19.5,304.7,4.75,64,13.474,16.471,8.3,,measured per-command costs x model command stream
+cmpu1,B1_word_alu,True,,,,,,,,,29.196,456.2,7.2,64,8.889,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmps1,conv21,True,True,2,1,0,0,0,1,0,23.618,369.0,6.8,64,9.412,15.959,7.55,,measured per-command costs x model command stream
+cmps1,i21fb_rs,True,True,2,1,0,0,0,1,0,19.5,304.7,4.75,64,13.474,16.471,8.3,,measured per-command costs x model command stream
+cmps1,B1_word_alu,True,,,,,,,,,29.196,456.2,7.2,64,8.889,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+acc81,conv21,True,True,24,8,0,0,8,8,0,215.961,3374.4,71.6,64,0.894,15.959,7.55,,measured per-command costs x model command stream
+acc81,i21fb_rs,True,True,24,8,0,0,8,8,0,187.427,2928.6,55.2,64,1.159,16.471,8.3,,measured per-command costs x model command stream
+acc81,B1_word_alu,True,,,,,,,,,9630.159,150471.2,748.8,64,0.085,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+madd1,conv21,True,True,4,1,0,1,1,1,0,32.587,509.2,12.2,64,5.246,15.959,7.55,,measured per-command costs x model command stream
+madd1,i21fb_rs,True,True,4,1,0,1,1,1,0,28.069,438.6,10.9,64,5.872,16.471,8.3,,measured per-command costs x model command stream
+madd1,B1_word_alu,True,,,,,,,,,32.794,512.4,10.8,64,5.926,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+mul1,conv21,True,True,8,1,0,1,2,2,2,50.497,789.0,19.4,64,3.299,15.959,7.55,,measured per-command costs x model command stream
+mul1,i21fb_rs,True,True,8,1,0,1,2,2,2,48.393,756.1,18.1,64,3.536,16.471,8.3,,measured per-command costs x model command stream
+mul1,B1_word_alu,True,,,,,,,,,36.392,568.6,14.4,64,4.444,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+add4,conv21,True,True,9,4,0,0,4,1,0,105.07,1641.7,33.55,64,1.908,63.835,30.2,,measured per-command costs x model command stream
+add4,i21fb_rs,True,True,9,4,0,0,4,1,0,90.765,1418.2,25.35,64,2.525,65.882,33.2,,measured per-command costs x model command stream
+add4,B1_word_alu,True,,,,,,,,,131.175,2049.6,43.2,64,1.481,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+sub4,conv21,True,True,9,4,0,0,4,1,0,112.248,1753.9,33.55,64,1.908,63.835,30.2,,measured per-command costs x model command stream
+sub4,i21fb_rs,True,True,9,4,0,0,4,1,0,100.009,1562.6,25.35,64,2.525,65.882,33.2,,measured per-command costs x model command stream
+sub4,B1_word_alu,True,,,,,,,,,131.175,2049.6,43.2,64,1.481,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmpu4,conv21,True,True,5,4,0,0,0,1,0,77.921,1217.5,24.95,64,2.565,63.835,30.2,,measured per-command costs x model command stream
+cmpu4,i21fb_rs,True,True,5,4,0,0,0,1,0,59.58,930.9,16.75,64,3.821,65.882,33.2,,measured per-command costs x model command stream
+cmpu4,B1_word_alu,True,,,,,,,,,116.782,1824.7,28.8,64,2.222,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmps4,conv21,True,True,5,4,0,0,0,1,0,77.921,1217.5,24.95,64,2.565,63.835,30.2,,measured per-command costs x model command stream
+cmps4,i21fb_rs,True,True,5,4,0,0,0,1,0,59.58,930.9,16.75,64,3.821,65.882,33.2,,measured per-command costs x model command stream
+cmps4,B1_word_alu,True,,,,,,,,,116.782,1824.7,28.8,64,2.222,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+acc84,conv21,True,True,72,32,0,0,32,8,0,840.558,13133.7,268.4,64,0.238,63.835,30.2,,measured per-command costs x model command stream
+acc84,i21fb_rs,True,True,72,32,0,0,32,8,0,726.117,11345.6,202.8,64,0.316,65.882,33.2,,measured per-command costs x model command stream
+acc84,B1_word_alu,True,,,,,,,,,9933.905,155217.3,748.8,64,0.085,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+madd4,conv21,True,True,10,4,0,1,4,1,0,101.15,1580.5,36.8,64,1.739,63.835,30.2,,measured per-command costs x model command stream
+madd4,i21fb_rs,True,True,10,4,0,1,4,1,0,83.401,1303.1,29.35,64,2.181,65.882,33.2,,measured per-command costs x model command stream
+madd4,B1_word_alu,True,,,,,,,,,131.175,2049.6,43.2,64,1.481,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+mul4,conv21,True,True,56,16,0,4,20,8,8,476.239,7441.2,176.0,64,0.364,63.835,30.2,,measured per-command costs x model command stream
+mul4,i21fb_rs,True,True,56,16,0,4,20,8,8,414.9,6482.8,146.2,64,0.438,65.882,33.2,,measured per-command costs x model command stream
+mul4,B1_word_alu,True,,,,,,,,,285.62,4462.8,57.6,64,1.111,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+add8,conv21,True,True,17,8,0,0,8,1,0,209.169,3268.3,66.35,64,0.965,127.67,60.4,,measured per-command costs x model command stream
+add8,i21fb_rs,True,True,17,8,0,0,8,1,0,180.546,2821.0,49.95,64,1.281,131.764,66.4,,measured per-command costs x model command stream
+add8,B1_word_alu,True,,,,,,,,,262.35,4099.2,86.4,64,0.741,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+sub8,conv21,True,True,17,8,0,0,8,1,0,218.979,3421.5,66.35,64,0.965,127.67,60.4,,measured per-command costs x model command stream
+sub8,i21fb_rs,True,True,17,8,0,0,8,1,0,193.879,3029.4,49.95,64,1.281,131.764,66.4,,measured per-command costs x model command stream
+sub8,B1_word_alu,True,,,,,,,,,262.35,4099.2,86.4,64,0.741,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmpu8,conv21,True,True,9,8,0,0,0,1,0,150.326,2348.8,49.15,64,1.302,127.67,60.4,,measured per-command costs x model command stream
+cmpu8,i21fb_rs,True,True,9,8,0,0,0,1,0,113.021,1766.0,32.75,64,1.954,131.764,66.4,,measured per-command costs x model command stream
+cmpu8,B1_word_alu,True,,,,,,,,,233.565,3649.4,57.6,64,1.111,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmps8,conv21,True,True,9,8,0,0,0,1,0,150.326,2348.8,49.15,64,1.302,127.67,60.4,,measured per-command costs x model command stream
+cmps8,i21fb_rs,True,True,9,8,0,0,0,1,0,113.021,1766.0,32.75,64,1.954,131.764,66.4,,measured per-command costs x model command stream
+cmps8,B1_word_alu,True,,,,,,,,,233.565,3649.4,57.6,64,1.111,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+acc88,conv21,True,True,136,64,0,0,64,8,0,1673.355,26146.2,530.8,64,0.121,127.67,60.4,,measured per-command costs x model command stream
+acc88,i21fb_rs,True,True,136,64,0,0,64,8,0,1444.37,22568.3,399.6,64,0.16,131.764,66.4,,measured per-command costs x model command stream
+acc88,B1_word_alu,True,,,,,,,,,10338.9,161545.3,748.8,64,0.085,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+madd8,conv21,True,True,18,8,0,1,8,1,0,192.567,3008.9,69.6,64,0.92,127.67,60.4,,measured per-command costs x model command stream
+madd8,i21fb_rs,True,True,18,8,0,1,8,1,0,157.177,2455.9,53.95,64,1.186,131.764,66.4,,measured per-command costs x model command stream
+madd8,B1_word_alu,True,,,,,,,,,262.35,4099.2,86.4,64,0.741,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+mul8,conv21,True,True,176,64,0,8,72,16,16,1683.816,26309.6,614.4,64,0.104,127.67,60.4,,measured per-command costs x model command stream
+mul8,i21fb_rs,True,True,176,64,0,8,72,16,16,1420.004,22187.6,489.2,64,0.131,131.764,66.4,,measured per-command costs x model command stream
+mul8,B1_word_alu,True,,,,,,,,,944.71,14761.1,115.2,64,0.556,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+add16,conv21,True,True,33,16,0,0,16,1,0,417.369,6521.4,131.95,64,0.485,255.339,120.8,,measured per-command costs x model command stream
+add16,i21fb_rs,True,True,33,16,0,0,16,1,0,360.109,5626.7,99.15,64,0.645,263.528,132.8,,measured per-command costs x model command stream
+add16,B1_word_alu,True,,,,,,,,,532.581,8321.6,172.8,64,0.37,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+sub16,conv21,True,True,33,16,0,0,16,1,0,432.441,6756.9,131.95,64,0.485,255.339,120.8,,measured per-command costs x model command stream
+sub16,i21fb_rs,True,True,33,16,0,0,16,1,0,381.618,5962.8,99.15,64,0.645,263.528,132.8,,measured per-command costs x model command stream
+sub16,B1_word_alu,True,,,,,,,,,532.581,8321.6,172.8,64,0.37,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmpu16,conv21,True,True,17,16,0,0,0,1,0,295.134,4611.5,97.55,64,0.656,255.339,120.8,,measured per-command costs x model command stream
+cmpu16,i21fb_rs,True,True,17,16,0,0,0,1,0,219.903,3436.0,64.75,64,0.988,263.528,132.8,,measured per-command costs x model command stream
+cmpu16,B1_word_alu,True,,,,,,,,,475.01,7422.0,115.2,64,0.556,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmps16,conv21,True,True,17,16,0,0,0,1,0,295.134,4611.5,97.55,64,0.656,255.339,120.8,,measured per-command costs x model command stream
+cmps16,i21fb_rs,True,True,17,16,0,0,0,1,0,219.903,3436.0,64.75,64,0.988,263.528,132.8,,measured per-command costs x model command stream
+cmps16,B1_word_alu,True,,,,,,,,,475.01,7422.0,115.2,64,0.556,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+acc816,conv21,True,True,264,128,0,0,128,8,0,3338.949,52171.1,1055.6,64,0.061,255.339,120.8,,measured per-command costs x model command stream
+acc816,i21fb_rs,True,True,264,128,0,0,128,8,0,2880.875,45013.7,793.2,64,0.081,263.528,132.8,,measured per-command costs x model command stream
+acc816,B1_word_alu,True,,,,,,,,,84048.011,1313250.2,748.8,64,0.085,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+madd16,conv21,True,True,34,16,0,1,16,1,0,375.401,5865.6,135.2,64,0.473,255.339,120.8,,measured per-command costs x model command stream
+madd16,i21fb_rs,True,True,34,16,0,1,16,1,0,304.728,4761.4,103.15,64,0.62,263.528,132.8,,measured per-command costs x model command stream
+madd16,B1_word_alu,True,,,,,,,,,532.581,8321.6,172.8,64,0.37,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+mul16,conv21,True,True,608,256,0,16,272,32,32,6292.982,98327.8,2278.4,64,0.028,255.339,120.8,,measured per-command costs x model command stream
+mul16,i21fb_rs,True,True,608,256,0,16,272,32,32,5200.827,81262.9,1765.6,64,0.036,263.528,132.8,,measured per-command costs x model command stream
+mul16,B1_word_alu,True,,,,,,,,,3509.401,54834.4,230.4,64,0.278,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+add32,conv21,True,True,65,32,0,0,32,1,0,833.767,13027.6,263.15,64,0.243,510.678,241.6,,measured per-command costs x model command stream
+add32,i21fb_rs,True,True,65,32,0,0,32,1,0,719.236,11238.1,197.55,64,0.324,527.056,265.6,,measured per-command costs x model command stream
+add32,B1_word_alu,True,,,,,,,,,1073.044,16766.3,345.6,64,0.185,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+sub32,conv21,True,True,65,32,0,0,32,1,0,859.366,13427.6,263.15,64,0.243,510.678,241.6,,measured per-command costs x model command stream
+sub32,i21fb_rs,True,True,65,32,0,0,32,1,0,757.096,11829.6,197.55,64,0.324,527.056,265.6,,measured per-command costs x model command stream
+sub32,B1_word_alu,True,,,,,,,,,1073.044,16766.3,345.6,64,0.185,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmpu32,conv21,True,True,33,32,0,0,0,1,0,584.752,9136.7,194.35,64,0.329,510.678,241.6,,measured per-command costs x model command stream
+cmpu32,i21fb_rs,True,True,33,32,0,0,0,1,0,433.666,6776.0,128.75,64,0.497,527.056,265.6,,measured per-command costs x model command stream
+cmpu32,B1_word_alu,True,,,,,,,,,957.901,14967.2,230.4,64,0.278,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+cmps32,conv21,True,True,33,32,0,0,0,1,0,584.752,9136.7,194.35,64,0.329,510.678,241.6,,measured per-command costs x model command stream
+cmps32,i21fb_rs,True,True,33,32,0,0,0,1,0,433.666,6776.0,128.75,64,0.497,527.056,265.6,,measured per-command costs x model command stream
+cmps32,B1_word_alu,True,,,,,,,,,957.901,14967.2,230.4,64,0.278,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+acc832,conv21,True,True,520,256,0,0,256,8,0,6670.136,104220.9,2105.2,64,0.03,510.678,241.6,,measured per-command costs x model command stream
+acc832,i21fb_rs,True,True,520,256,0,0,256,8,0,5753.886,89904.5,1580.4,64,0.04,527.056,265.6,,measured per-command costs x model command stream
+acc832,B1_word_alu,True,,,,,,,,,85667.991,1338562.4,748.8,64,0.085,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+madd32,conv21,True,True,66,32,0,1,32,1,0,741.07,11579.2,266.4,64,0.24,510.678,241.6,,measured per-command costs x model command stream
+madd32,i21fb_rs,True,True,66,32,0,1,32,1,0,599.83,9372.3,201.55,64,0.318,527.056,265.6,,measured per-command costs x model command stream
+madd32,B1_word_alu,True,,,,,,,,,1073.044,16766.3,345.6,64,0.185,,,,ANALYTICAL: measured B2 row read / write + measured synthesized ALU
+chain_short,conv21,True,True,4,1,2,0,1,0,0,44.704,698.5,14.7,64,4.354,23.155,11.85,,measured per-command costs x model command stream
+chain_short,i21fb_rs,True,True,4,1,2,0,1,0,0,37.292,582.7,14.15,64,4.523,24.299,12.6,,measured per-command costs x model command stream
+chain_long,conv21,True,True,12,1,10,0,1,0,0,129.098,2017.2,40.7,64,1.572,51.941,29.05,,measured per-command costs x model command stream
+chain_long,i21fb_rs,True,True,12,1,10,0,1,0,0,112.041,1750.6,46.15,64,1.387,55.611,29.8,,measured per-command costs x model command stream
+parity16,conv21,True,True,16,1,14,0,1,0,0,171.295,2676.5,53.7,64,1.192,66.334,37.65,,measured per-command costs x model command stream
+parity16,i21fb_rs,True,True,16,1,14,0,1,0,0,149.415,2334.6,62.15,64,1.03,71.266,38.4,,measured per-command costs x model command stream
+bitmap_filter8,conv21,True,True,8,1,6,0,1,0,0,86.901,1357.8,27.7,64,2.31,37.548,20.45,,measured per-command costs x model command stream
+bitmap_filter8,i21fb_rs,True,True,8,1,6,0,1,0,0,74.666,1166.7,30.15,64,2.123,39.955,21.2,,measured per-command costs x model command stream
+gf2_dot8,conv21,True,True,24,9,6,0,9,0,0,275.741,4308.4,93.3,64,0.686,66.334,37.65,,measured per-command costs x model command stream
+gf2_dot8,i21fb_rs,True,True,24,9,6,0,9,0,0,223.502,3492.2,79.35,64,0.807,71.266,38.4,,measured per-command costs x model command stream
+majority3,conv21,True,True,6,2,2,0,2,0,0,68.309,1067.3,22.9,64,2.795,19.557,9.7,,measured per-command costs x model command stream
+majority3,i21fb_rs,True,True,6,2,2,0,2,0,0,55.896,873.4,20.3,64,3.153,20.384,10.45,,measured per-command costs x model command stream
+aig_rand24,conv21,True,True,39,20,1,3,15,0,0,466.994,7296.8,166.25,64,0.385,46.31,23.7,,measured per-command costs x model command stream
+aig_rand24,i21fb_rs,True,True,39,20,1,3,15,0,0,359.536,5617.7,128.25,64,0.499,48.597,25.2,,measured per-command costs x model command stream
+xag_rand24,conv21,True,True,41,20,1,0,17,3,0,457.484,7148.2,160.8,64,0.398,46.31,23.7,LOCAL_RES_0,measured per-command costs x model command stream
+xag_rand24,i21fb_rs,True,True,41,20,1,0,17,3,0,352.738,5511.5,120.55,64,0.531,48.597,25.2,LOCAL_RES_0,measured per-command costs x model command stream

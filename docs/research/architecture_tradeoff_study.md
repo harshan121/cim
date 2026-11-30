@@ -83,19 +83,54 @@ I+ column = 219 T [M]: precharge 3, 2 × SA 30, `amux21` 22, `lut4` 32, `carry21
 | Merge `rsel21` into an 8-entry LUT | −~8 T | more select lines (control loading) | [A] | reject (marginal) |
 | CAR as a direct writeback source (store-carry fusion: one AOI input more in `wpath21`) | saves `LOCAL RES ← CAR` before storing a final carry (1 local transfer per add / multiply partial) | +2–4 T | [A] | small; candidate after the contract is fixed |
 
-## 4. I+ versus B2 (quantitative)
+## 4. I+ versus B2 (quantitative, measured 64-column costs)
 
-**Pending:** the B2 16 × 64 TT array run. The pipeline is ready: `anal21` (measured 64-column cost table) → `bench21` (42 workloads × 3 architectures, each checked by the functional model) → `tradeoff21` (three contracts, area range).
+### Data
+- Per-command costs from the two instantiated 16 × 64 TT arrays (`scale_i21fb_16x64_tt_1.2_27_rs`, `scale_conv21_16x64_tt_1.2_27`), both with 0 mismatches:
+  - I+: setup 390 ps, margin 413 mV, disturbance 0.142 V;
+  - B2: setup 390 ps, margin 1261 mV, disturbance 0.136 V.
+- Table: `characterization/v21_primitive_costs_tt64.csv` (anal21). Benchmarks: `characterization/v21_benchmarks_tt64.csv` (bench21). Comparison: `results/v2.1/ctrl/tradeoff21_64_tt.json`.
+- 42 workloads, **all functionally correct on both** (functional model). Each architecture at its own validated timing: I+ t_dev 26 / t_sa 28; B2 t_dev 14 / t_sa 25 (LOADA t_sa 16).
+- **Gap:** `LOCAL_RES_0` was not in either 64-column program and is never estimated. It affects one workload (`xag_rand24`) equally for both.
 
-**Debug-only preview** (16 × 4 macro costs, TT; not used for conclusions), I+ / B2 geometric means over 42 workloads:
+### Per-command, 64 columns, TT [M-arr]
 
-| Metric | Geometric mean | Range |
+| Command | I+ energy / time | B2 energy / time |
 |---|---|---|
-| Energy | 0.88 | 0.75–1.14 |
-| Latency | 0.62 | 0.50–0.94 |
-| EDP | 0.55 | 0.38–0.93 |
+| Two-memory-operand op (add) | 12.9 pJ / 4.00 ns | LOADA 7.1 pJ / 2.80 ns + OPB 10.5 pJ / 3.25 ns = 17.6 pJ / 6.05 ns |
+| Feedback op (OPR, logic) | 9.3 pJ / 4.00 ns | 10.5 pJ / 3.25 ns |
+| READ | 8.6 pJ / 4.00 ns | 8.8 pJ / 3.25 ns |
+| WB | 9.6 pJ / 2.15 ns | 8.4 pJ / 2.15 ns |
+| `RES ← CAR` | 6.9 pJ / 0.75 ns | 5.5 pJ / 0.75 ns |
 
-The same ratios hold under the fixed-completion contract (0.62 / 0.55), because both pay it equally.
+### Workloads, I+ / B2 [M-arr costs × model command streams]
+
+| Metric | Geomean | Min | Max |
+|---|---|---|---|
+| Energy per lane | **0.83** | 0.74 | 0.96 |
+| Latency (M1) | **0.78** | 0.66 | **1.16** |
+| EDP | **0.65** | 0.49 | 1.01 |
+| Latency, M2-lite contract | 0.78 | – | – |
+
+**Classes:**
+- comparisons 0.66 / 0.49 (latency / EDP);
+- add / sub / accumulate 0.75 / 0.65;
+- multiply 0.77–0.93 / 0.64–0.89;
+- masked add 0.76–0.89 / 0.61–0.77;
+- **feedback chains favour B2 on latency**: `chain_long` 1.13, parity16 1.16, `bitmap_filter8` 1.09. B2's single-operand commands are shorter (3.25 vs 4.0 ns), while I+ still uses 13 % less energy on them.
+
+**Examples (per lane, 64 lanes):**
+
+| Workload | I+ | B2 |
+|---|---|---|
+| add8 | 2.8 pJ, 50 ns | 3.3 pJ, 66 ns |
+| mul8 | 22.2 pJ, 489 ns | 26.3 pJ, 614 ns |
+| acc88 | 22.6 pJ, 400 ns | 26.1 pJ, 531 ns |
+| cmps8 | 1.8 pJ, 33 ns | 2.3 pJ, 49 ns |
+
+**Compute throughput per area [E]** (16 rows, periphery 2.5–4 µm² per transistor): add8 33–22 against 25–16 lane-ops / ns / mm². At 16 rows the column units dominate both areas, which are nearly equal (219 vs 224 T).
+
+**Debug-to-measured change.** The 4-column debug table predicted latency 0.62. The measured 64-column costs give 0.78: B2's tuned 64-column commands are relatively cheaper. **Conclusions use the measured value.**
 
 **Structural (not in the per-command costs):**
 - Periphery is ≈ 90 % of the area at 16 rows for both architectures [E]. Density is decided by rows per column unit:
