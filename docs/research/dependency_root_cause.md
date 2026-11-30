@@ -121,6 +121,11 @@ Results:
 - **All 22 capture events (64 columns each) and all 3 writebacks are architecturally correct.** No setup, hold, dependency or writeback failure. Minimum setup slack 78 ps (CAR in add commands, SA-timing dependent, see §1.3); minimum hold slack 144 ps.
 - Every local transfer settles 480–660 ps after its window: **completion-check violations, 9 of 13**.
 
+**Tight producer → consumer pairs (`dep21 tight`, SS, existing timing and t_lpost = 4) [M-red]: 0 failures.**
+- `CAR ← const` followed immediately by `RES / TAG ← CAR` is safe by construction: during the producer, the result-select mux already drives D to the same constant (K path), so D does not change at the consumer's clock.
+- The tightest real pair is a sense-produced CAR (ADD) followed immediately by `RES ← CAR`: setup slack 187 ps.
+- Minimum hold slack 143 ps (SS) and 99 ps (FF 1.32 V 125 °C, `dep21 ff`).
+
 **Gate B decision.** The original failure is a **command-completion problem**: the declared window ends before the result is valid. It is **not** a producer-consumer dependency violation in any legal sequence tested at SS: every consumer samples at least about 0.7 ns after the producer is valid. The dependency slack is positive but finite. By the calibrated model it falls to about 0 at about 512 columns (SS) with the present tree (`physical_scaling_model.md`) [A].
 
 ## 3. Gate C: competing hypotheses
