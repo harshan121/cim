@@ -1,0 +1,95 @@
+{
+ "pvt": [
+  "tt",
+  1.2,
+  27
+ ],
+ "method": "scripts/v2/latch_timing.py job()/reduce() unchanged",
+ "dut": {
+  "dff@3f": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.3,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -77.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff@res": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.3,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_q2@3f": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_q2@res": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_q4@3f": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_q4@res": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_ob3@3f": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  },
+  "dff_ob3@res": {
+   "setup_v0_ps": 49.3,
+   "ck_slew_20_80_ps": 100.2,
+   "setup_v1_ps": 88.9,
+   "hold_v0_ps": -67.8,
+   "hold_v1_ps": -20.6,
+   "t_setup_ps": 88.9,
+   "t_hold_ps": -20.6
+  }
+ },
+ "gate": {
+  "stored": {
+   "corner": "tt",
+   "vdd": 1.2,
+   "temp": 27,
+   "t_setup_ps": 88.9,
+   "ck_slew_20_80_ps": 100.3,
+   "t_hold_ps": -20.6
+  },
+  "reproduced_setup": 88.9,
+  "reproduced_hold": -20.6,
+  "pass": true
+ }
+}
