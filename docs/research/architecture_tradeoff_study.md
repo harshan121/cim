@@ -76,7 +76,7 @@ I+ column = 219 T [M]: precharge 3, 2 × SA 30, `amux21` 22, `lut4` 32, `carry21
 |---|---|---|---|---|
 | Remove the RES feedback mux (`amux21`, −22 T, −10 %) | area −10 % | chained workloads double in commands: `chain_long` 12 → 22, parity16 16 → 30, energy ×2 [M, 4-column table] | measured | **keep** |
 | Fuse compute + writeback into one command | fewer commands | the read discharges the bitlines, so the write still needs precharge: saves only decode / response ≈ 4 of 123 ticks (≈ 3 %) [A] | analytical | reject |
-| Skip precharge before writes (WB, WRITE) | −12 ticks per write ≈ −0.6 ns; add8: −4.8 ns of 49.7 ns (≈ −10 %) [A] | writeability from a non-precharged bitline (strong drivers, should hold); disturbance on half-selected cells unchanged (wordline off) | **untested** [H] | candidate: 16 × 4 array screening needed (cells required) |
+| Skip precharge before writes (WB, WRITE) | −12 ticks per write ≈ −0.6 ns | **I+: disturbance +89 / +131 / +141 mV at SS / TT / FF (0.337 V at FF)**: masked columns see an undriven, deeply discharged bitline with the wordline on [H]. **B2: disturbance unchanged, 0 mismatches at SS / TT / FF** | measured (16 × 4 screening, `scr_*_nopre`) [M] | **reject for I+; accept for B2.** Shifts the comparison toward B2: I+ / B2 latency 0.78 → 0.82, EDP 0.65 → 0.68 |
 | Upsize the register output stage (`dff_q2`) | RES clk → valid −70 ps at SS (430 → 360) [M] | setup +10 ps, hold +19 ps, energy +1.5 fJ / capture, width +0.9 µm; clock-pin C unchanged (output stage only) | measured | see `register_architecture_study.md` |
 | Share one column unit between 2 bitline pairs (column mux) | bits per area ≈ ×1.8 (periphery ≈ 90 % of area at 16 rows) [E] | half the parallel lanes per array; mux on BL / BLB (sensing margin) | estimate | candidate for the density-oriented variant (layout first) |
 | More rows per column unit | bits per area (cells 10 % → 40 % of area at 128 rows) [E] | I+ single-ended: 128 rows marginal at SS [M, V2]; B2 differential: row study queued | partly measured | decisive for density; see §4 |
@@ -129,6 +129,8 @@ I+ column = 219 T [M]: precharge 3, 2 × SA 30, `amux21` 22, `lut4` 32, `carry21
 | cmps8 | 1.8 pJ, 33 ns | 2.3 pJ, 49 ns |
 
 **Compute throughput per area [E]** (16 rows, periphery 2.5–4 µm² per transistor): add8 33–22 against 25–16 lane-ops / ns / mm². At 16 rows the column units dominate both areas, which are nearly equal (219 vs 224 T).
+
+**With B2 skipping write precharge** (accepted for B2 only): I+ / B2 latency geomean 0.82 (0.66–1.17), EDP 0.68 (0.49–1.02). Energy is kept unchanged (assumption: the precharge energy moves to the next read).
 
 **Debug-to-measured change.** The 4-column debug table predicted latency 0.62. The measured 64-column costs give 0.78: B2's tuned 64-column commands are relatively cheaper. **Conclusions use the measured value.**
 
