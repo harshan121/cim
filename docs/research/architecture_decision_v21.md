@@ -3,8 +3,7 @@
 **Scope:** schematic-level, transistor-level simulation in IHP SG13G2 (ngspice-47, PSP103, PDK e73adb4).
 
 **This is not a fabrication-readiness claim:**
-- no layout;
-- no extraction;
+- no layout of the macro (only capacitance test structures);
 - no Monte Carlo;
 - the full-array contract test is a shortened program, not a regression.
 
@@ -18,6 +17,28 @@
 | [E] | estimate |
 | [P] | literature |
 | [PDK-doc] / [PDK-ref] | IHP documents / IHP SRAM macro geometry |
+
+**Status classes used in this document:**
+
+| Class | Meaning |
+|---|---|
+| **Measured** | transistor-level simulation of the stated circuit ([M-arr], [M-red]) or field-solver extraction of the stated geometry |
+| **Analytical** | derived from measured parts by a stated formula ([A]) |
+| **Provisional decision** | chosen by the user on the current evidence; revisited at the named checkpoint |
+| **Unvalidated assumption** | used but not yet checked ([E], [H]) |
+
+## 0. Decisions recorded (user, 2026-11-30)
+
+| # | Decision | Status | Revisit at |
+|---|---|---|---|
+| D1 | **I+ is the primary research architecture; B2 is the permanent reference.** B2's measured advantages are documented explicitly (§3): 2.5× sense margin, ≈ 4× rows per column unit, faster on single-operand feedback chains. **No claim of universal I+ superiority** | provisional decision, measured basis | after the column-unit layouts (area) and Monte Carlo (sense margin) |
+| D2 | **2 × 128 centre-fed G1 is the provisional 256-lane organization; 4 × 64 is the fallback** | provisional decision, measured timing / analytical area | after extraction of the control-wire C (capacitance test structures, then CTS-256) |
+| D3 | Official IHP DRC / LVS decks through a separate version-pinned checkout (e73adb4); existing PDK and models unchanged | done (`pex_toolchain.md`) | – |
+| D4 | KLayout + KPEX / FasterCap for capacitance test structures; Magic as an independent cross-check; ground and coupling C separately; translated into distributed RC | in progress (§4.1) | – |
+| D5 | **No Monte Carlo yet.** Review the readiness criteria (§9) after deterministic timing closure and full regression | pending | after D6 and a full regression |
+| D6 | 2 × 128 simulation **prepared** for the 32 GB machine (memory estimate, reproducibility checks, selective saving), **not launched** until the final timing configuration and the interconnect assumptions are reviewed | prepared (`results/v2.1/queue/prep_2x128/`) | review of `t_carq`, k values and extracted C |
+| D7 | All results kept, including the failed I+ and B2 timing runs (they show the shared scaling bottleneck) | standing rule | – |
+| D8 | No RTL or transistor-level redesign at this stage (schedule-only options, default off) | standing rule | – |
 
 Detailed evidence:
 
@@ -96,11 +117,15 @@ This is a shortened worst-path program, not a complete regression and not manufa
 | Sense margin, SS | **370 vs 944 mV (B2 2.5×)** |
 | Rows per column unit | 64 vs **256** (≈ 2.3–2.6× storage density for B2 [E]) |
 
-**Decision:**
-- **I+ for compute-dense SIMD arithmetic and multi-operand logic;**
-- **B2 where capacity, sense robustness or single-operand feedback chains dominate.**
+**Decision (D1): I+ primary research architecture, B2 permanent reference.**
 
-Timing closure does not change this ranking.
+B2's advantages, measured and kept explicit:
+1. **Sense margin:** 944 vs 370 mV at SS (2.5×), with the same disturbance. I+ single-ended sensing is the main robustness risk (Monte Carlo priority).
+2. **Row capacity:** 256 vs 64 rows per column unit inside the same SS window (differential sensing): ≈ 4× rows, ≈ 2.3–2.6× storage density [E].
+3. **Feedback-heavy single-operand workloads:** long feedback chain, 16-input parity, bitmap filter: B2 is 7–13 % faster and EDP within 1–8 %.
+4. B2 can skip precharge before writes (measured safe); I+ cannot.
+
+**I+ wins on compute-dense SIMD arithmetic and multi-operand logic** (EDP 0.60–0.67, energy 0.83). Timing closure does not change this ranking. **I+ is not universally superior.**
 
 ## 4. G1 wire-sensitivity results (SS, endpoint coverage) [M-red, PDK-bounded wires]
 
@@ -163,7 +188,7 @@ Timing closure does not change this ranking.
 - 16 local `cbuf`;
 - real `dff` loads at the near / middle / far groups.
 
-Flow: KLayout (installed) → IHP DRC / LVS decks (**not in the local sparse PDK checkout: needs approval to add**) → extraction (tool to be chosen and checked against a hand calculation) → the same `scal21` endpoint checks.
+Flow (approved, D3 / D4; tools installed and recorded in `pex_toolchain.md`): KLayout → IHP DRC / LVS decks (pinned checkout e73adb4) → KPEX with FasterCap (reference), the 2.5D engine and Magic 8.3.709 (cross-checks) → distributed RC → the same `scal21` endpoint checks. The capacitance test structures (§4.1) come first; CTS-256 follows only if they leave the 2 × 128 / 4 × 64 decision open.
 
 **Success:**
 - all endpoints switch;
@@ -172,8 +197,8 @@ Flow: KLayout (installed) → IHP DRC / LVS decks (**not in the local sparse PDK
 
 ## 9. Readiness criteria for Monte Carlo
 
-Start Monte Carlo only when all of the following hold:
-1. The full-array contract test passes at SS and FF (§2.1).
+**Monte Carlo is not started (D5).** Start it only when all of the following hold, reviewed after deterministic timing closure and a full regression:
+1. The full-array contract test passes at SS and FF (§2.1), and a **full** regression program (not only the shortened worst-path program) passes with the final timing configuration (contract k, `t_carq`).
 2. The organization (§5) and wire assumptions are fixed, at least by the CTS-256 extraction.
 3. The netlist under test is frozen: contract k, G1 and centre feed, the WL driver size.
 4. The statistical targets are defined. The metrics are:
@@ -191,7 +216,7 @@ Start Monte Carlo only when all of the following hold:
 | Workstream | Content |
 |---|---|
 | **Contract** | strategy C controller (static valid-by table, interlock) with a strategy B fallback; RTL plus a model check against the measured table |
-| **Organization** | 2 × 128 centre-fed G1, inv2 4.5 wordline drivers; one full 2 × 128 array simulation on the 32 GB machine (the only large run needed) |
+| **Organization** | 2 × 128 centre-fed G1, inv2 4.5 wordline drivers; one full 2 × 128 array simulation on the 32 GB machine (the only large run needed). **Prepared, not launched (D6):** `scripts/v21/queue/prep_2x128.py` (netlist sha256, ≈ 21 GB / 6–9 h estimates [E], 28 GB cap, reproducibility gate) |
 | **Physical** | CTS-256 test structure (layout, DRC, LVS, extraction), then the I+ and B2 column-unit layouts (area, RES-net C) |
 | **Robustness** | Monte Carlo on the reduced circuits once the criteria of §9 are met. Priority: I+ sense margin and the 77 ps CAR setup path |
 | **Architecture** | keep both I+ (compute) and B2 (capacity) as variants of one macro family: the same control, contract and organization; only the column unit and the rows differ |
