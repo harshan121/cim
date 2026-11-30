@@ -1,0 +1,16 @@
+* V2.1 control-timing study: reduced I+ column = col_i21fb (spice/v21/column_v21.spice) with the
+* precharge and both sense amplifiers removed. Their outputs (sa1o sa1n sa2o sa2n) become ports and are
+* driven by ideal sources (0 = SA in reset, as during local transfers). Every other device is identical:
+* amux21, lut4, carry21, rsel21, RES / TAG dff, carry_latch21, wpath21.
+.subckt col_i21fb_core sa1o sa1n sa2o sa2n bl blb t0 t1 t2 t3 k2 k3 arith arithb kk selr selrb
++ ck_res ck_car cset ck_tag ext xm wsrc wsrcb mtag mtagb web f r res car tag wen
++ vlog vcar vrsel vamux vlat vwc vddw vss
+XM sa1o sa1n res selr selrb at af vamux vss amux21
+XL at af sa2n sa2o t0 t1 t2 t3 f vlog vss lut4
+XC at af sa2n sa2o k2 k3 f car cout vcar vss carry21
+XR f car arith arithb kk r vrsel vss rsel21
+XRL r ck_res res vlat vss dff
+XCL cout cset ck_car car vlat vss carry_latch21
+XTL r ck_tag tag vlat vss dff
+XW res ext wsrc wsrcb tag xm mtag mtagb web bl blb wen vwc vddw vss wpath21
+.ends col_i21fb_core

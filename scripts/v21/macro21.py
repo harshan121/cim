@@ -125,18 +125,12 @@ def addr_bits(rows):
 
 
 # ------------------------------------------------------------------------------------ build
-def build(cfg, stim, ic_mem, ic_latch=None):
-    L = []
-    a = L.append
-    vdd = cfg.vdd
-    for r in RAILS:
-        v = round(cfg.vref_ratio * vdd, 4) if r == "Vref" else vdd
-        a(f"{r} {r.lower()} 0 {v}")
-    for sig, pw in stim.items():
-        a(f"Vin_{sig} in_{sig} 0 {pw}")
-    C, R = cfg.cols, cfg.rows
-    # ---- control distribution
-    nets = ctrl_nets(cfg)
+def control_tree(cfg, a, nets=None):
+    """Control distribution (flat or hierarchical), exactly as used by build(). Returns
+    colnet: (net, col) -> node name seen by the column. Shared with the reduced circuits
+    (scripts/v21/ctrl)."""
+    C = cfg.cols
+    nets = ctrl_nets(cfg) if nets is None else nets
     gw, lw = cfg.gbuf_wn, cfg.lbuf_wn
     colnet = {}                                  # (net, col) -> node name seen by the column
     for n in nets:
@@ -169,6 +163,21 @@ def build(cfg, stim, ic_mem, ic_latch=None):
     if not cfg.group:
         for n in nets:
             a(f"CW_{n} {n} 0 {WIRE_C_PER_UM * C * COL_PITCH_UM:.4e}")
+    return colnet
+
+
+def build(cfg, stim, ic_mem, ic_latch=None):
+    L = []
+    a = L.append
+    vdd = cfg.vdd
+    for r in RAILS:
+        v = round(cfg.vref_ratio * vdd, 4) if r == "Vref" else vdd
+        a(f"{r} {r.lower()} 0 {v}")
+    for sig, pw in stim.items():
+        a(f"Vin_{sig} in_{sig} 0 {pw}")
+    C, R = cfg.cols, cfg.rows
+    # ---- control distribution
+    colnet = control_tree(cfg, a)
     # ---- row selection
     nb = addr_bits(R)
     gs = groups(nb)
