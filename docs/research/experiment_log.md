@@ -31,3 +31,5 @@ Reduced-job queue: `~/cim-queue/ctrl/{jobs.txt,done.txt,ctrlq.log,out.log}`. Ful
 | 15:35 | regsh21 TT | gate passed (88.9 / −20.6 ps); all output-stage variants identical at TT | 047696a |
 | 15:45 | regsh21 SS with a 0.5 ns clock | dff 162 / −40, q2 162 / −31 ps; q4 / ob3 setup undefined (method samples Q too early for slow outputs) | 6e32b22 |
 | 15:45 | **Register decision** | keep `dff`; q2 the only worthwhile upgrade (−70 ps), only if contract M2 or ≥ 256 columns | 6e32b22 |
+| 15:56 | dep21 TT base (64 columns) | 0 architectural failures; local transfers settle ≤ 400 ps after the window (harness check met 13 / 13); setup ≥ 391, hold ≥ 117 ps | – |
+| 16:08 | **dep21 SS, t_lpost = 4** (H1 test) | settle 660 → 460 ps after the window (−200 ps = 4 ticks, 1:1 as predicted); harness violations 11 → 0; setup / hold unchanged (184 / 143); 0 failures. **H1 confirmed**: completion is a scheduling allocation | – |
