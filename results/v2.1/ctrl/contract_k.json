@@ -1,0 +1,5 @@
+{"note": "extension ticks (50 ps) per primitive class so that every result is valid by its OWN window end with a 100 ps guard, derived at SS (worst corner; the tick schedule is corner-independent). MEASURED for both architectures (completion21 on the 16 x 64 SS full arrays): local transfers 640 ps (I+ and B2 identical), sense commands 290 ps (identical); reduced-circuit worst local 670 ps (budget21). Validated on the reduced circuit at SS / FF (dep21 strict_l16_s8). B2 LOADA (OPA register) completion is not observable (no OPA output saved); k_sense is applied to it conservatively.",
+ "guard_ps": 100,
+ "arch": {"i21fb": {"local": 16, "sense": 8, "wb": 0}, "conv21": {"local": 16, "sense": 8, "wb": 0}},
+ "idle_power_uW_upper": {"i21fb": 200, "conv21": 673},
+ "status": {"i21fb": "measured (SS array + reduced)", "conv21": "measured (SS array)"}}
