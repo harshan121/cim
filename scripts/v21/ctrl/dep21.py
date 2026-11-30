@@ -99,7 +99,7 @@ def main():
     vec = (["v(in_ck_res)", "v(in_ck_car)", "v(in_ck_tag)", "v(in_sae1)", "v(in_sae2)", "v(in_aen)"]
            + [f"v({n}_g{g})" for n in ("ck_res", "ck_car", "ck_tag") for g in range(4)]
            + [f"v({x.format(c=c)})" for c in range(C) for x in ("r{c}", "res{c}", "car{c}", "tag{c}", "f{c}",
-                                                                 "xu{c}.xcl.d", "bl{c}", "blb{c}")])
+                                                                 "xu{c}.xcl.d", "bl{c}", "blb{c}", "wen{c}")])
     job, info = R.reduced_job(cfg, PROG, init, sa_bits=sa_bits, sa_delay=sd, sa_reset_delay=sr, vectors=vec,
                               tag="dep")
     # the reduced circuit has no aen / sae nets of its own: add zero-load probes of the ideal sources
@@ -160,13 +160,13 @@ def main():
             prods = [latest(s_, i)[c] for s_ in srcs if latest(s_, i)]
             cat = K.check_dependency(r, prods, t_su) + ("+glitch" if r.get("glitch") else "")
             cats[cat] = cats.get(cat, 0) + 1
-        sw = [r for r in rows if r["prev"] != r["new"] and r.get("settle")]
+        swr = [r for r in rows if r["prev"] != r["new"] and r.get("settle")]
         we = (wins[i][1] + 1) * tk
         m = {"i": i, "cmd": str(p), "reg": reg, "categories": cats,
-             "latest_settle_after_window_ps": (max(r["settle"] for r in sw) - we) * 1e12 if sw else None,
+             "latest_settle_after_window_ps": (max(r["settle"] for r in swr) - we) * 1e12 if swr else None,
              "setup_slack_min_ps": min(r.get("setup_slack", np.inf) for r in rows) * 1e12,
              "hold_slack_min_ps": min(r.get("hold_slack", np.inf) for r in rows) * 1e12,
-             "harness_check_violation": bool(sw and max(r["settle"] for r in sw) > we + 10 * tk)}
+             "harness_check_violation": bool(swr and max(r["settle"] for r in swr) > we + 10 * tk)}
         bad = {k: v for k, v in cats.items() if not k.startswith("correct")}
         if bad:
             arch_fail.append((i, reg, bad))
@@ -184,7 +184,8 @@ def main():
                 exp = gold[i]["res"][c] if gold[i]["tag"][c] else None
             else:
                 exp = gold[i]["res"][c]
-            r = K.check_writeback(t, w[f"v(bl{c})"], w[f"v(blb{c})"], w[f"v(res{c})"], ta, tb + 0.3e-9, exp, vdd)
+            r = K.check_writeback(t, w[f"v(bl{c})"], w[f"v(blb{c})"], w[f"v(res{c})"], ta, tb + 0.3e-9, exp, vdd,
+                                  wen=w.get(f"v(wen{c})"))
             cats[r["category"]] = cats.get(r["category"], 0) + 1
         cmds.append({"i": i, "cmd": str(p), "reg": "wb", "categories": cats})
         if any(k != "writeback_ok" for k in cats):

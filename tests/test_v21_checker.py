@@ -110,3 +110,15 @@ def test_writeback():
     assert K.check_writeback(T, wave(1, []), wave(1, []), res, 1.0e-9, 1.8e-9, None, V)["category"] == "writeback_ok"
     moving = wave(1, [(1.5e-9, 1.55e-9, 0)])
     assert K.check_writeback(T, bl, blb, moving, 1.0e-9, 1.8e-9, 1, V)["category"] == "writeback_source_unstable"
+
+
+def test_writeback_residual_bitlines_not_a_drive():
+    # no precharge (reduced circuit): bl / blb hold levels from an earlier write and do not move -> not driven
+    bl, blb, res = wave(0.08, []), wave(1.0, []), wave(1, [])
+    assert K.check_writeback(T, bl, blb, res, 1.0e-9, 1.8e-9, None, V)["category"] == "writeback_ok"
+    # a real spurious drive: lines move during the window although the column must not be written
+    bl2, blb2 = wave(1, []), wave(1, [(1.2e-9, 1.3e-9, 0)])
+    assert K.check_writeback(T, bl2, blb2, res, 1.0e-9, 1.8e-9, None, V)["category"] == "writeback_corruption"
+    # observed enable takes precedence
+    wen = wave(0, [(1.1e-9, 1.15e-9, 1)])
+    assert K.check_writeback(T, bl, blb, res, 1.0e-9, 1.8e-9, None, V, wen=wen)["category"] == "writeback_corruption"

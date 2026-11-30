@@ -102,16 +102,28 @@ def check_dependency(consumer, producers, t_su):
     return cat
 
 
-def check_writeback(t, bl, blb, res, t_w0, t_w1, expected, vdd):
-    """expected: None (column not written), 0 or 1. Written polarity: 1 -> bl high / blb low."""
+def check_writeback(t, bl, blb, res, t_w0, t_w1, expected, vdd, wen=None):
+    """expected: None (column must not be written), 0 or 1. Written polarity: 1 -> bl high / blb low.
+    If the write-enable net `wen` is given, "driven" is observed directly (wen above VDD/2 inside the window).
+    Otherwise "driven" is inferred from bitline MOTION inside the window (> 0.3 VDD on either line), so that
+    residual bitline levels from earlier writes (no precharge in the reduced circuit) are not mistaken for a drive.
+    A written column is correct when the end polarity equals `expected`."""
     m = (t >= t_w0) & (t <= t_w1)
-    bl_end, blb_end = float(np.interp(t_w1, t, bl)), float(np.interp(t_w1, t, blb))
-    driven = None if (bl[m].min() > vdd / 2 and blb[m].min() > vdd / 2) else (1 if blb_end < bl_end else 0)
+    bl0, blb0 = float(np.interp(t_w0, t, bl)), float(np.interp(t_w0, t, blb))
+    bl1, blb1 = float(np.interp(t_w1, t, bl)), float(np.interp(t_w1, t, blb))
+    if wen is not None:
+        drove = bool((wen[m] > vdd / 2).any())
+    else:
+        moved = max(np.abs(bl[m] - bl0).max(), np.abs(blb[m] - blb0).max())
+        drove = bool(moved > 0.3 * vdd)
+    pol = 1 if blb1 < bl1 else 0
     res_moves = len(xings(t[m], res[m], vdd / 2, True) + xings(t[m], res[m], vdd / 2, False))
-    r = {"driven": driven, "expected": expected, "res_transitions_during_write": res_moves}
-    if driven != expected:
+    r = {"drove": drove, "end_polarity": pol, "expected": expected, "res_transitions_during_write": res_moves}
+    if expected is None:
+        r["category"] = "writeback_corruption" if drove else "writeback_ok"
+    elif pol != expected or abs(bl1 - blb1) < 0.5 * vdd:
         r["category"] = "writeback_corruption"
-    elif res_moves and expected is not None:
+    elif res_moves:
         r["category"] = "writeback_source_unstable"
     else:
         r["category"] = "writeback_ok"
