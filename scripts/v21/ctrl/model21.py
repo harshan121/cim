@@ -30,7 +30,7 @@ import macro21 as M          # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 R = os.path.join(REPO, "results", "v2.1", "ctrl")
 PVT = {"ss": "ss_1.08_-40", "tt": "tt_1.2_27"}
-NS = (4, 8, 16, 32, 64, 128, 256, 512)
+NS = (4, 8, 16, 32, 64, 128, 256, 512, 1024)
 TICK = 50e-12
 
 
@@ -92,6 +92,19 @@ def tree_delay(P, N, G, glob=(4, 8), loc=(4, 8), wr=1.0, wc=1.0, hier=False):
     return d
 
 
+def le_global(P, N, G, wr=1.0, wc=1.0, f_target=4.0):
+    """global chain sized by logical effort for the trunk load (root input fixed = 4x, i.e. cbuf 2.4 input);
+    even stage count (non-inverting), local chain unchanged."""
+    ng = math.ceil(N / G)
+    seg = G * M.COL_PITCH_UM
+    c_trunk = ng * P["cin"][1] * 4 + (ng - 1) * M.WIRE_C_PER_UM * seg * wc
+    F = c_trunk / (P["cin"][1] * 4)
+    n = max(2, 2 * round(math.log(max(F, 1.0)) / math.log(f_target) / 2))
+    f = F ** (1.0 / n)
+    sizes = tuple(4 * f ** k for k in range(n))
+    return sizes
+
+
 def main():
     out = {"calibration": {}, "predictions": {}, "completion": {}}
     for corner, pvt in PVT.items():
@@ -110,9 +123,16 @@ def main():
                          ("existing_g16_wire3x1.5", dict(G=16, wr=3, wc=1.5)),
                          ("existing_g16_wire10x2.5", dict(G=16, wr=10, wc=2.5))):
             pred[name] = {N: kappa * tree_delay(P, N, **kw) * 1e12 for N in NS}
+        pred["le_global_g16"] = {N: kappa * tree_delay(P, N, 16, glob=le_global(P, N, 16)) * 1e12 for N in NS}
+        pred["le_global_g16_stages"] = {N: len(le_global(P, N, 16)) for N in NS}
+        pred["le_global_g16_final_wn_um"] = {N: round(0.3 * le_global(P, N, 16)[-1], 2) for N in NS}
         out["predictions"][corner] = pred
         comp = {}
         allow = 12 * TICK - 10e-12
+        for N in NS:
+            L_le = kappa * tree_delay(P, N, 16, glob=le_global(P, N, 16)) + P["reg_valid"]
+            comp.setdefault("le_global", {})[N] = {"launch_to_valid_ps": L_le * 1e12,
+                                                  "dependency_slack_to_writeback_ps": (1.25e-9 + 2 * TICK - L_le - 100e-12) * 1e12}
         for N in NS:
             L = kappa * tree_delay(P, N, 16) + P["reg_valid"]
             comp[N] = {"tree_ps": kappa * tree_delay(P, N, 16) * 1e12, "launch_to_valid_ps": L * 1e12,
@@ -127,6 +147,9 @@ def main():
         for name, p in pred.items():
             print(f"   {name:26s} " + " ".join(f"{N}:{v:.0f}" for N, v in p.items()))
         for N, c in comp.items():
+            if N == "le_global":
+                print("   le_global: " + " ".join(f"{n}:L{v['launch_to_valid_ps']:.0f}/dep{v['dependency_slack_to_writeback_ps']:+.0f}" for n, v in c.items()))
+                continue
             print(f"   N={N:3d} L {c['launch_to_valid_ps']:5.0f}  completion slack {c['completion_slack_vs_harness_ps']:+5.0f}"
                   f"  dependency slack (WB) {c['dependency_slack_to_writeback_ps']:+5.0f} ps")
     json.dump(out, open(os.path.join(R, "model21.json"), "w"), indent=1, default=float)

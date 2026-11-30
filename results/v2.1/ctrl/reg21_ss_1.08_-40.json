@@ -1,0 +1,115 @@
+{
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "ck_slew_10_90_ps": 175.0,
+ "clk_q_actual_RES_load": {
+  "dff": {
+   "0->1": {
+    "clk_to_q50_ps": 222.14659182219992,
+    "clk_to_valid_ps": 359.6816753939976
+   },
+   "1->0": {
+    "clk_to_q50_ps": 289.62938793188187,
+    "clk_to_valid_ps": 429.93716921762643
+   },
+   "energy_per_capture_fJ (incl. Q load)": 16.966013117265142
+  },
+  "dff_q2": {
+   "0->1": {
+    "clk_to_q50_ps": 227.81644231397408,
+    "clk_to_valid_ps": 303.0142987212597
+   },
+   "1->0": {
+    "clk_to_q50_ps": 286.990851669237,
+    "clk_to_valid_ps": 360.4056314871162
+   },
+   "energy_per_capture_fJ (incl. Q load)": 18.54704604735139
+  },
+  "dff_q4": {
+   "0->1": {
+    "clk_to_q50_ps": 279.2137800034657,
+    "clk_to_valid_ps": 345.14004419799545
+   },
+   "1->0": {
+    "clk_to_q50_ps": 322.38990199863593,
+    "clk_to_valid_ps": 383.58692757407954
+   },
+   "energy_per_capture_fJ (incl. Q load)": 21.48754929345347
+  },
+  "dff_ob3": {
+   "0->1": {
+    "clk_to_q50_ps": 283.3828810320773,
+    "clk_to_valid_ps": 349.77803385184154
+   },
+   "1->0": {
+    "clk_to_q50_ps": 328.40200560606013,
+    "clk_to_valid_ps": 390.2881541459722
+   },
+   "energy_per_capture_fJ (incl. Q load)": 21.521310594060004
+  }
+ },
+ "setup_hold": {
+  "dff": {
+   "setup_v0_ps": 170.2984472703975,
+   "setup_v1_ps": 278.7340362562262,
+   "hold_v0_ps": -139.03770998361924,
+   "hold_v1_ps": -23.635495696201136,
+   "t_setup_ps": 278.7340362562262,
+   "t_hold_ps": -23.635495696201136
+  },
+  "dff_q2": {
+   "setup_v0_ps": 170.2984472703975,
+   "setup_v1_ps": 314.084406503935,
+   "hold_v0_ps": -139.03770998361924,
+   "hold_v1_ps": null,
+   "t_setup_ps": 314.084406503935,
+   "t_hold_ps": -139.03770998361924
+  },
+  "dff_q4": {
+   "setup_v0_ps": 43.918123230015894,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -291.24385229742126,
+   "hold_v1_ps": null,
+   "t_setup_ps": 43.918123230015894,
+   "t_hold_ps": -291.24385229742126
+  },
+  "dff_ob3": {
+   "setup_v0_ps": 43.918123230015894,
+   "setup_v1_ps": null,
+   "hold_v0_ps": -291.24385229742126,
+   "hold_v1_ps": null,
+   "t_setup_ps": 43.918123230015894,
+   "t_hold_ps": -291.24385229742126
+  },
+  "ref3f": {
+   "setup_v0_ps": 160.72575024816246,
+   "setup_v1_ps": 278.7340362562262,
+   "hold_v0_ps": -139.03770998361924,
+   "hold_v1_ps": -32.81662682557526,
+   "t_setup_ps": 278.7340362562262,
+   "t_hold_ps": -32.81662682557526
+  }
+ },
+ "size": {
+  "dff": {
+   "transistors": 18,
+   "gate_width_um": 8.1
+  },
+  "dff_q2": {
+   "transistors": 18,
+   "gate_width_um": 9.0
+  },
+  "dff_q4": {
+   "transistors": 18,
+   "gate_width_um": 10.8
+  },
+  "dff_ob3": {
+   "transistors": 20,
+   "gate_width_um": 10.8
+  }
+ },
+ "runtime_s": 437.6844849586487
+}
