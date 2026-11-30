@@ -49,7 +49,7 @@ def main():
     rows = int(sys.argv[1]) if len(sys.argv) > 1 else 64
     wires = {"schematic": "", "worst_plausible": "_w1.9_3.19"}
     org = {"1x64": ("existing_g16", 64, 1, 64), "1x128": ("gle_g16", 128, 1, 128),
-           "1x256": ("gle_g16", 256, 1, 256), "2x128": ("ctrgle_g16", 256, 2, 128), "4x64": ("hier3_g16", 256, 4, 64)}
+           "1x256": ("gle_g16", 256, 1, 256), "2x128": ("ctrgle_g16", 256, 2, 128), "4x64": ("hier3gle_g16", 256, 4, 64)}
     out = {"rows": rows, "orgs": {}}
     for name, (var, N, banks, cpb) in org.items():
         d = {"lanes": N, "banks": banks, "cols_per_bank": cpb, "timing": {}}

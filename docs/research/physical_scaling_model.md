@@ -120,6 +120,53 @@ Readings:
 - **At 64 columns even the pessimistic case adds < 70 ps. At 256 columns the wire becomes comparable to the gate term, and repeaters or segmented trunks become necessary.**
 - Only extraction can settle which row applies.
 
+### 4.1 Physically bounded wire cases and G1 under wire scaling (SS unless noted) [M-red, endpoint coverage]
+
+**Bounds from the PDK** (`wire21.py`: process spec rev 1.2, layout rules, IHP SRAM GDS pitch 2.81 µm):
+- R ×0.4 (0.6 µm trunk) … ×1.9 (min width, max sheet resistance, CD loss);
+- C ×0.9 (isolated) … ×3.2 (dense, quiet neighbours) … ×4.6 (dense, Miller 2).
+
+The R × 3 / R × 10 study cases are **outside the physical range** for drawn wires. C is the open quantity.
+
+**G1 is sized once, at SS with the nominal wire** (the pre-layout design), then exposed to the scaled wire. A point counts as valid only if **all** flip-flops capture both pulses and **every** leaf reaches 0.9 VDD with width ≥ 290 ps (SS) / 190 ps (FF).
+
+| Case (R× / C×) | Tree | Columns | Endpoints / leaves valid | Near / mid / far (ps) | Min width | Skew | Energy per pulse |
+|---|---|---|---|---|---|---|---|
+| 1 / 1 | existing | 256 | 256/256, 16/16 | 533 / 561 / 569 | 426 | 36 | 1993 fJ |
+| 1 / 1 | **G1** | 256 | 256/256, 16/16 | 414 / 441 / 449 | 493 | 34 | 2099 fJ |
+| 1.9 / 3.19 (worst plausible, quiet) | existing | 128 | 128/128, 8/8 | 537 / 558 / 564 | 446 | 27 | 1226 fJ |
+| 1.9 / 3.19 | existing | 256 | **0/256, 0/16: complete collapse** | – | 0 | – | 338 fJ |
+| 1.9 / 3.19 | **G1** | 256 | **256/256, 16/16** | 522 / 617 / **644** | **421** | 121 | 2462 fJ |
+| 1.9 / 4.59 (Miller worst) | G1 | 128 | 128/128, 8/8 | 497 / 524 / 531 | 468 | 35 | 1405 fJ |
+| 1.9 / 4.59 | G1 | 256 | 256/256 captured, but **only 6/16 leaves reach 0.9 VDD: INVALID** | 589 / 719 / 760 | 306 | 170 | 2430 fJ |
+| 0.5 / 2.63 (designed 0.6 µm trunk) | G1 | 256 | 256/256, 16/16 | 516 / 536 / 543 | 464 | 27 | 2405 fJ |
+| 1 / 1, FF 1.32 V 125 °C | G1 | 256 | 256/256, 16/16 | 197 / 221 / 229 | 509 | 32 | 3421 fJ |
+| 1.9 / 3.19, FF | G1 | 256 | 256/256, 16/16 | 223 / 314 / 341 | 496 | 119 | 4198 fJ |
+
+Driver sizing overhead (G1 global chain): final NMOS 3.07 / 4.48 / 6.43 µm at 64 / 128 / 256 columns. Tree gate width: 56 / 103 / 196 µm, against 54 / 97 / 184 µm for the existing tree (+4 … +7 %).
+
+**Readings:**
+1. **The existing tree is not usable at 256 columns** under plausible extracted C: the pulse vanishes completely. **At 128 columns it survives** the worst plausible case (564 ps, width 446 ps).
+2. **G1 survives 256 columns up to dense quiet routing** (far end 644 ps, width 421 ps). It **fails only at the Miller-worst corner** (neighbours switching against it on both sides). That corner is avoidable by design (shielding or spacing): the 0.6 µm designed trunk gives 543 ps.
+3. **Hold and skew at FF.** Skew grows to about 120 ps at 256 columns under the worst wire. The hold-critical paths are intra-column (D from the column's own logic, clocked by its own group leaf), so group-to-group skew does not enter hold [A]. Within a group the model has one leaf node; the physical 45 µm local branch is a small RC [E], to be confirmed by the test structure. FF hold slack measured at 64 columns: 98 ps [M-red].
+4. **Endpoint coverage changed one earlier conclusion:** the old "captures ok" flag (column 0 only) could not see the far-end failure.
+
+### 4.2 Economical fixes for 256 columns: segmentation and repeaters, against banking (SS) [M-red]
+
+The instruction was to try distributed repeaters or segmentation before a larger driver. All alternatives have the same local trees and loads; only the global distribution differs.
+
+| Variant (256 columns) | 1 / 1 | 1.9 / 3.19 (worst plausible) | 1.9 / 4.59 (Miller worst) | Devices |
+|---|---|---|---|---|
+| G1, end-fed | 449 ps, width 493, valid | 644 ps, width 421, valid | **invalid** (10 / 16 leaves below 0.9 VDD) | 68 T, 196 µm |
+| **G1, centre-fed** (segmentation: two 128-column half trunks from one central driver) | **429 ps**, width 496, skew 8 | **578 ps**, width 446, skew 27, valid | **666 ps, width 382, valid** | 68 T, 196 µm (identical) |
+| Repeaters every 64 columns (existing driver) | – | valid, but far end **1230 ps, skew 840 ps** | valid, far end **1450 ps, skew 1010 ps** | 80 T, 216 µm |
+| Banked 4 × 64 (branch buffer per bank, existing global driver) | 568 ps | **invalid** (64 / 256 endpoints; width 168 ps) | – | 84 T, 227 µm |
+
+**Readings:**
+- **Centre feed (segmentation) is the economical fix.** Same devices and energy (2104 vs 2099 fJ per pulse), −20 … −66 ps, and it survives the Miller-worst case that defeats end-fed G1. Skew falls 4× (the two halves are symmetric).
+- **Repeaters keep the pulse, but their delays add in series:** latency +590 … +780 ps and skew up to 1 ns. **Rejected** as a delay solution.
+- **The banked form failed through its spine driver, not through banking.** A 4 × 64 bank set with a G1-sized spine (`hier3gle`) is queued, so the bank comparison is not biased by an undersized root.
+
 ## 5. Completion and dependency slack versus width
 
 `L` = launch → RES valid (tree + 430 ps register); dependency slack to the earliest RES consumer (writeback drive, measured 1.25 ns after the previous window end on the array).
