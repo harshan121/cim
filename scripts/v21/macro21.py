@@ -634,7 +634,7 @@ def job(cfg, prog, ic_mem, ic_latch=None, tag="m21", tstep=10e-12):
     t_end = (len(ticks) + 12) * cfg.tick
     probe = probe_cells(cfg, xp)
     return (dict(body=body, analysis=f"tran {tstep} {t_end}", vectors=vectors(cfg, probe), tag=tag, corner=cfg.corner,
-                 temp=cfg.temp, libs=LIBS),
+                 temp=cfg.temp, libs=LIBS, save_only=True),
             {"cfg": cfg, "ticks": ticks, "wins": wins, "xp": xp, "prog": prog, "ic_mem": ic_mem, "ic_latch": ic_latch,
              "probe": probe})
 

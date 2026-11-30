@@ -69,18 +69,22 @@ def header(corner="tt", temp=27, mismatch=False, seed=None, libs=LIBS):
     return "\n".join(h)
 
 
-def control(analysis, vectors, outfile):
+def control(analysis, vectors, outfile, save_only=False):
+    # save_only (V2.1): store only the written vectors during the transient. Storage only; the
+    # solver, time steps and results are unchanged. Large instantiated arrays otherwise keep every
+    # node in memory (> 5 GB at 16 x 64).
     return "\n".join([
         ".control",
         f"pre_osdi {OSDI}/psp103.osdi",
         f"pre_osdi {OSDI}/psp103_nqs.osdi",
-        "set wr_singlescale", "set wr_vecnames", "option numdgt=7",
+        "set wr_singlescale", "set wr_vecnames", "option numdgt=7"]
+        + ([f"save {' '.join(vectors)}"] if save_only else []) + [
         analysis,
         f"wrdata {outfile} " + " ".join(vectors),
         ".endc", ".end"])
 
 
-def run(body, analysis, vectors, tag="sim", keep=False, **hdr):
+def run(body, analysis, vectors, tag="sim", keep=False, save_only=False, **hdr):
     """Run one simulation. Returns dict name -> np.ndarray (first column is the scale)."""
     check_env()
     os.makedirs(BUILD, exist_ok=True)
@@ -88,7 +92,7 @@ def run(body, analysis, vectors, tag="sim", keep=False, **hdr):
     out = os.path.join(d, "out.txt")
     net = os.path.join(d, "tb.sp")
     with open(net, "w") as f:
-        f.write(header(**hdr) + "\n" + body + "\n" + control(analysis, vectors, out) + "\n")
+        f.write(header(**hdr) + "\n" + body + "\n" + control(analysis, vectors, out, save_only) + "\n")
     env = dict(os.environ, OMP_NUM_THREADS="1")   # parallelism comes from run_many()
     p = subprocess.run([NGSPICE, "-b", net], cwd=d, capture_output=True, text=True, env=env)
     if p.returncode != 0 or not os.path.exists(out):
