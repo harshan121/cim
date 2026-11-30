@@ -656,8 +656,11 @@ def latch_req(cfg):
     return max(s["t_setup_ps"] for s in LATCH) * 1e-12, max(s["t_hold_ps"] for s in LATCH) * 1e-12
 
 
-def evaluate(w, info):
+def evaluate(w, info, partial=False):
+    # partial=True (V2.1, recovery of a run whose output lacks some group clocks): columns whose
+    # group clock was not saved get no slack value and are listed in "slack_columns_missing".
     cfg = info["cfg"]
+    missing = set()
     t = w["time"]
     vdd = cfg.vdd
     gold = golden(cfg, info["xp"], info["ic_mem"], info["ic_latch"])
@@ -689,6 +692,11 @@ def evaluate(w, info):
             su, ho = [], []
             for c in range(cfg.cols):
                 ckc = "ck_res" if not cfg.group else f"ck_res_g{c // cfg.group}"
+                if partial and f"v({ckc})" not in w:
+                    missing.add(c)
+                    su.append(None)
+                    ho.append(None)
+                    continue
                 tc = S.cross(t, w[f"v({ckc})"], vdd / 2, True, after=t0) or tck
                 x = w[f"v(r{c})"] - vdd / 2
                 m_ = (t > t0) & (t < tc + 0.6e-9)
@@ -706,6 +714,10 @@ def evaluate(w, info):
             su = []
             for c in range(cfg.cols):
                 ckc = "ck_opa" if not cfg.group else f"ck_opa_g{c // cfg.group}"
+                if partial and f"v({ckc})" not in w:
+                    missing.add(c)
+                    su.append(None)
+                    continue
                 tc = S.cross(t, w[f"v({ckc})"], vdd / 2, True, after=t0)
                 x = w[f"v(xu{c}.do)"] - w[f"v(xu{c}.dn)"]
                 m_ = (t > t0) & (t < (tc or t1))
@@ -761,7 +773,8 @@ def evaluate(w, info):
             "res_setup_slack_min_ps": min(sus) if sus else None, "res_hold_slack_min_ps": min(hos) if hos else None,
             "opa_setup_slack_min_ps": min(opas) if opas else None,
             "sense_margin_min_mV": min(mg) if mg else None, "disturb_max_V": dist,
-            "energy_total_fJ": sum(m["energy_fJ"]["total"] for m in cmds)}
+            "energy_total_fJ": sum(m["energy_fJ"]["total"] for m in cmds),
+            **({"slack_columns_missing": sorted(missing)} if partial else {})}
 
 
 def random_mem(rows, cols, seed=5):
