@@ -24,3 +24,10 @@ Reduced-job queue: `~/cim-queue/ctrl/{jobs.txt,done.txt,ctrlq.log,out.log}`. Ful
 | 15:25 | rows21: single-ended criterion validated on stored V2 data (12 / 12 exact) | differential (B2-like) row sweep queued: hypothesis ≥ 2× rows | – |
 | 15:25 | B2 local-transfer path = I+ (same rsel / dff / carry_latch / wpath / amux / tree) | the scheduling fix applies to both identically | – |
 | 15:25 | Fused compute + writeback | rejected analytically: saves ≈ 3 % (precharge still needed after the read). Skipping precharge before writes: candidate, untested (needs cells) | – |
+| 15:24 | regpw21 v1: every variant min width 500 ps (SS) | **test artifact**: one `cbuf` drove 8 flip-flops → runt pulses; direct trace showed a correct capture at 300 ps; fixed (one cbuf per flip-flop) | c2e91f3 |
+| 15:27 | regpw21 v2 | min clock-high width at SS: dff / q2 / ob3 300 ps, q4 350 ps (≈ 290 ps at the pin); TT 200 ps. Edge-rate dependent (120 ps with 50 ps edges). Explains q4 / ob3 failing the 0.3 ns setup/hold test. **Prediction recorded**: the 200 ps-strobe sweep will fail at SS | c2e91f3 |
+| 15:35 | **I+ 16 × 64 TT full array** | 0 mismatches; setup 390, hold 433 ps; margin 413 mV; disturbance 0.142 V; 171.3 pJ; 160 min, 5.57 GB | 047696a |
+| 15:35 | B2 16 × 64 TT full array started | expected ≈ 18:15 | – |
+| 15:35 | regsh21 TT | gate passed (88.9 / −20.6 ps); all output-stage variants identical at TT | 047696a |
+| 15:45 | regsh21 SS with a 0.5 ns clock | dff 162 / −40, q2 162 / −31 ps; q4 / ob3 setup undefined (method samples Q too early for slow outputs) | 6e32b22 |
+| 15:45 | **Register decision** | keep `dff`; q2 the only worthwhile upgrade (−70 ps), only if contract M2 or ≥ 256 columns | 6e32b22 |
