@@ -66,14 +66,16 @@ def measure_capture(w, info, i, net="ck_res", q="res", before=None, after=None):
 
 def main():
     corner, vdd, temp = (sys.argv[1], float(sys.argv[2]), int(float(sys.argv[3]))) if len(sys.argv) > 3 else ("ss", 1.08, -40)
+    ncols = int(sys.argv[4]) if len(sys.argv) > 4 else 64      # < 64: first ncols columns of the same pattern
     full = M.Cfg(arch="i21fb", rows=16, cols=64, corner=corner, vdd=vdd, temp=temp, t_sa=28, t_dev=26, t_lset=10,
                  wl_driver="inv2", group=16, gbuf_wn=2.4, lbuf_wn=2.4, read_single=True)
     fprog = scale21.program("i21fb", 16, 64)
     j, finfo = M.job(full, fprog, M.random_mem(16, 64, seed=7))
     gold = M.golden(full, finfo["xp"], finfo["ic_mem"], finfo["ic_latch"])
-    init = {k: gold[11][k] for k in ("res", "car", "tag")}
+    init = {k: gold[11][k][:ncols] for k in ("res", "car", "tag")}
     prog = [("LOCAL", "TAG", 1), ("LOCAL", "RES", "CAR"), ("LOCAL", "TAG", "CAR")]
-    job, info = R.reduced_job(full, prog, init, tag="corr")
+    rcfg = full if ncols == 64 else M.Cfg(**{**full.__dict__, "cols": ncols, "group": min(16, ncols)})
+    job, info = R.reduced_job(rcfg, prog, init, tag="corr")
     t0 = time.time()
     w = S.run(**job)
     rt = time.time() - t0
@@ -82,7 +84,11 @@ def main():
     res = {"pvt": [corner, vdd, temp], "runtime_s": rt, "reduced": m,
            "transistors": 64 * 183 + 7 * 20 * 5, "netlist_sha256": __import__("hashlib").sha256(job["body"].encode()).hexdigest(),
            "full_array_reference": None}
-    if (corner, vdd, temp) == ("ss", 1.08, -40):
+    res["cols"] = ncols
+    m["latest_valid_after_window_end_ps"] = (m["latest_valid_ns"] - m["window_end_ns"]) * 1e3 if m["latest_valid_ns"] else None
+    print("cols", ncols, "tree", {k: round(v) for k, v in m["tree_delay_ps"].items()}, "latest valid after window end",
+          round(m["latest_valid_after_window_end_ps"]), "ps (harness check +500 ps)")
+    if (corner, vdd, temp) == ("ss", 1.08, -40) and ncols == 64:
         T, C12 = ref["ss64_tree"], ref["cmd12"]
         full_ref = {"tree_delay_ps_g0": T["ck_res_delay_rise_ps"]["g0"]["median"],
                     "tree_delay_ps_g3": T["ck_res_delay_rise_ps"]["g3"]["median"],
@@ -100,7 +106,7 @@ def main():
         res["error"] = {k: {"full": full_ref[k], "reduced": red[k], "abs_ps": red[k] - full_ref[k],
                             "rel_pct": 100 * (red[k] - full_ref[k]) / full_ref[k]} for k in full_ref}
     os.makedirs(OUT, exist_ok=True)
-    json.dump(res, open(os.path.join(OUT, f"corr21_{corner}_{vdd}_{temp}.json"), "w"), indent=1, default=float)
+    json.dump(res, open(os.path.join(OUT, f"corr21_{corner}_{vdd}_{temp}" + ("" if ncols == 64 else f"_c{ncols}") + ".json"), "w"), indent=1, default=float)
     print("runtime", round(rt), "s")
     for k, e in (res.get("error") or {}).items():
         print(f"  {k:22s} full {e['full']:7.1f}  reduced {e['reduced']:7.1f}  err {e['abs_ps']:+6.1f} ps ({e['rel_pct']:+.1f} %)")
