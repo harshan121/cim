@@ -94,7 +94,13 @@ It must be replaced by a Monte Carlo-derived value.
 - **Setup:** unchanged from the existing schedule, as predicted (nothing before the strobe moved). The minimum is **77 ps**, on the CAR capture inside ADD commands. That is the SA-output → carry path (`dependency_root_cause.md` §1.3), not the contract. It is the smallest deterministic margin in the design and is listed as a Monte Carlo priority.
 - **Hold:** ≥ 143 ps (unchanged or larger).
 
-Pending in the same queue: the tight producer → consumer program at SS, and the FF hold corner, with the same k.
+**Tight producer → consumer program, SS, same k [M-red]:** 0 failures; all captures in window (slack ≥ 110 ps); setup ≥ 153 ps; hold ≥ 143 ps.
+
+**FF 1.32 V 125 °C, dependency program, same k [M-red]:** 0 failures; all captures in window (slack ≥ 460 ps); 3 / 3 writebacks correct; setup ≥ 462 ps; **hold ≥ 98 ps** (existing schedule: 99 ps).
+- The extension does not change the worst hold path, as expected: it lies inside a command (the D change caused by the same command's later ticks), not at the command boundary.
+- FF hold is the smallest timing margin at the fast corner.
+
+**Gate for the full-array runs: passed** at SS and FF.
 
 ## 6. Full-array contract test (I+ 16 × 64, shortened worst-path program) [M-arr]
 
