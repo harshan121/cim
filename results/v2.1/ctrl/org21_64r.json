@@ -1,0 +1,285 @@
+{
+ "rows": 64,
+ "orgs": {
+  "1x64": {
+   "lanes": 64,
+   "banks": 1,
+   "cols_per_bank": 64,
+   "timing": {
+    "schematic": {
+     "delay_ps": 301.39277644221596,
+     "width_ps": 511.2248377229553,
+     "E_fJ": 539.5948147934404,
+     "gate_um": 53.99999999999999,
+     "valid": true,
+     "coverage": [
+      64,
+      64
+     ],
+     "src": "scal21_existing_g16_ss_1.08_-40_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 732.392776442216,
+     "k_local_own_window_G100": 16
+    },
+    "worst_plausible": {
+     "delay_ps": 386.12381334072217,
+     "width_ps": 501.8101516632989,
+     "E_fJ": 637.0537955418378,
+     "gate_um": 53.99999999999999,
+     "valid": true,
+     "coverage": [
+      64,
+      64
+     ],
+     "src": "scal21_existing_g16_ss_1.08_-40_w1.9_3.19_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 817.1238133407221,
+     "k_local_own_window_G100": 17
+    }
+   },
+   "area_um2_E": {
+    "columns": {
+     "2.5": 48556.8,
+     "4.0": 69580.8
+    },
+    "row_periphery": 2304.0,
+    "control_trees": 2699.9999999999995,
+    "global_spine": 0.0,
+    "total": {
+     "2.5": 53560.8,
+     "4.0": 74584.8
+    },
+    "array_efficiency_cells_over_total": {
+     "2.5": 0.2523636689519201,
+     "4.0": 0.18122727418991538
+    }
+   },
+   "control_energy_per_net_pulse_fJ": 539.5948147934404,
+   "control_energy_per_net_pulse_per_lane_fJ": 8.431168981147506
+  },
+  "1x128": {
+   "lanes": 128,
+   "banks": 1,
+   "cols_per_bank": 128,
+   "timing": {
+    "schematic": {
+     "delay_ps": 354.7179868169608,
+     "width_ps": 505.96616817966816,
+     "E_fJ": 1071.9608700744102,
+     "gate_um": 103.43999999999998,
+     "valid": true,
+     "coverage": [
+      128,
+      128
+     ],
+     "src": "scal21_gle_g16_ss_1.08_-40_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 785.7179868169608,
+     "k_local_own_window_G100": 17
+    },
+    "worst_plausible": {
+     "delay_ps": 466.8097566135468,
+     "width_ps": 487.0024810824338,
+     "E_fJ": 1278.0438338481292,
+     "gate_um": 103.43999999999998,
+     "valid": true,
+     "coverage": [
+      128,
+      128
+     ],
+     "src": "scal21_gle_g16_ss_1.08_-40_w1.9_3.19_sss_1.08_-40_nom.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 897.8097566135468,
+     "k_local_own_window_G100": 19
+    }
+   },
+   "area_um2_E": {
+    "columns": {
+     "2.5": 97113.6,
+     "4.0": 139161.6
+    },
+    "row_periphery": 4608.0,
+    "control_trees": 5171.999999999999,
+    "global_spine": 0.0,
+    "total": {
+     "2.5": 106893.6,
+     "4.0": 148941.6
+    },
+    "array_efficiency_cells_over_total": {
+     "2.5": 0.2529019510990368,
+     "4.0": 0.1815046971430413
+    }
+   },
+   "control_energy_per_net_pulse_fJ": 1071.9608700744102,
+   "control_energy_per_net_pulse_per_lane_fJ": 8.37469429745633
+  },
+  "1x256": {
+   "lanes": 256,
+   "banks": 1,
+   "cols_per_bank": 256,
+   "timing": {
+    "schematic": {
+     "delay_ps": 448.56338657370895,
+     "width_ps": 493.25792711765655,
+     "E_fJ": 2099.4536803665374,
+     "gate_um": 195.69600000000005,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_gle_g16_ss_1.08_-40_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 879.563386573709,
+     "k_local_own_window_G100": 18
+    },
+    "worst_plausible": {
+     "delay_ps": 643.7309834864947,
+     "width_ps": 420.6130781159011,
+     "E_fJ": 2462.019087867092,
+     "gate_um": 195.69600000000005,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_gle_g16_ss_1.08_-40_w1.9_3.19_sss_1.08_-40_nom.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 1074.7309834864946,
+     "k_local_own_window_G100": 22
+    }
+   },
+   "area_um2_E": {
+    "columns": {
+     "2.5": 194227.2,
+     "4.0": 278323.2
+    },
+    "row_periphery": 9216.0,
+    "control_trees": 9784.800000000003,
+    "global_spine": 0.0,
+    "total": {
+     "2.5": 213228.0,
+     "4.0": 297324.0
+    },
+    "array_efficiency_cells_over_total": {
+     "2.5": 0.2535651978164219,
+     "4.0": 0.18184606691689875
+    }
+   },
+   "control_energy_per_net_pulse_fJ": 2099.4536803665374,
+   "control_energy_per_net_pulse_per_lane_fJ": 8.200990938931787
+  },
+  "2x128": {
+   "lanes": 256,
+   "banks": 2,
+   "cols_per_bank": 128,
+   "timing": {
+    "schematic": {
+     "delay_ps": 428.62541106606903,
+     "width_ps": 495.6489382339583,
+     "E_fJ": 2104.105878711159,
+     "gate_um": 195.69600000000005,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_ctrgle_g16_ss_1.08_-40_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 859.6254110660691,
+     "k_local_own_window_G100": 18
+    },
+    "worst_plausible": {
+     "delay_ps": 578.4536739433041,
+     "width_ps": 445.5231929714663,
+     "E_fJ": 2498.90044439227,
+     "gate_um": 195.69600000000005,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_ctrgle_g16_ss_1.08_-40_w1.9_3.19_sss_1.08_-40_nom.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 1009.4536739433041,
+     "k_local_own_window_G100": 21
+    }
+   },
+   "area_um2_E": {
+    "columns": {
+     "2.5": 194227.2,
+     "4.0": 278323.2
+    },
+    "row_periphery": 9216.0,
+    "control_trees": 9784.800000000003,
+    "global_spine": 3686.7200000000003,
+    "total": {
+     "2.5": 216914.72,
+     "4.0": 301010.72
+    },
+    "array_efficiency_cells_over_total": {
+     "2.5": 0.24925555997306223,
+     "4.0": 0.1796188521126424
+    }
+   },
+   "control_energy_per_net_pulse_fJ": 2104.105878711159,
+   "control_energy_per_net_pulse_per_lane_fJ": 8.219163588715466
+  },
+  "4x64": {
+   "lanes": 256,
+   "banks": 4,
+   "cols_per_bank": 64,
+   "timing": {
+    "schematic": {
+     "delay_ps": 534.5051909480379,
+     "width_ps": 500.2660042893206,
+     "E_fJ": 2336.628798635934,
+     "gate_um": 238.8960000000001,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_hier3gle_g16_ss_1.08_-40_sss_1.08_-40.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 965.5051909480379,
+     "k_local_own_window_G100": 20
+    },
+    "worst_plausible": {
+     "delay_ps": 766.7595343500014,
+     "width_ps": 459.1588995057893,
+     "E_fJ": 2885.6691742537555,
+     "gate_um": 238.8960000000001,
+     "valid": true,
+     "coverage": [
+      256,
+      256
+     ],
+     "src": "scal21_hier3gle_g16_ss_1.08_-40_w1.9_3.19_sss_1.08_-40_nom.json",
+     "pulse_ok": true,
+     "launch_to_valid_ps": 1197.7595343500016,
+     "k_local_own_window_G100": 25
+    }
+   },
+   "area_um2_E": {
+    "columns": {
+     "2.5": 194227.2,
+     "4.0": 278323.2
+    },
+    "row_periphery": 9216.0,
+    "control_trees": 11944.800000000005,
+    "global_spine": 3686.7200000000003,
+    "total": {
+     "2.5": 219074.72000000003,
+     "4.0": 303170.72
+    },
+    "array_efficiency_cells_over_total": {
+     "2.5": 0.24679798746290763,
+     "4.0": 0.17833912193103613
+    }
+   },
+   "control_energy_per_net_pulse_fJ": 2336.628798635934,
+   "control_energy_per_net_pulse_per_lane_fJ": 9.127456244671617
+  }
+ }
+}

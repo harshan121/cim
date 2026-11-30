@@ -82,10 +82,14 @@ def reduce(w, info):
 
 def main():
     from common import run_eval
-    pts = [job(d, c, *pvt) for d in DRIVERS for c in (16, 64)
-           for pvt in (("tt", 1.2, 27), ("ss", 1.08, -40), ("ff", 1.32, 125))]
+    # optional: python3 wl21.py <cols,cols> <corner:vdd:temp,...> <out.json>  (default: 16 / 64 x TT / SS / FF -> wl21.json)
+    cols = [int(x) for x in sys.argv[1].split(",")] if len(sys.argv) > 1 else [16, 64]
+    pvts = [(c, float(v), int(t)) for c, v, t in (x.split(":") for x in sys.argv[2].split(","))] if len(sys.argv) > 2 \
+        else [("tt", 1.2, 27), ("ss", 1.08, -40), ("ff", 1.32, 125)]
+    outn = sys.argv[3] if len(sys.argv) > 3 else "wl21.json"
+    pts = [job(d, c, *pvt) for d in DRIVERS for c in cols for pvt in pvts]
     res = run_eval([j for j, _ in pts], lambda i, w: reduce(w, pts[i][1]), chunk=8)
-    json.dump(res, open(os.path.join(OUT, "wl21.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(OUT, outn), "w"), indent=1)
     for r in res:
         print(f"{r['driver']:9s} C={r['cols']:2d} {r['corner']} rise far {r['t50_far_rise_ps']:5.0f} fall {r['t50_far_fall_ps']:5.0f} "
               f"10-90 {r['far_rise_10_90_ps']:4.0f}/{r['far_fall_90_10_ps']:4.0f} V {r['far_settled_V']:.3f} E {r['driver_energy_fJ']:5.1f} "
