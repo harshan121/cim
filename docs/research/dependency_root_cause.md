@@ -135,7 +135,7 @@ Results:
 - **Contradicting:** none.
 - **Smallest discriminating experiment:** the post-strobe-tick sweep (`t_lpost` = 4, 8) and an earlier launch (`t_lset` 6). Queued; the reduced circuit takes about 12 min per point.
 - **Prediction:** completion moves 1:1 with `t_lpost`; capture correctness and hold are unchanged. `t_lset` 6 cuts the setup slack by about 200 ps, to about 0 at SS. So an earlier launch is **not** a usable fix at SS; explicit post-capture time is.
-- **Result:** pending.
+- **Result [M-red, SS, 64 columns]:** with t_lpost = 4, the latest local-transfer settle moves from 660 to 460 ps after the window (−200 ps, exactly 1:1). Harness violations fall from 11 of 13 to 0. Setup (184 ps) and hold (143 ps) are unchanged, with 0 architectural failures. TT with the existing timing: 400 ps, 0 violations. **Confirmed.**
 - **Confidence:** high.
 
 ### H2: global control fan-out

@@ -33,3 +33,5 @@ Reduced-job queue: `~/cim-queue/ctrl/{jobs.txt,done.txt,ctrlq.log,out.log}`. Ful
 | 15:45 | **Register decision** | keep `dff`; q2 the only worthwhile upgrade (−70 ps), only if contract M2 or ≥ 256 columns | 6e32b22 |
 | 15:56 | dep21 TT base (64 columns) | 0 architectural failures; local transfers settle ≤ 400 ps after the window (harness check met 13 / 13); setup ≥ 391, hold ≥ 117 ps | – |
 | 16:08 | **dep21 SS, t_lpost = 4** (H1 test) | settle 660 → 460 ps after the window (−200 ps = 4 ticks, 1:1 as predicted); harness violations 11 → 0; setup / hold unchanged (184 / 143); 0 failures. **H1 confirmed**: completion is a scheduling allocation | – |
+| 16:19 | dep21 SS t_lpost = 8 | settle 260 ps after the window (1:1 again), 0 failures, setup / hold unchanged | – |
+| 16:31 | **dep21 SS t_lset = 6 (launch 4 ticks earlier), t_lpost = 8** | **18 setup failures** (`TAG ← 1`, slack −13 ps): an earlier launch is NOT safe at SS (prediction confirmed). Minimum t_lset ≈ 7 at zero margin; ≥ 8 for an 80 ps guard | – |

@@ -1,0 +1,339 @@
+{
+ "pvt": [
+  "ss",
+  1.08,
+  -40
+ ],
+ "t_lset": 6,
+ "t_lpost": 8,
+ "strobe_w_ps": 500.00000000000006,
+ "local_transfer_ticks": 19,
+ "sa_delay_ps": 657.0,
+ "f_after_sae_src_ps": {
+  "n": 73,
+  "min": 1122.2357422228065,
+  "median": 1162.914732090789,
+  "max": 1176.3475433349518
+ },
+ "f_target_from_array_ps": 1152.0,
+ "runtime_s": 687.1693019866943,
+ "t_su_ps": 171.0,
+ "t_h_ps": -11.3,
+ "architectural_failures": [
+  [
+   13,
+   "tag",
+   {
+    "setup_fail": 18
+   }
+  ]
+ ],
+ "commands": [
+  {
+   "i": 0,
+   "cmd": "('LOCAL', 'CAR', 1)",
+   "reg": "car",
+   "categories": {
+    "correct_after_window": 64
+   },
+   "latest_settle_after_window_ps": 120.0,
+   "setup_slack_min_ps": Infinity,
+   "hold_slack_min_ps": 143.36360856716365,
+   "harness_check_violation": false
+  },
+  {
+   "i": 1,
+   "cmd": "('OP2', 0, 15, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 50,
+    "correct_after_window": 14
+   },
+   "latest_settle_after_window_ps": 279.9999999999999,
+   "setup_slack_min_ps": 77.99272911434593,
+   "hold_slack_min_ps": 567.3319985855198,
+   "harness_check_violation": false
+  },
+  {
+   "i": 1,
+   "cmd": "('OP2', 0, 15, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 37,
+    "correct_after_window": 27
+   },
+   "latest_settle_after_window_ps": 169.9999999999992,
+   "setup_slack_min_ps": 202.26968729018233,
+   "hold_slack_min_ps": 683.9517579497312,
+   "harness_check_violation": false
+  },
+  {
+   "i": 2,
+   "cmd": "('OP2', 1, 14, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 50,
+    "correct_after_window": 14
+   },
+   "latest_settle_after_window_ps": 279.9999999999999,
+   "setup_slack_min_ps": 77.53114290887149,
+   "hold_slack_min_ps": 562.8021674325219,
+   "harness_check_violation": false
+  },
+  {
+   "i": 2,
+   "cmd": "('OP2', 1, 14, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 39,
+    "correct_after_window": 25
+   },
+   "latest_settle_after_window_ps": 249.99999999999892,
+   "setup_slack_min_ps": 162.2865517382604,
+   "hold_slack_min_ps": 621.1716615285367,
+   "harness_check_violation": false
+  },
+  {
+   "i": 3,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 50,
+    "correct_in_window": 14
+   },
+   "latest_settle_after_window_ps": 239.99999999999918,
+   "setup_slack_min_ps": -13.096314129864917,
+   "hold_slack_min_ps": 781.4601266492159,
+   "harness_check_violation": false
+  },
+  {
+   "i": 4,
+   "cmd": "('OPR', 2, 'XOR', 'logic')",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 32,
+    "correct_in_window": 32
+   },
+   "latest_settle_after_window_ps": 249.99999999999892,
+   "setup_slack_min_ps": 398.9253509502184,
+   "hold_slack_min_ps": 775.7283413225953,
+   "harness_check_violation": false
+  },
+  {
+   "i": 5,
+   "cmd": "('LOCAL', 'TAG', 'CAR')",
+   "reg": "tag",
+   "categories": {
+    "correct_after_window": 46,
+    "correct_in_window": 18
+   },
+   "latest_settle_after_window_ps": 139.99999999999994,
+   "setup_slack_min_ps": -10.55096404736862,
+   "hold_slack_min_ps": 3866.1752037292895,
+   "harness_check_violation": false
+  },
+  {
+   "i": 7,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 32,
+    "correct_in_window": 32
+   },
+   "latest_settle_after_window_ps": 259.99999999999704,
+   "setup_slack_min_ps": 3087.4772268122492,
+   "hold_slack_min_ps": 767.0088004953985,
+   "harness_check_violation": false
+  },
+  {
+   "i": 8,
+   "cmd": "('LOCAL', 'RES', 1)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 46,
+    "correct_after_window": 18
+   },
+   "latest_settle_after_window_ps": 240.00000000000082,
+   "setup_slack_min_ps": 16.661960427209205,
+   "hold_slack_min_ps": 739.094094821562,
+   "harness_check_violation": false
+  },
+  {
+   "i": 9,
+   "cmd": "('LOCAL', 'RES', 0)",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 64
+   },
+   "latest_settle_after_window_ps": 250.00000000000225,
+   "setup_slack_min_ps": 13.419698212687662,
+   "hold_slack_min_ps": 772.5450925263699,
+   "harness_check_violation": false
+  },
+  {
+   "i": 10,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 46,
+    "correct_in_window": 18
+   },
+   "latest_settle_after_window_ps": 260.00000000000034,
+   "setup_slack_min_ps": 13.714747149706563,
+   "hold_slack_min_ps": 768.8358353801659,
+   "harness_check_violation": false
+  },
+  {
+   "i": 11,
+   "cmd": "('LOCAL', 'RES', 1)",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 46,
+    "correct_after_window": 18
+   },
+   "latest_settle_after_window_ps": 240.00000000000082,
+   "setup_slack_min_ps": 17.918009801348674,
+   "hold_slack_min_ps": 739.0782026927809,
+   "harness_check_violation": false
+  },
+  {
+   "i": 12,
+   "cmd": "('LOCAL', 'CAR', 0)",
+   "reg": "car",
+   "categories": {
+    "correct_after_window": 46,
+    "correct_in_window": 18
+   },
+   "latest_settle_after_window_ps": 169.99999999999756,
+   "setup_slack_min_ps": 7710.942378994976,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 13,
+   "cmd": "('LOCAL', 'TAG', 1)",
+   "reg": "tag",
+   "categories": {
+    "correct_in_window": 46,
+    "setup_fail": 18
+   },
+   "latest_settle_after_window_ps": null,
+   "setup_slack_min_ps": -2.4914686252244436,
+   "hold_slack_min_ps": 706.9911874203887,
+   "harness_check_violation": false
+  },
+  {
+   "i": 14,
+   "cmd": "('LOCAL', 'TAG', 'CAR')",
+   "reg": "tag",
+   "categories": {
+    "correct_after_window": 46,
+    "correct_in_window": 18
+   },
+   "latest_settle_after_window_ps": 149.99999999999804,
+   "setup_slack_min_ps": 57.83104306724527,
+   "hold_slack_min_ps": 8680.614763918049,
+   "harness_check_violation": false
+  },
+  {
+   "i": 16,
+   "cmd": "('LOCAL', 'RES', 0)",
+   "reg": "res",
+   "categories": {
+    "correct_after_window": 64
+   },
+   "latest_settle_after_window_ps": 249.99999999999892,
+   "setup_slack_min_ps": 3150.036117464569,
+   "hold_slack_min_ps": 5588.26740739659,
+   "harness_check_violation": false
+  },
+  {
+   "i": 18,
+   "cmd": "('OPR', 3, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": null,
+   "setup_slack_min_ps": 18963.51745091224,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 18,
+   "cmd": "('OPR', 3, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 28,
+    "correct_after_window": 36
+   },
+   "latest_settle_after_window_ps": 189.99999999999707,
+   "setup_slack_min_ps": 395.80861710322597,
+   "hold_slack_min_ps": 801.9472959113905,
+   "harness_check_violation": false
+  },
+  {
+   "i": 19,
+   "cmd": "('LOCAL', 'RES', 'CAR')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 28,
+    "correct_after_window": 36
+   },
+   "latest_settle_after_window_ps": 249.99999999999892,
+   "setup_slack_min_ps": -13.192776769672854,
+   "hold_slack_min_ps": 3433.2071483431723,
+   "harness_check_violation": false
+  },
+  {
+   "i": 20,
+   "cmd": "('OPR', 4, None, 'add')",
+   "reg": "car",
+   "categories": {
+    "correct_in_window": 64
+   },
+   "latest_settle_after_window_ps": null,
+   "setup_slack_min_ps": 23913.517439337807,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 20,
+   "cmd": "('OPR', 4, None, 'add')",
+   "reg": "res",
+   "categories": {
+    "correct_in_window": 30,
+    "correct_after_window": 34
+   },
+   "latest_settle_after_window_ps": 189.99999999999707,
+   "setup_slack_min_ps": 401.5793629608468,
+   "hold_slack_min_ps": Infinity,
+   "harness_check_violation": false
+  },
+  {
+   "i": 6,
+   "cmd": "('WB', 9, 'TAG')",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  },
+  {
+   "i": 15,
+   "cmd": "('WB', 10, 'TAG')",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  },
+  {
+   "i": 17,
+   "cmd": "('WB', 11, None)",
+   "reg": "wb",
+   "categories": {
+    "writeback_ok": 64
+   }
+  }
+ ],
+ "netlist_sha256": "69854ac79378e96a4e2e22b057e4f5e9b9b0f2e8f76618a381c8f6194ff19910"
+}

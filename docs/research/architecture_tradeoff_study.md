@@ -38,6 +38,16 @@ Applied identically to I+ and B2. The local-transfer path is device-identical in
 | M2: fixed completion-in-window | each command extended until its result is valid inside its window: local + k_l ticks, sense + k_s, writeback + k_w (SS, 64 columns: k_l ≈ 13, k_s ≈ 6 [M-red]) | local transfers 0.75 → ≈ 1.4 ns; sense commands +0.3 ns | none |
 | M3: dependency-aware issue | next command issues at the M1 rate; a consumer waits only if its producer is not valid at the consumer's use time. Measured dependency slack ≥ 0.7 ns at SS / 64 columns, so **no stalls occur in any tested sequence** | = M1 | a per-command completion table in the controller (static, per PVT class) |
 
+**Measured / derived throughput cost** (42 workloads, command counts from the functional model; latency against M1):
+
+| Contract | I+ (geomean / worst) | B2 (geomean / worst) |
+|---|---|---|
+| +4 ticks per local transfer: meets the present completion criterion at SS / 64 columns [M-red] | +0.8 % / +4.5 % | +0.5 % / +2.4 % |
+| Strict in-window completion: +13 local, +6 sense | +8.3 % / +21 % | +7.9 % / +15 % |
+| M3 (dependency-aware) | 0 % | 0 % |
+
+The I+ / B2 ratios are unchanged under every contract (both pay identically).
+
 **Recommendation [A]: M3**, formally specified as per-command "valid-by" times (a static table), with the worst-case column and a guard band. It keeps M1 throughput and gives the architecture a defined completion contract.
 - M2 is the fallback if the controller cannot track dependencies. Its cost is up to +13 ticks per local transfer.
 - The queued `t_lpost` sweeps verify that extra post-strobe ticks change only completion, not correctness. That is the property M2 relies on.
