@@ -8,12 +8,14 @@
 | Component | Version / pin | Source | Location |
 |---|---|---|---|
 | IHP DRC / LVS decks, KLayout tech, Magic tech, netgen setup | IHP-Open-PDK **e73adb4045731ddec21634146d536380057f6a26** (the same commit as the models) | separate sparse checkout of `ihp-sg13g2/libs.tech/{klayout,magic,netgen,parasitics}` | `/home/harshan/eda/IHP-Open-PDK-tech-e73adb4` |
-| KLayout (GUI / batch) | 0.30.0 | system package (already installed) | `/usr/bin/klayout` |
+| KLayout (GUI / batch), system | 0.30.0 | system package | `/usr/bin/klayout`: **not used for extraction** (KPEX needs ≥ 0.30.1 for the 2.5D engine; with 0.30.0 the IHP LVS deck stops at `flag_missing_ports`) |
+| **KLayout used by KPEX** | **0.30.14** | klayout.org `Ubuntu-26/klayout_0.30.14-1_amd64.deb`, sha256 `a119831d79687821b50373a5a3d9111ec052a6a7c899a5eda6cd6ef8e614bc3f`, unpacked with `dpkg -x` | `/home/harshan/eda/klayout-0.30.14/klayout-local` |
 | KLayout Python module | 0.30.14 | pip (dependency of KPEX) | `/home/harshan/eda/venv-kpex` |
 | KPEX (klayout-pex) | **0.11.1** | pip, dedicated venv; bundled `ihp-sg13g2` technology catalog (nominal scenario only) | `/home/harshan/eda/venv-kpex/bin/kpex` |
 | FasterCap | **6.4.0** (iic-jku fork; KPEX requires ≥ 6.4.0 for its numerical corrections) | release `FasterCap-6.4.0.linux-ubuntu24-amd64.tar.gz`, sha256 `051988f7987dba25ca64ab3a52bc68ad4522450c54f645b1ba580afaaaeba644` | `/home/harshan/eda/fastercap-6.4.0/FasterCap` |
 | wxWidgets base runtime (FasterCap dependency) | 3.2.9 | Ubuntu packages unpacked with `dpkg -x` (no root) | `/home/harshan/eda/local` |
-| Magic | **8.3.105** | Ubuntu package `magic_8.3.105+ds.1-1.1` unpacked locally; launcher and Tcl paths relocated (`magic-local`); `libGLU` / `libOpenGL` unpacked likewise | `/home/harshan/eda/local/usr/bin/magic-local` |
+| Magic (rejected) | 8.3.105 | Ubuntu package, unpacked locally | **rejects the extract section of the 2026 IHP tech file** (IHP requires ≥ 8.3.573); not used |
+| **Magic** | **8.3.709** (git 6ca126a, 2026-11-26) | built from source, headless (`--without-x`; Tcl / Tk / X11 headers from unpacked Ubuntu `-dev` packages); KPEX wrapper `magic-kpex` (stdin session) | `/home/harshan/eda/magic-8.3.709` |
 
 **Not installed:** netgen, a full DRC / LVS regression of the decks.
 
@@ -39,4 +41,9 @@ The structures are straight victim lines on Metal3 with separately labelled cond
 - FasterCap is run at KPEX defaults (tolerance and mesh as recorded in each run log).
 - The raw matrix symmetry is reported as a convergence indicator: the averaged matrix is symmetric by construction, while the raw one differs by the residual error.
 
-*Results: see `physical_scaling_model.md` §4.3 when the batch completes.*
+**Run history (kept outside the repository, `/home/harshan/eda/pexwork/old_klayout_0.30.0/`):**
+- The first batch ran with KLayout 0.30.0 and Magic 8.3.105. Its 2.5D and Magic results are **void** (non-conforming tools).
+- Two FasterCap runs in that batch did not converge at the default settings: S4_trunk and S3_dense_L2, both GMRES (FasterCap exit 75).
+- The clean pass (`pass3.sh`) re-runs every engine with KLayout 0.30.14 and Magic 8.3.709. It uses the Galerkin scheme (`--galerkin`) where GMRES does not converge, and adds a 1 % tolerance check on S3.
+
+*Results: see `physical_scaling_model.md` §4.3 when the pass completes.*
