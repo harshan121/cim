@@ -54,24 +54,33 @@ The variant predictions (§3) were recorded **before** their reduced-circuit sim
 - Width-dependent delay is **capacitive fan-out on a fixed-size global driver**, not wire propagation.
 - Wire RC becomes a first-order term only if the extracted R and C are well above the schematic model (§4).
 
-## 3. Alternatives: model predictions and measurements
+## 3. Alternatives: model predictions and measurements (SS 1.08 V −40 °C, tree delay to the slowest leaf)
 
-| Variant (SS 1.08 V −40 °C), tree delay | 64 | 128 | 256 | 512 [X] | 1024 [X] | Measured [M-red] |
+| Variant | 64 columns: model / **measured** | 128 | 256 | Pulse width at 256 (meas.) | Energy per pulse at 256 | Tree gate width at 256 |
 |---|---|---|---|---|---|---|
-| G0 existing (G = 16, global / local cbuf 2.4) | 297 | 377 | 542 | 896 | 1695 | 301 / 392 / 569 (64 / 128 / 256) |
-| G2 group 8 | 293 | 416 | 672 | 1217 | – | *queued* |
-| G2 group 32 | 371 | 428 | 548 | 806 | 1387 | *queued* |
-| G2 group 64 | 561 | 596 | 693 | 902 | 1373 | – |
-| G1 global driver sized by logical effort (2 stages, final NMOS 3 / 4 / 6 / 9 µm; 4 stages at 1024) | 294 | 346 | 427 | 569 | 721 | `le_g16` *queued* (equal-effort over the whole path; not identical to this global-only variant) |
-| G2 + one more level (branch buffer per 4 groups) | 297 | 418 | 515 | 724 | 1195 | `hier3_g16` *queued* |
-| G3 local pulse regeneration | – | – | – | – | – | `regen_g16` *queued* (adds a NAND / INV and a delay line per group: expected slower, not faster) |
+| G0 existing (G = 16, global / local cbuf 2.4) | 297 / **301** | 377 / **392** | 542 / **569** | 426 ps | 1993 fJ | 184 µm |
+| **G1 global driver sized by LE** (2 stages, final NMOS 3.1 / 4.5 / 6.4 µm; local unchanged) | 294 / **296** | 346 / **355** | 427 / **449** | **493 ps** | 2099 fJ (+5 %) | 196 µm |
+| Equal-effort whole path (LE global + local; 4 global stages at 256) | – / **292** | – / **362** | – / **577** | 373 ps | 2921 fJ (+47 %) | 429 µm |
+| G2 group 8 | 293 / **322** | 416 / **455** | 672 / **capture failure** (pulse collapse: 32 local loads on the fixed global driver) | – | – | – |
+| G2 group 32 | 371 / **328** | 428 / **397** | 548 / **531** | 456 ps | 1668 fJ | 97 µm (local slew 333 ps) |
+| G2+ extra hierarchy level (branch buffer per 4 groups) | 297 / **393** | 418 / **453** | 515 / **568** | 489 ps | 2287 fJ | 227 µm |
+| G3 local pulse regeneration (NAND + 5-inverter delay per group) | – / **424** | – / **493** | – / **629** | local pulse ≈ 230 ps | 2417 fJ | 323 µm |
 
-TT (model): G0 194 / 248 / 362 / 615 ps and G1 192 / 228 / 285 / 397 ps at 64 / 128 / 256 / 512.
+**Readings [M-red, model validated]:**
+1. Up to 64 columns all valid variants are within ±10 ps, except the added-stage variants (hierarchy +92 ps, regeneration +123 ps). **At 64 columns the lever is the command contract, not the tree.**
+2. **G1 is the only variant that improves wide arrays at low cost:** −37 ps at 128 and −120 ps (−21 %) at 256 columns; +5 % energy, +12 µm gate width. It also restores the pulse width at 256 columns (426 → 493 ps). The model predicted it within +5 %.
+3. **Rejected, measured:**
+   - equal-effort tapering of the whole path (adds stages, +47 % energy, no gain at 256);
+   - an extra hierarchy level;
+   - local pulse regeneration (adds a stage);
+   - group 8 (fails at 256);
+   - group 32: slightly faster at 256 but with a 333 ps local slew, which erodes the minimum-pulse-width margin.
+4. **Model accuracy:**
+   - existing / G1 / G32 within −12 … +10 % of measurement;
+   - it under-predicts the hierarchy variant (+32 % error: the extra stage's input slew is not modelled);
+   - it does not capture pulse collapse (G8 at 256).
 
-**Reading [A]:**
-1. Up to 64 columns all variants are within ±5 ps of each other. Distribution optimization cannot remove the intrinsic ≈ 200 ps plus the register's 430 ps. **At 64 columns the lever is the command contract, not the tree.**
-2. Beyond 128 columns the **global driver size** is the first lever: G1 halves the width-dependent term at 512 columns with two larger inverters, a trivial area cost. Extra hierarchy (G2+) helps less than G1 at the same width, because it adds a stage.
-3. Larger groups (32, 64) are worse up to 256 columns: the local final stage is overloaded.
+TT measurements of the variants are queued (model TT: G0 194 / 248 / 362, G1 192 / 228 / 285 ps).
 
 ## 4. Wire sensitivity (estimated physical interconnect)
 
