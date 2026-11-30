@@ -55,6 +55,14 @@ PROG = [("LOCAL", "CAR", 1), ("OP2", 0, 15, None, "add"), ("OP2", 1, 14, None, "
         ("OPR", 3, None, "add"), ("LOCAL", "RES", "CAR"), ("OPR", 4, None, "add")]
 
 
+# tightest producer -> consumer pairs among local transfers (CAR produced by a local transfer and consumed by the
+# immediately following one), all 64 columns switching together, both polarities; plus RES -> OPR feedback
+PROG_TIGHT = [("LOCAL", "CAR", 1), ("LOCAL", "RES", "CAR"), ("LOCAL", "CAR", 0), ("LOCAL", "RES", "CAR"),
+              ("LOCAL", "CAR", 1), ("LOCAL", "TAG", "CAR"), ("LOCAL", "CAR", 0), ("LOCAL", "TAG", "CAR"),
+              ("OP2", 0, 15, None, "add"), ("LOCAL", "RES", "CAR"), ("LOCAL", "CAR", 1), ("OPR", 3, None, "add"),
+              ("LOCAL", "RES", "CAR"), ("WB", 9, None)]
+
+
 def updates(xp):
     """which registers each command strobes."""
     u = []
@@ -82,6 +90,9 @@ def main():
                 t_lset=t_lset, t_lpost=t_lpost, strobe_w=sw, wl_driver="inv2", group=16, gbuf_wn=2.4, lbuf_wn=2.4,
                 read_single=True)
     C, tk = cfg.cols, cfg.tick
+    global PROG
+    if tag.startswith("tight"):
+        PROG = PROG_TIGHT
     mem = M.random_mem(16, C, seed=7)
     ticks, wins, xp = M.schedule(cfg, PROG)
     gold = M.golden(cfg, xp, mem, None)
