@@ -167,6 +167,47 @@ The instruction was to try distributed repeaters or segmentation before a larger
 - **Repeaters keep the pulse, but their delays add in series:** latency +590 … +780 ps and skew up to 1 ns. **Rejected** as a delay solution.
 - **The banked form failed through its spine driver, not through banking.** A 4 × 64 bank set with a G1-sized spine (`hier3gle`) is queued, so the bank comparison is not biased by an undersized root.
 
+### 4.3 Extracted control-wire capacitance (capacitance test structures; `pex_toolchain.md`, `results/v2.1/pex/cap_summary.json`)
+
+**Setup:**
+- Structures: Metal3 victim, 50 µm and 100 µm; ground and coupling capacitance separated by labelled conductors.
+- Engines: KPEX 0.11.1 with KLayout 0.30.14, the IHP ihp-sg13g2 catalog and nominal stack.
+- **Reference:** FasterCap 6.4.0 collocation. Its convergence check on S3: tolerance 5 % → 12.91 fF, tolerance 1 % → 13.10 fF (1.5 %).
+- Cross-checks: KPEX 2.5D and Magic 8.3.709 (CC).
+- End effect at 50 µm: ≤ 1 % (S3 vs S3 at 100 µm, Galerkin / 2.5D / Magic), so the values below are interior per-length values.
+
+| Structure | FasterCap (ref.) | 2.5D | Magic | Coupling share | C× of the model (incl. 2.81 / 2.4 pitch) |
+|---|---|---|---|---|---|
+| S1 isolated, min width | 0.067 fF/µm | 0.065 | 0.065 | – | 0.5 |
+| S2 over a Metal2 plate | 0.101 | 0.118 | 0.129 | – | 0.8–1.0 |
+| **S3 dense** (min space, plates above and below) | **0.258–0.262** (coupling 0.21–0.22 / ground 0.04–0.05) | 0.328 | 0.515 | 0.81–0.85 | **2.0–2.6** (Magic 4.0: outlier) |
+| S5 array-like environment (bitline pairs below, row lines above) | 0.260 | 0.299 | 0.486 | 0.84–0.94 | 2.0–2.3 |
+| S4 designed trunk, 0.6 µm / 0.6 µm | GMRES did not converge; Galerkin 0.230 | 0.291 | 0.296 | 0.35–0.46 | 1.8–2.3 |
+
+**Engine agreement.**
+- **Ground capacitance** agrees across the engines within ≈ 30 %.
+- **Same-layer coupling at minimum spacing** is the spread:
+  - 2.5D: +22 % vs FasterCap;
+  - Magic: ≈ 2× FasterCap. Magic's sidewall model overestimates at 0.21 µm; at 0.6 µm it agrees with 2.5D.
+- **Unresolved numerical issues:**
+  - FasterCap GMRES failed to converge on S4 and S3 at 100 µm at default settings;
+  - the Galerkin scheme converged but disagrees with collocation by +16 % (S3) to +93 % (S2).
+
+  Galerkin values are therefore marked **unverified**. FasterCap collocation agrees with the two other engines on S1 / S2 and is used as the reference.
+
+**Translation into the distributed RC model** (per µm, `scal21` scale factors incl. pitch; R from the drawn geometry, vias excluded):
+
+| Routing | R× | C× quiet neighbours | C× neighbours switching opposite (Miller 2 on the coupling) |
+|---|---|---|---|
+| Min-width Metal3, dense (array-like) | 1.27 (typical) … 1.9 (worst R) | **2.0 – 2.6** | **3.7 – 4.7** (0.045 + 2 × 0.215 … 0.06 + 2 × 0.268 fF/µm) |
+| Designed trunk, 0.6 µm / 0.6 µm | 0.40 … 0.50 | 1.8 – 2.3 | 2.2 – 2.9 (coupling share ≈ 0.4) |
+
+**Consequences for the tree results of §4.1 / §4.2:**
+1. The analytical "worst plausible quiet" case used in simulation (C × 3.19) **brackets the extracted dense quiet values (×2.0–2.6) from above**. G1 end-fed and centre-fed pass there.
+2. The extracted **Miller case (×3.7–4.7) matches the simulated Miller-worst corner (×4.59)**. There only the **centre-fed G1** stays valid (666 ps, width 382 ps); end-fed G1 fails.
+3. **With the designed trunk (0.6 µm), C ≤ ×2.9 even under Miller coupling.** The 4 × 64 fallback condition (C beyond ×3.2 under design spacing) is **not met**, so 2 × 128 centre-fed G1 remains the provisional organization.
+4. Remaining: vias and contacts (not in these structures), the real column-unit routing environment, and convergence of the field solver on wide-line geometry (S4).
+
 ## 5. Completion and dependency slack versus width
 
 `L` = launch → RES valid (tree + 430 ps register); dependency slack to the earliest RES consumer (writeback drive, measured 1.25 ns after the previous window end on the array).

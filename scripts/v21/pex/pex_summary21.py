@@ -63,14 +63,20 @@ def main():
     W = sys.argv[1]
     res = {}
     for s in L:
-        for eng, fn in (("fastercap", pairs_fc), ("2.5D", pairs_25d), ("magic", pairs_magic)):
-            sfx = {"fastercap": "fc", "2.5D": "25d", "magic": "magic"}[eng]
+        for eng, fn in (("fastercap", pairs_fc), ("fastercap_galerkin", pairs_fc), ("fastercap_tol01", pairs_fc),
+                        ("2.5D", pairs_25d), ("magic", pairs_magic)):
+            sfx = {"fastercap": "fc", "fastercap_galerkin": "fcg", "fastercap_tol01": "fc_tol01", "2.5D": "25d",
+                   "magic": "magic"}[eng]
+            log = os.path.join(W, f"out_{s}_{sfx}.log")
+            if eng.startswith("fastercap") and os.path.exists(log) and "didn't converge" in open(log).read():
+                res.setdefault(s, {})[eng + "_NOT_CONVERGED"] = None
+                continue
             p = fn(os.path.join(W, f"out_{s}_{sfx}"))
             if p:
                 res.setdefault(s, {})[eng] = victim(p)
     # per-length values; end-effect from S3 (FasterCap preferred)
     per = {}
-    for eng in ("fastercap", "2.5D", "magic"):
+    for eng in ("fastercap", "fastercap_galerkin", "2.5D", "magic"):
         a, b = res.get("S3_dense", {}).get(eng), res.get("S3_dense_L2", {}).get(eng)
         if a and b:
             k = {q: (b[q] - a[q]) / 50.0 for q in ("total", "coupling", "ground")}
@@ -81,6 +87,9 @@ def main():
         if s == "S3_dense_L2":
             continue
         for eng, v in res.get(s, {}).items():
+            if v is None:
+                table.setdefault(s, {})[eng] = None
+                continue
             ef = per.get(eng, per.get("fastercap", {})).get("end_fraction_50um", 0.0)
             cpu = v["total"] / L[s] * (1 - ef) if s != "S3_dense" else per.get(eng, {}).get(
                 "S3_interior_fF_per_um", {}).get("total", v["total"] / L[s])
@@ -94,6 +103,9 @@ def main():
     print(f"{'structure':12s} {'engine':9s} {'C tot fF':>8s} {'coupl':>7s} {'ground':>7s} {'share':>6s} {'fF/um':>7s} {'C x':>6s}")
     for s, d in table.items():
         for eng, v in d.items():
+            if v is None:
+                print(f"{s:12s} {eng}")
+                continue
             print(f"{s:12s} {eng:9s} {v['C_total_fF']:8.2f} {v['C_coupling_fF']:7.2f} {v['C_ground_fF']:7.2f} "
                   f"{(v['coupling_share'] or 0):6.2f} {v['C_per_um_fF']:7.3f} {v['C_scale_vs_model_incl_pitch']:6.2f}")
     print("S3 end effect / interior:", json.dumps(per, indent=1))

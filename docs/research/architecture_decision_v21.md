@@ -34,7 +34,7 @@
 | D1 | **I+ is the primary research architecture; B2 is the permanent reference.** B2's measured advantages are documented explicitly (§3): 2.5× sense margin, ≈ 4× rows per column unit, faster on single-operand feedback chains. **No claim of universal I+ superiority** | provisional decision, measured basis | after the column-unit layouts (area) and Monte Carlo (sense margin) |
 | D2 | **2 × 128 centre-fed G1 is the provisional 256-lane organization; 4 × 64 is the fallback** | provisional decision, measured timing / analytical area | after extraction of the control-wire C (capacitance test structures, then CTS-256) |
 | D3 | Official IHP DRC / LVS decks through a separate version-pinned checkout (e73adb4); existing PDK and models unchanged | done (`pex_toolchain.md`) | – |
-| D4 | KLayout + KPEX / FasterCap for capacitance test structures; Magic as an independent cross-check; ground and coupling C separately; translated into distributed RC | in progress (§4.1) | – |
+| D4 | KLayout + KPEX / FasterCap for capacitance test structures; Magic as an independent cross-check; ground and coupling C separately; translated into distributed RC | **done** (`physical_scaling_model.md` §4.3): dense min-pitch C ×2.0–2.6 (quiet), ×3.7–4.7 (Miller); designed trunk ≤ ×2.9 | full CTS-256 only if needed |
 | D5 | **No Monte Carlo yet.** Review the readiness criteria (§9) after deterministic timing closure and full regression | pending | after D6 and a full regression |
 | D6 | 2 × 128 simulation **prepared** for the 32 GB machine (memory estimate, reproducibility checks, selective saving), **not launched** until the final timing configuration and the interconnect assumptions are reviewed | prepared (`results/v2.1/queue/prep_2x128/`) | review of `t_carq`, k values and extracted C |
 | D7 | All results kept, including the failed I+ and B2 timing runs (they show the shared scaling bottleneck) | standing rule | – |
@@ -149,6 +149,11 @@ B2's advantages, measured and kept explicit:
 | Repeaters every 64 columns | – | 1230 ps, skew 840 ps (rejected) | 1450 ps |
 | 4 × 64 banks, G1 spine | 535 ps | 767 ps, width 459 ps | – |
 
+- **Extracted** (capacitance test structures, FasterCap reference) [measured, field solver]:
+  - dense min-pitch C ×2.0–2.6 (quiet) and ×3.7–4.7 (Miller);
+  - designed 0.6 µm trunk ≤ ×2.9.
+
+  The simulated wire corners bracket them: ×3.19 sits above the quiet values, and ×4.59 sits inside the Miller range.
 - At 128 columns everything is valid; G1: 355 / 467 / 531 ps.
 - FF: G1 at 256 is valid, skew ≤ 119 ps.
 - **Economical fix found: segmentation (centre feed), at zero extra devices.**
@@ -162,7 +167,7 @@ B2's advantages, measured and kept explicit:
 - Area within 1–3 % of the alternatives.
 - The same organization IHP uses for its SG13G2 SRAM macros.
 
-**Fallback: 4 × 64** (robust, but +100 … +190 ps tree delay and +11 % control energy), if the test structure shows C beyond ×3.2 under design spacing.
+**Fallback: 4 × 64** (robust, but +100 … +190 ps tree delay and +11 % control energy), if C exceeded ×3.2 under design spacing. **The capacitance test structures give ≤ ×2.9 for the designed trunk even under Miller coupling: the fallback is not triggered** [measured, field solver; vias and the real column environment not yet included].
 
 **1 × 64 stays the first-silicon vehicle.** It is the only fully transistor-validated array.
 
@@ -179,7 +184,7 @@ B2's advantages, measured and kept explicit:
 
 ## 7. Remaining physical-design uncertainties (ranked)
 
-1. **Control-wire capacitance** (×0.9 … ×4.6): decides 2 × 128 vs 4 × 64, and the G1 margin.
+1. **Control-wire capacitance:** now **extracted** for straight lines (dense ×2.0–2.6 quiet / ×3.7–4.7 Miller; designed trunk ≤ ×2.9). Remaining: vias, the real column-unit routing, field-solver convergence on wide lines (S4 GMRES), and the Galerkin / collocation disagreement.
 2. **Column-unit area and the RES-net capacitance:** the dominant register delay (431 ps of the 720 ps) and ≈ 90 % of the area.
 3. **Bitline C** (±50 %): row limits.
 4. **IR drop and Vref coupling** (I+ single-ended sensing: 370 mV margin at SS).

@@ -1,0 +1,463 @@
+{
+ "doc": "Summarize the capacitance test structures: ground vs coupling capacitance per engine, per-length values, and the\ntranslation into the distributed-RC wire model of scal21 / macro21.\n\n  python3 scripts/v21/pex/pex_summary21.py <pexwork_dir>   -> results/v2.1/pex/cap_summary.json (+ printed table)\n\nVictim conductor VIC. Coupling = VIC-NL + VIC-NR (same-layer neighbours). Ground = VIC to PB (Metal2 below), PT\n(Metal4 above) and substrate. Per-length interior values for the dense case: (C(100 um) - C(50 um)) / 50 um (end\neffect removed); for the other structures the S3 end-effect fraction is applied as a correction and stated.\nModel translation: C_scale = C_per_um / 0.15 fF/um x (2.81 / 2.4) (pitch), R from wire21 (sheet R x L / W, exact for a\ndrawn line; vias excluded). FasterCap = reference engine (field solver); 2.5D and MAGIC = cross-checks.\n",
+ "raw_victim": {
+  "S1_iso": {
+   "fastercap": {
+    "coupling": 0.0,
+    "ground": 3.3400000000000003,
+    "by": {
+     "sub!": 3.3400000000000003
+    },
+    "total": 3.3400000000000003
+   },
+   "fastercap_galerkin": {
+    "coupling": 0.0,
+    "ground": 4.68,
+    "by": {
+     "sub!": 4.68
+    },
+    "total": 4.68
+   },
+   "2.5D": {
+    "coupling": 0.0,
+    "ground": 3.274,
+    "by": {
+     "VSUBS": 3.274
+    },
+    "total": 3.274
+   },
+   "magic": {
+    "coupling": 0.0,
+    "ground": 3.26768,
+    "by": {
+     "sub": 3.26768
+    },
+    "total": 3.26768
+   }
+  },
+  "S2_plane": {
+   "fastercap": {
+    "coupling": 0.0,
+    "ground": 5.06,
+    "by": {
+     "sub!": 0.33999999999999997,
+     "PB": 4.72
+    },
+    "total": 5.06
+   },
+   "fastercap_galerkin": {
+    "coupling": 0.0,
+    "ground": 9.79,
+    "by": {
+     "sub!": 0.94,
+     "PB": 8.85
+    },
+    "total": 9.79
+   },
+   "2.5D": {
+    "coupling": 0.0,
+    "ground": 5.891,
+    "by": {
+     "PB": 5.552,
+     "VSUBS": 0.339
+    },
+    "total": 5.891
+   },
+   "magic": {
+    "coupling": 0.0,
+    "ground": 6.46059,
+    "by": {
+     "PB": 5.26298,
+     "sub": 1.19761
+    },
+    "total": 6.46059
+   }
+  },
+  "S3_dense": {
+   "fastercap": {
+    "coupling": 11.0,
+    "ground": 1.9100000000000001,
+    "by": {
+     "sub!": 0.03,
+     "PB": 0.93,
+     "NL": 5.5,
+     "NR": 5.5,
+     "PT": 0.95
+    },
+    "total": 12.91
+   },
+   "fastercap_galerkin": {
+    "coupling": 11.91,
+    "ground": 3.13,
+    "by": {
+     "sub!": 0.1,
+     "PB": 1.45,
+     "NL": 5.83,
+     "NR": 6.08,
+     "PT": 1.58
+    },
+    "total": 15.04
+   },
+   "fastercap_tol01": {
+    "coupling": 10.56,
+    "ground": 2.54,
+    "by": {
+     "sub!": 0.01,
+     "PB": 1.25,
+     "NL": 5.28,
+     "NR": 5.28,
+     "PT": 1.28
+    },
+    "total": 13.100000000000001
+   },
+   "2.5D": {
+    "coupling": 13.38,
+    "ground": 3.057,
+    "by": {
+     "NL": 6.69,
+     "NR": 6.69,
+     "PB": 1.614,
+     "PT": 1.441,
+     "VSUBS": 0.002
+    },
+    "total": 16.437
+   },
+   "magic": {
+    "coupling": 22.8358,
+    "ground": 2.9458,
+    "by": {
+     "PB": 1.55799,
+     "NL": 11.4179,
+     "NR": 11.4179,
+     "PT": 1.38781
+    },
+    "total": 25.781599999999997
+   }
+  },
+  "S3_dense_L2": {
+   "fastercap_NOT_CONVERGED": null,
+   "fastercap_galerkin": {
+    "coupling": 23.880000000000003,
+    "ground": 6.05,
+    "by": {
+     "sub!": 0.11,
+     "PB": 2.91,
+     "NL": 11.8,
+     "NR": 12.08,
+     "PT": 3.03
+    },
+    "total": 29.930000000000003
+   },
+   "2.5D": {
+    "coupling": 26.758,
+    "ground": 6.076,
+    "by": {
+     "NL": 13.379,
+     "NR": 13.379,
+     "PB": 3.208,
+     "PT": 2.866,
+     "VSUBS": 0.002
+    },
+    "total": 32.833999999999996
+   },
+   "magic": {
+    "coupling": 45.6716,
+    "ground": 5.85915,
+    "by": {
+     "PB": 3.09804,
+     "NL": 22.8358,
+     "NR": 22.8358,
+     "PT": 2.76111
+    },
+    "total": 51.53075
+   }
+  },
+  "S4_trunk": {
+   "fastercap_NOT_CONVERGED": null,
+   "fastercap_galerkin": {
+    "coupling": 4.02,
+    "ground": 7.609999999999999,
+    "by": {
+     "PB": 3.79,
+     "NL": 1.99,
+     "NR": 2.03,
+     "PT": 3.82
+    },
+    "total": 11.629999999999999
+   },
+   "2.5D": {
+    "coupling": 6.3,
+    "ground": 8.277,
+    "by": {
+     "NL": 3.15,
+     "NR": 3.15,
+     "PB": 4.349,
+     "PT": 3.921,
+     "VSUBS": 0.007
+    },
+    "total": 14.576999999999998
+   },
+   "magic": {
+    "coupling": 6.789,
+    "ground": 8.017520000000001,
+    "by": {
+     "PB": 4.21126,
+     "NL": 3.3945,
+     "NR": 3.3945,
+     "PT": 3.78961,
+     "sub": 0.01665
+    },
+    "total": 14.80652
+   }
+  },
+  "S5_column": {
+   "fastercap": {
+    "coupling": 10.91,
+    "ground": 2.11,
+    "by": {
+     "sub!": 0.08,
+     "PB": 0.87,
+     "NR": 5.48,
+     "NL": 5.43,
+     "PT": 1.16
+    },
+    "total": 13.02
+   },
+   "fastercap_galerkin": {
+    "coupling": 12.33,
+    "ground": 2.0999999999999996,
+    "by": {
+     "sub!": 0.11,
+     "PB": 0.93,
+     "NR": 6.12,
+     "NL": 6.21,
+     "PT": 1.06
+    },
+    "total": 14.43
+   },
+   "2.5D": {
+    "coupling": 13.38,
+    "ground": 1.629,
+    "by": {
+     "NL": 6.69,
+     "NR": 6.69,
+     "PB": 0.512,
+     "PT": 0.879,
+     "VSUBS": 0.238
+    },
+    "total": 15.009
+   },
+   "magic": {
+    "coupling": 22.8358,
+    "ground": 1.50723,
+    "by": {
+     "PB": 0.48158,
+     "NL": 11.4179,
+     "NR": 11.4179,
+     "PT": 0.82546,
+     "sub": 0.20019
+    },
+    "total": 24.34303
+   }
+  }
+ },
+ "S3_per_length": {
+  "fastercap_galerkin": {
+   "S3_interior_fF_per_um": {
+    "total": 0.29780000000000006,
+    "coupling": 0.23940000000000006,
+    "ground": 0.0584
+   },
+   "end_fraction_50um": 0.009973404255318785
+  },
+  "2.5D": {
+   "S3_interior_fF_per_um": {
+    "total": 0.3279399999999999,
+    "coupling": 0.26755999999999996,
+    "ground": 0.060379999999999996
+   },
+   "end_fraction_50um": 0.0024335340998969945
+  },
+  "magic": {
+   "S3_interior_fF_per_um": {
+    "total": 0.514983,
+    "coupling": 0.45671599999999996,
+    "ground": 0.058266999999999985
+   },
+   "end_fraction_50um": 0.0012586495795450237
+  }
+ },
+ "table": {
+  "S1_iso": {
+   "fastercap": {
+    "C_total_fF": 3.3400000000000003,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 3.3400000000000003,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.06680000000000001,
+    "C_scale_vs_model_incl_pitch": 0.5214111111111113
+   },
+   "fastercap_galerkin": {
+    "C_total_fF": 4.68,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 4.68,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.09266648936170215,
+    "C_scale_vs_model_incl_pitch": 0.723313430851064
+   },
+   "2.5D": {
+    "C_total_fF": 3.274,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 3.274,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.06532065218713874,
+    "C_scale_vs_model_incl_pitch": 0.509863979571833
+   },
+   "magic": {
+    "C_total_fF": 3.26768,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 3.26768,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.06527134271883825,
+    "C_scale_vs_model_incl_pitch": 0.5094790917775986
+   }
+  },
+  "S2_plane": {
+   "fastercap": {
+    "C_total_fF": 5.06,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 5.06,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.1012,
+    "C_scale_vs_model_incl_pitch": 0.7899222222222222
+   },
+   "fastercap_galerkin": {
+    "C_total_fF": 9.79,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 9.79,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.19384720744680856,
+    "C_scale_vs_model_incl_pitch": 1.513085147015367
+   },
+   "2.5D": {
+    "C_total_fF": 5.891,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 5.891,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.11753328101235012,
+    "C_scale_vs_model_incl_pitch": 0.9174125545686218
+   },
+   "magic": {
+    "C_total_fF": 6.46059,
+    "C_coupling_fF": 0.0,
+    "C_ground_fF": 6.46059,
+    "coupling_share": 0.0,
+    "C_per_um_fF": 0.12904916762225774,
+    "C_scale_vs_model_incl_pitch": 1.0073004472737341
+   }
+  },
+  "S3_dense": {
+   "fastercap": {
+    "C_total_fF": 12.91,
+    "C_coupling_fF": 11.0,
+    "C_ground_fF": 1.9100000000000001,
+    "coupling_share": 0.8520526723470178,
+    "C_per_um_fF": 0.2582,
+    "C_scale_vs_model_incl_pitch": 2.0153944444444445
+   },
+   "fastercap_galerkin": {
+    "C_total_fF": 15.04,
+    "C_coupling_fF": 11.91,
+    "C_ground_fF": 3.13,
+    "coupling_share": 0.7918882978723405,
+    "C_per_um_fF": 0.29780000000000006,
+    "C_scale_vs_model_incl_pitch": 2.3244944444444453
+   },
+   "fastercap_tol01": {
+    "C_total_fF": 13.100000000000001,
+    "C_coupling_fF": 10.56,
+    "C_ground_fF": 2.54,
+    "coupling_share": 0.8061068702290076,
+    "C_per_um_fF": 0.262,
+    "C_scale_vs_model_incl_pitch": 2.045055555555556
+   },
+   "2.5D": {
+    "C_total_fF": 16.437,
+    "C_coupling_fF": 13.38,
+    "C_ground_fF": 3.057,
+    "coupling_share": 0.8140171564154043,
+    "C_per_um_fF": 0.3279399999999999,
+    "C_scale_vs_model_incl_pitch": 2.5597538888888884
+   },
+   "magic": {
+    "C_total_fF": 25.781599999999997,
+    "C_coupling_fF": 22.8358,
+    "C_ground_fF": 2.9458,
+    "coupling_share": 0.8857402178297701,
+    "C_per_um_fF": 0.514983,
+    "C_scale_vs_model_incl_pitch": 4.019728416666667
+   }
+  },
+  "S4_trunk": {
+   "fastercap_NOT_CONVERGED": null,
+   "fastercap_galerkin": {
+    "C_total_fF": 11.629999999999999,
+    "C_coupling_fF": 4.02,
+    "C_ground_fF": 7.609999999999999,
+    "coupling_share": 0.3456577815993121,
+    "C_per_um_fF": 0.23028018617021281,
+    "C_scale_vs_model_incl_pitch": 1.7974647864952724
+   },
+   "2.5D": {
+    "C_total_fF": 14.576999999999998,
+    "C_coupling_fF": 6.3,
+    "C_ground_fF": 8.277,
+    "coupling_share": 0.4321876929409344,
+    "C_per_um_fF": 0.290830527468516,
+    "C_scale_vs_model_incl_pitch": 2.270093839407028
+   },
+   "magic": {
+    "C_total_fF": 14.80652,
+    "C_coupling_fF": 6.789,
+    "C_ground_fF": 8.017520000000001,
+    "coupling_share": 0.458514222112961,
+    "C_per_um_fF": 0.29575767559654953,
+    "C_scale_vs_model_incl_pitch": 2.3085529678508454
+   }
+  },
+  "S5_column": {
+   "fastercap": {
+    "C_total_fF": 13.02,
+    "C_coupling_fF": 10.91,
+    "C_ground_fF": 2.11,
+    "coupling_share": 0.8379416282642089,
+    "C_per_um_fF": 0.26039999999999996,
+    "C_scale_vs_model_incl_pitch": 2.0325666666666664
+   },
+   "fastercap_galerkin": {
+    "C_total_fF": 14.43,
+    "C_coupling_fF": 12.33,
+    "C_ground_fF": 2.0999999999999996,
+    "coupling_share": 0.8544698544698545,
+    "C_per_um_fF": 0.28572167553191496,
+    "C_scale_vs_model_incl_pitch": 2.230216411790781
+   },
+   "2.5D": {
+    "C_total_fF": 15.009,
+    "C_coupling_fF": 13.38,
+    "C_ground_fF": 1.629,
+    "coupling_share": 0.8914651209274436,
+    "C_per_um_fF": 0.2994495017338929,
+    "C_scale_vs_model_incl_pitch": 2.337369721867331
+   },
+   "magic": {
+    "C_total_fF": 24.34303,
+    "C_coupling_fF": 22.8358,
+    "C_ground_fF": 1.50723,
+    "coupling_share": 0.938083714311653,
+    "C_per_um_fF": 0.48624781311051296,
+    "C_scale_vs_model_incl_pitch": 3.795434319001504
+   }
+  }
+ }
+}

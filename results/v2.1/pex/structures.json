@@ -1,0 +1,59 @@
+{
+ "doc": "Capacitance test structures for the control-wire C range (SG13G2), scripted GDS (KLayout Python module).\n\n  <kpex venv>/bin/python scripts/v21/pex/capstruct21.py <out_dir>   -> <out_dir>/<name>.gds + structures.json\n\nEach structure is a straight victim line of length L in Metal3 (the trunk layer of the plan), with separately labelled\nconductors so the extracted matrix gives ground and coupling capacitance SEPARATELY:\n  VIC  victim (Metal3)            NL / NR  same-layer neighbours (Metal3)\n  PB   Metal2 conductor(s) below  PT       Metal4 conductor(s) above\nStructures (layer numbers: SG13G2 map, Metal2 10/0, Metal3 30/0, Metal4 50/0, labels datatype 25):\n  S1_iso       min-width (0.20 um) victim, nothing else (substrate only): reference for the solver setup\n  S2_plane     min-width victim over a solid Metal2 plate (PB): the one-plane case of wire21\n  S3_dense     min-width victim, min-space (0.21 um) neighbours, solid Metal2 plate below and Metal4 plate above:\n               the \"dense, quiet neighbours\" bound of wire21\n  S4_trunk     0.6 um victim, 0.6 um space neighbours, plates above and below: the designed trunk of wire21\n  S5_column    min-width victim over the array environment instead of plates: vertical Metal2 bitline pairs at the\n               IHP column pitch (2.81 um; 0.2 um lines, 0.21 um space inside a pair) and horizontal Metal4 lines at the\n               IHP row pitch (1.07 um, 0.2 um wide) above; min-space Metal3 neighbours\n  S3_dense_L2  S3 with twice the length: end-effect / per-length convergence check\nPlates and environment extend 5 um beyond the victim ends and laterally, so the per-length values are interior values\nafter subtracting the end effect (S3 vs S3_L2).\n",
+ "structures": {
+  "S1_iso": {
+   "w": 0.2,
+   "s": 0.21,
+   "L": 50.0,
+   "neighbours": false,
+   "below": null,
+   "above": null,
+   "gds": "/home/harshan/eda/pexwork/gds/S1_iso.gds"
+  },
+  "S2_plane": {
+   "w": 0.2,
+   "s": 0.21,
+   "L": 50.0,
+   "neighbours": false,
+   "below": "plate",
+   "above": null,
+   "gds": "/home/harshan/eda/pexwork/gds/S2_plane.gds"
+  },
+  "S3_dense": {
+   "w": 0.2,
+   "s": 0.21,
+   "L": 50.0,
+   "neighbours": true,
+   "below": "plate",
+   "above": "plate",
+   "gds": "/home/harshan/eda/pexwork/gds/S3_dense.gds"
+  },
+  "S3_dense_L2": {
+   "w": 0.2,
+   "s": 0.21,
+   "L": 100.0,
+   "neighbours": true,
+   "below": "plate",
+   "above": "plate",
+   "gds": "/home/harshan/eda/pexwork/gds/S3_dense_L2.gds"
+  },
+  "S4_trunk": {
+   "w": 0.6,
+   "s": 0.6,
+   "L": 50.0,
+   "neighbours": true,
+   "below": "plate",
+   "above": "plate",
+   "gds": "/home/harshan/eda/pexwork/gds/S4_trunk.gds"
+  },
+  "S5_column": {
+   "w": 0.2,
+   "s": 0.21,
+   "L": 50.0,
+   "neighbours": true,
+   "below": "bitlines",
+   "above": "rows",
+   "gds": "/home/harshan/eda/pexwork/gds/S5_column.gds"
+  }
+ }
+}

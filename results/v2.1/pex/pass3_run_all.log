@@ -1,0 +1,50 @@
+23:48:16 start S1_iso 25d
+23:48:21 end 0 S1_iso 25d
+23:48:21 start S1_iso magic
+23:48:22 end 0 S1_iso magic
+23:48:22 start S1_iso fc
+23:48:36 end 0 S1_iso fc
+23:48:36 start S1_iso fcg
+23:48:45 end 0 S1_iso fcg
+23:48:45 start S2_plane 25d
+23:48:49 end 0 S2_plane 25d
+23:48:49 start S2_plane magic
+23:48:50 end 0 S2_plane magic
+23:48:50 start S2_plane fc
+23:50:03 end 0 S2_plane fc
+23:50:03 start S2_plane fcg
+23:50:48 end 0 S2_plane fcg
+23:50:48 start S3_dense 25d
+23:50:51 end 0 S3_dense 25d
+23:50:51 start S3_dense magic
+23:50:52 end 0 S3_dense magic
+23:50:52 start S3_dense fc
+23:58:05 end 0 S3_dense fc
+23:58:05 start S3_dense fcg
+00:07:49 end 0 S3_dense fcg
+00:07:49 start S4_trunk 25d
+00:07:54 end 0 S4_trunk 25d
+00:07:54 start S4_trunk magic
+00:07:55 end 0 S4_trunk magic
+00:07:55 start S4_trunk fc
+00:11:42 end 0 S4_trunk fc
+00:11:42 start S4_trunk fcg
+00:14:21 end 0 S4_trunk fcg
+00:14:21 start S5_column 25d
+00:14:25 end 0 S5_column 25d
+00:14:25 start S5_column magic
+00:14:26 end 0 S5_column magic
+00:14:26 start S5_column fc
+00:22:20 end 0 S5_column fc
+00:22:20 start S5_column fcg
+00:28:51 end 0 S5_column fcg
+00:28:51 start S3_dense_L2 25d
+00:28:54 end 0 S3_dense_L2 25d
+00:28:54 start S3_dense_L2 magic
+00:28:55 end 0 S3_dense_L2 magic
+00:28:55 start S3_dense_L2 fc
+00:33:56 end 0 S3_dense_L2 fc
+00:33:56 start S3_dense_L2 fcg
+00:48:35 end 0 S3_dense_L2 fcg
+00:48:35 start S3_dense fc_tol01
+01:11:38 end 0 S3_dense fc_tol01
