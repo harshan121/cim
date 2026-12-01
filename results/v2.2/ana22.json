@@ -1,0 +1,236 @@
+{
+ "doc": "V2.2 analytical part: dual-mode sensing, shared compute periphery, updated equal-capacity cost model.\n\n  python3 scripts/v22/ana22.py   -> results/v2.2/ana22.json\n\nInputs: measured per-command costs (characterization/v21_primitive_costs_ss64.csv), bench21 workloads (42),\nE3 (results/v2.2/e3_rows.json: row capacity / w_min of both real columns), E4 (results/v2.2/e4_standby.json),\nrootcause22 C_BL model. Analytical only: no circuit is changed or simulated here.\n\n1. Dual-mode sensing (I+): single-operand commands (READ, OPR) read ONE row; turning on both wordlines of that\n   row gives an ordinary differential read of the split cell (BL = q, BLB = not q). Options:\n     DM-A  third StrongARM (15 T) on (BL, BLB) + a 2:1 operand select (6 T)                      = +21 T / column\n     DM-B  re-use SA1: a CMOS transmission-gate pair switches its reference input from the Vref tap to BLB\n           (2 TG = 4 T) + a local control inverter (2 T)                                          = +6 T / column\n   Timing: the single-operand commands then use the B2 sense window and t_sa (the differential w_min measured in\n   E3 on the real B2 column; the split-cell same-row read was shown equal to it in V2.2 / rootcause22 \u00a74.2):\n   READ / OPR take the measured B2 command time (3.25 ns) instead of 4.00 ns. Energy: the I+ measured command\n   energy (conservative: DM-B fires one SA instead of two for READ; the TG adds ~2 fF to BLB, < 3 % of C_BL(16)).\n2. Shared compute periphery across k shallow banks (D6CIM-like hierarchy, one bank active per command):\n   per bank and column: precharge (3 T) + 2 SAs (30 T) + output select TGs (8 T) + write-path bitline switches (4 T)\n   shared per column: LUT 32 + carry 22 + result select 18 + operand mux 22 + RES / TAG flip-flops 36 +\n   carry latch 24 + write path 32 = 186 T (+ k-way select already counted per bank)\n   Lanes stay 64 (one active bank): capacity-oriented, not throughput-oriented.\n3. Equal-capacity cost model (16 kb per 64 lanes) with MEASURED standby power (E4, FF 125 C and TT) and the\n   re-priced active energy; energy per operation vs duty cycle; break-even idle time.\n",
+ "dual_mode": {
+  "baseline_16rows": {
+   "energy": 0.8303159817057922,
+   "latency": 0.7778244135892222,
+   "edp": 0.6458400415640672,
+   "b2_faster": {
+    "chain_long": 1.134,
+    "parity16": 1.157,
+    "bitmap_filter8": 1.088
+   },
+   "feedback": {
+    "chain_long": 1.134,
+    "parity16": 1.157,
+    "bitmap_filter8": 1.088,
+    "chain_short": 0.963
+   }
+  },
+  "DM-A": {
+   "added_T_per_column": 21,
+   "column_T": 240,
+   "column_area_increase": 0.0958904109589041,
+   "energy": 0.8303159817057922,
+   "latency": 0.7594226217759301,
+   "edp": 0.6305607397294679,
+   "b2_faster": {},
+   "feedback": {
+    "chain_long": 0.95,
+    "parity16": 0.962,
+    "bitmap_filter8": 0.926,
+    "chain_short": 0.861
+   }
+  },
+  "DM-B": {
+   "added_T_per_column": 6,
+   "column_T": 225,
+   "column_area_increase": 0.0273972602739726,
+   "energy": 0.8303159817057922,
+   "latency": 0.7594226217759301,
+   "edp": 0.6305607397294679,
+   "b2_faster": {},
+   "feedback": {
+    "chain_long": 0.95,
+    "parity16": 0.962,
+    "bitmap_filter8": 0.926,
+    "chain_short": 0.861
+   }
+  }
+ },
+ "sharing": {
+  "per_bank_T": 45,
+  "shared_T": 186,
+  "1x256_a2.5": {
+   "replicated_vs_B2": 1.0762737700322387,
+   "shared_vs_B2": 1.0981749053870955
+  },
+  "2x128_a2.5": {
+   "replicated_vs_B2": 1.475969490258375,
+   "shared_vs_B2": 1.1803041629678084
+  },
+  "4x64_a2.5": {
+   "replicated_vs_B2": 2.275360930710648,
+   "shared_vs_B2": 1.3445626781292344
+  },
+  "1x256_a4.0": {
+   "replicated_vs_B2": 1.0699385822110405,
+   "shared_vs_B2": 1.0976875832470032
+  },
+  "2x128_a4.0": {
+   "replicated_vs_B2": 1.57635785111736,
+   "shared_vs_B2": 1.2017463371318633
+  },
+  "4x64_a4.0": {
+   "replicated_vs_B2": 2.5891963889299987,
+   "shared_vs_B2": 1.4098638449015837
+  }
+ },
+ "capacity": {
+  "configs": {
+   "I+_1x256": {
+    "energy": 0.9042412189104575,
+    "latency": 0.8215334164563637,
+    "edp": 0.7428643778721747,
+    "b2_faster": {
+     "chain_short": 1.031,
+     "chain_long": 1.228,
+     "parity16": 1.255,
+     "bitmap_filter8": 1.176
+    },
+    "feedback": {
+     "chain_long": 1.228,
+     "parity16": 1.255,
+     "bitmap_filter8": 1.176,
+     "chain_short": 1.031
+    },
+    "extra_ticks": 15,
+    "w_min_ns": null,
+    "bank_standby_uW": {
+     "tt": 0.7784708890907369,
+     "ff": 214.9611606636034
+    }
+   },
+   "I+_2x128": {
+    "energy": 0.7373407567621756,
+    "latency": 0.7279585235156731,
+    "edp": 0.5367534886205224,
+    "b2_faster": {
+     "chain_long": 1.054,
+     "parity16": 1.075,
+     "bitmap_filter8": 1.013
+    },
+    "feedback": {
+     "chain_long": 1.054,
+     "parity16": 1.075,
+     "bitmap_filter8": 1.013,
+     "chain_short": 0.899
+    },
+    "extra_ticks": 1,
+    "w_min_ns": null,
+    "bank_standby_uW": {
+     "tt": 0.4867422841144856,
+     "ff": 123.0962626410789
+    }
+   },
+   "I+_4x64": {
+    "energy": 0.6658307205063339,
+    "latency": 0.721257102186588,
+    "edp": 0.48023513601920637,
+    "b2_faster": {
+     "chain_long": 1.042,
+     "parity16": 1.062,
+     "bitmap_filter8": 1.002
+    },
+    "feedback": {
+     "chain_long": 1.042,
+     "parity16": 1.062,
+     "bitmap_filter8": 1.002,
+     "chain_short": 0.89
+    },
+    "extra_ticks": 0,
+    "w_min_ns": null,
+    "bank_standby_uW": {
+     "tt": 0.3408815404102873,
+     "ff": 77.16138968626983
+    }
+   },
+   "B2_1x256": {
+    "extra_ticks": 6,
+    "w_min_ns": null,
+    "bank_standby_uW": {
+     "tt": 0.7082123028826772,
+     "ff": 208.71465445343884
+    }
+   }
+  },
+  "duty_energy_ratio": {
+   "tt|1.0": {
+    "I+_1x256": 0.9042412189104575,
+    "I+_2x128": 0.7374579388879438,
+    "I+_4x64": 0.6660736366860315
+   },
+   "tt|0.5": {
+    "I+_1x256": 0.9042449285457391,
+    "I+_2x128": 0.7375198842149412,
+    "I+_4x64": 0.6662417676012101
+   },
+   "tt|0.1": {
+    "I+_1x256": 0.9042744627568948,
+    "I+_2x128": 0.7380143533213547,
+    "I+_4x64": 0.6675838765217355
+   },
+   "tt|0.01": {
+    "I+_1x256": 0.904589897901217,
+    "I+_2x128": 0.7434465256180942,
+    "I+_4x64": 0.6823317298047255
+   },
+   "tt|0.001": {
+    "I+_1x256": 0.9065463748879129,
+    "I+_2x128": 0.787256107214066,
+    "I+_4x64": 0.801567575265183
+   },
+   "ff|1.0": {
+    "I+_1x256": 0.9042412189104575,
+    "I+_2x128": 0.7669547564957472,
+    "I+_4x64": 0.7207592571358076
+   },
+   "ff|0.5": {
+    "I+_1x256": 0.901459557777523,
+    "I+_2x128": 0.7728768335495457,
+    "I+_4x64": 0.7427297933600374
+   },
+   "ff|0.1": {
+    "I+_1x256": 0.8858058440339907,
+    "I+_2x128": 0.8018539548808601,
+    "I+_4x64": 0.8511305444240767
+   },
+   "ff|0.01": {
+    "I+_1x256": 0.8554330472495405,
+    "I+_2x128": 0.846695248198413,
+    "I+_4x64": 1.0209694349172507
+   },
+   "ff|0.001": {
+    "I+_1x256": 0.8471947706454399,
+    "I+_2x128": 0.8573248737709679,
+    "I+_4x64": 1.0614466249423098
+   }
+  },
+  "breakeven": {
+   "tt|I+_1x256": {
+    "breakeven_duty": null,
+    "note": "I+ lower energy at every duty cycle"
+   },
+   "tt|I+_2x128": {
+    "breakeven_duty": null,
+    "note": "I+ lower energy at every duty cycle"
+   },
+   "tt|I+_4x64": {
+    "breakeven_duty": 0.0002666002509957935,
+    "energy_ratio_at_full_duty": 0.6660736366860315
+   },
+   "ff|I+_1x256": {
+    "breakeven_duty": null,
+    "note": "I+ lower energy at every duty cycle"
+   },
+   "ff|I+_2x128": {
+    "breakeven_duty": null,
+    "note": "I+ lower energy at every duty cycle"
+   },
+   "ff|I+_4x64": {
+    "breakeven_duty": 0.015623402245504518,
+    "energy_ratio_at_full_duty": 0.7207592571358076
+   }
+  }
+ }
+}

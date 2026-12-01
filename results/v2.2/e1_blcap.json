@@ -1,0 +1,151 @@
+{
+ "doc": "Reduce the bitline-structure extractions (blstruct22.py + run_bl.sh) to per-row capacitances for col22.\n\n  python3 scripts/v22/pex/blcap22.py <pexwork_v22_dir>   -> results/v2.2/e1_blcap.json\n\nPer row = (C(32 rows) - C(16 rows)) / 16 (end effects removed). Victim = BL of the centre column.\n  cc_in   BL <-> BLB (same column)\n  cc_out  BL <-> lines of the neighbouring columns (LBL, LBLB, RBL, RBLB; summed: one aggressor per side in col22)\n  cg      everything else (supply shields S*, WL straps, substrate) -> AC ground in col22\nSets: foundry (FasterCap collocation; Galerkin and 2.5D reported as cross-checks), unshielded (supply lines removed),\nminpitch (the earlier S3_dense structure: min width / min space neighbours, cap_summary.json, FasterCap), none\n(the schematic model, 0.18 fF to ground). In col22 the minpitch / unshielded coupling to BLB is cc_in and to the far\nside neighbour is cc_out.\n",
+ "raw_victim_fF": {
+  "BLF_16_fc": {
+   "cc_in": 0.07,
+   "cc_out": 0.01,
+   "cg": 3.44,
+   "total": 3.52
+  },
+  "BLF_16_fcg": {
+   "cc_in": 0.06,
+   "cc_out": 0.0,
+   "cg": 3.9699999999999998,
+   "total": 4.029999999999999
+  },
+  "BLF_16_25d": {
+   "cc_in": 0.0,
+   "cc_out": 0.0,
+   "cg": 3.954,
+   "total": 3.954
+  },
+  "BLF_32_fc": {
+   "cc_in": 0.13,
+   "cc_out": 0.03,
+   "cg": 6.849999999999999,
+   "total": 7.009999999999999
+  },
+  "BLF_32_fcg": {
+   "cc_in": 0.13,
+   "cc_out": 0.0,
+   "cg": 7.579999999999999,
+   "total": 7.709999999999999
+  },
+  "BLF_32_25d": {
+   "cc_in": 0.0,
+   "cc_out": 0.0,
+   "cg": 7.897,
+   "total": 7.897
+  },
+  "BLU_16_fc": {
+   "cc_in": 0.55,
+   "cc_out": 0.22999999999999998,
+   "cg": 1.32,
+   "total": 2.1
+  },
+  "BLU_16_fcg": {
+   "cc_in": 0.57,
+   "cc_out": 0.16,
+   "cg": 1.93,
+   "total": 2.6599999999999997
+  },
+  "BLU_16_25d": {
+   "cc_in": 0.759,
+   "cc_out": 0.396,
+   "cg": 0.8540000000000001,
+   "total": 2.0090000000000003
+  },
+  "BLU_32_fc": {
+   "cc_in": 1.1,
+   "cc_out": 0.47,
+   "cg": 2.58,
+   "total": 4.15
+  },
+  "BLU_32_fcg": {
+   "cc_in": 1.34,
+   "cc_out": 0.52,
+   "cg": 2.8499999999999996,
+   "total": 4.71
+  },
+  "BLU_32_25d": {
+   "cc_in": 1.518,
+   "cc_out": 0.793,
+   "cg": 1.699,
+   "total": 4.01
+  }
+ },
+ "converged": {
+  "BLF_16_fc": true,
+  "BLF_16_fcg": true,
+  "BLF_16_25d": true,
+  "BLF_32_fc": true,
+  "BLF_32_fcg": true,
+  "BLF_32_25d": true,
+  "BLU_16_fc": true,
+  "BLU_16_fcg": true,
+  "BLU_16_25d": true,
+  "BLU_32_fc": true,
+  "BLU_32_fcg": true,
+  "BLU_32_25d": true
+ },
+ "per_row_all_engines_fF": {
+  "foundry_fc": {
+   "cc_in": 0.00375,
+   "cc_out": 0.0012499999999999998,
+   "cg": 0.21312499999999993,
+   "total": 0.21812499999999993
+  },
+  "foundry_fcg": {
+   "cc_in": 0.004375,
+   "cc_out": 0.0,
+   "cg": 0.22562499999999996,
+   "total": 0.22999999999999998
+  },
+  "foundry_25d": {
+   "cc_in": 0.0,
+   "cc_out": 0.0,
+   "cg": 0.2464375,
+   "total": 0.2464375
+  },
+  "unshielded_fc": {
+   "cc_in": 0.034375,
+   "cc_out": 0.015,
+   "cg": 0.07875,
+   "total": 0.12812500000000002
+  },
+  "unshielded_fcg": {
+   "cc_in": 0.04812500000000001,
+   "cc_out": 0.0225,
+   "cg": 0.05749999999999998,
+   "total": 0.12812500000000002
+  },
+  "unshielded_25d": {
+   "cc_in": 0.0474375,
+   "cc_out": 0.0248125,
+   "cg": 0.0528125,
+   "total": 0.12506249999999997
+  }
+ },
+ "per_row_fF": {
+  "foundry": {
+   "cc_in": 0.0037,
+   "cc_out": 0.0012,
+   "cg": 0.2131
+  },
+  "unshielded": {
+   "cc_in": 0.0344,
+   "cc_out": 0.015,
+   "cg": 0.0788
+  },
+  "minpitch": {
+   "cc_in": 0.1177,
+   "cc_out": 0.1177,
+   "cg": 0.0409
+  },
+  "none": {
+   "cc_in": 0.0,
+   "cc_out": 0.0,
+   "cg": 0.18
+  }
+ }
+}

@@ -1,0 +1,40 @@
+[e1] 564 cases
+Traceback (most recent call last):
+  File "/home/harshan/cim-v0-archi/scripts/v22/exp22.py", line 271, in <module>
+    Matrix: N = 128 SS: every coupling set x every scenario; N = 128 FF: quiet / cell_both / cell_left /
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/harshan/cim-v0-archi/scripts/v22/exp22.py", line 238, in e1
+    "iplus_window": nmax(ns, wm, C.WINDOW["iplus"][c]),
+    ^^^^^^^^^^^^
+  File "/home/harshan/cim-v0-archi/scripts/v22/exp22.py", line 52, in run_cases
+    return run_eval([j for j, _ in jobs], lambda i, w: C.reduce(w, jobs[i][1]), chunk=None,
+                    partial=os.path.join(OUT, f"partial_{name}.json"))
+  File "/home/harshan/cim-v0-archi/scripts/v2/common.py", line 42, in run_eval
+    ws = run_many(jobs[k:k + chunk])
+  File "/home/harshan/cim-v0-archi/scripts/v2/common.py", line 27, in run_many
+    return S.run_many(jobs, workers=min(WORKERS, max(1, len(jobs))))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/harshan/cim-v0-archi/scripts/simlib.py", line 121, in run_many
+    return list(ex.map(lambda j: run(**j), jobs))
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/harshan/cim-v0-archi/scripts/simlib.py", line 121, in <lambda>
+    return list(ex.map(lambda j: run(**j), jobs))
+                                 ~~~^^^^^
+  File "/home/harshan/cim-v0-archi/scripts/simlib.py", line 102, in run
+    raise RuntimeError(f"ngspice failed ({tag}); see {log}")
+RuntimeError: ngspice failed (c22e1); see /home/harshan/cim-v0-archi/build/c22e1_t_exb8x0/ngspice.log
+[e1] 564 cases
