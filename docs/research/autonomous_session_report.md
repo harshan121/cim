@@ -110,3 +110,88 @@
 **Pending approval:**
 1. Shortened 16 × 64 contract validation, t_lpost = 4, at SS then FF (about 1 h each, ≈ 1.7 GB), after B2 SS finishes.
 2. G1 under wire scaling at 128 / 256 columns (reduced circuit, 2 × 5 min). Cheap, but outside the approved queue.
+
+## 6. Final consolidated status (2026-12-01 00:50)
+
+**Status classes:**
+
+| Class | Meaning |
+|---|---|
+| Measured | transistor-level simulation, or field-solver extraction, of the stated circuit / geometry |
+| Analytical | derived from measured parts by a stated formula |
+| Provisional | the user's decision on the current evidence |
+| Unvalidated | an assumption not yet checked |
+
+The full decision record is in `architecture_decision_v21.md`.
+
+### 6.1 Measured
+
+**Root cause.** Command completion, shared by I+ **and** B2. The local-transfer result is valid 640 ps after its window; it was never a functional failure.
+- I+ 16 × 64 SS: 864 / 864 captures correct.
+- B2 16 × 64 SS: the identical failure (`LOCAL RES ← CAR`), with the same completion times (640 / 290 ps).
+
+**Timing contract k_local 16 / k_sense 8 (schedule-only).**
+
+| Check | Result |
+|---|---|
+| Reduced circuit, SS / FF / tight programs | all captures in their own window; 0 failures |
+| **Full array, shortened worst-path program, SS** | 0 mismatches; completion ≥ 120 ps; hold ≥ 143 ps |
+| **Full array, shortened worst-path program, FF** | 0 mismatches; completion ≥ 460 ps; hold ≥ 98 ps (unchanged) |
+
+**CAR setup in ADD is the smallest margin:** 38 ps on the full array (SS), 77 ps on the reduced circuit. `t_carq` = 1 / 2 gives 129 / 180 ps (reduced, SS), with hold unchanged at SS and FF.
+
+**Matched I+ vs B2 (TT, SS; measured per-command costs).**
+- I+ / B2: energy 0.83; EDP 0.63 (strategy B) … 0.65 (strategy C).
+- B2: 2.5× sense margin, ≈ 4× rows, faster on feedback chains.
+
+**Control trees (reduced circuits, endpoint coverage).**
+- Existing tree at 256 columns: collapses (0 / 256 endpoints).
+- **Centre-fed G1: valid at every wire corner**, including Miller (666 ps).
+- Repeaters: rejected (1.2–1.45 ns).
+- 4 × 64 with a G1 spine: valid but slower.
+- 128-column wordline with inv2 4.5: 215 ps ≤ the validated 224 ps.
+
+**Capacitance test structures (FasterCap reference, 2.5D and Magic cross-checks).**
+- Dense min pitch: 0.26 fF/µm (85 % coupling).
+- In the model's terms: C ×2.0–2.6 quiet, ×3.7–4.7 Miller; designed trunk ≤ ×2.9.
+
+### 6.2 Analytical
+
+- Cost of closure:
+  - A +27 / +30 %;
+  - B +11 / +13 %;
+  - C +0.6 / +0.4 % (I+ / B2).
+- `t_carq` = 2: ≤ 2.3 % per arithmetic command; array CAR setup projected ≈ 141 ps.
+- 2 × 128 contract k: k_local 18, k_sense 11.
+- PDK bounds: R ×0.4–1.9 (the R × 3 / × 10 study cases are not physical).
+
+### 6.3 Provisional decisions (user)
+
+- I+ primary, B2 permanent reference (no universal-superiority claim).
+- 2 × 128 centre-fed G1 provisional, 4 × 64 fallback (not triggered by the extraction).
+- `t_carq = 2` proposed.
+- No Monte Carlo until deterministic closure and a full regression.
+
+### 6.4 Unvalidated
+
+| Assumption | Status |
+|---|---|
+| `t_carq = 2` on the full array | projection only |
+| The full regression with the final configuration | not run |
+| Area | estimate: 2.5–4.0 µm² per transistor; no column-unit layout |
+| Vias, the real column routing, wide-line field-solver convergence (S4 GMRES), and the Galerkin vs collocation disagreement | open |
+| 2 × 128 memory (≈ 21 GB) and runtime (6–9 h) | estimates |
+| Interim guard (100 ps) | no Monte Carlo yet |
+
+### 6.5 Running simulations
+
+None. All queues are drained; the reduced queue, the contract chain and the extraction passes have finished.
+
+### 6.6 Recommended next stage
+
+1. **Review** the final timing configuration (k_local, k_sense, `t_carq = 2`; the 2 × 128 k values 18 / 11) and the extracted interconnect assumptions.
+2. **Full regression** on 16 × 64 with the final configuration (full program, SS / FF). This is an expensive full-array campaign: **needs approval**.
+3. Then the 2 × 128 run on the 32 GB machine (prepared: `results/v2.1/queue/prep_2x128/`).
+4. In parallel: the column-unit layouts (I+, B2), for area and the RES-net C; vias in the capacitance structures.
+5. Review the Monte Carlo readiness criteria (`architecture_decision_v21.md` §9).
+
