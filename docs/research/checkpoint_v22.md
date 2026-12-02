@@ -130,11 +130,18 @@ python3 scripts/v22/run22.py status           # expect: traj 52/52, E1 564/564, 
 python3 scripts/v22/ana22c.py && python3 scripts/v22/ana22.py && python3 scripts/v22/fig22.py
 ```
 
-**Verify that the cache is complete.** Each command should report 0 new simulations (`sims 0` in its log lines).
+**Verify that the cache is complete.** `run22.py status` must show traj 52 / 52, E1 564 / 564 and signal 51 / 51.
+
+Re-running `confirm` is **not** simulation-free. Its 6-probe budget applies per run, so it resumes the two unresolved minimum-pitch `cell_left` searches (I+ and B2, SS, 128 rows) from their brackets and probes 6 more windows each. Every other search is fully cached.
+
+A check run (2026-12-02, stopped and discarded) had already found both still failing:
+- I+ at 1.05–1.15 ns;
+- B2 at 0.95 / 1.00 ns, where pattern 10 fails and pattern 00 passes.
+
+Run it only to resolve those two searches:
 
 ```bash
-CIM_WORKERS=4 CIM_CACHE_TAG=check python3 scripts/v22/run22.py confirm
-CIM_WORKERS=4 CIM_CACHE_TAG=check python3 scripts/v22/run22.py e1
+CIM_WORKERS=4 CIM_CACHE_TAG=mp python3 scripts/v22/run22.py confirm
 ```
 
 **Keep long runs alive** on a laptop: wrap them in an idle-sleep inhibitor.
