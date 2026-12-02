@@ -129,13 +129,20 @@ def capacity_cost():
         return r
 
     def interp_w(a, n):
-        ns = [16, 32, 64, 128, 256, 512]
+        ns = sorted(int(k.split("|")[2]) for k in e3["wmin"] if k.startswith(f"{a}|ss|") and "|foundry|0.7|" in k
+                    and e3["wmin"][k]["result"] is not None)
         if n in ns:
             return wmin(a, n)
-        lo = max(x for x in ns if x < n)
-        hi = min(x for x in ns if x > n)
+        lo = [x for x in ns if x < n]
+        hi = [x for x in ns if x > n]
+        if not lo or not hi:
+            return None
+        lo, hi = max(lo), min(hi)
         a0, a1 = wmin(a, lo), wmin(a, hi)
         return a0 + (a1 - a0) * (n - lo) / (hi - lo) if a0 is not None and a1 is not None else None
+
+    kbl_meas = json.load(open(os.path.join(OUT, "kbl22.json"))) if os.path.exists(os.path.join(OUT, "kbl22.json")) \
+        else None
 
     configs = {"B2_1x256": ("conv21", 1, 256), "I+_1x256": ("i21fb_rs", 1, 256), "I+_2x128": ("i21fb_rs", 2, 128),
                "I+_4x64": ("i21fb_rs", 4, 64)}
@@ -156,6 +163,12 @@ def capacity_cost():
         # full-swing energy
         rc_cap = json.load(open(os.path.join(OUT, "rootcause22.json")))["capacity"]["g100"]
         k_bl = rc_cap[name]["k_bitline"]
+        k_bl_src = "rootcause22 model (C_BL model x developed swing)"
+        if kbl_meas and e3 and f"{a}|{n}|{ext}" in kbl_meas["k_bitline"]:
+            # MEASURED: restore energy of the real column (signal runs) scaled by the trajectory swing at the
+            # extended window, relative to the 16-row column at its as-built window (run22 / ana22c.kbl)
+            k_bl = kbl_meas["k_bitline"][f"{a}|{n}|{ext}"]
+            k_bl_src = "measured restore energy x trajectory swing (kbl22.json)"
         k_wr = Cbl(n) / Cbl(16)
         k_dec = math.log2(n) / 4
         tab = {}
@@ -175,6 +188,7 @@ def capacity_cost():
             r = [x for x in e4 if x["arch"] == a and x["n"] == n and x["corner"] == corner and x["pre_on"]]
             sb[corner] = r[0]["bank_total_uW"] if r else None
         res[name] = {"arch": arch, "banks": banks, "rows": n, "w_min_ns": wm, "extra_ticks_tg100": ext,
+                     "k_bitline": k_bl, "k_bitline_source": k_bl_src,
                      "per": per, "bank_standby_uW": sb}
     # energy per workload execution vs duty cycle d (fraction of time the macro executes commands):
     # E = E_active + standby of the (banks - 1) idle banks during the active time + all banks during idle time
@@ -232,15 +246,71 @@ def capacity_cost():
             continue
         summary[name] = ratios(r["per"], res["B2_1x256"]["per"])
         summary[name].update({"extra_ticks": r["extra_ticks_tg100"], "w_min_ns": r["w_min_ns"],
+                              "k_bitline": r["k_bitline"], "k_bitline_source": r["k_bitline_source"],
                               "bank_standby_uW": r["bank_standby_uW"]})
     summary["B2_1x256"] = {"extra_ticks": res["B2_1x256"].get("extra_ticks_tg100"),
+                           "k_bitline": res["B2_1x256"].get("k_bitline"),
                            "w_min_ns": res["B2_1x256"].get("w_min_ns"),
                            "bank_standby_uW": res["B2_1x256"].get("bank_standby_uW")}
     return {"configs": summary, "duty_energy_ratio": curves, "breakeven": be}
 
 
+def standby_model():
+    """per-bank standby P(N) = P_fix + N p_row, fitted to the E4 measured banks (64 / 128 / 256 rows, precharge on);
+    every E4 component is either N-independent or exactly proportional to N, so the 16-row bank of the matched
+    16 x 64 comparison is the same line evaluated at N = 16 [A from M]."""
+    e4 = json.load(open(os.path.join(OUT, "e4_standby.json")))["results"]
+    out = {}
+    for a in ("iplus", "b2"):
+        for c in ("tt", "ff"):
+            pts = sorted((x["n"], x["bank_total_uW"]) for x in e4 if x["arch"] == a and x["corner"] == c and x["pre_on"])
+            (n0, p0), (n1, p1) = pts[0], pts[-1]
+            pr = (p1 - p0) / (n1 - n0)
+            fix = p0 - n0 * pr
+            resid = max(abs(fix + n * pr - p) for n, p in pts)
+            out[f"{a}|{c}"] = {"P_fix_uW": fix, "p_row_uW": pr, "max_fit_residual_uW": resid,
+                               "P16_uW": fix + 16 * pr, "P64_uW": fix + 64 * pr}
+    return out
+
+
+def matched64():
+    """matched 16 x 64 (one bank each, 64 lanes, measured per-command costs at SS): energy per workload INCLUDING the
+    measured standby of the bank during idle time, vs duty cycle d (E = E_active + P_bank t (1 - d) / d; at d = 1 the
+    bank's own leakage during a command is inside the measured command energy), and the break-even duty."""
+    sm = standby_model()
+    tabs, full = tables()
+    pi, pb = price_all("i21fb_rs", tabs["i21fb_rs"]), price_all("conv21", tabs["conv21"])
+    common = [k for k in pi if k in pb]
+    out = {"standby_model": sm, "per_workload_ss_active": {k: {"iplus_fJ": pi[k][0], "iplus_ns": pi[k][1],
+                                                              "b2_fJ": pb[k][0], "b2_ns": pb[k][1]} for k in common}}
+    curves, be = {}, {}
+    for c in ("tt", "ff"):
+        Pi, Pb = sm[f"iplus|{c}"]["P16_uW"], sm[f"b2|{c}"]["P16_uW"]
+
+        def g(d):
+            return st.geometric_mean([(pi[k][0] + Pi * pi[k][1] * (1 - d) / d) /
+                                      (pb[k][0] + Pb * pb[k][1] * (1 - d) / d) for k in common])
+        curves[c] = {str(d): g(d) for d in (1.0, 0.5, 0.1, 0.01, 0.001, 1e-4)}
+        lim = (Pi * st.geometric_mean([pi[k][1] for k in common])) / (Pb * st.geometric_mean([pb[k][1] for k in common]))
+        be[c] = {"P16_iplus_uW": Pi, "P16_b2_uW": Pb, "ratio_at_d_to_0": g(1e-9),
+                 "breakeven_duty": None if (g(1.0) < 1) == (g(1e-9) < 1) else "exists",
+                 "note": "I+ lower at every duty cycle" if g(1.0) < 1 and g(1e-9) < 1 else
+                 ("B2 lower at every duty cycle" if g(1.0) >= 1 and g(1e-9) >= 1 else "crossing")}
+        # energy per operation for headline workloads at a few duty cycles (fJ per workload execution, 64 lanes)
+        for wn in ("add8", "mul8", "chain_long", "parity16", "gf2_dot8"):
+            if wn in common:
+                for d in (1.0, 0.1, 0.01):
+                    out.setdefault("per_op", {})[f"{c}|{wn}|{d}"] = {
+                        "iplus_fJ": pi[wn][0] + Pi * pi[wn][1] * (1 - d) / d,
+                        "b2_fJ": pb[wn][0] + Pb * pb[wn][1] * (1 - d) / d}
+    out["duty_energy_ratio_geomean"] = curves
+    out["breakeven"] = be
+    return out
+
+
 def main():
-    out = {"doc": __doc__, "dual_mode": dual_mode(), "sharing": sharing(), "capacity": capacity_cost()}
+    out = {"doc": __doc__, "dual_mode": dual_mode(), "sharing": sharing(), "capacity": capacity_cost(),
+           "matched64": matched64()}
     json.dump(out, open(os.path.join(OUT, "ana22.json"), "w"), indent=1, default=float)
     print(json.dumps({k: v for k, v in out.items() if k != "doc"}, indent=1, default=lambda x: round(x, 4))[:6000])
 

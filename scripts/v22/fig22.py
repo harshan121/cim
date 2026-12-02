@@ -54,69 +54,70 @@ def load(n):
 
 
 def fig_e3():
+    """E3 (continuation): measured guarded w_min (markers) and trajectory w149 (lines) against rows; margins."""
     e3 = load("e3_rows.json")
-    if not e3:
+    if not e3 or "rows" not in e3:
         return
     W = e3["windows"]
-    fig, axs = plt.subplots(1, 3, figsize=(11, 3.7), dpi=100, sharey=True)
+    rows = e3["rows"]
+    fig, axs = plt.subplots(1, 3, figsize=(11.5, 3.9), dpi=100, sharey=True)
     for ax, c in zip(axs, ("ss", "tt", "ff")):
-        ax_(f"{c.upper()}", "rows per bitline", "w_min (ns)" if c == "ss" else "", logx=True, ax=ax, fig=fig)
-        for a, col, lab in (("iplus", ORANGE, "I+ (col_i21fb)"), ("b2", BLUE, "B2 (col_conv21)")):
-            wm = [e3["wmin"][f"{a}|{c}|{n}|foundry|0.7|0.149|quiet,quiet"]["result"] for n in NS]
-            ax.plot([n for n, w in zip(NS, wm) if w], [w for w in wm if w], color=col, label=lab, **MK)
+        ax_(f"{c.upper()}", "rows per bitline", "window (ns)" if c == "ss" else "", ax=ax, fig=fig)
+        for a, col, lab in (("iplus", ORANGE, "I+"), ("b2", BLUE, "B2")):
+            rs = sorted((r["n"], r) for k, r in rows.items() if r["arch"] == a and r["corner"] == c)
+            xs = [n for n, r in rs if r["guarded"]["w_min_ns"]]
+            ax.plot(xs, [r["guarded"]["w_min_ns"] for n, r in rs if r["guarded"]["w_min_ns"]], ls="none",
+                    marker="o", ms=7, color=col, label=f"{lab} guarded w_min (measured)")
+            xf = [n for n, r in rs if r["guarded"]["w_min_ns"] is None and r["guarded"]["w_fail_ns"]]
+            ax.plot(xf, [r["guarded"]["w_fail_ns"] for n, r in rs if r["n"] in xf], ls="none", marker="^", ms=7,
+                    mfc="none", color=col)
+            xt = [n for n, r in rs if r.get("w149_traj_ns")]
+            ax.plot(xt, [r["w149_traj_ns"] for n, r in rs if r.get("w149_traj_ns")], color=col, lw=1.5,
+                    label=f"{lab} trajectory w149")
             ax.axhline(W[a][c], color=col, lw=1, ls="--")
-        ax.text(16, W["iplus"][c] + 0.04, "I+ window", fontsize=7.5, color=INK2)
-        ax.text(16, W["b2"][c] + 0.04, "B2 window", fontsize=7.5, color=INK2)
-    axs[0].legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.0, 0.85))
-    fig.suptitle("E3: smallest window for correct decisions with a 149 mV adverse SA offset (foundry coupling)",
+        ax.text(10, W["iplus"][c] + 0.03, "I+ as built", fontsize=7.5, color=INK2)
+        ax.text(10, W["b2"][c] + 0.03, "B2 as built", fontsize=7.5, color=INK2)
+        ax.set_xlim(0, 530)
+    axs[0].legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, 0.88))
+    fig.suptitle("E3: development window needed for a correct decision with a 149 mV adverse offset (foundry coupling)",
                  x=0.01, ha="left", fontsize=10.5, color=INK)
     save(fig, "v22e_wmin_vs_rows.svg")
-    # dynamic margin (V_crit) vs rows, SS
-    fig, ax = ax_("E3: dynamic decision margin at the as-built window (SS)", "rows per bitline",
-                  "largest adverse offset still decided correctly (V)", logx=True)
-    for a, col, lab in (("iplus", ORANGE, "I+"), ("b2", BLUE, "B2")):
-        xs, ys = [], []
-        for n in (16, 64, 128, 256):
-            vs = [v["result"] for k, v in e3["vcrit"].items() if k.startswith(f"{a}|ss|{n}|")]
-            if vs:
-                xs.append(n)
-                ys.append(min(1.01 if v is None else v for v in vs))
-        ax.plot(xs, ys, color=col, label=lab, **MK)
-    ax.axhline(0.149, color=INK2, lw=1, ls="--")
-    ax.text(16, 0.16, "149 mV guard", fontsize=8, color=INK2)
-    ax.set_ylim(0, None)
-    ax.legend(frameon=False, fontsize=8)
-    save(fig, "v22e_vcrit_vs_rows.svg")
+    fig, axs = plt.subplots(1, 2, figsize=(11, 3.8), dpi=100, sharey=True)
+    for ax, c in zip(axs, ("ss", "ff")):
+        ax_(f"Worst SA input at the as-built window, {c.upper()} (vos = 0)", "rows per bitline",
+            "SA input (mV)" if c == "ss" else "", ax=ax, fig=fig)
+        for a, col, lab in (("iplus", ORANGE, "I+"), ("b2", BLUE, "B2")):
+            rs = sorted((r["n"], r) for r in rows.values() if r["arch"] == a and r["corner"] == c and r.get("signal"))
+            ax.plot([n for n, _ in rs], [r["signal"]["pre_sense_min_mV"] for _, r in rs], color=col,
+                    label=f"{lab} pre-sense", **MK)
+            ax.plot([n for n, _ in rs], [r["signal"]["dyn_min_mV"] for _, r in rs], color=col, lw=1.5, ls="--",
+                    marker="s", ms=5, mfc="none", label=f"{lab} during regeneration")
+        ax.axhline(149, color=INK2, lw=1, ls=":")
+        ax.axhline(0, color=INK, lw=0.8)
+        ax.text(500, 160, "149 mV guard", fontsize=8, color=INK2, ha="right")
+    axs[0].legend(frameon=False, fontsize=7.5)
+    save(fig, "v22e_margin_vs_rows.svg")
 
 
 def fig_e2():
     e2 = load("e2_vref.json")
-    if not e2:
+    if not e2 or "results" not in e2:
         return
-    fig, ax = ax_("E2: I+ rows supported at the as-built window vs reference (149 mV guard, 0 / 100 ps timing guard)",
-                  "Vref / VDD", "rows per bitline", size=(6.8, 3.9))
-    cols = {"ss": ORANGE, "tt": BLUE, "ff": AQUA}
-    for c in ("ss", "tt", "ff"):
-        y0 = [e2["nmax"][f"{v}|{c}"]["own_window"]["n"] or 0 for v in e2["vref_ratios"]]
-        y1 = [e2["nmax"][f"{v}|{c}"]["own_window_tg100"]["n"] or 0 for v in e2["vref_ratios"]]
-        ax.plot(e2["vref_ratios"], y0, color=cols[c], label=f"{c.upper()}", **MK)
-        ax.plot(e2["vref_ratios"], y1, color=cols[c], lw=1.5, ls="--", marker="o", ms=6, mfc="none")
-    ax.legend(frameon=False, fontsize=8, title="solid: 0 ps, dashed: 100 ps", title_fontsize=7.5)
+    r = e2["results"]
+    vs = sorted({float(k.split("|")[1]) for k in r if k.count("|") == 2 and k.endswith("nmax")})
+    fig, ax = ax_("E2: I+ rows inside the as-built window vs reference (149 mV guard)", "Vref / VDD",
+                  "rows per bitline (N_max)", size=(6.8, 3.9))
+    for c, col in (("ss", ORANGE), ("ff", AQUA)):
+        y = [r.get(f"{c}|{v}|nmax", {}).get("n_max_guarded") for v in vs]
+        yp = [r.get(f"{c}|{v}|nmax", {}).get("n_max_projected") for v in vs]
+        ax.plot([v for v, x in zip(vs, y) if x], [x for x in y if x], color=col, label=f"{c.upper()} measured (guarded)",
+                **MK)
+        ax.plot([v for v, x in zip(vs, yp) if x], [x for x in yp if x], color=col, lw=1.2, ls="--",
+                label=f"{c.upper()} trajectory projection")
+    ax.plot([0.70, 0.80, 0.86], [139, 186, 230], ls="none", marker="x", ms=8, color=INK2,
+            label="root-cause prediction (SS)")
+    ax.legend(frameon=False, fontsize=7.5)
     save(fig, "v22e_vref_rows.svg")
-    fig, ax = ax_("E2: dynamic decision margin vs reference, as-built window", "Vref / VDD",
-                  "largest adverse offset decided correctly (V)", size=(6.8, 3.9))
-    sty = {("ss", 16): (ORANGE, "-"), ("ss", 128): (ORANGE, "--"), ("ss", 256): (ORANGE, ":"),
-           ("ff", 16): (AQUA, "-"), ("ff", 128): (AQUA, "--"), ("ff", 256): (AQUA, ":")}
-    for (c, n), (col, ls) in sty.items():
-        ys = []
-        for v in e2["vref_ratios"]:
-            vs = [x["result"] for k, x in e2["vcrit"].items() if k.startswith(f"iplus|{c}|{n}|foundry|{v}|")]
-            ys.append(min(1.01 if x is None else x for x in vs) if vs else None)
-        ax.plot(e2["vref_ratios"], ys, color=col, ls=ls, lw=2, marker="o", ms=6, label=f"{c.upper()} {n} rows")
-    ax.axhline(0.149, color=INK2, lw=1)
-    ax.text(0.70, 0.16, "149 mV guard", fontsize=8, color=INK2)
-    ax.legend(frameon=False, fontsize=7.5, ncol=2)
-    save(fig, "v22e_vref_vcrit.svg")
 
 
 def fig_e1():
@@ -144,6 +145,7 @@ def fig_e1():
                 ys.append(min(r[k]["dyn_min_V"] for r in rs for k in keys))
                 xs.append(i + (j - 1.5) * 0.17)
             ax.plot(xs, ys, ls="none", marker="o", ms=7, color=col, label=cp)
+        ax.set_ylim(-0.25, None)
         ax.set_xticks(range(len(scen)))
         ax.set_xticklabels(scen, rotation=35, ha="right", fontsize=7.5)
         ax.axhline(0.149, color=INK2, lw=1, ls="--")

@@ -1,404 +1,682 @@
-# V2.2 experimental validation of the sensing and memory-depth root causes (E1–E4 + analytical study)
+# V2.2 experimental validation of the sensing and memory-depth root causes (E1–E4, completed)
 
-**Starting point:** commit `6025fd8` and `v22_sensing_density_root_cause.md`. The V2.1 checkpoint, the PDK and the architecture netlists are unchanged.
+**Starting point:** commit `6025fd8` (`v22_sensing_density_root_cause.md`) and the stopped campaign of commit `e17dd6e`. That version of this report is kept in git history.
 
-> **Completion status: read this first.** The simulation campaign was **stopped by user request at 11:03 (2026-12-01)**, before completion. Everything simulated was saved and is reported here, including aborted runs, negative results and fixture problems (§1.5).
+**Continuation:** 2026-12-02. The stopped campaign was resumed, not restarted:
+- every earlier result that used the current fixture was reused;
+- nothing was simulated twice.
 
-| Item | Status | What is valid |
+**What was not changed:** the V2.1 checkpoint, the PDK, the architecture netlists, the bitcells and the circuit fixture (`col22.py`). No Monte Carlo and no full-array simulation was run.
+
+> **Status: complete for every item requested, with the limits in §11.**
+> - Every guarded row-capacity point is **bracketed**: it passes at the reported window and fails 50 ps below it, on the 50 ps grid.
+> - The only exceptions are two minimum-pitch cases that fail at every probed window, and B2 / I+ points at the 0.10 ns grid floor (reported as ≤ 0.10 ns).
+
+| Item | Status | Content |
 |---|---|---|
-| E1 coupling extraction | **complete** | 12 FasterCap / 2.5D runs, all converged |
-| E1 sensing under coupling | **partial**: 231 of 564 cases | I+ at 128 rows: complete at SS (all 4 coupling sets × 8 scenarios × 4 data × 2 offsets), partial at FF. **No B2 coupling cases ran** |
-| E3 real B2 column | **partial**: first search probe only (54 runs) | one pass / fail point per (architecture, corner, N); gives **bounds** on the required window, not converged row capacities |
-| E2 reference voltage | **partial**: first probe (18 runs) | bounds at 0.80 × VDD only; 0.83 / 0.86 not reached |
-| E4 standby power | **complete** | 24 runs: TT and FF 125 °C, I+ and B2, 64 / 128 / 256 rows, precharge on and off |
-| Dual-mode sensing, shared periphery, cost model | **complete** (analytical) | uses E4 measured. Row timing falls back to the stored row study because E3 is incomplete |
+| E3: real B2 vs real I+ column, rows × corners × windows | **complete** | 34 guarded w_min searches; 34 development trajectories; 51 signal / energy runs; 8 V_crit checks |
+| E1: coupling and sensing robustness | **complete** | 564 / 564 planned cases, plus 72 re-timed cases (audit, §1.7); 8 w_min searches under coupling |
+| E2: reference-voltage sweep (0.70 / 0.75 / 0.80 / 0.83 / 0.86 × VDD) | **complete** | 25 guarded w_min searches (SS 128 / 192 / 256 rows, FF 128 / 256) |
+| Fixture fairness audit | **complete** | §1.7; one timing error found in the E1 aggressor definitions and corrected; one guard asymmetry quantified |
+| Validation of the analytical predictions | **complete** | §3 |
+| Standby in energy per operation and break-even | **complete** | §7, using E4 and the measured restore energies |
+| Matched 64-column I+ vs B2 cost table | **complete, with missing measurements listed** | §8 |
+| 32 × 64 and 64 × 64 full arrays | **reserved for the MacBook migration** (instruction) | §11 |
 
 **Labels:**
 
 | Label | Meaning |
 |---|---|
-| [M] | measured in this campaign's simulations |
+| [M] | measured: reduced real-column circuit, this campaign |
+| [M-arr] | measured in the stored V2.1 full arrays |
 | [M-PEX] | field-solver extraction |
 | [A] | analytical from measured data |
+| [X] | extrapolated beyond the deepest simulated row count |
 | [E] | estimate |
-| [B] | bound from an incomplete search: one probe, pass or fail |
+| [CF] | counterfactual of the root-cause report |
 
 ---
 
-## 0. Answer: can the disadvantages be substantially reduced while keeping the existing bitcell?
+## 0. Answers
 
-**Partly yes for latency and area. Not yet demonstrated for memory depth.**
+### 0.1 Row capacity and margin
 
-1. **Feedback-chain latency: yes (analytical, high confidence).**
-   - The split-WL cell already supports a same-row differential read.
-   - Sensing single-operand commands differentially, with B2's window, turns B2's 9–16 % lead on feedback chains into a **4–7 % I+ lead**.
-   - Cost: **+6 transistors per column (+2.7 %)** if SA1's reference input is switched to BLB, or +21 transistors (+9.6 %) for a third SA [A].
-2. **Banking area: substantially yes (analytical).** If shallow banks share the column compute logic (one active bank), equal-capacity area falls:
-   - 4 × 64: from 2.3–2.6× B2 to **1.34–1.41×**;
-   - 2 × 128: from 1.5–1.6× to **1.18–1.20×** [A].
-3. **Coupling: not a new limit for the existing cell's layout** [M-PEX + M].
-   - The IHP foundry bitcell shields every bitline with VDD and VSS Metal2 lines, so bitline-to-bitline coupling is **2.3 %** of the line's wire capacitance.
-   - With that coupling, I+ at 128 rows (SS) decides every aggressor scenario correctly with a 149 mV adverse offset. Aggressors change the margin by **≤ 4 mV**.
-   - **But** a split-WL cell layout that lost the shields and put bitlines at minimum pitch **fails** in 7 of 8 aggressor scenarios (SA input −107 to −164 mV).
-   - **The shielded Metal2 topology must be kept in any split-WL cell layout.**
-4. **Memory depth via a higher reference: not demonstrated** [B].
-   - At 0.80 × VDD, 256 rows still fails at SS even with a 1.2 ns window, which is longer than the 1.03 ns as built.
-   - The predicted 186–230 rows could be neither confirmed nor refuted: the 128 / 192-row searches did not converge before the stop.
-   - **Do not adopt a new reference on present evidence.**
-5. **Standby / energy at equal capacity: the I+ energy advantage survives at TT for any realistic duty cycle.** The exception is 4 × 64 below about 0.03 % duty.
-   - At FF 125 °C, 4 × 64 loses its advantage below **≈ 1.6 % duty cycle**.
-   - 1 × 256 and 2 × 128 keep it at every duty cycle [A from M].
+1. **The root-cause predictions hold on the real columns** (§3) [M].
+
+   | Quantity | Root-cause prediction | Measured |
+   |---|---|---|
+   | Slope ratio of development time against N | 3.33 / 3.52 (SS / TT) | **3.24 / 3.46 / 3.55** (SS / TT / FF) |
+   | Required-swing ratio (the analytical cause) | 3.22 / 3.47 | 3.23 / 3.37 / 3.47 (corner-specific) |
+   | I+ rows inside its own 1.03 ns window (SS) | 139 (1.10 ns from the driver input, schematic C) | **139** (partly coincidental, §3 P2) |
+   | B2 rows inside the same window | 500 (3.6×) | **476 (3.42×)** |
+   | Pre-sense margin at 16 rows (SS) | 2.55× | **2.42×** (938 vs 387 mV) |
+
+   - The margin ratio during regeneration (4.1× predicted) is only partly reproduced: **3.04×** [M], 2.6× as V_crit (the largest adverse offset still decided correctly).
+   - The reduced-circuit Vref model is known to be optimistic for I+ here (§1.5).
+
+2. **At the as-built timing, B2's row advantage largely disappears. The differential advantage is spent on a short window** [M]:
+
+   | Corner | I+ rows (window 1.03–1.19 ns) | B2 rows (window 0.45–0.55 ns) | Ratio |
+   |---|---|---|---|
+   | SS | 139 | 171 | **1.22×** |
+   | SS with 100 ps slack | 125 | 128 | **1.02×** |
+   | TT | 266 [X] | 461 | 1.73× |
+   | FF | 365 [X] | 595 [X] | 1.63× |
+
+   - The **3.4× row advantage exists only when B2 is given the longer I+ window**: B2 then needs a sense command 0.58 ns longer (+12 ticks).
+   - B2 can have short latency **or** deep bitlines, not both.
+
+3. **The first failure mechanism, as rows grow, is development time for both columns** [M].
+   - For I+ it is aggravated by SA kickback onto the bitline relative to the Vref node: this adds **90 ps** to the guarded w_min at 256 rows (SS) beyond the 149 mV crossing.
+   - B2's kickback is common-mode: B2 adds 0–40 ps.
+   - Read disturbance is flat in N, identical in the two columns, and below the 0.30 V limit at every corner (≤ 0.118 / 0.161 / 0.224 V at SS / TT / FF).
+   - The held-high line survives at every Vref up to 0.86 × VDD.
+
+### 0.2 Reference voltage (E2)
+
+4. **A higher Vref extends I+ depth modestly but not to the next power of two** [M].
+
+   | Vref | Rows at SS inside 1.03 ns | Root-cause prediction |
+   |---|---|---|
+   | 0.70 × VDD (as built) | 139 | 139 |
+   | 0.75 | 157 | – |
+   | 0.80 | 170 | 186 |
+   | 0.83 | 188 | – |
+   | 0.86 | 200 | 230 |
+
+   - **The counterfactual overestimated the gain by 10–15 %**: the regeneration loss grows with Vref.
+   - **256 rows needs a guarded window of 1.25 ns even at 0.86 × VDD**, against 1.03 ns as built (+5 ticks). At 0.86 the high-side margin is only 7–11 mV above the guard: there is no allowance for Vref generation error.
+   - **Verdict:** Vref repositioning gives +22 % (0.80) to +43 % (0.86) continuous rows at SS. It does **not** make 256-row I+ bitlines feasible within the as-built window.
+
+### 0.3 Coupling (E1)
+
+5. **Foundry layout: no new limit for either architecture** [M].
+   - With the extracted foundry topology (supply-shielded Metal2), **both columns pass every aggressor scenario** at 16 and 128 rows, SS and FF. This includes the corrected regeneration-time aggressor.
+   - Aggressors change w_min by 0 ps for both.
+6. **Minimum-pitch unshielded layout: both fail** [M].
+   - I+ fails 7 / 8 scenarios at SS and 4 / 4 at FF.
+   - **B2 fails 6 / 8 at SS 128 rows and 3 / 4 at SS 16 rows.** Earlier this was assumed safe for B2 and had not been measured.
+   - New B2 failure mode: the held line is pulled down to ≈ 0.80 V, the SA's input common mode collapses, and resolution slows from 214 ps to ≥ 0.5 ns (§5).
+   - **The shielded Metal2 topology is required for any cell, not only for the split-WL cell.**
+
+### 0.4 Energy
+
+7. **Measured standby leaves the I+ energy advantage in place** (§7) [A from M].
+
+   | Configuration | Energy at d = 1 | Break-even duty cycle |
+   |---|---|---|
+   | Matched 16 × 64 | 0.83× | none: I+ lower at every duty cycle at TT and FF |
+   | 1 × 256 | 0.92× | none |
+   | 2 × 128 | 0.75× | none at FF; 0.001 % at TT |
+   | 4 × 64 | 0.68× | **1.9 % at FF**; 0.03 % at TT |
+
+   - Matched 16 × 64: the ratio falls further, to **0.67× at FF** as d → 0, because the I+ 16-row bank leaks less: 42.7 vs 49.8 µW.
+   - Equal capacity is 16 kb per 64 lanes.
 
 ---
 
 ## 1. Methodology
 
-### 1.1 Test fixture (`scripts/v22/col22.py`)
+### 1.1 Fixture (`scripts/v22/col22.py`, unchanged from e17dd6e)
 
-**Scope:** one **real** column unit on an N-row bitline pair, with explicit cells. Nothing in the architecture is modified.
+**Columns under test:** one **real** column unit, I+ `col_i21fb` or B2 `col_conv21`, copied verbatim from `spice/v21/column_v21.spice`.
 
-**The columns under test:**
-- **I+:** `col_i21fb` with `sram6t_split` cells.
-- **B2:** `col_conv21` with `sram6t` cells.
-- Both are copied verbatim from `spice/v21/column_v21.spice` at run time. The only fixture addition is a series voltage source at each SA input, which injects an input-referred offset (`vos`, 0 = original circuit).
-- Cell sizes are unchanged: PD 0.30 / PU 0.15 / AX 0.15 µm.
+**Cells and lines:**
+- N explicit cells: `sram6t_split` for I+, `sram6t` for B2; PD 0.30 / PU 0.15 / AX 0.15 µm.
+- Distributed bitlines carrying the extracted per-row capacitance and coupling (§1.2), with aggressor lines on both sides.
+- `wldrv2` driving a 64-column distributed wordline; the victim column is at the far end.
+- Worst-case background data.
 
-**Bitlines:**
-- Distributed, 0.53 Ω per row.
-- Per-row ground capacitance plus BL↔BLB and BL↔neighbour-line coupling capacitors, taken from the extraction (§1.2).
-- Aggressor lines LA / RA have the same per-row capacitance and their own precharge.
+**I+ reference:**
+- The as-built Vref chain: 200 Ω pin and 64 taps.
+- The 63 other columns' SA pairs are lumped into 8 scaled groups that fire with the same SAE.
 
-**Aggressor modes:**
+**Offset:** a series source at each SA input injects an adverse input-referred offset (`vos`).
 
-| Mode | Behaviour |
-|---|---|
-| quiet | precharged, no discharge |
-| cell | discharged by a cell-equivalent stack on the victim's wordline (a neighbouring column reading a 0 at the same time) |
-| fall@t | discharged by a 1 µm NMOS (write-driver strength) from time t |
-| rise@t | line held at 0 V, pulled up by a 2 µm PMOS from time t |
+**Windows:** measured from WL-driver **output** 50 % to SAE 50 %, calibrated against the stored 16 × 64 arrays.
 
-**Scenarios:**
+| As-built window | SS | TT | FF |
+|---|---|---|---|
+| I+ | 1.03 ns | 1.14 ns | 1.19 ns |
+| B2 | 0.45 ns | 0.55 ns | 0.515 ns |
 
-| Scenario | Aggressor activity |
-|---|---|
-| quiet | both quiet |
-| cell_both / cell_left | cell mode, both sides / left only |
-| fall_late_both / fall_late_left | fall 150 ps before SAE |
-| fall_regen_left | fall 20 ps after SAE, during regeneration |
-| rise_early_both | rise at 0.10 ns |
-| rise_late_left | rise 150 ps before SAE |
+### 1.2 E1 coupling extraction (complete at e17dd6e, unchanged)
 
-**Wordlines:**
-- `wldrv2` (the V2.1 default, 3.0 / 1.5 µm) driving a 64-column distributed wordline; the victim column is at the far end.
-- Gate load: 1 access gate per column per wordline (I+), 2 (B2).
+**Geometry:** IHP bitcell GDS, column pitch 2.81 µm, row pitch 1.07 µm. Metal2 runs VSS / BL / VDD / BLB / VSS, so every bitline has a supply line 0.30 µm away on each side.
 
-**Unselected cells:** worst-case background (they leak the expected-high line).
+**Tools:** FasterCap (reference) with Galerkin and 2.5D cross-checks; all 12 runs converged [M-PEX].
 
-**Vref (I+):**
-- 200 Ω pin, then 64 chained `vref_tap` (20 Ω + 2 × 2 µm NMOS decap), as built by `macro21`; the real column sits at the far tap.
-- The other 63 columns' SA pairs are present as 8 lumped StrongARM pairs with 8× (7×) device widths. They fire with the same SAE, so the shared-node kickback of 128 SAs is included. Validation is in §1.5.
-
-**Timing:**
-- Window = wordline-driver **output** 50 % to SAE 50 %, the full-array definition, **calibrated against the stored 16 × 64 arrays**:
-
-  | | SS | TT | FF |
-  |---|---|---|---|
-  | I+ | 1.03 ns | 1.14 ns | 1.19 ns |
-  | B2 | 0.45 ns | 0.55 ns | 0.515 ns |
-
-- The wordline turns off at SAE.
-- Calibration check at 16 rows, SS: the fixture B2 gives a 984 mV pre-sense signal and a 0.171 V low line, against 944–964 mV and 0.18–0.20 V in the full array. I+ gives 403 mV against 370–403 mV.
-
-**Correctness and margins:**
-- **Correctness:** both SA outputs complementary and correct at the check time (SAE + 0.9 ns for E2 / E3; SAE + 1.2 ns for E1, which started before the tail was shortened).
-- **Guarded correctness:** correct with an **adverse 149 mV offset** injected at every SA input. The guard is thereby made dynamic: kickback, coupling and regeneration act on the offset-shifted input.
-- **Pre-sense margin:** signed SA input at SAE.
-- **Dynamic decision margin:** minimum signed SA input between SAE and SA resolution.
-
-### 1.2 E1 coupling extraction (`scripts/v22/pex/blstruct22.py`, `run_bl.sh`, `blcap22.py`)
-
-**Geometry read from the IHP bitcell GDS** (`RM_IHPSG13_1P_BITKIT_CELL` in `RM_IHPSG13_1P_256x32_c2_bm_bist.gds`):
-- column pitch **2.81 µm**;
-- row pitch **1.07 µm**;
-- Metal2 lines 0.20 µm wide at **VSS −1.0 / BL −0.5 / VDD 0 / BLB +0.5 / VSS +1.0 µm** from the column centre, so every bitline has a supply line at 0.30 µm on each side;
-- a Metal3 wordline strap per row.
-
-**Structures:** three columns, 16 and 32 rows long; per-row values = (C₃₂ − C₁₆) / 16.
-- **BLF:** the foundry topology.
-- **BLU:** the same with the supply lines removed (the bound if a split-WL layout lost the shields).
-- **minpitch:** the earlier dense structure (minimum width and space neighbours), as a pessimistic bound.
-
-**Tools:** KPEX 0.11.1 with FasterCap 6.4.0 (reference; collocation) and Galerkin and 2.5D cross-checks. **All 12 runs converged.**
-
-| Per row (fF) | BL↔BLB | BL↔neighbour column | to ground / shields / WL | total wire | coupling share |
+| Per row (fF) | BL↔BLB | BL↔neighbour | ground / shields / WL | total wire | coupling share |
 |---|---|---|---|---|---|
 | Schematic model (`none`) | 0 | 0 | 0.180 | 0.180 | 0 % |
 | **Foundry (FasterCap)** | 0.0037 | 0.0012 | 0.213 | **0.218** | **2.3 %** |
-| Foundry (Galerkin / 2.5D) | 0.0044 / 0 | 0 / 0 | 0.226 / 0.246 | 0.230 / 0.246 | ≤ 2 % |
 | Unshielded (supplies removed) | 0.034 | 0.015 | 0.079 | 0.128 | 38 % |
-| Min pitch (earlier S3, bound) | 0.118 | 0.118 | 0.041 | 0.276 | 85 % |
+| Min pitch (bound) | 0.118 | 0.118 | 0.041 | 0.276 | 85 % |
 
-**What this means:**
-- **The previous report's coupling risk (rank 5) is resolved for the foundry topology.** The 84–85 % coupling share came from a generic minimum-pitch structure; the real cell puts supply shields between the bitlines.
-- The real wire capacitance is **0.218 fF per row, 21 % above the 0.18 fF model** [M-PEX]. Junction capacitance is in the transistor models.
+### 1.3 Criteria (identical for both columns)
 
-### 1.3 Experiment drivers
+| Quantity | Definition |
+|---|---|
+| **Correctness** | Every SA decision complementary and correct at SAE + 0.9 ns, for every data pattern (I+ 4 patterns, B2 2) |
+| **Guarded correctness** | Correct with an **adverse 149 mV offset** injected at every SA input |
+| **w_min** | Smallest window on the 50 ps grid that is guarded-correct for every pattern. Every reported value is bracketed by a measured failure 50 ps below |
+| **N_max** | Rows at which w_min(N) reaches the window; piecewise-linear in N between measured rows. [X] when beyond the deepest simulated N |
+| **Pre-sense margin** | Worst signed SA input at SAE (vos = 0) |
+| **Dynamic margin** | Worst signed SA input between SAE and resolution |
+| **V_crit** | Largest adverse offset still decided correctly at the as-built window (10 mV grid) |
+| **Timing slack** | As-built window − w_min |
+| **Development time (w149)** | First window at which every SA input reaches 149 mV, from the trajectory (§1.4) |
+| **Read disturb** | Worst excursion of the accessed cells' storage nodes during the wordline pulse |
+| **Restore energy** | Precharge-rail energy to restore the bitlines, measured in a restore phase 0.6 ns after SAE |
 
-**E1–E3:** `scripts/v22/exp22.py`.
-- Row capacity is obtained by searching the smallest 50 ps-grid window that satisfies guarded correctness for every data pattern.
-- The search starts from the stored t149 estimate and steps outwards until bracketed, then bisects.
-- Dynamic margin V_crit = the smallest adverse offset that causes a wrong decision.
+### 1.4 Continuation method (`scripts/v22/run22.py`, analysis `scripts/v22/ana22c.py`)
 
-**E4:** `scripts/v22/stby22.py`.
+1. **Content-keyed result cache** (`results/v2.2/cache22*.jsonl`).
+   - The key is every case field that changes the circuit or the check, plus the run mode.
+   - **Seeding:** the cache was first seeded from every preserved result that used the current fixture: 329 unique results from `partial_e3w`, `partial_e2w`, `e1_coupling`, `aborted_run2` and `aborted_run3`.
+   - **Excluded:** `aborted_run1` (explicit 126-SA Vref chain and 5 ps step, a different fixture).
+   - **Consistency check:** the 31 results present in two earlier runs agree, so the positional resume of the stopped runs did not mix results.
+   - Each concurrent process wrote its own shard.
+2. **Development trajectories** (mode `traj`, 52 runs).
+   - Settings: vos = 0, SAs not fired, wordline held to the longest window of interest.
+   - **Why one run suffices:** before SAE the circuit is identical to a guarded run's, so one run gives the pre-sense signal of every window, the development time, the swing, the disturbance and the cumulative WL / Vref energy.
+   - **Waveform handling:** each waveform is reduced in the worker to a 10 ps window grid, and only the needed vectors are saved (`save_only`).
+   - **Pattern symmetry** was verified: pattern 11 at 256 rows gives the same w149 as 00 to 0.1 ps (SS and FF).
+3. **Guarded confirmation** (mode `std`, the exp22 criterion).
+   - The first probe is placed at the trajectory prediction. It includes the measured regeneration loss of the discharging side, and the high side keeps the plain 149 mV guard.
+   - The search then steps to the neighbour that closes the bracket.
+   - **The trajectory only decides where to probe. Every reported w_min is a guarded measurement.**
+   - Prediction error: 1 grid step for B2 and shallow I+; up to 3 steps for deep I+ (kickback, §2.3).
+4. **Signal runs** (mode `sig`, 51 runs): at the as-built window, vos = 0, followed by a restore phase so that the restore energy is measured.
+5. **Simulation volume:** 1,051 new simulations (≈ 50 CPU-h including a 48 min system suspend, §1.6) plus 329 reused results.
+   - Largest process: 270 MB (B2, 512 rows).
+   - Every run was under a systemd memory cap.
 
-**Analytical part:** `scripts/v22/ana22.py`.
+### 1.5 Known fixture limitations (carried over)
 
-**Figures:** `scripts/v22/fig22.py`.
+- **Lumped Vref dummies:** against the explicit 126-SA chain, the lumped model is **+18 mV optimistic on the I+ dynamic margin** and −19 mV pessimistic on the Vref kick.
+- **I+ high-side kick at 16 rows:** −96 mV in the fixture against −141 mV in the full array. This is why the regeneration-margin ratio at 16 rows is lower here than in the full array (§3).
+- **Check time:** the original E1 cases were checked at SAE + 1.2 ns, the continuation at SAE + 0.9 ns, and the signal runs at SAE + 0.55 ns (before the restore). This matters only for the slow-resolving minimum-pitch cases.
 
-### 1.4 Reproduction
-
-```bash
-# extraction (user-space tools, see pex_toolchain.md)
-source /home/harshan/eda/pex_env.sh
-python scripts/v22/pex/blstruct22.py /home/harshan/eda/pexwork/v22/gds
-bash scripts/v22/pex/run_bl.sh
-python3 scripts/v22/pex/blcap22.py /home/harshan/eda/pexwork/v22   # -> results/v2.2/e1_blcap.json
-# simulations (each under a 1 GB systemd cap)
-systemd-run --user --unit=v22-e3 -p MemoryMax=1G -p MemorySwapMax=0 -p Nice=10 -E CIM_WORKERS=2 \
-    --working-directory=$PWD python3 scripts/v22/exp22.py e3          # likewise e1, e2
-CIM_WORKERS=2 python3 scripts/v22/stby22.py                          # E4
-python3 scripts/v22/ana22.py && python3 scripts/v22/fig22.py
-```
-
-**Memory:** the largest case measured (I+, 512 rows) peaked at 440 MB per ngspice process; every experiment ran under a 1 GB cap.
-
-### 1.5 Problems, aborted runs and fixture changes (kept as evidence)
+### 1.6 Run record (continuation)
 
 | Time | Event | Consequence |
 |---|---|---|
-| 09:4x | First launch with 126 explicit dummy SAs on the Vref chain and a 5 ps step: 18.6 s per I+ case at 16 rows, ~1 sim/min at depth | **Aborted** (`results/v2.2/aborted_run1`) |
-| 09:54 | Dummy SAs lumped into 8 scaled groups; 10 ps step. **Validation** (16 rows, SS, a = b = 1, against the explicit chain): SA-input kick −105 vs −121 mV; dynamic margin 300 vs 282 mV; Vref kick −68 vs −49 mV; 4× faster. The full-array scatter (kick −106 median / −141 worst) spans both | adopted; lumped model is +18 mV optimistic on the I+ dynamic margin and −19 mV pessimistic on the Vref kick |
-| 10:05 | Still too slow; E2 / E3 restarted with a reduced matrix and estimate-started search (`aborted_run2`) | – |
-| 10:15 | E1 crashed: rise-aggressor mode left a floating node (singular matrix) | fixed (1 GΩ DC path), resumed from saved cases |
-| 10:20 | **E3 OOM-killed at its 1 GB cap** (3 parallel 512-row runs) | restarted with 2 workers |
-| 10:42 | I+ 512-row runs measured at **> 15 min each**; dropped (the stored row study shows I+ cannot meet the guard at 512 rows within any as-built window); I+ beyond 256 rows extrapolated (`aborted_run3`) | – |
-| 11:03 | **All runs stopped by user request** | partial results below |
+| 17:19 | Cache seeded; trajectories launched (12 workers, 6 GB cap) | – |
+| 17:27–18:15 | **System suspend** (logind) during the trajectory run | No data lost; wall-clock times of in-flight runs include the suspend; a `systemd-inhibit` idle lock held thereafter |
+| 18:37 | First guarded probes at 256 rows failed with pre-sense 165–179 mV: the regeneration loss had been omitted from the probe placement | Search restarted with the measured loss in the predictor; finished probes kept (cache) |
+| 18:50 | E1 audit: aggressor timing error found (§1.7, A4) | 72 corrected cases added (`run22.py e1c`); original cases kept and relabelled |
+| 20:39 | Last w_min search finished (84 / 84); V_crit checks after | – |
+
+### 1.7 Fixture fairness audit
+
+| # | Item | Finding | Effect on the comparison |
+|---|---|---|---|
+| A1 | SA, precharge, cell sizing, background data, check time, wire model | Identical `sense_amp`, `precharge` and cell device sizes; same worst-case background rule; same coupling set per row | Fair |
+| A2 | **Guard** | 149 mV = 102 mV (3σ SA offset, V1 MC, 100 samples, `results/sense_amp.json`) **+ a Vref-error allowance that exists only in I+**. Applying 149 mV to B2 is pessimistic for B2 | Quantified: with the matched 102 mV guard, B2 w_min falls by 0.05–0.30 ns (§2.1). **B2 rows at its own SS window: 256 instead of 171.** Main tables keep 149 mV for both (conservative against B2) |
+| A3 | Window origin | Both windows start at the WL-driver output. The driver delay differs: I+ 216 / 141 / 110 ps, B2 236 / 155 / 120 ps (SS / TT / FF), because B2 loads 2 access gates per column on one WL and I+ 1 per WL | Fair as a sensing comparison. The command time includes the delay; I+ pays two drivers per row instead (area, standby: §6) |
+| A4 | **E1 aggressor timing (error, corrected)** | exp22 timed `fall@` / `rise@` from the WL-driver **input**. So `fall_regen_left` started 196 ps (I+) / 216 ps (B2) **before** SAE, not during regeneration, and the `*_late_*` aggressors ≈ 370 ps before SAE instead of 150 ps | B2 slightly disadvantaged (larger driver delay). Re-run with times referenced to the true SAE (`*_c` scenarios, §5). Foundry: no change for either. Min pitch: both fail either way |
+| A5 | Vref dummies lumped | +18 mV optimistic for I+ (dynamic) | Favours I+ |
+| A6 | Wordlines | I+: two WLs with two drivers, 1 gate per column each. B2: one WL, 2 gates. Physical, as built | Fair |
+| A7 | Energy | The precharge rail during development carries only leakage. The restore energy is now measured explicitly (signal runs) | Previously missing, now measured |
+| A8 | Single-pattern trajectories | I+ patterns 00 / 11 symmetric to < 1 mV in every probe and to 0.1 ps in w149 at 256 rows; B2 patterns symmetric | Valid; final w_min always uses all patterns |
+| A9 | Post-SAE development | The wordline turns off ≈ 0.2 ns after SAE, so lines keep developing during slow SS regeneration. Hence w_min < w149 at small N (I+ 16 rows: 0.20 vs 0.26 ns) | Same mechanism in both |
+| A10 | Positional resume of the stopped runs | 31 duplicate results agree; labels match their cases | No contamination |
 
 ---
 
-## 2. E1: bitline coupling (I+, 128 rows; `results/v2.2/e1_coupling.json`)
+## 2. E3: real B2 column against real I+ column
 
-**Worst values over the 4 data patterns** [M]. Dynamic = minimum SA input during regeneration. "Guarded OK" = correct with the 149 mV adverse offset.
+### 2.1 Guarded w_min, development time, slack, margins, disturb [M]
 
-| SS 1.08 V −40 °C | none | **foundry** | unshielded | minpitch |
-|---|---|---|---|---|
-| quiet | 233 mV ✓ | **182 mV ✓** | 262 mV ✓ | 149 mV ✓ (at the guard) |
-| cell_both (neighbours read, same timing) | – | 184 ✓ | 201 ✓ | **−163 ✗** |
-| cell_left (asymmetric) | – | 182 ✓ | 206 ✓ | −125 ✗ |
-| fall_late_both (150 ps before SAE) | – | 185 ✓ | 201 ✓ | −164 ✗ |
-| fall_late_left | – | 182 ✓ | 206 ✓ | −124 ✗ |
-| fall_regen_left (during regeneration) | – | 182 ✓ | 206 ✓ | −125 ✗ |
-| rise_early_both (opposite direction) | – | 179 ✓ | 284 ✓ | −157 ✗ |
-| rise_late_left | – | 179 ✓ | 267 ✓ | −107 ✗ |
+**Columns:**
+- **w_min:** guarded, bracketed (fail at −50 ps).
+- **w149:** trajectory, at vos = 0.
+- **Slack:** as-built window − w_min.
+- **Pre-sense / dynamic:** worst SA input at the as-built window, vos = 0.
+- **t_res:** SA resolution time (worst of both SAs for I+).
+- **w_min (102 mV):** the B2 fair-guard variant (A2).
 
-| FF 1.32 V 125 °C (partial) | none | foundry |
+**SS 1.08 V, −40 °C:**
+
+| Column | N | w_min (ns) | w149 (ns) | Slack (ns) | Pre-sense / dynamic (mV) | t_res (ps) | Disturb (V) | Correct at vos = 0 | w_min, 102 mV guard |
+|---|---|---|---|---|---|---|---|---|---|
+| I+ (window 1.03) | 16 | 0.20 | 0.258 | +0.83 | 387 / 297 | 413 | 0.109 | ✓ | – |
+| | 32 | 0.30 | 0.355 | +0.73 | – | – | 0.112 | – | – |
+| | 64 | 0.50 | 0.548 | +0.53 | 336 / 334 | 413 | 0.115 | ✓ | – |
+| | 128 | 0.95 | 0.935 | **+0.08** | 206 / 182 | 413 | 0.117 | ✓ | – |
+| | 192 | 1.40 | 1.321 | −0.37 | – | – | 0.118 | – | – |
+| | 256 | 1.80 | 1.708 | **−0.77** | **−34 / −67** | 313 | 0.118 | **✗** | – |
+| B2 (window 0.45) | 16 | 0.15 | 0.127 | +0.30 | 938 / 904 | 214 | 0.106 | ✓ | ≤ 0.10 |
+| | 32 | 0.15 | 0.161 | +0.30 | – | – | 0.110 | – | 0.15 |
+| | 64 | 0.25 | 0.223 | +0.20 | 379 / 381 | 204 | 0.114 | ✓ | 0.20 |
+| | 128 | 0.35 | 0.343 | **+0.10** | 210 / 212 | 214 | 0.116 | ✓ | 0.25 |
+| | 192 | 0.50 | 0.461 | −0.05 | – | – | 0.117 | – | 0.35 |
+| | 256 | 0.60 | 0.580 | −0.15 | 110 / 111 | 253 | 0.118 | ✓ (below guard) | 0.45 |
+| | 384 | 0.85 | 0.819 | −0.40 | – | – | 0.118 | – | 0.60 |
+| | 512 | 1.10 | 1.059 | −0.65 | 56 / 56 | 343 | 0.118 | ✓ (below guard) | 0.80 |
+
+**TT 1.2 V, 27 °C:**
+
+| Column | N | w_min (ns) | w149 (ns) | Slack (ns) | Pre-sense / dynamic (mV) | t_res (ps) | Disturb (V) | Correct at vos = 0 | w_min, 102 mV guard |
+|---|---|---|---|---|---|---|---|---|---|
+| I+ (window 1.14) | 16 | 0.15 | 0.151 | +0.99 | 436 / 326 | 168 | 0.145 | ✓ | – |
+| | 64 | 0.35 | 0.322 | +0.79 | 376 / 376 | 168 | 0.155 | ✓ | – |
+| | 128 | 0.60 | 0.550 | +0.54 | 361 / 361 | 168 | 0.158 | ✓ | – |
+| | 192 | 0.85 | 0.777 | +0.29 | – | – | 0.160 | – | – |
+| | 256 | 1.10 | 1.005 | +0.04 | 223 / 171 | 168 | 0.160 | ✓ | – |
+| B2 (window 0.55) | 16 | ≤ 0.10 | 0.065 | ≥ +0.45 | 1260 / 1115 | 121 | 0.141 | ✓ | ≤ 0.10 |
+| | 64 | 0.15 | 0.122 | +0.40 | 882 / 874 | 121 | 0.153 | ✓ | ≤ 0.10 |
+| | 128 | 0.20 | 0.189 | +0.35 | 510 / 510 | 120 | 0.157 | ✓ | 0.15 |
+| | 256 | 0.35 | 0.319 | +0.20 | 273 / 274 | 120 | 0.160 | ✓ | 0.25 |
+| | 512 | 0.60 | 0.584 | −0.05 | 140 / 140 | 140 | 0.161 | ✓ | 0.45 |
+
+**FF 1.32 V, 125 °C:**
+
+| Column | N | w_min (ns) | w149 (ns) | Slack (ns) | Pre-sense / dynamic (mV) | t_res (ps) | Disturb (V) | Correct at vos = 0 | w_min, 102 mV guard |
+|---|---|---|---|---|---|---|---|---|---|
+| I+ (window 1.19) | 16 | ≤ 0.10 | 0.112 | ≥ +1.09 | 465 / 336 | 107 | 0.200 | ✓ | – |
+| | 64 | 0.25 | 0.247 | +0.94 | 410 / 410 | 107 | 0.215 | ✓ | – |
+| | 128 | 0.45 | 0.425 | +0.74 | 392 / 392 | 107 | 0.220 | ✓ | – |
+| | 192 | 0.65 | 0.604 | +0.54 | – | – | 0.222 | – | – |
+| | 256 | 0.85 | 0.783 | +0.34 | 384 / 345 | 107 | 0.223 | ✓ | – |
+| B2 (window 0.515) | 16 | ≤ 0.10 | 0.050 | ≥ +0.42 | 1381 / 1218 | 89 | 0.193 | ✓ | ≤ 0.10 |
+| | 64 | ≤ 0.10 | 0.082 | ≥ +0.42 | 1072 / 1050 | 89 | 0.212 | ✓ | ≤ 0.10 |
+| | 128 | 0.15 | 0.132 | +0.37 | 658 / 655 | 89 | 0.218 | ✓ | ≤ 0.10 |
+| | 256 | 0.25 | 0.231 | +0.27 | 355 / 355 | 98 | 0.222 | ✓ | 0.20 |
+| | 512 | 0.45 | 0.434 | +0.07 | 179 / 180 | 108 | 0.224 | ✓ | 0.35 |
+
+![w_min vs rows](fig/v22e_wmin_vs_rows.svg)
+
+*Figure 1.* Measured guarded w_min (markers) and trajectory w149 (lines) against rows, with the as-built windows (dashed) [M].
+
+![Margin vs rows](fig/v22e_margin_vs_rows.svg)
+
+*Figure 2.* Worst SA input at the as-built window: pre-sense (solid) and during regeneration (dashed) [M].
+
+### 2.2 Row capacity [M; X where marked]
+
+| N_max (rows) | SS | TT | FF |
+|---|---|---|---|
+| I+ at its window, 0 / 100 ps slack | **139 / 125** | 266 [X] / 241 | 365 [X] / 333 [X] |
+| B2 at its window, 0 / 100 ps slack | **171 / 128** | 461 / 358 | 595 [X] / 467 |
+| B2 at the I+ window, 0 / 100 ps slack | **476 / 425** | 1065 [X] / 963 [X] | 1459 [X] / 1331 [X] |
+| B2 at its window, 102 mV guard (A2) | 256 / 192 | > 512 | > 512 |
+| **B2 / I+ at equal (I+) window** | **3.42** (trajectory fit 3.45) | 4.0 [X] (3.58) | 4.0 [X] (3.66) |
+| **B2 / I+ at as-built windows** | **1.22** (1.02 with 100 ps) | 1.73 | 1.63 |
+
+**Powers of two at SS:**
+
+| Window | I+ | B2 |
 |---|---|---|
-| quiet | 404 ✓ | 392 ✓ |
-| cell_both / cell_left | – | 387 / 387 ✓ |
+| Own as-built window | 128 (slack 80 ps) | 128 (slack 100 ps) |
+| I+ window (1.03 ns) | 128 | 384 (512 needs 1.10 ns) |
 
-**Other quantities** (SS, foundry):
+### 2.3 Failure mechanisms [M]
 
-| Quantity | Value |
-|---|---|
-| Disturbance | 0.117 V (FF 0.220 V), unchanged by coupling |
-| SA-input kickback | −25 mV |
-| Vref kick | −68 mV (lumped chain) |
-| Energy | no material change |
+| Mechanism | I+ | B2 |
+|---|---|---|
+| **Development time** (expected-low / differential signal short of the guard) | **The limiting mechanism at every corner** for N ≥ 128 (SS), ≥ 256 (TT / FF) | **The limiting mechanism** at every corner |
+| **Regeneration loss** (kickback onto the SA input) | Low side −25 mV (128), −32 mV (256) at SS: guarded w_min exceeds w149 by up to 90 ps (SS 256) and 95 ps (TT 256). High side at 16 rows: −96 / −124 / −146 mV (SS / TT / FF) | ≈ 0 at N ≥ 64 (common-mode); −34 to −173 mV at 16 rows, where the signal is ≥ 938 mV |
+| **High-side margin** (held line against Vref) | Is the weaker side at small N (16–64 rows at SS, up to 192 rows at TT and 256 at FF; pre-sense 336–465 mV, not failing). Fails only with Vref > ≈ 0.87 × VDD (§4) | – |
+| Read disturb | ≤ 0.118 (SS), 0.161 (TT), 0.223 (FF) V, flat in N; limit 0.30 V | Identical to within 6 mV |
+| Leakage droop of the held line | Not limiting (FF 256 rows: high-side pre-sense 384 mV) | Not limiting |
+| SA resolution time | 413 / 168 / 107 ps (SS / TT / FF), N-independent; slower than B2 because of the low-impedance Vref input | 204–343 ps (SS), rising at depth because the differential input is small |
+| **Functional failure without offset** | **I+ 256 rows SS at its as-built window: wrong at vos = 0** (−34 mV) | B2 512 rows SS: correct at vos = 0 (56 mV), fails the guard |
+
+### 2.4 Dynamic margin V_crit at the as-built window [M]
+
+Largest adverse offset still decided correctly, 10 mV grid, pattern 00.
+
+| | I+ SS | B2 SS | I+ FF | B2 FF |
+|---|---|---|---|---|
+| 16 rows | 0.36 V | 0.94 V (2.6×) | 0.44 V | 1.36 V (3.1×) |
+| 128 rows | 0.20 V | 0.21 V (1.05×) | 0.44 V | 0.66 V (1.5×) |
+
+At 128 rows SS, each at its own window, the two columns have the same decision margin. B2's 2.3× shorter window absorbs its swing advantage.
+
+### 2.5 Read energy per access [M]
+
+SS, as-built window, fixture, 64-column wordline, one column unit.
+
+| | I+ | B2 |
+|---|---|---|
+| Wordline(s), per access (64 columns) | 118.9 fJ (two WLs) | 74.2 fJ |
+| SAs, per column | 18.5 fJ (two SAs) | 11.6 fJ |
+| Vref source, per access (bank) | 58.6 fJ | – |
+| Bitline restore per column, 16 rows (one / two discharging lines) | 18.7 / 30.6 fJ | 18.3 fJ |
+| Bitline restore per column, 128 rows | 39.4 / 71.4 fJ | 22.7 fJ |
+| Bitline restore per column, 256 rows | 36.4 / 65.1 fJ (fails) | 21.1 fJ |
+| Effective C_BL from restore energy (16 / 128 / 256 rows) | 14.5 / 57.2 / 95.5 fF | 14.5 / 62.5 / 108.4 fF |
+
+**Accounting per two-operand operation:**
+- **I+:** one access.
+- **B2:** two accesses (LOADA + OPB), i.e. 2 × (74.2 + 64 × 11.6) fJ of WL and SA energy against I+ 118.9 + 64 × 18.5 + 58.6 fJ.
+
+**Swing cross-check:** the trajectory's swing at (window + WL-driver delay) agrees with the measured restore swing to 1–9 % at 128–512 rows (`kbl22.json`). The development-to-restore energy chain is therefore consistent.
+
+**The effective per-row capacitance is 0.30 (I+) to 0.36 (B2) fF / row** [M]. This is 1.2–1.4× the 0.255 fF model (0.218 extracted wire + 0.037 device).
+- The energy model of the root-cause report therefore under-counts bitline energy per row.
+- It does so for both columns alike, so ratios are unaffected.
+- The cost model (§7) now uses these measured energies.
+
+---
+
+## 3. Validation of the analytical predictions
+
+| # | Prediction (`v22_sensing_density_root_cause.md`) | Measured (real columns, foundry coupling) | Verdict |
+|---|---|---|---|
+| P1 | Slope ratio of t149 vs N = required-swing ratio: 3.33 / 3.52 (SS / TT) vs 3.22 / 3.47 | Slopes I+ 6.04 / 3.56 / 2.80, B2 1.87 / 1.03 / 0.79 ps per row (SS / TT / FF; deep rows). **Ratio 3.24 / 3.46 / 3.55**; swing ratio from the measured precharge level 3.23 / 3.37 / 3.47 | **Validated** (≤ 3 %). Row capacity is set by the required swing |
+| P2 | Rows at the I+ window (SS): 139 vs 500 (3.6×) | **139 vs 476 (3.42×)** guarded; 144 vs 497 (3.45×) from the trajectories | **Ratio validated** (−5 %). The absolute agreement (139 = 139) is partly coincidental: the prediction used a 1.10 ns window from the WL-driver **input** and the 0.18 fF/row schematic C; this measurement uses 1.03 ns from the driver **output** (≈ 1.25 ns from the input) and the extracted C. The two differences offset each other |
+| P3 | "4×" only with ≥ 100 ps slack; 128 vs 256 at powers of two | 125 vs 425 (3.4×) with 100 ps; powers of two 128 vs 384 | **Partly validated.** "4×" is not reached at SS; continuous ratio 3.4× |
+| P4 | Margin ratio 2.55× (SS) / 3.05× (TT) at 16 rows | **2.42× / 2.89×** (pre-sense, fixture); FF 2.97× | **Validated** (−5 %) |
+| P5 | Effective ratio during regeneration 4.1× (SS) | **3.04×** (dynamic); V_crit ratio **2.6×** | **Partly validated.** The fixture's I+ high-side kick is −96 mV against −141 mV in the array (lumped Vref, §1.5); with the array kick the ratio would be 3.7× [A] |
+| P6 | Vref 0.80 → ≈ 186 rows (1.34×), 0.86 → 230 (1.65×) at SS | **170 (1.22×), 200 (1.43×)** | **Rejected in magnitude** (−9 % / −13 %). Cause: the guarded w_min exceeds the 149 mV crossing by 90 ps at 0.70 and 155 ps at 0.86 (SS, 256 rows); the regeneration loss grows with Vref, i.e. with the SA input common mode [M; mechanism inferred] |
+| P7 | High-side ceiling 0.865 (512 rows) – 0.92 × VDD (16 rows) | 0.866 (256) – 0.917 (16) × VDD at SS; 0.88–0.94 at TT / FF | **Validated** |
+| P8 | Remaining gap at the best Vref ≈ 2.2× | B2 476 / I+ 200 = **2.4×** | **Validated** (approximately) |
+| P9 | First failing mechanism: development time; disturb flat; leakage not limiting | As predicted; plus the regeneration loss as a second-order I+ term | **Validated** |
+| P10 | Extracted wire C lowers the depth of both columns by the same factor | w_min `none` → `foundry`: I+ 0.85 → 0.95 (128), 1.65 → 1.80 (256); B2 0.35 → 0.35 (128), 0.55 → 0.60 (256) | **Validated** (≈ 10 %; equal within the grid) |
+| P11 | B2 at its own 0.50 ns window: 134 rows | 171 at its as-built 0.45 ns window from the driver output (≈ 0.69 ns from the input) | **Not comparable:** the window definitions differ (input vs output origin) and the stored "B2" was the split-cell emulation. The measured value replaces the prediction |
+
+**Conclusion of the validation:**
+- The analytical decomposition (required swing → slope → rows) is confirmed **quantitatively** on the real columns.
+- The quantitative miss is the Vref gain, by 10–15 %. The measured values replace the prediction.
+- The B2 depth at its own window was predicted under a different window definition; the measured value replaces it.
+
+---
+
+## 4. E2: reference voltage [M]
+
+**Guarded w_min (ns)** at each Vref, all patterns, bracketed:
+
+| Corner, N | 0.70 | 0.75 | 0.80 | 0.83 | 0.86 |
+|---|---|---|---|---|---|
+| SS 128 | 0.95 | 0.85 | 0.80 | 0.75 | 0.70 |
+| SS 192 | 1.40 | 1.25 | 1.15 | 1.05 | 1.00 |
+| SS 256 | 1.80 | 1.65 | 1.50 | 1.35 | **1.25** |
+| FF 128 | 0.45 | 0.40 | 0.35 | 0.35 | 0.30 |
+| FF 256 | 0.85 | 0.75 | 0.70 | 0.65 | 0.55 |
+
+**Row capacity and high-side margin:**
+
+| Quantity | 0.70 | 0.75 | 0.80 | 0.83 | 0.86 |
+|---|---|---|---|---|---|
+| **N_max at SS (1.03 ns)** | **139** | **157** | **170** | **188** | **200** |
+| Trajectory projection at SS (149 mV crossing) | 144 | 165 | 193 | 214 | 239 |
+| N_max at FF (1.19 ns) [X] | 365 | 417 | 435 | 486 | 584 |
+| High-side pre-sense at SS, 256 rows, as-built window (projected) | 329 mV | 274 | 220 | 188 | **156** |
+
+![Vref vs rows](fig/v22e_vref_rows.svg)
+
+*Figure 3.* I+ rows inside the as-built window against Vref: measured (guarded), trajectory projection, and the root-cause prediction [M / CF].
+
+**Findings:**
+1. **Gain:** 1.13× / 1.22× / 1.35× / 1.43× in rows at SS for 0.75 / 0.80 / 0.83 / 0.86, continuously.
+2. **No power-of-two step:** 256 rows is not supported at any Vref ≤ 0.86 within the 1.03 ns window. It needs 1.25 ns at 0.86, i.e. +5 ticks.
+3. **0.86 leaves no Vref-error allowance.** The high side clears the 149 mV guard by 7 mV at 256 rows (SS). The guarded runs pass on the high side, but any generation error, IR drop or coupling on Vref beyond what the fixture contains would fail first there.
+4. **Recommendation from evidence:**
+   - Repositioning Vref is a modest gain (+20–35 % rows at 0.80–0.83, with 50–100 mV high-side allowance left).
+   - It does not change the architecture comparison: B2 at equal window keeps **2.5–2.8×** the rows at 0.80–0.83.
+   - No new reference is adopted here (no architecture change at this stage).
+
+---
+
+## 5. E1: coupling and sensing robustness [M]
+
+**Notation:**
+- Cells give the worst dynamic SA input (mV, vos = 0, over all patterns).
+- ✓ / ✗ = guarded correctness with the 149 mV offset.
+- "!" = wrong even at vos = 0.
+- `*_c` = aggressor re-timed to the true SAE (audit A4). The uncorrected rows are kept as measured, with their actual timing in brackets.
+
+### 5.1 128 rows, SS
+
+| Scenario | I+ foundry | I+ unshielded | I+ min pitch | B2 foundry | B2 unshielded | B2 min pitch |
+|---|---|---|---|---|---|---|
+| no coupling (`none`), quiet | 234 ✓ | | | 236 ✓ | | |
+| quiet | 182 ✓ | 262 ✓ | 149 ✓ | 212 ✓ | 248 ✓ | 173 ✓ |
+| cell_both | 184 ✓ | 202 ✓ | −163 ✗! | 211 ✓ | 246 ✓ | 165 ✗ |
+| cell_left | 182 ✓ | 206 ✓ | −125 ✗! | 210 ✓ | 213 ✓ | 55 ✗ |
+| fall_late_both (≈ 370 ps before SAE) | 185 ✓ | 201 ✓ | −164 ✗! | 212 ✓ | 244 ✓ | 138 ✗! |
+| fall_late_left (≈ 370 ps before SAE) | 182 ✓ | 206 ✓ | −124 ✗! | 208 ✓ | 198 ✓ | −37 ✗! |
+| fall_regen_left (actually 196 / 216 ps before SAE) | 182 ✓ | 206 ✓ | −125 ✗! | 208 ✓ | 198 ✓ | −35 ✗ |
+| rise_early_both | 179 ✓ | 284 ✓ | −156 ✗! | 212 ✓ | 250 ✓ | 158 ✓ |
+| rise_late_left (≈ 370 ps before SAE) | 179 ✓ | 267 ✓ | −107 ✗! | 209 ✓ | 208 ✓ | −34 ✗! |
+| **fall_late_left_c** (150 ps before SAE) | 182 ✓ | | −124 ✗! | 209 ✓ | | −33 ✗ |
+| **fall_regen_left_c** (20 ps after SAE) | 182 ✓ | | −109 ✗ | 212 ✓ | | 44 ✗ |
+| **rise_late_left_c** (150 ps before SAE) | 180 ✓ | | −107 ✗! | 209 ✓ | | −29 ✗! |
+
+### 5.2 128 rows, FF, and 16 rows, SS
+
+| Case | I+ foundry | I+ unshielded | I+ min pitch | B2 foundry | B2 unshielded | B2 min pitch |
+|---|---|---|---|---|---|---|
+| FF quiet / cell_both / cell_left / rise_late_left | 392 / 388 / 388 / 392 ✓ | 262 / 193 / 193 / 265 ✓ | 14 ✗ / −186 ✗! / −195 ✗! / 112 ✗ | 655 / 654 / 652 / 652 ✓ | 744 / 723 / 682 / 703 ✓ | 530 / 422 / 288 / 251 ✓ |
+| SS 16 rows quiet / cell_both / cell_left / fall_regen_left | 297 / 295 / 296 / 296 ✓ | – | 138 ✓ / −57 ✗! / −56 ✗! / −49 ✗! | 904 / 901 / 901 / 902 ✓ | – | 798 ✓ / 673 ✗ / 634 ✗ / 637 ✗ |
+
+### 5.3 w_min under coupling, 128 rows, SS (guarded, bracketed)
+
+| | I+ quiet | I+ cell_left | B2 quiet | B2 cell_left |
+|---|---|---|---|---|
+| Foundry | 0.95 | 0.95 | 0.35 | 0.35 |
+| Min pitch | 0.80 | **fails at every probed window ≤ 1.00 ns** | 0.40 | **fails at every probed window ≤ 0.90 ns** |
 
 ![Coupling](fig/v22e_coupling.svg)
 
-**Findings:**
-1. **Foundry topology:** no aggressor scenario changes the I+ margin by more than 4 mV. Coupling does **not** create a new depth limit.
-2. **The margin difference between `none` and `foundry` (233 vs 182 mV at 128 rows) is not coupling.** The extracted wire capacitance is 21 % higher, so development is slower. This shortens the I+ depth limit by roughly that factor, and B2's equally.
-3. **Unshielded** bitlines have *less* total capacitance (no shields), so the margin is higher. The 38 % coupling costs up to 60 mV in aggressor scenarios but stays above the guard at 128 rows.
-4. **Minimum-pitch, unshielded** bitlines fail outright. A neighbour discharging pulls the held-high I+ line through Vref.
-5. **B2 was not measured** (the run was stopped). The claim that differential sensing tolerates these aggressors better remains **unverified**. Symmetric aggressors are common-mode for B2, but `cell_left` / `fall_regen_left` / `rise_late_left` are not.
+### 5.4 Findings
+
+1. **Foundry topology: no aggressor scenario changes w_min, and none changes the margin by more than 4 mV, for either column.** This holds at 16 / 128 rows, SS / FF, including a true regeneration-time aggressor. Coupling creates **no new depth limit** with the foundry Metal2 shields.
+2. **Unshielded but realistic pitch:** both columns pass every scenario. The 38 % coupling costs up to 70 mV (I+, FF) and 60 mV (B2, FF).
+3. **Minimum pitch, unshielded:** **both fail.**
+   - **I+:** a neighbour discharging pulls the held line through the reference comparison; it fails at vos = 0.
+   - **B2:** the differential pair rejects symmetric aggressors (`cell_both`, `rise_early_both` keep 158–165 mV) but not one-sided ones (−37 to 55 mV).
+   - **B2 also has a second mechanism:** when both lines are pulled down, the SA input common mode collapses (held line 0.80 V, low line 0.12 V at 16 rows). The StrongARM at SS −40 °C then needs 0.48–0.51 ns to resolve even with a 680 mV input, and **does not resolve within 0.9 ns** with the 149 mV offset. This is a resolution-time failure, not a signal shortfall.
+   - The earlier statement that differential sensing tolerates these aggressors better is **confirmed only for symmetric aggressors**.
+4. **Disturbance** is unchanged by coupling: ≤ 0.13 V at SS and ≤ 0.224 V at FF for both columns.
+5. **Energy:** coupling changes the read energy by < 1 % in the foundry topology.
 
 ---
 
-## 3. E3: real B2 column against I+ (`results/v2.2/partial_e3w.json`) [B]
+## 6. E4: standby power [M] (complete at e17dd6e; unchanged)
 
-Only the first probe of each search ran. Foundry coupling, 149 mV adverse offset, all data patterns.
+**Setup:** idle bank (no clocks, wordlines off, SAs in reset, registers holding). One column plus N cells and row drivers is simulated and scaled to a 64-column bank. **Not modelled:** decoders, control trees, the Vref generator, IO.
 
-| Architecture, corner | N | Probe window (ns) | Guarded result | Worst pre-sense / dynamic (mV) | Disturbance (V) |
-|---|---|---|---|---|---|
-| I+ SS (as built 1.03 ns) | 16 | 0.30 | pass | 256 / 259 | 0.109 |
-| | 32 | 0.40 | pass | 226 / 228 | 0.112 |
-| | 64 | 0.55 | pass | 156 / 147 | 0.115 |
-| | 128 | 0.90 | fail | 138 / 115 | 0.117 |
-| | 256 | **1.60** | **fail** | 128 / 95 | 0.118 |
-| I+ TT (1.14) | 64 / 128 / 256 | 0.30 / 0.50 / 0.90 | fail / fail / fail | 114 / 108 / 103 (pre) | 0.155–0.160 |
-| I+ FF (1.19) | 64 / 128 / 256 | 0.20 / 0.35 / 0.70 | fail ×3 | 38–97 (pre) | 0.215–0.223 |
-| B2 SS (as built 0.45 ns) | 16 | 0.15 | pass | 204 / 213 | 0.108 |
-| | 32 | 0.20 | pass | 214 / 221 | 0.116 |
-| | 64 | 0.25 | pass | 176 / 180 | 0.121 |
-| | **128** | **0.35** | **pass** | 153 / 155 | 0.124 |
-| | 256 | 0.55 | fail | 140 / 141 | 0.125 |
-
-**Bounds this gives:**
-
-| | Required window | Rows supported at its as-built window (SS) | Rows supported at the I+ window (1.03 ns, SS) |
+| Bank, FF 1.32 V 125 °C, precharge on (µW) | 64 rows | 128 rows | 256 rows |
 |---|---|---|---|
-| I+ | w_min(64) ≤ 0.55; 0.90 < w_min(128); w_min(256) > 1.60 ns | ≥ 64; **256 not supported** | – |
-| B2 | w_min(128) ≤ 0.35; w_min(256) > 0.55 ns | ≥ 128 (window 0.45 ns); 256 needs > 0.55 ns | not bounded by these probes |
+| I+ | 77.2 | 123.1 | 215.0 |
+| B2 | 81.6 | 123.9 | 208.7 |
 
-**Consistency with the root-cause report:**
-- The probes agree with the stored-study ranking.
-- I+ at 256 rows fails even at **1.6 ns**, slower than the stored-model estimate (t149 ≈ 1.52 ns from the driver output) because of the 21 % higher extracted wire capacitance.
-- B2 holds ≥ 128 rows inside its own 0.45 ns window, while I+ needs between 0.90 ns and ~1.0 ns for 128.
-- **Whether the ratio is still 3.6× (rows at equal window) and 2.5× (margin) could not be converged.** The guarded probes show pre-sense signals of the same order (I+ 128–256 mV; B2 140–214 mV), because each was probed near its own threshold. They are not margin comparisons at equal conditions.
+**Linearity:** every component is constant or exactly proportional to N (fit residual < 2 nW).
 
-**Signal swing against usable and dynamic margin** [M, from the probes and E1]:
-- In I+ the dynamic margin is 9–33 mV *below* the pre-sense signal at SS for 64–256 rows (+3 mV at 16 rows): kickback onto the bitline relative to Vref.
-- In B2 it is equal or slightly *above*, because a common-mode kick is rejected.
-- This confirms the kickback-asymmetry root cause on the real B2 column.
+| Linear model P(N) = P_fix + N p_row | P_fix | p_row | P(16) |
+|---|---|---|---|
+| I+ FF | 31.2 µW | 0.718 µW / row | **42.7 µW** |
+| B2 FF | 39.2 µW | 0.662 µW / row | **49.8 µW** |
+| I+ TT | 0.195 µW | 0.0023 µW / row | 0.231 µW |
+| B2 TT | 0.180 µW | 0.0021 µW / row | 0.213 µW |
 
----
-
-## 4. E2: reference voltage (`results/v2.2/partial_e2w.json`) [B]
-
-| Vref | Corner | N | Probe window | Guarded | Pre / dynamic (mV) |
-|---|---|---|---|---|---|
-| 0.80 × VDD | SS | 128 | 0.65 | fail | 111 / 85 |
-| | SS | 192 | 0.65 | fail | 14 / −22 |
-| | SS | 256 | **1.20** | **fail** | 123 / 77 |
-| | FF | 128 | 0.25 | fail | 49 / 16 |
-| | FF | 192 | 0.25 | fail (2 patterns) | −46 / −95 |
-
-**Status:**
-- **256 rows at 0.80 × VDD fails at SS even with a window 170 ps longer than built.** That is consistent with the counterfactual (~186 rows at 0.80), but the projected 186–230 rows remain **unverified**.
-- 0.83 / 0.86, the dynamic-margin sweep and the interaction with coupling were not reached.
-- Per the instruction, **no new reference is recommended.**
-
----
-
-## 5. E4: standby power (`results/v2.2/e4_standby.json`) [M]
-
-**Setup:**
-- Idle bank: no clocks, wordlines off, SAs in reset, registers holding, cells with random data.
-- One column plus N cells and N row drivers (2 per row for I+) is simulated; the bank is 64 columns plus row drivers plus the Vref chain.
-- **Not modelled:** row decoders, control buffers / trees, the Vref generator (external pin), IO.
-
-| Bank, FF 1.32 V 125 °C, precharge on (µW) | Cells | Precharge (bitline leakage) | Row drivers | Registers | Logic / carry / SA / write | Vref pin | **Total** |
-|---|---|---|---|---|---|---|---|
-| I+ 64 rows | 26.9 | 12.7 | 7.1 | 9.0 | 21.3 | 0.18 | **77.2** |
-| I+ 128 | 53.7 | 24.7 | 14.2 | 9.0 | 21.3 | 0.18 | **123.1** |
-| I+ 256 | 107.5 | 48.7 | 28.3 | 9.0 | 21.3 | 0.18 | **215.0** |
-| B2 64 | 26.9 | 12.7 | 3.5 | 10.4 | 28.0 | – | **81.6** |
-| B2 256 | 107.5 | 48.7 | 14.2 | 10.4 | 28.0 | – | **208.7** |
-
-TT 1.2 V 27 °C totals are 0.31–0.78 µW, 250–300× lower.
-
-With precharge off (floating bitlines), the precharge term disappears (≈ 0.4 µW): FF totals 66 / 100 / 168 µW (I+) and 71 / 101 / 162 µW (B2).
-
-**Equal capacity** (16 kb, 64 lanes, FF, precharge on) [M]:
-
-| Organization | Standby | vs B2 |
-|---|---|---|
-| B2 1 × 256 | 209 µW | 1.00 |
-| I+ 1 × 256 | 215 µW | 1.03 |
-| I+ 2 × 128 | 246 µW | 1.18 |
-| I+ 4 × 64 | 309 µW | 1.48 |
-
-**Retained-register power** (RES / CAR / TAG, plus OPA for B2): 9.0 µW (I+) and 10.4 µW (B2) per bank at FF. **Reference-generation power:** the pin current is 0.18 µW. A real on-chip generator would add its bias current and is not modelled [E].
+- I+ has the lower fixed part: no OPA register, a smaller logic block.
+- I+ has the larger per-row part: two wordline drivers per row.
 
 ![Standby](fig/v22e_standby.svg)
 
-**Findings:**
-- Cells and bitline leakage dominate and are organization-independent.
-- Banking adds replicated column units and, for I+, two wordline drivers per row.
-- The previous report's open question ("is idle-bank leakage below ≈ 450 µW?") is answered: **77 µW per 64-row bank at FF 125 °C**.
-
 ---
 
-## 6. Updated equal-capacity cost model (`results/v2.2/ana22.json`) [A from M]
+## 7. Energy per operation including standby, and break-even (`results/v2.2/ana22.json`) [A from M]
 
-**Inputs:**
-- Active energy and latency: the 42 workloads re-priced from the measured per-command costs, with:
-  - swing-aware bitline energy;
-  - extra development ticks from the stored row study with a 100 ps guard, because E3 did not converge: B2 1 × 256 +6, I+ 1 × 256 +15, 2 × 128 +1, 4 × 64 0.
-- Standby: E4 measured.
-- Energy per workload at duty cycle d = active + (banks − 1) × P_bank × t_active + banks × P_bank × t_idle.
+### 7.1 Matched 16 × 64 (one bank each, 64 lanes)
+
+**Model:**
+- Active energy: the measured per-command costs at SS (`characterization/v21_primitive_costs_ss64.csv`), 42 workloads.
+- Standby: P(16) from §6 during idle time: E = E_active + P · t · (1 − d) / d.
+- At d = 1 the bank's own leakage during a command is inside the measured command energy.
+
+**Energy per workload execution, all 64 lanes (pJ):**
+
+| Workload | Duty cycle | TT standby: I+ / B2 | FF standby: I+ / B2 |
+|---|---|---|---|
+| 8-bit add | 1 | 140.8 / 161.6 | 140.8 / 161.6 |
+| | 0.1 | 140.9 / 161.7 | 160.0 / 191.3 |
+| | 0.01 | 142.0 / 163.0 | 352.1 / 488.4 |
+| 8 × 8 multiply | 1 | 1091 / 1283 | 1091 / 1283 |
+| | 0.01 | 1103 / 1296 | 3160 / 4310 |
+| long feedback chain | 1 | 85.4 / 98.8 | 85.4 / 98.8 |
+| | 0.01 | 86.5 / 99.7 | 280.6 / 299.3 |
+
+**Geomean energy ratio I+ / B2 (42 workloads):**
+
+| Duty cycle | TT | FF |
+|---|---|---|
+| 1 | 0.830 | 0.830 |
+| 0.1 | 0.830 | 0.805 |
+| 0.01 | 0.831 | 0.722 |
+| → 0 | 0.844 | 0.668 |
+
+**Break-even: none.** I+ has lower energy at every duty cycle at TT and FF, because it has both the lower latency and, at FF, the lower 16-row bank standby.
+
+### 7.2 Equal capacity (16 kb per 64 lanes)
+
+**What is now measured:**
+- **Development extension:** from the **measured guarded w_min** with a 100 ps timing guard, replacing the stored-row-study fallback of e17dd6e. I+ 1 × 256 needs **+18 ticks** (w_min 1.80 ns); I+ 2 × 128 +1; I+ 4 × 64 0; B2 1 × 256 +5 (w_min 0.60 ns).
+- **Bitline energy scale:** from the **measured restore energies** (§2.5) × the trajectory swing at the extended window (`kbl22.json`).
 
 | I+ / B2 1 × 256 | Energy, d = 1 | Latency | EDP | Feedback chains (latency) | Energy, FF, d = 1 % | Energy, FF, d = 0.1 % | Break-even duty (FF / TT) |
 |---|---|---|---|---|---|---|---|
-| I+ 1 × 256 | 0.90 | 0.82 | 0.74 | 1.03–1.26 (B2 faster on all four) | 0.86 | 0.85 | none / none |
-| I+ 2 × 128 | 0.74 | 0.73 | 0.54 | 1.01–1.08 (chain_short 0.90) | 0.85 | 0.86 | none / none |
-| I+ 4 × 64 | 0.67 | 0.72 | 0.48 | 1.00–1.06 (chain_short 0.89) | 1.02 | 1.06 | **1.6 % / 0.027 %** |
+| I+ 1 × 256 | 0.92 | 0.85 | 0.78 | 1.07–1.31 (B2 faster on all four) | 0.88 | 0.88 | none / none |
+| I+ 2 × 128 | 0.75 | 0.74 | 0.55 | 1.03–1.09 (chain_short 0.91) | 0.86 | 0.87 | none / 0.001 % |
+| I+ 4 × 64 | 0.68 | 0.73 | 0.49 | 1.02–1.08 (chain_short 0.90) | 1.03 | 1.07 | **1.9 % / 0.03 %** |
 
 ![Duty cycle](fig/v22e_duty.svg)
 
-**Shared compute periphery** [A]:
-- Per bank: precharge, 2 SAs, select and write switches = 45 transistors.
-- Shared per column: 186 transistors.
+**Changes from e17dd6e:**
+- I+ 1 × 256 is slightly worse (energy 0.90 → 0.92, latency 0.82 → 0.85): the measured extension (+18 ticks) is longer than the stored-row estimate (+15).
+- The 4 × 64 break-even moves from 1.6 % to 1.9 % duty at FF.
+- The conclusions are unchanged.
 
-| Area vs B2 1 × 256 | Replicated column units | Shared compute periphery |
-|---|---|---|
-| I+ 2 × 128 | 1.48–1.58× | **1.18–1.20×** |
-| I+ 4 × 64 | 2.28–2.59× | **1.34–1.41×** |
+**Shared compute periphery and dual-mode sensing:** the analytical results of e17dd6e are unchanged; see `ana22.json`.
 
-With sharing, lanes stay 64 (one active bank). Global data-line wiring and its delay and energy are not included.
+| | Result |
+|---|---|
+| Area, shared periphery | 2 × 128: 1.18–1.20× B2; 4 × 64: 1.34–1.41× B2 |
+| Dual-mode sensing (DM-B) | +6 T per column; the feedback-chain disadvantage is recovered (chain_long 1.13 → 0.95) |
 
----
-
-## 7. Dual-mode sensing (analytical; `ana22.json` "dual_mode") [A]
-
-**Basis:**
-- A single-operand command (READ, OPR) reads one row. Turning on **both** wordlines of that row gives an ordinary differential read of the split cell: BL = q, BLB = q̄.
-- The root-cause report showed (§4.2) that this split-cell differential read has exactly the differential timing.
-- The I+ `READ` already turns on both wordlines; `OPR` uses only the right wordline and would need the row's "both" mode, which the row gates already provide for READ.
-
-| Option | Added circuitry | Transistors per column | SA reuse | Timing for READ / OPR | Risks |
-|---|---|---|---|---|---|
-| DM-A | third StrongARM on (BL, BLB) + 2:1 operand select | +21 (+9.6 %) | no | B2 window and t_sa: 4.00 → 3.25 ns | area; extra BL / BLB gate load |
-| **DM-B** | transmission-gate pair switching SA1's reference input from the Vref tap to BLB, plus a control inverter | **+6 (+2.7 %)** | **yes** (SA1) | same | TG series resistance and ~2 fF on BLB (< 3 % of C_BL(16)); kickback becomes common-mode (beneficial) |
-
-**Effect on the 42 workloads** (16 rows, measured costs):
-
-| | Latency geomean | EDP | chain_long | parity16 | bitmap_filter8 |
-|---|---|---|---|---|---|
-| As built | 0.778 | 0.646 | 1.134 (B2 faster) | 1.157 | 1.088 |
-| Dual-mode | **0.759** | **0.631** | **0.950** | **0.962** | **0.926** |
-
-The **entire** feedback-chain disadvantage is recovered. Dual-operand commands keep independent single-ended sensing and their 26-tick window. Energy is unchanged in this estimate (conservative: DM-B fires one SA instead of two).
+Neither is simulated (§11).
 
 ---
 
-## 8. Hypotheses: confirmed, rejected, open
+## 8. Matched 64-column I+ vs B2 cost table
 
-| # | Hypothesis (from the root-cause report) | Verdict | Evidence |
+Existing validated results are used wherever possible.
+
+| Quantity (64 columns) | I+ | B2 | I+ / B2 | Basis |
+|---|---|---|---|---|
+| Column-unit transistors | 219 | 224 | 0.98 | [code] |
+| Cell area | 3.0 µm² × 1.1 (second WL track) | 3.0 µm² | 1.10 | [E] (no split-WL layout) |
+| Wordline drivers per row | 2 | 1 | 2 | [code] |
+| Sense window as built, SS / TT / FF | 1.03 / 1.14 / 1.19 ns | 0.45 / 0.55 / 0.515 ns | 2.3 / 2.1 / 2.3 | [M-arr] |
+| Rows inside the as-built window, SS (0 / 100 ps slack) | 139 / 125 | 171 / 128 | 0.81 / 0.98 | [M] |
+| Rows inside the as-built window, TT | 266 [X] | 461 | 0.58 | [M] |
+| Rows at equal (I+) window, SS | 139 | 476 | 0.29 | [M] |
+| Timing slack at 16 rows, SS / TT / FF | +0.83 / +0.99 / ≥ +1.09 ns | +0.30 / ≥ +0.45 / ≥ +0.42 ns | – | [M] |
+| Timing slack at 128 rows, SS | +0.08 ns | +0.10 ns | – | [M] |
+| Sense margin at 16 rows, SS (full array) | 370 mV | 944 mV | 0.39 | [M-arr] |
+| Sense margin at 16 rows, SS / TT / FF (fixture, pre-sense) | 387 / 436 / 465 mV | 938 / 1260 / 1381 mV | 0.41 / 0.35 / 0.34 | [M] |
+| V_crit at 16 rows, SS / FF | 0.36 / 0.44 V | 0.94 / 1.36 V | 0.38 / 0.32 | [M] |
+| V_crit at 128 rows, SS / FF | 0.20 / 0.44 V | 0.21 / 0.66 V | 0.95 / 0.67 | [M] |
+| Read disturb, SS / TT / FF (16–256 rows) | ≤ 0.118 / 0.160 / 0.223 V | ≤ 0.118 / 0.161 / 0.224 V | 1.0 | [M] |
+| SA resolution, SS / TT / FF | 413 / 168 / 107 ps | 214 / 121 / 89 ps | 1.9 / 1.4 / 1.2 | [M] |
+| WL energy per access, SS | 118.9 fJ | 74.2 fJ | 1.6 (B2 needs 2 accesses per two-operand op) | [M] |
+| SA energy per column per access, SS | 18.5 fJ | 11.6 fJ | 1.6 (same) | [M] |
+| Vref source energy per access, SS | 58.6 fJ | – | – | [M] |
+| Bitline restore per column, 16 rows, SS | 18.7 fJ (one line) | 18.3 fJ | 1.0 | [M] |
+| Effective C_BL at 16 rows | 14.5 fF | 14.5 fF | 1.0 | [M] |
+| Energy per workload, 16 × 64, geomean, d = 1 | – | – | **0.83** | [M-arr per-command costs] |
+| Latency, geomean (strategy B / C) | – | – | **0.76 / 0.78** | [M-arr] |
+| EDP, geomean | – | – | **0.63–0.65** | [M-arr] |
+| Feedback chains (latency) | – | – | 0.92–0.99 EDP; B2 9–13 % faster | [M-arr] |
+| 8-bit add, per lane, SS | 2201 fJ, 53.9 ns | 2525 fJ, 73.5 ns | 0.87 / 0.73 | [M-arr] |
+| Bank standby, 16 rows, TT / FF | 0.231 / 42.7 µW | 0.213 / 49.8 µW | 1.09 / 0.86 | [A from M] |
+| Bank standby, 64 rows, TT / FF | 0.341 / 77.2 µW | 0.312 / 81.6 µW | 1.09 / 0.95 | [M] |
+| Energy ratio with standby, d → 0, TT / FF | – | – | 0.84 / 0.67 | [A from M] |
+| Break-even duty cycle (16 × 64) | – | – | none | [A from M] |
+| Worst RES setup slack, SS | 128 ps | 218 ps | – | [M-arr] |
+| Worst hold slack, FF (reduced) | 98 ps | not measured | – | [M-red] |
+| Control-distribution share of command energy | 34 % | 32 % | – | [M-arr] |
+
+**Missing measurements**, needed to close this table:
+
+| # | Missing | Why it matters | Where |
 |---|---|---|---|
-| H1 | Bitline-to-bitline coupling erodes the I+ high side and may create a depth limit | **Rejected for the foundry topology; confirmed for unshielded minimum-pitch lines** | §1.2, §2 [M-PEX, M] |
-| H2 | The extracted wire C is larger than the 0.18 fF / row model | **Confirmed: 0.218 fF (+21 %)**, lowering absolute depth for both | §1.2 |
-| H3 | Kickback asymmetry costs I+ margin; B2 rejects it | **Confirmed** on the real columns (I+ dynamic below pre-sense by up to 33 mV at 64–256 rows, +3 mV at 16; B2 dynamic ≥ pre-sense in every probe) | §3, §2 |
-| H4 | I+ 256 rows is not supported at the as-built window | **Confirmed** (fails even at 1.6 ns, SS) | §3 [B] |
-| H5 | B2 supports ≥ 4× the rows of I+ at equal window (3.6× continuous) | **Open:** the searches did not converge. Bounds: B2 ≥ 128 within 0.45 ns; I+ 128 needs > 0.90 ns | §3 [B] |
-| H6 | A 0.80–0.86 × VDD reference gives 186–230 I+ rows | **Open** (0.80: 256 fails at 1.2 ns; 128 / 192 unresolved) | §4 [B] |
-| H7 | The energy advantage survives equal capacity | **Confirmed** for 1 × 256 and 2 × 128 at all duty cycles; for 4 × 64 only above 1.6 % duty at FF | §6 |
-| H8 | Idle-bank standby is below the ≈ 450 µW break-even | **Confirmed:** 77–215 µW per bank at FF 125 °C | §5 |
-| H9 | Dual-mode sensing recovers the feedback-chain latency with the existing cell | **Confirmed analytically**; not simulated | §7 |
-| H10 | Shared periphery reduces banking area | **Confirmed analytically** (to 1.18–1.41×); global wiring not included | §6 |
+| M1 | 32 × 64 and 64 × 64 **full-array** I+ and B2 runs (contract, energy, margins) | Rows > 16 are measured on one real column with lumped neighbours only. Full-array kickback, Vref distribution and control energy at depth are not measured | MacBook migration (reserved) |
+| M2 | Split-WL **cell layout** | Cell area factor (×1.1 assumed); confirmation that the Metal2 shields can be kept (required, §5) | Layout |
+| M3 | On-chip **Vref generator** (bias power, accuracy) and the **decoder / control** standby | Standby (§6) excludes them; the 0.86 × VDD option has no allowance for generator error | Circuit design + E4 extension |
+| M4 | **SA offset statistics** at the slow corner (Monte Carlo) | The 149 / 102 mV guards are deterministic stand-ins; row capacity depends on them directly (§2.2, A2) | Deferred by instruction |
+| M5 | B2 reduced-circuit setup / hold slack | I+ has a 77 ps CAR setup slack; B2 not observed | Reduced contract run |
+| M6 | Dual-mode sensing and shared periphery at transistor level | Both analytical | Circuit change (not at this stage) |
+| M7 | Explicit 126-SA Vref chain at depth | The lumped model is +18 mV optimistic for I+ | Reduced run (≈ 4× slower) |
 
 ---
 
-## 9. Remaining uncertainties
+## 9. Hypotheses: confirmed, rejected, open
 
-1. **Converged row capacity (E3) and the reference study (E2).** Only first probes exist. Finishing them needs about 2–3 h of reduced-circuit simulation at the same settings (`exp22.py e3`, `e2`). The run-time causes are known (§1.5).
-2. **B2 under coupling (E1)** was not reached. This matters only for non-shielded layouts.
-3. **Split-WL cell layout.** No layout exists. The coupling conclusion holds **only if** the split-WL cell keeps the foundry Metal2 shield topology. A second wordline track (Metal3) is needed per row, and its area factor (×1.1 assumed) is unverified.
-4. **Lumped Vref kick model:** +18 mV optimistic on the I+ dynamic margin, −19 mV pessimistic on the Vref kick (§1.5).
-5. **Standby:** decoders, control trees and the Vref generator are not included. TT values are below 1 µW and dominated by unmodelled blocks in practice.
-6. **Offset statistics:** the 149 mV guard is still deterministic; Monte Carlo was not started, per instruction.
-7. **Dual-mode / sharing:** analytical; TG switching and global data lines are not simulated.
+| # | Hypothesis | Verdict | Evidence |
+|---|---|---|---|
+| H1 | Bitline coupling creates a depth limit | **Rejected for the foundry topology** (both columns); **confirmed for unshielded minimum pitch, for both columns** (B2 now measured) | §5 [M-PEX, M] |
+| H2 | Extracted wire C > model | **Confirmed:** 0.218 fF wire; effective per-row C from restore energy 0.30–0.36 fF | §1.2, §2.5 |
+| H3 | Kickback asymmetry costs I+ margin; B2 rejects it | **Confirmed:** I+ guarded w_min exceeds w149 by up to 90 ps (SS 256) and 155 ps at Vref 0.86; B2 ≤ 40 ps | §2.3, §4 |
+| H4 | I+ 256 rows not supported at the as-built window | **Confirmed:** needs 1.80 ns (SS); wrong even at vos = 0 | §2.1 |
+| H5 | B2 supports ≈ 3.6–4× the rows of I+ | **Confirmed at equal window (3.42× SS)**. **Rejected at as-built windows: 1.22× (SS), 1.6–1.7× (TT / FF)** | §2.2 |
+| H6 | Vref 0.80–0.86 gives 186–230 I+ rows | **Rejected in magnitude:** 170–200 rows; 256 rows needs 1.25–1.50 ns | §4 |
+| H7 | The energy advantage survives equal capacity | **Confirmed** for 1 × 256 and 2 × 128 at all duty cycles (FF); 4 × 64 only above 1.9 % duty at FF | §7 |
+| H8 | Idle-bank standby below ≈ 450 µW | **Confirmed:** 77–215 µW per bank at FF | §6 |
+| H9 | Dual-mode sensing recovers feedback-chain latency | **Analytical**, not simulated | §7 |
+| H10 | Shared periphery reduces banking area | **Analytical** (1.18–1.41×), global wiring not included | §7 |
+| H11 (new) | Differential sensing is immune to one-sided coupling | **Rejected for minimum pitch:** B2 fails one-sided aggressors and suffers common-mode collapse | §5 |
+| H12 (new) | B2's matched-guard (102 mV) advantage | **Quantified:** B2 256 rows at its own SS window (vs 171 with 149 mV) | §2.2 |
 
-**Approval requested only for completing E3 / E2 / E1-B2** with the reduced settings. No architectural modification is proposed yet.
+---
+
+## 10. Classification of the conclusions
+
+| Class | Conclusions |
+|---|---|
+| **Measured** [M], real columns | <ul><li>Guarded w_min, development time, slack, margins, V_crit, resolution time, disturb and read energies against rows at SS / TT / FF (§2)</li><li>Row capacity at SS inside both as-built windows and at equal window</li><li>Vref sweep at SS / FF (§4)</li><li>Coupling × aggressor matrix for both columns, including corrected timing (§5)</li><li>Standby (§6)</li></ul> |
+| **Analytical from measured** [A] | <ul><li>Energy per operation with standby, break-even duty cycles, equal-capacity cost model (§7)</li><li>16-row standby (linear fit, exact to 2 nW)</li><li>Dual-mode sensing, shared periphery</li></ul> |
+| **Extrapolated** [X] | Row capacity beyond 256 (I+) and 512 (B2) rows at TT / FF |
+| **Estimates** [E] | Split-WL cell area factor ×1.1 |
+| **Unresolved** | See §11 |
+
+---
+
+## 11. Remaining limitations and unresolved questions
+
+1. **Full arrays at depth (M1).** Every row count > 16 is from the reduced real-column circuit. The 32 × 64 and 64 × 64 full-array runs are **reserved for the MacBook migration**.
+2. **Statistics (M4).** The guards are deterministic. The row capacity at SS changes by 1.5× between the 149 mV and the 102 mV B2 guard (§2.2), so an offset Monte Carlo would materially change absolute depths. The relative I+ / B2 conclusion survives: it is conservative against B2.
+3. **Vref generation (M3).** The 0.86 × VDD result assumes an ideal source at the pin. Real generator error, distribution IR drop beyond the modelled chain, and noise are not included. They eat the 7 mV high-side allowance first.
+4. **Lumped Vref dummies (M7).** +18 mV optimistic on the I+ dynamic margin; likely part of the 3.0× vs 4.1× regeneration-ratio difference (§3, P5).
+5. **Minimum-pitch w_min.** I+ and B2 with `cell_left` fail at every probed window (to 1.00 / 0.90 ns). Whether they pass at any window was not resolved within the 6-probe budget per search. It is not needed for the conclusion: minimum-pitch unshielded layouts are excluded.
+6. **Grid floor.** B2 at TT / FF ≤ 64 rows and I+ FF 16 rows pass at the smallest grid window (0.10 ns); their w_min is reported as ≤ 0.10 ns.
+7. **Kickback growth with Vref.** The increase of the regeneration loss with Vref (P6) is measured. The attribution to the SA input common mode is inferred, not isolated.
+8. **Analytical items.** Dual-mode sensing (TG switching), shared periphery (global data lines) and the split-WL layout are not simulated.
+
+---
+
+## 12. Reproduction
+
+```bash
+# environment: ngspice-47 + PSP103 OSDI, IHP-Open-PDK e73adb4 (see checkpoint_v21.md); 14 GB machine
+cd cim-v0-archi
+python3 scripts/v22/run22.py status            # what is cached (results/v2.2/cache22*.jsonl)
+# every command below only simulates cases missing from the cache (a full rerun from an empty cache: ~50 CPU-h)
+systemd-run --user --unit=v22c-traj -p MemoryMax=6G -p MemorySwapMax=0 -E CIM_WORKERS=12 \
+    --working-directory=$PWD python3 scripts/v22/run22.py traj      # 52 trajectories
+CIM_WORKERS=6  CIM_CACHE_TAG=sig     python3 scripts/v22/run22.py sig      # 51 signal / restore-energy runs
+CIM_WORKERS=12 CIM_CACHE_TAG=confirm python3 scripts/v22/run22.py confirm  # 84 guarded w_min searches -> wmin22.json
+CIM_WORKERS=6  CIM_CACHE_TAG=e1      python3 scripts/v22/run22.py e1       # E1 matrix (564)
+CIM_WORKERS=3  CIM_CACHE_TAG=e1c     python3 scripts/v22/run22.py e1c      # corrected aggressor timing (72)
+CIM_WORKERS=8  CIM_CACHE_TAG=vcrit   python3 scripts/v22/run22.py vcrit    # V_crit spot checks
+python3 scripts/v22/ana22c.py    # -> e3_rows.json, e2_vref.json, e1_summary.json, e1_coupling.json, kbl22.json
+python3 scripts/v22/ana22.py     # -> ana22.json (cost model, standby, matched 64-column energy)
+python3 scripts/v22/fig22.py     # -> docs/research/fig/v22e_*.svg
+```
+
+The checkpoint, with result hashes and continuation commands, is in `docs/research/checkpoint_v22.md`.

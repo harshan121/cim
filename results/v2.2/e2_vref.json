@@ -1,0 +1,326 @@
+{
+ "doc": "V2.2 continuation analysis: turns the cached simulations (results/v2.2/cache22.jsonl) into the E3 / E2 / E1 result\ntables, the prediction checks and the inputs of the cost model. No simulation.\n\n  python3 scripts/v22/ana22c.py   -> results/v2.2/e3_rows.json (exp22-compatible + extended), e2_vref.json,\n                                     e1_summary.json, v22c_tables.json, and a printed summary\n\nDefinitions (unchanged from exp22 / col22):\n  window w        WL-driver output 50 % -> SAE 50 %\n  w149 (traj)     first window from which every SA input >= 149 mV (pre-sense, vos = 0), from the trajectory\n  w_min (guarded) smallest 50 ps-grid window at which every data pattern decides correctly with an adverse 149 mV\n                  offset at every SA input (measured, bracketed by a failing window 50 ps below)\n  slack           as-built window - w_min (negative: the as-built window is too short)\n  N_max           rows at which w_min(N) = window; piecewise-linear in N between measured rows (guarded); the\n                  continuous estimate uses w149(N) from the trajectories (fit w149 = t0 + s N over the deepest rows)\n  pre-sense margin  worst signed SA input at SAE, vos = 0 (signal run at the as-built window)\n  dynamic margin  worst signed SA input between SAE and resolution (vos = 0); V_crit = largest adverse offset that\n                  still decides correctly (spot checks)\n",
+ "results": {
+  "ss|0.7|128": {
+   "guarded": {
+    "w_min_ns": 0.95,
+    "w_fail_ns": 0.9,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.9345627376425856,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 332.84999999999997
+  },
+  "ss|0.7|192": {
+   "guarded": {
+    "w_min_ns": 1.4,
+    "w_fail_ns": 1.35,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.3213296398891967,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 329.93
+  },
+  "ss|0.7|256": {
+   "guarded": {
+    "w_min_ns": 1.8,
+    "w_fail_ns": 1.75,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.708290909090909,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 328.45000000000005
+  },
+  "ss|0.7|nmax": {
+   "n_max_guarded": 139.3777777777778,
+   "note": "interpolated",
+   "n_max_projected": 143.7924185223583,
+   "note_proj": "interpolated"
+  },
+  "ss|0.75|128": {
+   "guarded": {
+    "w_min_ns": 0.85,
+    "w_fail_ns": 0.8,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.8326591760299624,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 278.8499999999999
+  },
+  "ss|0.75|192": {
+   "guarded": {
+    "w_min_ns": 1.25,
+    "w_fail_ns": 1.2,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.1727792915531332,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 275.92999999999995
+  },
+  "ss|0.75|256": {
+   "guarded": {
+    "w_min_ns": 1.65,
+    "w_fail_ns": 1.6,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.5131182795698923,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 274.45
+  },
+  "ss|0.75|nmax": {
+   "n_max_guarded": 156.8,
+   "note": "interpolated",
+   "n_max_projected": 165.13338952227303,
+   "note_proj": "interpolated"
+  },
+  "ss|0.8|128": {
+   "guarded": {
+    "w_min_ns": 0.8,
+    "w_fail_ns": 0.75,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.7324309392265191,
+   "w149_direct_traj_ns": 0.7324354243542435,
+   "high_side_margin_at_asbuilt_mV_proj": 224.84999999999988
+  },
+  "ss|0.8|192": {
+   "guarded": {
+    "w_min_ns": 1.15,
+    "w_fail_ns": 1.1,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.0267024128686324,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 221.9299999999999
+  },
+  "ss|0.8|256": {
+   "guarded": {
+    "w_min_ns": 1.5,
+    "w_fail_ns": 1.45,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.3211971830985911,
+   "w149_direct_traj_ns": 1.3211971830985916,
+   "high_side_margin_at_asbuilt_mV_proj": 220.44999999999993
+  },
+  "ss|0.8|nmax": {
+   "n_max_guarded": 170.05714285714288,
+   "note": "interpolated",
+   "n_max_projected": 192.71663607554976,
+   "note_proj": "interpolated"
+  },
+  "ss|0.83|128": {
+   "guarded": {
+    "w_min_ns": 0.75,
+    "w_fail_ns": 0.7,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.673029197080292,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 192.44999999999996
+  },
+  "ss|0.83|192": {
+   "guarded": {
+    "w_min_ns": 1.05,
+    "w_fail_ns": 1.0,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.940159574468085,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 189.52999999999997
+  },
+  "ss|0.83|256": {
+   "guarded": {
+    "w_min_ns": 1.35,
+    "w_fail_ns": 1.3,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.2074825174825174,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 188.04999999999998
+  },
+  "ss|0.83|nmax": {
+   "n_max_guarded": 187.73333333333332,
+   "note": "interpolated",
+   "n_max_projected": 213.50876826809488,
+   "note_proj": "interpolated"
+  },
+  "ss|0.86|128": {
+   "guarded": {
+    "w_min_ns": 0.7,
+    "w_fail_ns": 0.65,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.6141485507246376,
+   "w149_direct_traj_ns": 0.6141485507246377,
+   "high_side_margin_at_asbuilt_mV_proj": 160.04999999999995
+  },
+  "ss|0.86|192": {
+   "guarded": {
+    "w_min_ns": 1.0,
+    "w_fail_ns": 0.95,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.8543535620052769,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 157.12999999999997
+  },
+  "ss|0.86|256": {
+   "guarded": {
+    "w_min_ns": 1.25,
+    "w_fail_ns": 1.2,
+    "bracketed": true
+   },
+   "w149_projected_ns": 1.0947916666666666,
+   "w149_direct_traj_ns": 1.094809688581315,
+   "high_side_margin_at_asbuilt_mV_proj": 155.64999999999998
+  },
+  "ss|0.86|nmax": {
+   "n_max_guarded": 199.68,
+   "note": "interpolated",
+   "n_max_projected": 238.75370423291918,
+   "note_proj": "interpolated"
+  },
+  "ff|0.7|128": {
+   "guarded": {
+    "w_min_ns": 0.45,
+    "w_fail_ns": 0.4,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.4252358855375097,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 395.51
+  },
+  "ff|0.7|256": {
+   "guarded": {
+    "w_min_ns": 0.85,
+    "w_fail_ns": 0.8,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.7831111111111111,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 389.02
+  },
+  "ff|0.7|nmax": {
+   "n_max_guarded": 364.8,
+   "note": "EXTRAPOLATED beyond the deepest measured N",
+   "n_max_projected": 401.53054823591447,
+   "note_proj": "EXTRAPOLATED beyond the deepest measured N"
+  },
+  "ff|0.75|128": {
+   "guarded": {
+    "w_min_ns": 0.4,
+    "w_fail_ns": 0.35,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.37482628398791534,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 329.50999999999993
+  },
+  "ff|0.75|256": {
+   "guarded": {
+    "w_min_ns": 0.75,
+    "w_fail_ns": 0.7,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.6865462427745663,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 323.0199999999999
+  },
+  "ff|0.75|nmax": {
+   "n_max_guarded": 416.9142857142857,
+   "note": "EXTRAPOLATED beyond the deepest measured N",
+   "n_max_projected": 462.73068601603813,
+   "note_proj": "EXTRAPOLATED beyond the deepest measured N"
+  },
+  "ff|0.8|128": {
+   "guarded": {
+    "w_min_ns": 0.35,
+    "w_fail_ns": 0.3,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.3255358462675535,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 263.5099999999999
+  },
+  "ff|0.8|256": {
+   "guarded": {
+    "w_min_ns": 0.7,
+    "w_fail_ns": 0.65,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.5921529745042491,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 257.01999999999987
+  },
+  "ff|0.8|nmax": {
+   "n_max_guarded": 435.20000000000005,
+   "note": "EXTRAPOLATED beyond the deepest measured N",
+   "n_max_projected": 543.0198916684744,
+   "note_proj": "EXTRAPOLATED beyond the deepest measured N"
+  },
+  "ff|0.83|128": {
+   "guarded": {
+    "w_min_ns": 0.35,
+    "w_fail_ns": 0.3,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.2964280496712929,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 223.90999999999997
+  },
+  "ff|0.83|256": {
+   "guarded": {
+    "w_min_ns": 0.65,
+    "w_fail_ns": 0.6,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.5364475524475525,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 217.42
+  },
+  "ff|0.83|nmax": {
+   "n_max_guarded": 486.3999999999999,
+   "note": "EXTRAPOLATED beyond the deepest measured N",
+   "n_max_projected": 604.5329830246927,
+   "note_proj": "EXTRAPOLATED beyond the deepest measured N"
+  },
+  "ff|0.86|128": {
+   "guarded": {
+    "w_min_ns": 0.3,
+    "w_fail_ns": 0.25,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.26763005780346816,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 184.30999999999992
+  },
+  "ff|0.86|256": {
+   "guarded": {
+    "w_min_ns": 0.55,
+    "w_fail_ns": 0.5,
+    "bracketed": true
+   },
+   "w149_projected_ns": 0.481343490304709,
+   "w149_direct_traj_ns": null,
+   "high_side_margin_at_asbuilt_mV_proj": 177.81999999999994
+  },
+  "ff|0.86|nmax": {
+   "n_max_guarded": 583.6799999999998,
+   "note": "EXTRAPOLATED beyond the deepest measured N",
+   "n_max_projected": 680.4376789019593,
+   "note_proj": "EXTRAPOLATED beyond the deepest measured N"
+  },
+  "high_side_ceiling_x_vdd": {
+   "ss|16": 0.9175,
+   "ss|128": 0.8702,
+   "ss|256": 0.8662,
+   "tt|16": 0.9351,
+   "tt|128": 0.8818,
+   "tt|256": 0.8783,
+   "ff|16": 0.936,
+   "ff|128": 0.8867,
+   "ff|256": 0.8818
+  }
+ }
+}

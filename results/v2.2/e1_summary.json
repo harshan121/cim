@@ -1,0 +1,929 @@
+{
+ "doc": "V2.2 continuation analysis: turns the cached simulations (results/v2.2/cache22.jsonl) into the E3 / E2 / E1 result\ntables, the prediction checks and the inputs of the cost model. No simulation.\n\n  python3 scripts/v22/ana22c.py   -> results/v2.2/e3_rows.json (exp22-compatible + extended), e2_vref.json,\n                                     e1_summary.json, v22c_tables.json, and a printed summary\n\nDefinitions (unchanged from exp22 / col22):\n  window w        WL-driver output 50 % -> SAE 50 %\n  w149 (traj)     first window from which every SA input >= 149 mV (pre-sense, vos = 0), from the trajectory\n  w_min (guarded) smallest 50 ps-grid window at which every data pattern decides correctly with an adverse 149 mV\n                  offset at every SA input (measured, bracketed by a failing window 50 ps below)\n  slack           as-built window - w_min (negative: the as-built window is too short)\n  N_max           rows at which w_min(N) = window; piecewise-linear in N between measured rows (guarded); the\n                  continuous estimate uses w149(N) from the trajectories (fit w149 = t0 + s N over the deepest rows)\n  pre-sense margin  worst signed SA input at SAE, vos = 0 (signal run at the as-built window)\n  dynamic margin  worst signed SA input between SAE and resolution (vos = 0); V_crit = largest adverse offset that\n                  still decides correctly (spot checks)\n",
+ "cases_missing": 0,
+ "cases_total": 636,
+ "table": {
+  "iplus|ss|128|none|quiet": {
+   "dyn_min_mV": 233.5,
+   "pre_min_mV": 256.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11657254,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|quiet": {
+   "dyn_min_mV": 181.9,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682721,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|cell_both": {
+   "dyn_min_mV": 183.6,
+   "pre_min_mV": 207.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11681305,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|cell_left": {
+   "dyn_min_mV": 182.0,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682707,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|fall_late_both": {
+   "dyn_min_mV": 185.1,
+   "pre_min_mV": 209.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682716,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|fall_late_left": {
+   "dyn_min_mV": 182.0,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682721,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|fall_regen_left": {
+   "dyn_min_mV": 182.0,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682721,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|rise_early_both": {
+   "dyn_min_mV": 179.4,
+   "pre_min_mV": 203.7,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11690147,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|rise_late_left": {
+   "dyn_min_mV": 179.2,
+   "pre_min_mV": 203.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682732,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|quiet": {
+   "dyn_min_mV": 261.6,
+   "pre_min_mV": 262.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.1161915,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|cell_both": {
+   "dyn_min_mV": 201.5,
+   "pre_min_mV": 202.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11565517,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|cell_left": {
+   "dyn_min_mV": 206.2,
+   "pre_min_mV": 206.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11613668,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|fall_late_both": {
+   "dyn_min_mV": 201.2,
+   "pre_min_mV": 201.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11618873,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|fall_late_left": {
+   "dyn_min_mV": 206.2,
+   "pre_min_mV": 206.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11619107,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|fall_regen_left": {
+   "dyn_min_mV": 206.2,
+   "pre_min_mV": 206.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11619107,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|rise_early_both": {
+   "dyn_min_mV": 284.0,
+   "pre_min_mV": 302.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11749614,
+   "n": 8
+  },
+  "iplus|ss|128|unshielded|rise_late_left": {
+   "dyn_min_mV": 266.9,
+   "pre_min_mV": 267.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.1161713,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|quiet": {
+   "dyn_min_mV": 148.7,
+   "pre_min_mV": 152.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11684539,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|cell_both": {
+   "dyn_min_mV": -163.2,
+   "pre_min_mV": -162.5,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.114178,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|cell_left": {
+   "dyn_min_mV": -124.7,
+   "pre_min_mV": -123.9,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11617315,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|fall_late_both": {
+   "dyn_min_mV": -163.5,
+   "pre_min_mV": -162.7,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11685613,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|fall_late_left": {
+   "dyn_min_mV": -124.2,
+   "pre_min_mV": -123.4,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11685825,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|fall_regen_left": {
+   "dyn_min_mV": -124.8,
+   "pre_min_mV": -124.0,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11685825,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|rise_early_both": {
+   "dyn_min_mV": -156.5,
+   "pre_min_mV": -140.2,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.125362,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|rise_late_left": {
+   "dyn_min_mV": -107.3,
+   "pre_min_mV": -89.7,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.12365348,
+   "n": 8
+  },
+  "iplus|ff|128|none|quiet": {
+   "dyn_min_mV": 404.3,
+   "pre_min_mV": 404.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21933578,
+   "n": 8
+  },
+  "iplus|ff|128|foundry|quiet": {
+   "dyn_min_mV": 391.6,
+   "pre_min_mV": 391.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.22002632,
+   "n": 8
+  },
+  "iplus|ff|128|foundry|cell_both": {
+   "dyn_min_mV": 387.5,
+   "pre_min_mV": 387.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.2199893,
+   "n": 8
+  },
+  "iplus|ff|128|foundry|cell_left": {
+   "dyn_min_mV": 387.5,
+   "pre_min_mV": 387.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.22002591,
+   "n": 8
+  },
+  "iplus|ff|128|foundry|rise_late_left": {
+   "dyn_min_mV": 391.8,
+   "pre_min_mV": 391.7,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.22002602,
+   "n": 8
+  },
+  "iplus|ff|128|unshielded|quiet": {
+   "dyn_min_mV": 262.2,
+   "pre_min_mV": 262.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21836251,
+   "n": 8
+  },
+  "iplus|ff|128|unshielded|cell_both": {
+   "dyn_min_mV": 192.8,
+   "pre_min_mV": 192.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21698788,
+   "n": 8
+  },
+  "iplus|ff|128|unshielded|cell_left": {
+   "dyn_min_mV": 193.2,
+   "pre_min_mV": 193.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21821907,
+   "n": 8
+  },
+  "iplus|ff|128|unshielded|rise_late_left": {
+   "dyn_min_mV": 265.4,
+   "pre_min_mV": 265.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21828266,
+   "n": 8
+  },
+  "iplus|ff|128|minpitch|quiet": {
+   "dyn_min_mV": 14.2,
+   "pre_min_mV": 14.0,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.2199722,
+   "n": 8
+  },
+  "iplus|ff|128|minpitch|cell_both": {
+   "dyn_min_mV": -185.9,
+   "pre_min_mV": -186.1,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.21321926,
+   "n": 8
+  },
+  "iplus|ff|128|minpitch|cell_left": {
+   "dyn_min_mV": -194.8,
+   "pre_min_mV": -195.0,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.21828155,
+   "n": 8
+  },
+  "iplus|ff|128|minpitch|rise_late_left": {
+   "dyn_min_mV": 111.8,
+   "pre_min_mV": 111.7,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.21891003,
+   "n": 8
+  },
+  "iplus|ss|16|none|quiet": {
+   "dyn_min_mV": 298.5,
+   "pre_min_mV": 398.2,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.1085274,
+   "n": 8
+  },
+  "iplus|ss|16|foundry|quiet": {
+   "dyn_min_mV": 297.3,
+   "pre_min_mV": 387.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10907535,
+   "n": 8
+  },
+  "iplus|ss|16|foundry|cell_both": {
+   "dyn_min_mV": 295.2,
+   "pre_min_mV": 385.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10903338,
+   "n": 8
+  },
+  "iplus|ss|16|foundry|cell_left": {
+   "dyn_min_mV": 296.1,
+   "pre_min_mV": 385.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10907498,
+   "n": 8
+  },
+  "iplus|ss|16|foundry|fall_regen_left": {
+   "dyn_min_mV": 296.2,
+   "pre_min_mV": 385.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10907533,
+   "n": 8
+  },
+  "iplus|ss|16|minpitch|quiet": {
+   "dyn_min_mV": 138.2,
+   "pre_min_mV": 226.0,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10998695,
+   "n": 8
+  },
+  "iplus|ss|16|minpitch|cell_both": {
+   "dyn_min_mV": -57.1,
+   "pre_min_mV": 26.4,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.10422474,
+   "n": 8
+  },
+  "iplus|ss|16|minpitch|cell_left": {
+   "dyn_min_mV": -55.7,
+   "pre_min_mV": 26.5,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.10901715,
+   "n": 8
+  },
+  "iplus|ss|16|minpitch|fall_regen_left": {
+   "dyn_min_mV": -49.0,
+   "pre_min_mV": 25.4,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11000336,
+   "n": 8
+  },
+  "b2|ss|128|none|quiet": {
+   "dyn_min_mV": 235.6,
+   "pre_min_mV": 233.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12127603,
+   "n": 4
+  },
+  "b2|ss|128|foundry|quiet": {
+   "dyn_min_mV": 211.6,
+   "pre_min_mV": 209.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12219168,
+   "n": 4
+  },
+  "b2|ss|128|foundry|cell_both": {
+   "dyn_min_mV": 210.7,
+   "pre_min_mV": 208.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.1219773,
+   "n": 4
+  },
+  "b2|ss|128|foundry|cell_left": {
+   "dyn_min_mV": 210.0,
+   "pre_min_mV": 208.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12210575,
+   "n": 4
+  },
+  "b2|ss|128|foundry|fall_late_both": {
+   "dyn_min_mV": 211.5,
+   "pre_min_mV": 209.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12208492,
+   "n": 4
+  },
+  "b2|ss|128|foundry|fall_late_left": {
+   "dyn_min_mV": 208.3,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12218969,
+   "n": 4
+  },
+  "b2|ss|128|foundry|fall_regen_left": {
+   "dyn_min_mV": 208.3,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12219103,
+   "n": 4
+  },
+  "b2|ss|128|foundry|rise_early_both": {
+   "dyn_min_mV": 211.7,
+   "pre_min_mV": 209.7,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12228372,
+   "n": 4
+  },
+  "b2|ss|128|foundry|rise_late_left": {
+   "dyn_min_mV": 208.8,
+   "pre_min_mV": 206.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12226134,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|quiet": {
+   "dyn_min_mV": 248.2,
+   "pre_min_mV": 245.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11944893,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|cell_both": {
+   "dyn_min_mV": 245.5,
+   "pre_min_mV": 243.2,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11746715,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|cell_left": {
+   "dyn_min_mV": 213.0,
+   "pre_min_mV": 211.0,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11911631,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|fall_late_both": {
+   "dyn_min_mV": 243.7,
+   "pre_min_mV": 241.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11756317,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|fall_late_left": {
+   "dyn_min_mV": 198.5,
+   "pre_min_mV": 196.2,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11926882,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|fall_regen_left": {
+   "dyn_min_mV": 198.5,
+   "pre_min_mV": 196.2,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11926625,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|rise_early_both": {
+   "dyn_min_mV": 249.5,
+   "pre_min_mV": 247.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12112743,
+   "n": 4
+  },
+  "b2|ss|128|unshielded|rise_late_left": {
+   "dyn_min_mV": 207.7,
+   "pre_min_mV": 205.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12094887,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|quiet": {
+   "dyn_min_mV": 173.1,
+   "pre_min_mV": 171.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12084085,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|cell_both": {
+   "dyn_min_mV": 165.3,
+   "pre_min_mV": 163.9,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11240345,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|cell_left": {
+   "dyn_min_mV": 55.3,
+   "pre_min_mV": 54.7,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11870912,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|fall_late_both": {
+   "dyn_min_mV": 137.7,
+   "pre_min_mV": 136.5,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.1086165,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|fall_late_left": {
+   "dyn_min_mV": -36.6,
+   "pre_min_mV": -38.1,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11801207,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|fall_regen_left": {
+   "dyn_min_mV": -35.3,
+   "pre_min_mV": -36.9,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11794764,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|rise_early_both": {
+   "dyn_min_mV": 158.1,
+   "pre_min_mV": 156.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.13164033,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|rise_late_left": {
+   "dyn_min_mV": -33.5,
+   "pre_min_mV": -34.9,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.13005066,
+   "n": 4
+  },
+  "b2|ff|128|none|quiet": {
+   "dyn_min_mV": 722.5,
+   "pre_min_mV": 726.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21725395,
+   "n": 4
+  },
+  "b2|ff|128|foundry|quiet": {
+   "dyn_min_mV": 655.4,
+   "pre_min_mV": 657.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21809127,
+   "n": 4
+  },
+  "b2|ff|128|foundry|cell_both": {
+   "dyn_min_mV": 654.1,
+   "pre_min_mV": 656.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.2178778,
+   "n": 4
+  },
+  "b2|ff|128|foundry|cell_left": {
+   "dyn_min_mV": 651.8,
+   "pre_min_mV": 654.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21800467,
+   "n": 4
+  },
+  "b2|ff|128|foundry|rise_late_left": {
+   "dyn_min_mV": 652.5,
+   "pre_min_mV": 654.7,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21808782,
+   "n": 4
+  },
+  "b2|ff|128|unshielded|quiet": {
+   "dyn_min_mV": 743.7,
+   "pre_min_mV": 748.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21590104,
+   "n": 4
+  },
+  "b2|ff|128|unshielded|cell_both": {
+   "dyn_min_mV": 722.7,
+   "pre_min_mV": 727.0,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21386166,
+   "n": 4
+  },
+  "b2|ff|128|unshielded|cell_left": {
+   "dyn_min_mV": 682.1,
+   "pre_min_mV": 685.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21554576,
+   "n": 4
+  },
+  "b2|ff|128|unshielded|rise_late_left": {
+   "dyn_min_mV": 702.7,
+   "pre_min_mV": 706.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21581167,
+   "n": 4
+  },
+  "b2|ff|128|minpitch|quiet": {
+   "dyn_min_mV": 529.5,
+   "pre_min_mV": 528.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21777414,
+   "n": 4
+  },
+  "b2|ff|128|minpitch|cell_both": {
+   "dyn_min_mV": 421.8,
+   "pre_min_mV": 419.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.20898987,
+   "n": 4
+  },
+  "b2|ff|128|minpitch|cell_left": {
+   "dyn_min_mV": 288.2,
+   "pre_min_mV": 285.1,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.21541235,
+   "n": 4
+  },
+  "b2|ff|128|minpitch|rise_late_left": {
+   "dyn_min_mV": 251.3,
+   "pre_min_mV": 248.7,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.22375656,
+   "n": 4
+  },
+  "b2|ss|16|none|quiet": {
+   "dyn_min_mV": 937.4,
+   "pre_min_mV": 984.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10555202,
+   "n": 4
+  },
+  "b2|ss|16|foundry|quiet": {
+   "dyn_min_mV": 904.4,
+   "pre_min_mV": 937.9,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10624692,
+   "n": 4
+  },
+  "b2|ss|16|foundry|cell_both": {
+   "dyn_min_mV": 900.8,
+   "pre_min_mV": 933.5,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10570935,
+   "n": 4
+  },
+  "b2|ss|16|foundry|cell_left": {
+   "dyn_min_mV": 901.0,
+   "pre_min_mV": 933.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.1059975,
+   "n": 4
+  },
+  "b2|ss|16|foundry|fall_regen_left": {
+   "dyn_min_mV": 902.4,
+   "pre_min_mV": 935.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10624143,
+   "n": 4
+  },
+  "b2|ss|16|minpitch|quiet": {
+   "dyn_min_mV": 797.6,
+   "pre_min_mV": 811.2,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.10706756,
+   "n": 4
+  },
+  "b2|ss|16|minpitch|cell_both": {
+   "dyn_min_mV": 672.8,
+   "pre_min_mV": 680.2,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.099513001,
+   "n": 4
+  },
+  "b2|ss|16|minpitch|cell_left": {
+   "dyn_min_mV": 633.8,
+   "pre_min_mV": 628.3,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.10550157,
+   "n": 4
+  },
+  "b2|ss|16|minpitch|fall_regen_left": {
+   "dyn_min_mV": 636.6,
+   "pre_min_mV": 631.2,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.10714705,
+   "n": 4
+  },
+  "iplus|ss|128|foundry|fall_regen_left_c": {
+   "dyn_min_mV": 181.9,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682721,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|fall_late_left_c": {
+   "dyn_min_mV": 181.9,
+   "pre_min_mV": 206.3,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682721,
+   "n": 8
+  },
+  "iplus|ss|128|foundry|rise_late_left_c": {
+   "dyn_min_mV": 179.5,
+   "pre_min_mV": 204.0,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.11682732,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|fall_regen_left_c": {
+   "dyn_min_mV": -109.1,
+   "pre_min_mV": 153.4,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11685825,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|fall_late_left_c": {
+   "dyn_min_mV": -123.7,
+   "pre_min_mV": -122.7,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.11685825,
+   "n": 8
+  },
+  "iplus|ss|128|minpitch|rise_late_left_c": {
+   "dyn_min_mV": -106.9,
+   "pre_min_mV": -83.5,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.12388164,
+   "n": 8
+  },
+  "b2|ss|128|foundry|fall_regen_left_c": {
+   "dyn_min_mV": 211.6,
+   "pre_min_mV": 209.6,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12200212,
+   "n": 4
+  },
+  "b2|ss|128|foundry|fall_late_left_c": {
+   "dyn_min_mV": 208.7,
+   "pre_min_mV": 206.8,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12219064,
+   "n": 4
+  },
+  "b2|ss|128|foundry|rise_late_left_c": {
+   "dyn_min_mV": 209.3,
+   "pre_min_mV": 207.4,
+   "guarded_ok": true,
+   "vos0_ok": true,
+   "disturb_V": 0.12226183,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|fall_regen_left_c": {
+   "dyn_min_mV": 43.8,
+   "pre_min_mV": 170.4,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11936174,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|fall_late_left_c": {
+   "dyn_min_mV": -33.4,
+   "pre_min_mV": -34.7,
+   "guarded_ok": false,
+   "vos0_ok": true,
+   "disturb_V": 0.11790448,
+   "n": 4
+  },
+  "b2|ss|128|minpitch|rise_late_left_c": {
+   "dyn_min_mV": -29.1,
+   "pre_min_mV": -29.3,
+   "guarded_ok": false,
+   "vos0_ok": false,
+   "disturb_V": 0.13019648,
+   "n": 4
+  }
+ },
+ "wmin_ss128": {
+  "iplus|foundry|quiet,quiet": {
+   "guarded": {
+    "w_min_ns": 0.95,
+    "w_fail_ns": 0.9,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.9345627376425856,
+   "window_ns": 1.03
+  },
+  "iplus|foundry|cell,quiet": {
+   "guarded": {
+    "w_min_ns": 0.95,
+    "w_fail_ns": 0.9,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.9309487666034156,
+   "window_ns": 1.03
+  },
+  "iplus|minpitch|quiet,quiet": {
+   "guarded": {
+    "w_min_ns": 0.8,
+    "w_fail_ns": 0.75,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.8269292604501607,
+   "window_ns": 1.03
+  },
+  "iplus|minpitch|cell,quiet": {
+   "guarded": {
+    "w_min_ns": null,
+    "w_fail_ns": 1.0,
+    "bracketed": false
+   },
+   "w149_traj_ns": 0.5268008474576271,
+   "window_ns": 1.03
+  },
+  "b2|foundry|quiet,quiet": {
+   "guarded": {
+    "w_min_ns": 0.35,
+    "w_fail_ns": 0.3,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.3425441696113074,
+   "window_ns": 0.45
+  },
+  "b2|foundry|cell,quiet": {
+   "guarded": {
+    "w_min_ns": 0.35,
+    "w_fail_ns": 0.3,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.34184534270650263,
+   "window_ns": 0.45
+  },
+  "b2|minpitch|quiet,quiet": {
+   "guarded": {
+    "w_min_ns": 0.4,
+    "w_fail_ns": 0.35,
+    "bracketed": true
+   },
+   "w149_traj_ns": 0.4009150326797386,
+   "window_ns": 0.45
+  },
+  "b2|minpitch|cell,quiet": {
+   "guarded": {
+    "w_min_ns": null,
+    "w_fail_ns": 0.9,
+    "bracketed": false
+   },
+   "w149_traj_ns": 0.27276401564537156,
+   "window_ns": 0.45
+  }
+ }
+}
