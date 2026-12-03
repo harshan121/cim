@@ -7,3 +7,6 @@ build/
 results/v2.1/evidence/**/waveforms.npz
 results/v2.1/evidence/**/out.txt.gz
 results/v2.1/ctrl/raw/
+
+# V2.4 full-array waveforms (hundreds of MB): copied back separately, not in git
+results/v2.4/evidence/**/waveforms.npz

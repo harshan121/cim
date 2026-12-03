@@ -1,0 +1,15 @@
+{
+ "wall_s": 95.6,
+ "wall_h": 0.03,
+ "peak_rss_GB": 0.21,
+ "n_vectors": 274,
+ "n_timepoints": 1496,
+ "host": "harshan-Zenbook",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+ "machine": "x86_64",
+ "python": "3.14.4",
+ "ngspice": "ngspice-47 : Circuit level simulation program",
+ "omp_threads": "1",
+ "pdk_root": "/home/harshan/eda/IHP-Open-PDK",
+ "finished": "2026-12-03 20:37:49"
+}

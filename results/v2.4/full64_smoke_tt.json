@@ -1,0 +1,489 @@
+{
+ "doc": "V2.4 Track A step 1-2: 64 x 64 full-array transistor-level regression of the frozen V2.3 macro (A2).\n\nSame frozen circuit options and schedule as scripts/v23/verify23.py (macro21 Cfg arch='i21', rowctl='W5', fuse,\nverify23.FROZEN timing), but the complete array:\n  * 64 rows x 64 physical columns: every bitcell, every column unit (197 T), the W5 row path;\n  * no virtual WL columns: wordline far ends are the real cells of column 63;\n  * the hierarchical 64-column control tree validated on the 16 x 64 / 32 x 64 arrays\n    (group 16, global and local buffers 2.4 um: scripts/v21/scale21.py, scripts/v21/ctrl/contract21.py).\n\nPrograms: verify23 and verify23x, unchanged in order and opcodes. Their 4-column data / masks / operand patterns\nare tiled over the 64 columns (column c behaves as reduced column c % 4), so every column sees one of the four\noperand combinations, and the half-selected / masked columns repeat 16 times across the row. Non-operand rows\nare random (seed as in the reduced program), so the golden state differs from the reduced runs; it is computed by\nmacro21.golden for this array.\n\nChecks (all applied at the OWN window end of each command, no extended windows):\n  * verify23.strict: RES / CAR / TAG of all 64 columns and every probed cell (all columns of every row the\n    program touches, plus rows 0 and 63); far-end WL < 10 % VDD at every SAE, precharge and command end;\n    written cells |q - qb| >= 0.9 VDD;\n  * macro21.evaluate: state, sense margin of all 64 columns at SAE vs guard G(corner), RES setup / hold per column\n    at its own group clock, disturbance, energy;\n  * contract21.check: every RES / CAR / TAG capture of all 64 columns at its own group clock and real D node:\n    capture class (must be correct_in_window), setup / hold slack, completion slack. This covers the items that\n    were only established at reduced scale: CAR-in-ADD setup (t_carq 2), RES <- CAR completion, k 16 / 8.\n\nPASS = 0 strict failures, 0 evaluate mismatches, 0 contract failures, sense margin >= G, CAR setup >= 0 and the\nCAR-in-ADD setup >= 100 ps target reported separately (handover exit criterion).\n\n  python3 scripts/v24/full64.py run  <prog> <corner> [<corner> ...]   prog: v23 | v23x\n  python3 scripts/v24/full64.py smoke [corner]        toolchain check: 8 x 8 array, group 4, 4 commands (~minutes)\n  python3 scripts/v24/full64.py netlist <prog> <corner>   generate the netlist only (size / vector count, no SPICE)\n  python3 scripts/v24/full64.py eval <prog> <corner>      re-evaluate a stored run from its waveforms.npz\n\nOutputs: results/v2.4/full64_<prog>_<corner>.json (summary) and\n         results/v2.4/evidence/full64_<prog>_<corner>/ (netlist, ngspice log, waveforms.npz, run.json with\n         wall time and peak memory). waveforms.npz is git-ignored; copy it back separately.\nEnvironment: CIM_NGSPICE, PDK_ROOT as in docs/spice_env.md; CIM_OMP_THREADS (default 1) threads per ngspice.\n",
+ "prog": "smoke",
+ "arch": "i21",
+ "corner": "tt",
+ "rows": 8,
+ "cols": 8,
+ "cfg": {
+  "arch": "i21",
+  "rows": 8,
+  "cols": 8,
+  "corner": "tt",
+  "vdd": 1.2,
+  "temp": 27,
+  "vref_ratio": 0.8,
+  "t_pre": 12,
+  "t_dev": 10,
+  "t_sa": 28,
+  "t_wr": 20,
+  "t_gap": 4,
+  "t_lset": 10,
+  "t_lpost": 16,
+  "gchain": [],
+  "feed": "end",
+  "wl_w1n": 0.0,
+  "wl_w1p": 0.0,
+  "t_carq": 2,
+  "t_spost": 8,
+  "t_wpre": -1,
+  "t_sa_load": 0,
+  "tick": 5e-11,
+  "edge": 2e-11,
+  "strobe_w": 5e-10,
+  "wl_driver": "inv2",
+  "wl_wp": 3.0,
+  "wl_wn": 1.5,
+  "group": 4,
+  "gbuf_wn": 2.4,
+  "lbuf_wn": 2.4,
+  "virtual_cols": 0,
+  "read_single": false,
+  "rowctl": "W5",
+  "t_wo": 12,
+  "t_gw": 12,
+  "fuse": true,
+  "t_wsu": 2,
+  "wpd": 3e-07,
+  "wpu": 1.5e-07,
+  "wax": 1.5e-07
+ },
+ "guard_mV": 134.5,
+ "program": [
+  "('WRITE', 2, (1, 0, 1, 0, 1, 0, 1, 0), None)",
+  "('LOCAL', 'CAR', 0)",
+  "('OP2', 0, 7, None, 'add')",
+  "('WB', 3, None)",
+  "('READ', 3)"
+ ],
+ "windows_ticks": [
+  [
+   0,
+   50
+  ],
+  [
+   51,
+   81
+  ],
+  [
+   82,
+   154
+  ],
+  [
+   155,
+   202
+  ],
+  [
+   203,
+   286
+  ]
+ ],
+ "n_probe_cells": 64,
+ "run": {
+  "wall_s": 95.6,
+  "wall_h": 0.03,
+  "peak_rss_GB": 0.21,
+  "n_vectors": 274,
+  "n_timepoints": 1496,
+  "host": "harshan-Zenbook",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "ngspice": "ngspice-47 : Circuit level simulation program",
+  "omp_threads": "1",
+  "pdk_root": "/home/harshan/eda/IHP-Open-PDK",
+  "finished": "2026-12-03 20:37:49"
+ },
+ "harness_evaluate": {
+  "mismatches": [],
+  "n_mismatch": 0,
+  "res_setup_slack_min_ps": 850.8323365798676,
+  "res_hold_slack_min_ps": 510.8251638571492,
+  "opa_setup_slack_min_ps": null,
+  "sense_margin_min_mV": 333.5935151919027,
+  "disturb_max_V": 0.15359165,
+  "energy_total_fJ": 7979.29339264948
+ },
+ "per_command": [
+  {
+   "i": 0,
+   "cmd": "('WRITE', 2, (1, 0, 1, 0, 1, 0, 1, 0), None)",
+   "op": "WRITE",
+   "time_ns": 2.5500000000000003,
+   "energy_fJ": {
+    "Vcell": 10.243165326682314,
+    "Vpre": 14.93006663209297,
+    "Vsa": 5.351218425468489,
+    "Vlog": 0.009758320443480023,
+    "Vcar": 0.006318235518948007,
+    "Vrsel": 0.00557190887484,
+    "Vamux": 0.0,
+    "Vlat": 0.012964462785120002,
+    "Vwc": 171.65745916363628,
+    "Vddw": 29.624215327854028,
+    "Vwldrv": 70.68571819374166,
+    "Vrow": 82.38724326633111,
+    "Vdec": 0.3901069944770421,
+    "Vcbg": 305.4984451864776,
+    "Vcbl": 252.09830735950203,
+    "Vref": 0.7789961382216,
+    "total": 943.6795549421075
+   },
+   "disturb_V": 8.339999999984471e-05
+  },
+  {
+   "i": 1,
+   "cmd": "('LOCAL', 'CAR', 0)",
+   "op": "LOCAL",
+   "time_ns": 1.5500000000000003,
+   "energy_fJ": {
+    "Vcell": 0.0021653487252,
+    "Vpre": -0.0102605028978,
+    "Vsa": 0.031924864896,
+    "Vlog": 0.005919762131088093,
+    "Vcar": 0.0038929475268016404,
+    "Vrsel": 0.003543820863602959,
+    "Vamux": 0.0,
+    "Vlat": 38.42511576755516,
+    "Vwc": 0.37152219432,
+    "Vddw": -0.033976732116,
+    "Vwldrv": 0.36090487217999995,
+    "Vrow": 0.22318532230799998,
+    "Vdec": -0.06772971019799999,
+    "Vcbg": 63.915711656409506,
+    "Vcbl": 131.34132281562466,
+    "Vref": -0.0025363471547135944,
+    "total": 234.57070608017352
+   },
+   "disturb_V": 1.0000000005838672e-07
+  },
+  {
+   "i": 2,
+   "cmd": "('OP2', 0, 7, None, 'add')",
+   "op": "OP2",
+   "time_ns": 3.6499999999999995,
+   "energy_fJ": {
+    "Vcell": 0.012200692490621355,
+    "Vpre": 78.53272316821915,
+    "Vsa": 226.9807326651609,
+    "Vlog": -5.024101775556672,
+    "Vcar": -15.973703134102122,
+    "Vrsel": 70.0084577565306,
+    "Vamux": 0.0,
+    "Vlat": 34.81823349579113,
+    "Vwc": -1.5652094045111629,
+    "Vddw": 2.992215807822186,
+    "Vwldrv": 75.47466449901603,
+    "Vrow": 119.97303830643587,
+    "Vdec": 70.39423332963445,
+    "Vcbg": 575.6059954634065,
+    "Vcbl": 776.3530816125503,
+    "Vref": 24.481770262872967,
+    "total": 2033.0643327457608
+   },
+   "res_setup_slack_ps": [
+    null,
+    850.8323365798676,
+    860.8323365798682,
+    null,
+    null,
+    850.8748361428502,
+    860.8748361428508,
+    null
+   ],
+   "sense_margin_min_mV": 333.5935151919027,
+   "t_sae_ns": 6.142654359366856,
+   "disturb_V": 0.15359165
+  },
+  {
+   "i": 3,
+   "cmd": "('WB', 3, None)",
+   "op": "WB",
+   "time_ns": 2.4,
+   "energy_fJ": {
+    "Vcell": 15.412944058434718,
+    "Vpre": 87.69118329071387,
+    "Vsa": 202.7839241866264,
+    "Vlog": 105.72089469636003,
+    "Vcar": 47.61960083405995,
+    "Vrsel": 83.26992596201998,
+    "Vamux": 0.0,
+    "Vlat": 213.2587098101799,
+    "Vwc": 260.9240180904598,
+    "Vddw": 30.539243348918497,
+    "Vwldrv": 73.32647985304676,
+    "Vrow": 110.52856739139592,
+    "Vdec": 55.73016514448891,
+    "Vcbg": 470.69579883982095,
+    "Vcbl": 578.3939785170959,
+    "Vref": -22.78688005132683,
+    "total": 2313.108553972295
+   },
+   "disturb_V": 8.6400000000042e-05
+  },
+  {
+   "i": 4,
+   "cmd": "('READ', 3)",
+   "op": "READ",
+   "time_ns": 4.200000000000001,
+   "energy_fJ": {
+    "Vcell": 0.010696029857061792,
+    "Vpre": 77.16389636367609,
+    "Vsa": 426.8130077019231,
+    "Vlog": 110.552296416702,
+    "Vcar": 16.09430411473978,
+    "Vrsel": 131.22391736821191,
+    "Vamux": 0.0,
+    "Vlat": 113.50003993510688,
+    "Vwc": 2.0842081467455467,
+    "Vddw": 1.002172472330229,
+    "Vwldrv": 72.30722218212598,
+    "Vrow": 81.39738930627561,
+    "Vdec": 0.027956833150741732,
+    "Vcbg": 585.7356476109644,
+    "Vcbl": 835.7437263786455,
+    "Vref": 1.213764048688338,
+    "total": 2454.8702449091434
+   },
+   "res_setup_slack_ps": [
+    null,
+    880.4374931420048,
+    870.437493142005,
+    3060.437493142005,
+    null,
+    880.4798155494807,
+    870.4798155494809,
+    3060.479815549481
+   ],
+   "sense_margin_min_mV": 334.5357039890473,
+   "t_sae_ns": 12.192639183823918,
+   "disturb_V": 0.15263264
+  }
+ ],
+ "strict": {
+  "strict_failures": [],
+  "n_strict_fail": 0,
+  "commands": [
+   {
+    "i": 0,
+    "cmd": "('WRITE', 2, (1, 0, 1, 0, 1, 0, 1, 0), None)",
+    "t_end_ns": 2.5500000000000003,
+    "fused_with_next": false,
+    "wl_far_max_at_end_V": 8.335590989999995e-07,
+    "written_min_abs_q_qb_V": 1.199999879854341
+   },
+   {
+    "i": 1,
+    "cmd": "('LOCAL', 'CAR', 0)",
+    "t_end_ns": 4.1000000000000005,
+    "fused_with_next": false,
+    "wl_far_max_at_end_V": 3.450583460000001e-08
+   },
+   {
+    "i": 2,
+    "cmd": "('OP2', 0, 7, None, 'add')",
+    "t_end_ns": 10.15,
+    "fused_with_next": true,
+    "wl_far_max_at_end_V": 1.9351499399999964e-06
+   },
+   {
+    "i": 3,
+    "cmd": "('WB', 3, None)",
+    "t_end_ns": 10.15,
+    "fused_with_next": false,
+    "wl_far_max_at_end_V": 1.9351499399999964e-06,
+    "written_min_abs_q_qb_V": 1.1999998803475669
+   },
+   {
+    "i": 4,
+    "cmd": "('READ', 3)",
+    "t_end_ns": 14.350000000000001,
+    "fused_with_next": false,
+    "wl_far_max_at_end_V": 2.621777179999984e-06
+   }
+  ],
+  "wl_far_max_at_sae_V": 7.0899941e-05,
+  "wl_far_max_at_precharge_V": 0.00093219286
+ },
+ "contract": {
+  "captures": [
+   {
+    "i": 1,
+    "cmd": "('LOCAL', 'CAR', 0)",
+    "reg": "car",
+    "categories": {
+     "correct_in_window": 8
+    },
+    "groups": {
+     "0": {
+      "setup_slack_min_ps": Infinity,
+      "hold_slack_min_ps": 3205.195783880394,
+      "completion_slack_ps": null,
+      "launch_to_valid_ps": null,
+      "clock_width_min_ps": 521.1353216575872
+     },
+     "1": {
+      "setup_slack_min_ps": Infinity,
+      "hold_slack_min_ps": 3205.26921289181,
+      "completion_slack_ps": null,
+      "launch_to_valid_ps": null,
+      "clock_width_min_ps": 521.1389683511129
+     }
+    }
+   },
+   {
+    "i": 2,
+    "cmd": "('OP2', 0, 7, None, 'add')",
+    "reg": "car",
+    "categories": {
+     "correct_in_window": 8
+    },
+    "groups": {
+     "0": {
+      "setup_slack_min_ps": 1126.534995445059,
+      "hold_slack_min_ps": 498.04735181352345,
+      "completion_slack_ps": 2240.0000000000005,
+      "launch_to_valid_ps": 299.9999999999994,
+      "clock_width_min_ps": 520.8519421210088
+     },
+     "1": {
+      "setup_slack_min_ps": 1126.4614720205,
+      "hold_slack_min_ps": 498.04146262371336,
+      "completion_slack_ps": 2240.0000000000005,
+      "launch_to_valid_ps": 299.9999999999994,
+      "clock_width_min_ps": 520.8558803884995
+     }
+    }
+   },
+   {
+    "i": 2,
+    "cmd": "('OP2', 0, 7, None, 'add')",
+    "reg": "res",
+    "categories": {
+     "correct_in_window": 8
+    },
+    "groups": {
+     "0": {
+      "setup_slack_min_ps": 849.240295894461,
+      "hold_slack_min_ps": 518.283482833356,
+      "completion_slack_ps": 2460.0,
+      "launch_to_valid_ps": 279.9999999999999,
+      "clock_width_min_ps": 520.9351948976416
+     },
+     "1": {
+      "setup_slack_min_ps": 848.6554735071757,
+      "hold_slack_min_ps": 518.2811133822204,
+      "completion_slack_ps": 2460.0,
+      "launch_to_valid_ps": 279.9999999999999,
+      "clock_width_min_ps": 520.9383620367463
+     }
+    }
+   },
+   {
+    "i": 4,
+    "cmd": "('READ', 3)",
+    "reg": "res",
+    "categories": {
+     "correct_in_window": 8
+    },
+    "groups": {
+     "0": {
+      "setup_slack_min_ps": 868.1834424022278,
+      "hold_slack_min_ps": 669.5204427696639,
+      "completion_slack_ps": null,
+      "launch_to_valid_ps": null,
+      "clock_width_min_ps": 521.0444737777602
+     },
+     "1": {
+      "setup_slack_min_ps": 868.1151644600194,
+      "hold_slack_min_ps": 669.5097050959957,
+      "completion_slack_ps": null,
+      "launch_to_valid_ps": null,
+      "clock_width_min_ps": 521.0480246451785
+     }
+    }
+   }
+  ],
+  "contract_failures": [],
+  "t_su_ps": 88.89999999999999,
+  "t_h_ps": -20.6
+ },
+ "contract_error": null,
+ "wl_edges": [
+  {
+   "cmd": "('WRITE', 2, (1, 0, 1, 0, 1, 0, 1, 0), None)",
+   "en": "aen",
+   "wl": "wl2",
+   "on_ps": 245.47397909015203,
+   "off_ps": 265.2042519801217
+  },
+  {
+   "cmd": "('WRITE', 2, (1, 0, 1, 0, 1, 0, 1, 0), None)",
+   "en": "aen",
+   "wl": "wlr2",
+   "on_ps": 245.62034773145308,
+   "off_ps": 265.203998365837
+  },
+  {
+   "cmd": "('OP2', 0, 7, None, 'add')",
+   "en": "aen",
+   "wl": "wl0",
+   "on_ps": 240.7828669127223,
+   "off_ps": 266.2518364950537
+  },
+  {
+   "cmd": "('OP2', 0, 7, None, 'add')",
+   "en": "aen",
+   "wl": "wl3",
+   "on_ps": 3791.2028172322184,
+   "off_ps": 4315.203208298941
+  },
+  {
+   "cmd": "('OP2', 0, 7, None, 'add')",
+   "en": "aen",
+   "wl": "wlr3",
+   "on_ps": 3790.766964451478,
+   "off_ps": 4315.2032792851405
+  },
+  {
+   "cmd": "('OP2', 0, 7, None, 'add')",
+   "en": "aen",
+   "wl": "wlr7",
+   "on_ps": 240.9175838030729,
+   "off_ps": 266.26577260753606
+  },
+  {
+   "cmd": "('WB', 3, None)",
+   "en": "aen",
+   "wl": "wl3",
+   "on_ps": 241.20281723221905,
+   "off_ps": 265.2032082989406
+  },
+  {
+   "cmd": "('WB', 3, None)",
+   "en": "aen",
+   "wl": "wlr3",
+   "on_ps": 240.76696445147854,
+   "off_ps": 265.2032792851406
+  },
+  {
+   "cmd": "('READ', 3)",
+   "en": "aen",
+   "wl": "wl3",
+   "on_ps": 239.26289747965095,
+   "off_ps": 266.25014809181346
+  },
+  {
+   "cmd": "('READ', 3)",
+   "en": "aen",
+   "wl": "wlr3",
+   "on_ps": 239.26287979139113,
+   "off_ps": 266.25010711857
+  }
+ ],
+ "sense_margin_min_mV": 333.5935151919027,
+ "car_add_setup_min_ps": 1126.4614720205,
+ "sense_margin_ok": true,
+ "car_add_setup_target_met": true,
+ "PASS": true
+}

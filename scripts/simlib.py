@@ -93,7 +93,7 @@ def run(body, analysis, vectors, tag="sim", keep=False, save_only=False, **hdr):
     net = os.path.join(d, "tb.sp")
     with open(net, "w") as f:
         f.write(header(**hdr) + "\n" + body + "\n" + control(analysis, vectors, out, save_only) + "\n")
-    env = dict(os.environ, OMP_NUM_THREADS="1")   # parallelism comes from run_many()
+    env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("CIM_OMP_THREADS", "1"))   # parallelism comes from run_many()
     p = subprocess.run([NGSPICE, "-b", net], cwd=d, capture_output=True, text=True, env=env)
     if p.returncode != 0 or not os.path.exists(out):
         log = os.path.join(d, "ngspice.log")
