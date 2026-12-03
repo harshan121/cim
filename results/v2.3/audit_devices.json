@@ -1,0 +1,7417 @@
+{
+ "col_i21fb": {
+  "total": {
+   "n_transistors": 219,
+   "sum_w_um": 151.5,
+   "sum_wl_um2": 19.695
+  },
+  "blocks": {
+   "precharge": {
+    "n_transistors": 3,
+    "sum_w_um": 1.5,
+    "sum_wl_um2": 0.195
+   },
+   "SA1": {
+    "n_transistors": 15,
+    "sum_w_um": 9.0,
+    "sum_wl_um2": 1.17
+   },
+   "SA2": {
+    "n_transistors": 15,
+    "sum_w_um": 9.0,
+    "sum_wl_um2": 1.17
+   },
+   "operand mux (amux21)": {
+    "n_transistors": 22,
+    "sum_w_um": 17.1,
+    "sum_wl_um2": 2.223
+   },
+   "LUT (lut4)": {
+    "n_transistors": 32,
+    "sum_w_um": 25.2,
+    "sum_wl_um2": 3.276
+   },
+   "carry (carry21)": {
+    "n_transistors": 22,
+    "sum_w_um": 15.9,
+    "sum_wl_um2": 2.067
+   },
+   "result select (rsel21)": {
+    "n_transistors": 18,
+    "sum_w_um": 14.4,
+    "sum_wl_um2": 1.872
+   },
+   "RES dff": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   },
+   "CAR latch": {
+    "n_transistors": 24,
+    "sum_w_um": 12.0,
+    "sum_wl_um2": 1.56
+   },
+   "TAG dff": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   },
+   "write path (wpath21)": {
+    "n_transistors": 32,
+    "sum_w_um": 31.2,
+    "sum_wl_um2": 4.056
+   }
+  },
+  "devices": [
+   {
+    "path": "XPRE.XP1",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPRE.XP2",
+    "type": "p",
+    "d": "blb",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPRE.XPE",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "blb",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM7",
+    "type": "n",
+    "d": "tail",
+    "g": "clk",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM1",
+    "type": "n",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM2",
+    "type": "n",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM3",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM4",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM5",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XM6",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XR1",
+    "type": "p",
+    "d": "a",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XR2",
+    "type": "p",
+    "d": "b",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XR3",
+    "type": "p",
+    "d": "x",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XR4",
+    "type": "p",
+    "d": "y",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA1.XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM7",
+    "type": "n",
+    "d": "tail",
+    "g": "clk",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM1",
+    "type": "n",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM2",
+    "type": "n",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM3",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM4",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM5",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XM6",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XR1",
+    "type": "p",
+    "d": "a",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XR2",
+    "type": "p",
+    "d": "b",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XR3",
+    "type": "p",
+    "d": "x",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XR4",
+    "type": "p",
+    "d": "y",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA2.XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XR.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XR.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIT.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIT.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIF.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIF.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "n3",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XND",
+    "type": "n",
+    "d": "n3",
+    "g": "d",
+    "s": "vss",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNC",
+    "type": "n",
+    "d": "n1",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP1",
+    "type": "p",
+    "d": "p1",
+    "g": "wdb",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP2",
+    "type": "p",
+    "d": "bl",
+    "g": "wenb",
+    "s": "p1",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN2",
+    "type": "n",
+    "d": "bl",
+    "g": "wen",
+    "s": "n1",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN1",
+    "type": "n",
+    "d": "n1",
+    "g": "wdb",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP3",
+    "type": "p",
+    "d": "p2",
+    "g": "wd",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP4",
+    "type": "p",
+    "d": "blb",
+    "g": "wenb",
+    "s": "p2",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN4",
+    "type": "n",
+    "d": "blb",
+    "g": "wen",
+    "s": "n2",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN3",
+    "type": "n",
+    "d": "n2",
+    "g": "wd",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/column_v21.spice",
+  "pins": [
+   "bl",
+   "blb",
+   "pchb",
+   "sae1",
+   "sae2",
+   "vref",
+   "t0",
+   "t1",
+   "t2",
+   "t3",
+   "k2",
+   "k3",
+   "arith",
+   "arithb",
+   "kk",
+   "selr",
+   "selrb",
+   "ck_res",
+   "ck_car",
+   "cset",
+   "ck_tag",
+   "ext",
+   "xm",
+   "wsrc",
+   "wsrcb",
+   "mtag",
+   "mtagb",
+   "web",
+   "f",
+   "r",
+   "res",
+   "car",
+   "tag",
+   "wen",
+   "vpre",
+   "vsa",
+   "vlog",
+   "vcar",
+   "vrsel",
+   "vamux",
+   "vlat",
+   "vwc",
+   "vddw",
+   "vss"
+  ],
+  "params": {}
+ },
+ "col_conv21": {
+  "total": {
+   "n_transistors": 224,
+   "sum_w_um": 151.5,
+   "sum_wl_um2": 19.695
+  },
+  "blocks": {
+   "precharge": {
+    "n_transistors": 3,
+    "sum_w_um": 1.5,
+    "sum_wl_um2": 0.195
+   },
+   "SA": {
+    "n_transistors": 15,
+    "sum_w_um": 9.0,
+    "sum_wl_um2": 1.17
+   },
+   "OPA dff": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   },
+   "OPA inv": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "operand mux (amux21)": {
+    "n_transistors": 22,
+    "sum_w_um": 17.1,
+    "sum_wl_um2": 2.223
+   },
+   "LUT (lut4)": {
+    "n_transistors": 32,
+    "sum_w_um": 25.2,
+    "sum_wl_um2": 3.276
+   },
+   "carry (carry21)": {
+    "n_transistors": 22,
+    "sum_w_um": 15.9,
+    "sum_wl_um2": 2.067
+   },
+   "result select (rsel21)": {
+    "n_transistors": 18,
+    "sum_w_um": 14.4,
+    "sum_wl_um2": 1.872
+   },
+   "RES dff": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   },
+   "CAR latch": {
+    "n_transistors": 24,
+    "sum_w_um": 12.0,
+    "sum_wl_um2": 1.56
+   },
+   "TAG dff": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   },
+   "write path (wpath21)": {
+    "n_transistors": 32,
+    "sum_w_um": 31.2,
+    "sum_wl_um2": 4.056
+   }
+  },
+  "devices": [
+   {
+    "path": "XPRE.XP1",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPRE.XP2",
+    "type": "p",
+    "d": "blb",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPRE.XPE",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "blb",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM7",
+    "type": "n",
+    "d": "tail",
+    "g": "clk",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM1",
+    "type": "n",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM2",
+    "type": "n",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM3",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM4",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM5",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XM6",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XR1",
+    "type": "p",
+    "d": "a",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XR2",
+    "type": "p",
+    "d": "b",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XR3",
+    "type": "p",
+    "d": "x",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XR4",
+    "type": "p",
+    "d": "y",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XSA.XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOA.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XOI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XR.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XR.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XT.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIT.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIT.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XF.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIF.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM.XIF.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X1.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.X0.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "n3",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XL.XF.XND",
+    "type": "n",
+    "d": "n3",
+    "g": "d",
+    "s": "vss",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XG2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XP.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XC.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XA.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XN.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XX.XO.XNC",
+    "type": "n",
+    "d": "n1",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XRL.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XN.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCL.XF.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XTL.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XD.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XE.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XW.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP1",
+    "type": "p",
+    "d": "p1",
+    "g": "wdb",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP2",
+    "type": "p",
+    "d": "bl",
+    "g": "wenb",
+    "s": "p1",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN2",
+    "type": "n",
+    "d": "bl",
+    "g": "wen",
+    "s": "n1",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN1",
+    "type": "n",
+    "d": "n1",
+    "g": "wdb",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP3",
+    "type": "p",
+    "d": "p2",
+    "g": "wd",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XP4",
+    "type": "p",
+    "d": "blb",
+    "g": "wenb",
+    "s": "p2",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN4",
+    "type": "n",
+    "d": "blb",
+    "g": "wen",
+    "s": "n2",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XN3",
+    "type": "n",
+    "d": "n2",
+    "g": "wd",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/column_v21.spice",
+  "pins": [
+   "bl",
+   "blb",
+   "pchb",
+   "sae",
+   "t0",
+   "t1",
+   "t2",
+   "t3",
+   "k2",
+   "k3",
+   "arith",
+   "arithb",
+   "kk",
+   "selr",
+   "selrb",
+   "ck_opa",
+   "ck_res",
+   "ck_car",
+   "cset",
+   "ck_tag",
+   "ext",
+   "xm",
+   "wsrc",
+   "wsrcb",
+   "mtag",
+   "mtagb",
+   "web",
+   "f",
+   "r",
+   "res",
+   "car",
+   "tag",
+   "wen",
+   "vpre",
+   "vsa",
+   "vlog",
+   "vcar",
+   "vrsel",
+   "vamux",
+   "vlat",
+   "vwc",
+   "vddw",
+   "vss"
+  ],
+  "params": {}
+ },
+ "sense_amp": {
+  "total": {
+   "n_transistors": 15,
+   "sum_w_um": 9.0,
+   "sum_wl_um2": 1.17
+  },
+  "blocks": {
+   "XM7": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XM1": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XM2": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XM3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM5": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM6": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XR1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XB1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XB2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   }
+  },
+  "devices": [
+   {
+    "path": "XM7",
+    "type": "n",
+    "d": "tail",
+    "g": "clk",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM1",
+    "type": "n",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM2",
+    "type": "n",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM3",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM4",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM5",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM6",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR1",
+    "type": "p",
+    "d": "a",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR2",
+    "type": "p",
+    "d": "b",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR3",
+    "type": "p",
+    "d": "x",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR4",
+    "type": "p",
+    "d": "y",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/sense_amp.spice",
+  "pins": [
+   "inp",
+   "inn",
+   "clk",
+   "outp",
+   "outn",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "win": "1.0u",
+   "lin": "0.13u",
+   "wl": "0.5u",
+   "llat": "0.13u",
+   "wr": "0.3u",
+   "wt": "-1"
+  }
+ },
+ "sense_amp_skew_n": {
+  "total": {
+   "n_transistors": 15,
+   "sum_w_um": 10.0,
+   "sum_wl_um2": 1.3
+  },
+  "blocks": {
+   "XM7": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XM1": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XM2": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XM3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM5": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM6": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XR1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XB1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XB2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   }
+  },
+  "devices": [
+   {
+    "path": "XM7",
+    "type": "n",
+    "d": "tail",
+    "g": "clk",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM1",
+    "type": "n",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM2",
+    "type": "n",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM3",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM4",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM5",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM6",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR1",
+    "type": "p",
+    "d": "a",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR2",
+    "type": "p",
+    "d": "b",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR3",
+    "type": "p",
+    "d": "x",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR4",
+    "type": "p",
+    "d": "y",
+    "g": "clk",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/sense_amp_skew.spice",
+  "pins": [
+   "inp",
+   "inn",
+   "clk",
+   "outp",
+   "outn",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "winp": "1.0u",
+   "winn": "2.0u",
+   "lin": "0.13u",
+   "wl": "0.5u",
+   "llat": "0.13u",
+   "wr": "0.3u",
+   "wt": "2.0u"
+  }
+ },
+ "sense_amp_skew_p": {
+  "total": {
+   "n_transistors": 21,
+   "sum_w_um": 17.7,
+   "sum_wl_um2": 2.301
+  },
+  "blocks": {
+   "XCI": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XM7": {
+    "n_transistors": 1,
+    "sum_w_um": 4.0,
+    "sum_wl_um2": 0.52
+   },
+   "XM1": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XM2": {
+    "n_transistors": 1,
+    "sum_w_um": 4.0,
+    "sum_wl_um2": 0.52
+   },
+   "XM3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM5": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XM6": {
+    "n_transistors": 1,
+    "sum_w_um": 0.5,
+    "sum_wl_um2": 0.065
+   },
+   "XR1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR3": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XR4": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XB1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XB2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XB3": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XB4": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   }
+  },
+  "devices": [
+   {
+    "path": "XCI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XCI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM7",
+    "type": "p",
+    "d": "tail",
+    "g": "clkb",
+    "s": "vdd",
+    "w_um": 4.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM1",
+    "type": "p",
+    "d": "x",
+    "g": "inp",
+    "s": "tail",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM2",
+    "type": "p",
+    "d": "y",
+    "g": "inn",
+    "s": "tail",
+    "w_um": 4.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM3",
+    "type": "p",
+    "d": "a",
+    "g": "b",
+    "s": "x",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM4",
+    "type": "p",
+    "d": "b",
+    "g": "a",
+    "s": "y",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM5",
+    "type": "n",
+    "d": "a",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XM6",
+    "type": "n",
+    "d": "b",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.5,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR1",
+    "type": "n",
+    "d": "a",
+    "g": "clkb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR2",
+    "type": "n",
+    "d": "b",
+    "g": "clkb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR3",
+    "type": "n",
+    "d": "x",
+    "g": "clkb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR4",
+    "type": "n",
+    "d": "y",
+    "g": "clkb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XB4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/sense_amp_skew.spice",
+  "pins": [
+   "inp",
+   "inn",
+   "clk",
+   "outp",
+   "outn",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "winp": "2.0u",
+   "winn": "4.0u",
+   "lin": "0.13u",
+   "wl": "0.5u",
+   "llat": "0.13u",
+   "wr": "0.3u",
+   "wt": "4.0u"
+  }
+ },
+ "sram6t": {
+  "total": {
+   "n_transistors": 6,
+   "sum_w_um": 1.2,
+   "sum_wl_um2": 0.156
+  },
+  "blocks": {
+   "XPU1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XPD1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XPU2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XPD2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XAX1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XAX2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   }
+  },
+  "devices": [
+   {
+    "path": "XPU1",
+    "type": "p",
+    "d": "q",
+    "g": "qb",
+    "s": "vdd",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPD1",
+    "type": "n",
+    "d": "q",
+    "g": "qb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPU2",
+    "type": "p",
+    "d": "qb",
+    "g": "q",
+    "s": "vdd",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPD2",
+    "type": "n",
+    "d": "qb",
+    "g": "q",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XAX1",
+    "type": "n",
+    "d": "bl",
+    "g": "wl",
+    "s": "q",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XAX2",
+    "type": "n",
+    "d": "blb",
+    "g": "wl",
+    "s": "qb",
+    "w_um": 0.15,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/cells/sram_6t.spice",
+  "pins": [
+   "bl",
+   "blb",
+   "wl",
+   "q",
+   "qb",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "wpd": "0.30u",
+   "wpu": "0.15u",
+   "wax": "0.15u",
+   "l": "0.13u"
+  }
+ },
+ "sram6t_split": {
+  "total": {
+   "n_transistors": 6,
+   "sum_w_um": 1.2,
+   "sum_wl_um2": 0.156
+  },
+  "blocks": {
+   "XPU1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XPD1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XPU2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XPD2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   },
+   "XAX1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   },
+   "XAX2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.15,
+    "sum_wl_um2": 0.0195
+   }
+  },
+  "devices": [
+   {
+    "path": "XPU1",
+    "type": "p",
+    "d": "q",
+    "g": "qb",
+    "s": "vdd",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPD1",
+    "type": "n",
+    "d": "q",
+    "g": "qb",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPU2",
+    "type": "p",
+    "d": "qb",
+    "g": "q",
+    "s": "vdd",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPD2",
+    "type": "n",
+    "d": "qb",
+    "g": "q",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XAX1",
+    "type": "n",
+    "d": "bl",
+    "g": "wll",
+    "s": "q",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XAX2",
+    "type": "n",
+    "d": "blb",
+    "g": "wlr",
+    "s": "qb",
+    "w_um": 0.15,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/cells/sram_6t.spice",
+  "pins": [
+   "bl",
+   "blb",
+   "wll",
+   "wlr",
+   "q",
+   "qb",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "wpd": "0.30u",
+   "wpu": "0.15u",
+   "wax": "0.15u",
+   "l": "0.13u"
+  }
+ },
+ "precharge": {
+  "total": {
+   "n_transistors": 3,
+   "sum_w_um": 1.5,
+   "sum_wl_um2": 0.195
+  },
+  "blocks": {
+   "XP1": {
+    "n_transistors": 1,
+    "sum_w_um": 0.6,
+    "sum_wl_um2": 0.078
+   },
+   "XP2": {
+    "n_transistors": 1,
+    "sum_w_um": 0.6,
+    "sum_wl_um2": 0.078
+   },
+   "XPE": {
+    "n_transistors": 1,
+    "sum_w_um": 0.3,
+    "sum_wl_um2": 0.039
+   }
+  },
+  "devices": [
+   {
+    "path": "XP1",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP2",
+    "type": "p",
+    "d": "blb",
+    "g": "pchb",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XPE",
+    "type": "p",
+    "d": "bl",
+    "g": "pchb",
+    "s": "blb",
+    "w_um": 0.3,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/precharge.spice",
+  "pins": [
+   "bl",
+   "blb",
+   "pchb",
+   "vdd"
+  ],
+  "params": {
+   "w": "0.6u"
+  }
+ },
+ "wldrv2": {
+  "total": {
+   "n_transistors": 4,
+   "sum_w_um": 5.4,
+   "sum_wl_um2": 0.702
+  },
+  "blocks": {
+   "XI1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI2": {
+    "n_transistors": 2,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   }
+  },
+  "devices": [
+   {
+    "path": "XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 3.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 1.5,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "in",
+   "wl",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "wn": "1.5u",
+   "wp": "3.0u",
+   "w1n": "0.3u",
+   "w1p": "0.6u"
+  }
+ },
+ "dff": {
+  "total": {
+   "n_transistors": 18,
+   "sum_w_um": 8.1,
+   "sum_wl_um2": 1.053
+  },
+  "blocks": {
+   "XI0": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XT1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XT2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XT3": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI3": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI4": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XT4": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   }
+  },
+  "devices": [
+   {
+    "path": "XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/compute/column_latches.spice",
+  "pins": [
+   "d",
+   "ck",
+   "q",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "lut4": {
+  "total": {
+   "n_transistors": 32,
+   "sum_w_um": 25.2,
+   "sum_wl_um2": 3.276
+  },
+  "blocks": {
+   "X3": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "X2": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "X1": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "X0": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "XF": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   }
+  },
+  "devices": [
+   {
+    "path": "X3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X1.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "X0.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "n3",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XND",
+    "type": "n",
+    "d": "n3",
+    "g": "d",
+    "s": "vss",
+    "w_um": 1.2,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "at",
+   "af",
+   "bt",
+   "bf",
+   "t0",
+   "t1",
+   "t2",
+   "t3",
+   "f",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "carry21": {
+  "total": {
+   "n_transistors": 22,
+   "sum_w_um": 15.9,
+   "sum_wl_um2": 2.067
+  },
+  "blocks": {
+   "XG3": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "XG2": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   },
+   "XP": {
+    "n_transistors": 4,
+    "sum_w_um": 2.4,
+    "sum_wl_um2": 0.312
+   },
+   "carry (carry21)": {
+    "n_transistors": 6,
+    "sum_w_um": 4.5,
+    "sum_wl_um2": 0.585
+   }
+  },
+  "devices": [
+   {
+    "path": "XG3.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG3.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG3.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG3.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG3.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG3.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XG2.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "n2",
+    "w_um": 0.9,
+    "l_um": 0.13
+   },
+   {
+    "path": "XC.XNC",
+    "type": "n",
+    "d": "n2",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.9,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "at",
+   "af",
+   "bt",
+   "bf",
+   "k2",
+   "k3",
+   "f",
+   "car",
+   "cout",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "rsel21": {
+  "total": {
+   "n_transistors": 18,
+   "sum_w_um": 14.4,
+   "sum_wl_um2": 1.872
+  },
+  "blocks": {
+   "XA": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   },
+   "XX": {
+    "n_transistors": 10,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   }
+  },
+  "devices": [
+   {
+    "path": "XA.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XA.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XN.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XN.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XPA",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XX.XO.XNC",
+    "type": "n",
+    "d": "n1",
+    "g": "c",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "f",
+   "car",
+   "arith",
+   "arithb",
+   "k",
+   "r",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "amux21": {
+  "total": {
+   "n_transistors": 22,
+   "sum_w_um": 17.1,
+   "sum_wl_um2": 2.223
+  },
+  "blocks": {
+   "result select (rsel21)": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XT": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   },
+   "XIT": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XF": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   },
+   "XIF": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   }
+  },
+  "devices": [
+   {
+    "path": "XR.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XR.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XT.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XIT.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XIT.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XIF.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XIF.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "sat",
+   "saf",
+   "res",
+   "selr",
+   "selrb",
+   "at",
+   "af",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "wpath21": {
+  "total": {
+   "n_transistors": 32,
+   "sum_w_um": 31.2,
+   "sum_wl_um2": 4.056
+  },
+  "blocks": {
+   "XD": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   },
+   "XE": {
+    "n_transistors": 8,
+    "sum_w_um": 7.2,
+    "sum_wl_um2": 0.936
+   },
+   "write path (wpath21)": {
+    "n_transistors": 4,
+    "sum_w_um": 3.0,
+    "sum_wl_um2": 0.39
+   },
+   "XI": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XP1": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XP2": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XN2": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XN1": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XI2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XP3": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XP4": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 0.26
+   },
+   "XN4": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   },
+   "XN3": {
+    "n_transistors": 1,
+    "sum_w_um": 1.0,
+    "sum_wl_um2": 0.13
+   }
+  },
+  "devices": [
+   {
+    "path": "XD.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XD.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XPB",
+    "type": "p",
+    "d": "p1",
+    "g": "b",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XPC",
+    "type": "p",
+    "d": "y",
+    "g": "c",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XPD",
+    "type": "p",
+    "d": "y",
+    "g": "d",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "n1",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XNB",
+    "type": "n",
+    "d": "n1",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XNC",
+    "type": "n",
+    "d": "y",
+    "g": "c",
+    "s": "n2",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XE.XND",
+    "type": "n",
+    "d": "n2",
+    "g": "d",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XW.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP1",
+    "type": "p",
+    "d": "p1",
+    "g": "wdb",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP2",
+    "type": "p",
+    "d": "bl",
+    "g": "wenb",
+    "s": "p1",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN2",
+    "type": "n",
+    "d": "bl",
+    "g": "wen",
+    "s": "n1",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN1",
+    "type": "n",
+    "d": "n1",
+    "g": "wdb",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP3",
+    "type": "p",
+    "d": "p2",
+    "g": "wd",
+    "s": "vddw",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XP4",
+    "type": "p",
+    "d": "blb",
+    "g": "wenb",
+    "s": "p2",
+    "w_um": 2.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN4",
+    "type": "n",
+    "d": "blb",
+    "g": "wen",
+    "s": "n2",
+    "w_um": 1.0,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN3",
+    "type": "n",
+    "d": "n2",
+    "g": "wd",
+    "s": "vss",
+    "w_um": 1.0,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/column_v21.spice",
+  "pins": [
+   "res",
+   "ext",
+   "wsrc",
+   "wsrcb",
+   "tag",
+   "xm",
+   "mtag",
+   "mtagb",
+   "web",
+   "bl",
+   "blb",
+   "wen",
+   "vdd",
+   "vddw",
+   "vss"
+  ],
+  "params": {}
+ },
+ "carry_latch21": {
+  "total": {
+   "n_transistors": 24,
+   "sum_w_um": 12.0,
+   "sum_wl_um2": 1.56
+  },
+  "blocks": {
+   "XN": {
+    "n_transistors": 4,
+    "sum_w_um": 3.0,
+    "sum_wl_um2": 0.39
+   },
+   "XI": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XF": {
+    "n_transistors": 18,
+    "sum_w_um": 8.1,
+    "sum_wl_um2": 1.053
+   }
+  },
+  "devices": [
+   {
+    "path": "XN.XPA",
+    "type": "p",
+    "d": "p1",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN.XPB",
+    "type": "p",
+    "d": "y",
+    "g": "b",
+    "s": "p1",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN.XNA",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XN.XNB",
+    "type": "n",
+    "d": "y",
+    "g": "b",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI0.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI0.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT1.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT1.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT2.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT2.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT3.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT3.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI4.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XI4.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT4.XN",
+    "type": "n",
+    "d": "a",
+    "g": "en",
+    "s": "b",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XF.XT4.XP",
+    "type": "p",
+    "d": "a",
+    "g": "enb",
+    "s": "b",
+    "w_um": 0.6,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/v21/datapath_v21.spice",
+  "pins": [
+   "cout",
+   "cset",
+   "ck",
+   "q",
+   "vdd",
+   "vss"
+  ],
+  "params": {}
+ },
+ "vref_tap": {
+  "total": {
+   "n_transistors": 1,
+   "sum_w_um": 2.0,
+   "sum_wl_um2": 4.0
+  },
+  "blocks": {
+   "carry (carry21)": {
+    "n_transistors": 1,
+    "sum_w_um": 2.0,
+    "sum_wl_um2": 4.0
+   }
+  },
+  "devices": [
+   {
+    "path": "XC",
+    "type": "n",
+    "d": "vss",
+    "g": "out",
+    "s": "vss",
+    "w_um": 2.0,
+    "l_um": 2.0
+   }
+  ],
+  "file": "spice/periphery/vref_dist.spice",
+  "pins": [
+   "in",
+   "out",
+   "vss"
+  ],
+  "params": {
+   "rseg": "20",
+   "wd": "2u",
+   "ld": "2u"
+  }
+ },
+ "cbuf": {
+  "total": {
+   "n_transistors": 4,
+   "sum_w_um": 2.7,
+   "sum_wl_um2": 0.351
+  },
+  "blocks": {
+   "XI1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI2": {
+    "n_transistors": 2,
+    "sum_w_um": 1.8,
+    "sum_wl_um2": 0.234
+   }
+  },
+  "devices": [
+   {
+    "path": "XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/ctrl_buffer.spice",
+  "pins": [
+   "a",
+   "y",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "wn": "0.6u",
+   "wp": "1.2u"
+  }
+ },
+ "cbufi": {
+  "total": {
+   "n_transistors": 6,
+   "sum_w_um": 3.15,
+   "sum_wl_um2": 0.4095
+  },
+  "blocks": {
+   "XI1": {
+    "n_transistors": 2,
+    "sum_w_um": 0.45,
+    "sum_wl_um2": 0.0585
+   },
+   "XI2": {
+    "n_transistors": 2,
+    "sum_w_um": 0.9,
+    "sum_wl_um2": 0.117
+   },
+   "XI3": {
+    "n_transistors": 2,
+    "sum_w_um": 1.8,
+    "sum_wl_um2": 0.234
+   }
+  },
+  "devices": [
+   {
+    "path": "XI1.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI1.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.15,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 0.6,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI2.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.3,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI3.XP",
+    "type": "p",
+    "d": "y",
+    "g": "a",
+    "s": "vdd",
+    "w_um": 1.2,
+    "l_um": 0.13
+   },
+   {
+    "path": "XI3.XN",
+    "type": "n",
+    "d": "y",
+    "g": "a",
+    "s": "vss",
+    "w_um": 0.6,
+    "l_um": 0.13
+   }
+  ],
+  "file": "spice/periphery/ctrl_buffer.spice",
+  "pins": [
+   "a",
+   "y",
+   "vdd",
+   "vss"
+  ],
+  "params": {
+   "wn": "0.6u",
+   "wp": "1.2u"
+  }
+ }
+}

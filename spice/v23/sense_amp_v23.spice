@@ -1,0 +1,73 @@
+* V2.3 sense-amplifier candidates (our own circuits; paper-inspired where noted). The V1 sense_amp and the V2
+* sense_amp_skew_* are NOT modified. All devices SG13G2 LV; mismatch via mmg (mm_ok) as everywhere.
+*
+* Convention (as sense_amp): clk = 0 reset (a, b, x, y precharged to vdd -> outp = outn = 0);
+* clk = 1 evaluate.  outp = 1 iff V(inp) - V(inn) > T.  The WEAK input device is on inp, so T > 0.
+*
+* S1  sa_asym : fixed asymmetric StrongARM (X-SRAM / AD-SA concept). Input pair: inp ww, inn r*ww, length lin.
+*               AND detector: inp = BL, inn = BLB  (outp = A.B ; outn = not(A.B))
+*               NOR detector: inp = BLB, inn = BL  (outp = not A . not B ; outn = A + B)
+*               Each line sees one weak and one strong gate: BL and BLB are loaded identically.
+.subckt sa_asym inp inn clk outp outn vdd vss ww=1.0u r=2 lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=-1
+XM7 tail clk vss vss sg13_lv_nmos w={wt > 0 ? wt : (1+r)*ww} l=0.13u mm_ok={mmg}
+XM1 x  inp tail vss sg13_lv_nmos w={ww} l={lin} mm_ok={mmg}
+XM2 y  inn tail vss sg13_lv_nmos w={r*ww} l={lin} mm_ok={mmg}
+XM3 a  b   x    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM4 b  a   y    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM5 a  b   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM6 b  a   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XR1 a  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XB1 a outp vdd vss inv
+XB2 b outn vdd vss inv
+.ends sa_asym
+
+* S2  sa_rsa : reconfigurable StrongARM (Chen R-SA concept, paper-inspired; the C2 circuit was not available).
+*               inp side: ww.  inn side: ww (always) + an extra finger wx in series with a mode switch (gate cm).
+*               cm = 0: balanced (normal read, T = 0).  cm = 1: inn strength ww + wx -> r = 1 + wx/ww (compute).
+*               The switch (wsw) sits at the source of the extra finger, so in read mode the finger's gate still
+*               loads inn (input capacitance stays balanced only if the inp side carries a matching dummy finger:
+*               dummy = 1 adds an always-off finger of width wx on inp for symmetric line loading).
+.subckt sa_rsa inp inn clk cm outp outn vdd vss ww=1.0u wx=1.0u wsw=2.0u lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=-1 dummy=1
+XM7 tail clk vss vss sg13_lv_nmos w={wt > 0 ? wt : 2*ww+wx} l=0.13u mm_ok={mmg}
+XM1 x  inp tail vss sg13_lv_nmos w={ww} l={lin} mm_ok={mmg}
+XM2 y  inn tail vss sg13_lv_nmos w={ww} l={lin} mm_ok={mmg}
+XMX y  inn z    vss sg13_lv_nmos w={wx} l={lin} mm_ok={mmg}
+XMS z  cm  tail vss sg13_lv_nmos w={wsw} l=0.13u mm_ok={mmg}
+XMD x  inp zd   vss sg13_lv_nmos w={dummy > 0 ? wx : 0.15e-6} l={lin} mm_ok={mmg}
+XMDS zd vss tail vss sg13_lv_nmos w={wsw} l=0.13u mm_ok={mmg}
+XM3 a  b   x    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM4 b  a   y    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM5 a  b   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM6 b  a   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XR1 a  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XRZ z  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XB1 a outp vdd vss inv
+XB2 b outn vdd vss inv
+.ends sa_rsa
+
+* S3  sa_asym_eq : S1 plus output-node equalization during reset (Kandagatla concept): a PMOS between a and b
+*               and one between x and y, gated by clk (on while clk = 0). Removes residual imbalance of the
+*               previous decision; it cannot store or cancel input-pair mismatch.
+.subckt sa_asym_eq inp inn clk outp outn vdd vss ww=1.0u r=2 lin=0.13u wl=0.5u llat=0.13u wr=0.3u wt=-1 weq=0.3u
+XM7 tail clk vss vss sg13_lv_nmos w={wt > 0 ? wt : (1+r)*ww} l=0.13u mm_ok={mmg}
+XM1 x  inp tail vss sg13_lv_nmos w={ww} l={lin} mm_ok={mmg}
+XM2 y  inn tail vss sg13_lv_nmos w={r*ww} l={lin} mm_ok={mmg}
+XM3 a  b   x    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM4 b  a   y    vss sg13_lv_nmos w={wl} l={llat} mm_ok={mmg}
+XM5 a  b   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XM6 b  a   vdd  vdd sg13_lv_pmos w={wl} l={llat} mm_ok={mmg}
+XR1 a  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR2 b  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR3 x  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XR4 y  clk vdd  vdd sg13_lv_pmos w={wr} l=0.13u mm_ok={mmg}
+XEQ1 a clk b vdd sg13_lv_pmos w={weq} l=0.13u mm_ok={mmg}
+XEQ2 x clk y vdd sg13_lv_pmos w={weq} l=0.13u mm_ok={mmg}
+XB1 a outp vdd vss inv
+XB2 b outn vdd vss inv
+.ends sa_asym_eq
