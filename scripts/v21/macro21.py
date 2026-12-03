@@ -97,6 +97,15 @@ class Cfg:
     lbuf_wn: float = 0.6              # local buffer final NMOS width (um)
     virtual_cols: int = 0             # extra lumped wordline load (screening only)
     read_single: bool = False         # i21fb: READ as single-operand access (right WL + SA2 only, T = B)
+    # ---- V2.3 options (defaults keep every V2.1 / V2.2 netlist and schedule byte-identical)
+    rowctl: str = "W0"                # W0 as built | W5: static predecoded row select + 16-row group-gated enable at
+                                      # the WL driver (spice/v23/rowctl_v23.spice wldrv_g), resized global enable
+                                      # buffers, aen / ben trunk RC; single-row access drives both ports' addresses
+    t_wo: int = 0                     # sense: ticks between the WL-enable fall and SAE (V2.3: WL off before SAE)
+    t_gw: int = -1                    # write: GAP ticks after WOFF (-1 = t_gap); V2.3: WL far end off before next PRE
+    fuse: bool = False                # V2.3 architecture B: a sense command producing RES followed by WB executes as
+                                      # one staged command (no SAE-off gap / RESP / WB decode between them)
+    t_wsu: int = 0                    # V2.3: extra ticks between a LOCAL RES strobe and a fused write's precharge
     wpd: float = 0.30e-6
     wpu: float = 0.15e-6
     wax: float = 0.15e-6
@@ -210,9 +219,14 @@ def build(cfg, stim, ic_mem, ic_latch=None):
     nb = addr_bits(R)
     gs = groups(nb)
     assert len(gs) <= 3, "row gates exist for <= 3 predecode groups (<= 64 rows)"
-    a("XB_aen in_aen aen vcbg 0 cbuf wn=1.2u wp=2.4u")
+    w5 = cfg.rowctl == "W5"
     ports = ("a", "b") if cfg.split else ("a",)
-    if cfg.split:
+    if w5:
+        for en in (("aen", "ben") if cfg.split else ("aen",)):
+            a(f"XB_{en} in_{en} {en} vcbg 0 cbuf wn=4.8u wp=9.6u")
+    else:
+        a("XB_aen in_aen aen vcbg 0 cbuf wn=1.2u wp=2.4u")
+    if cfg.split and not w5:
         a("XB_ben in_ben ben vcbg 0 cbuf wn=1.2u wp=2.4u")
         a("XB_both in_both both vcbg 0 cbuf")
         a("XAB1 aen both aenbn vrow 0 nand2")
@@ -224,9 +238,48 @@ def build(cfg, stim, ic_mem, ic_latch=None):
             a(f"XPD{port}{gi} {ins} vdec {outs} vdec 0 {'pdec2' if len(g) == 2 else 'pdec1'}")
     rw, cw = SEG["wl_r_ohm_per_col"], SEG["wl_c_fF_per_col"] * 1e-15
     gate = SEG["wl_gate_c_fF_per_col"] / (2 if cfg.split else 1)
+    if w5:
+        # enable trunks along the rows (rowctl23 wire model) and one gated local enable per group of rows that share
+        # the top predecoder output: eg = INV(NAND2(group select, enable)), inverter scaled with the group size
+        top, gt = len(gs) - 1, gs[-1]
+        gsz = 1 << gt[0]
+        eg = {}
+        for port in ports:
+            en = "aen" if port == "a" else "ben"
+            prev = en
+            for r in range(R):
+                a(f"R{en}t{r} {prev} {en}t{r} {1.2 * 0.44}")
+                a(f"C{en}t{r} {en}t{r} 0 {1.2 * 0.15e-15}")
+                prev = f"{en}t{r}"
+            for g0 in range(0, R, gsz):
+                k = (g0 >> gt[0]) & ((1 << len(gt)) - 1)
+                lw = 1.2 * gsz / 8
+                tap = f"{en}t{min(R - 1, g0 + gsz // 2 - 1)}"
+                a(f"XLG{port}{g0} y{port}{top}_{k} {tap} {en}gn{g0} vrow 0 nand2w wn=1.2u wp=1.2u")
+                a(f"XLB{port}{g0} {en}gn{g0} {en}g{g0} vrow 0 inv wn={lw:.1f}u wp={2 * lw:.1f}u")
+                for r in range(g0, min(R, g0 + gsz)):
+                    eg[(port, r)] = f"{en}g{g0}"
     for r in range(R):
         la = [f"ya{gi}_{(r >> g[0]) & ((1 << len(g)) - 1)}" for gi, g in enumerate(gs)]
         lb = [f"yb{gi}_{(r >> g[0]) & ((1 << len(g)) - 1)}" for gi, g in enumerate(gs)]
+        if w5:
+            a(f"XSA{r} {' '.join(la)} one sa{r} vrow 0 rowsp{len(gs)}")
+            lines = [(f"sa{r}", eg[("a", r)], f"wl{r}")]
+            if cfg.split:
+                a(f"XSB{r} {' '.join(lb)} one sb{r} vrow 0 rowsp{len(gs)}")
+                lines.append((f"sb{r}", eg[("b", r)], f"wlr{r}"))
+            for sel, egn, wln in lines:
+                a(f"XWD_{wln} {sel} {egn} {wln} vwldrv 0 wldrv_g wp={cfg.wl_wp}u wn={cfg.wl_wn}u")
+                prev = wln
+                for c in range(C):
+                    a(f"RW{wln}_{c} {prev} {wln}_{c} {rw}")
+                    a(f"CW{wln}_{c} {wln}_{c} 0 {cw}")
+                    prev = f"{wln}_{c}"
+                if cfg.virtual_cols:
+                    nv = cfg.virtual_cols
+                    a(f"RWV{wln} {prev} {wln}_v {rw * nv}")
+                    a(f"CWV{wln} {wln}_v 0 {nv * (gate + SEG['wl_c_fF_per_col']) * 1e-15}")
+            continue
         if cfg.split:
             a(f"XRS{r} {' '.join(la)} aen {' '.join(lb)} 0 rs{r} vrow 0 rowsel{len(gs)}e")
             a(f"XRR{r} {' '.join(la)} aenb {' '.join(lb)} ben rsr{r} vrow 0 rowsel{len(gs)}e")
@@ -370,9 +423,21 @@ def schedule(cfg, prog):
         d.update({"arith": ar, "arithb": 1 - ar})
         return d
 
-    for p in xp:
+    w5 = cfg.rowctl == "W5" and cfg.split
+
+    def makes_res(q):
+        if q[0] == "OP2":
+            return q[4] in ("logic", "add", "sub")
+        if q[0] == "OPR":
+            return q[3] in ("logic", "add", "sub")
+        if q[0] == "READ":
+            return not (len(q) > 3 and q[3] == "tag")
+        return q[0] == "LOCAL" and q[1] == "RES"
+    fused = {i for i in range(1, len(xp)) if cfg.fuse and xp[i][0] == "WB" and makes_res(xp[i - 1])}
+    for i_, p in enumerate(xp):
         start = len(ticks)
         op = p[0]
+        fuse_next = (i_ + 1) in fused
         if op == "READ" and cfg.arch == "i21fb" and cfg.read_single:
             # same architectural READ, executed as A = RES, B = row (one wordline, SA2), F = B / NOT B
             un = p[2] if len(p) > 2 else "COPY"
@@ -393,15 +458,21 @@ def schedule(cfg, prog):
             else:
                 xm, mt = {f"xm{c}": (1 if mask is None else mask[c]) for c in cols}, 0
             w = {"wsrc": int(op == "WRITE"), "wsrcb": int(op != "WRITE"), "mtag": mt, "mtagb": 1 - mt, "both": 1}
-            emit(3, **ext, **xm, **w, **addr("a", d))
+            if w5:
+                w.update(addr("b", d))
             wpre = cfg.t_pre if cfg.t_wpre < 0 else cfg.t_wpre
-            if wpre:
-                emit(wpre, pchb=1)
+            if i_ in fused:              # staged write part of a fused command: controls set at the precharge start
+                off = {k: 0 for k in ("sae1", "sae2", "sae") if k in base}
+                emit(max(1, wpre), pchb=1, **off, **ext, **xm, **w, **addr("a", d))
+            else:
+                emit(3, **ext, **xm, **w, **addr("a", d))
+                if wpre:
+                    emit(wpre, pchb=1)
             emit(1, pchb=0)
             emit(1, web=0)
-            emit(cfg.t_wr, aen=1)
-            emit(1, aen=0)
-            emit(cfg.t_gap, web=1)
+            emit(cfg.t_wr, aen=1, **({"ben": 1} if w5 else {}))
+            emit(1, aen=0, **({"ben": 0} if w5 else {}))
+            emit(cfg.t_gap if cfg.t_gw < 0 else cfg.t_gw, web=1)
             emit(1)
         elif op == "LOCAL":
             dest, src = p[1], p[2]
@@ -417,7 +488,10 @@ def schedule(cfg, prog):
             strobe = {"RES": "ck_res", "TAG": "ck_tag", "CAR": "ck_car"}[dest]
             emit(1, **{strobe: 1})
             emit(1, **{strobe: 0, "cset": 0})
-            if cfg.t_lpost:
+            if fuse_next:
+                if cfg.t_wsu:
+                    emit(cfg.t_wsu)
+            elif cfg.t_lpost:
                 emit(cfg.t_lpost)
         else:
             # sense commands: OP2 (I), OPR, READ, LOADA (B2), OPB (B2)
@@ -441,6 +515,8 @@ def schedule(cfg, prog):
                 sae = {"sae1": 1, "sae2": 1}
             elif op == "READ":
                 rows = dict(aen=1, both=1, **addr("a", p[1]))
+                if w5:                     # single-row access: the controller drives the same row on both ports
+                    rows.update(ben=1, **addr("b", p[1]))
                 sae = {"sae1": 1, "sae2": 1} if cfg.split else {"sae": 1}
             elif op == "LOADA":
                 rows = dict(aen=1, **addr("a", p[1]))
@@ -458,6 +534,8 @@ def schedule(cfg, prog):
             emit(cfg.t_pre, pchb=1)
             emit(1, pchb=0)
             emit(cfg.t_dev, **wl_on)
+            if cfg.t_wo:                   # V2.3: WL enable off, wait for the far-end WL to fall before SAE
+                emit(cfg.t_wo, aen=0, ben=0)
             emit((cfg.t_sa_load or cfg.t_sa) if mode == "load" else cfg.t_sa, aen=0, ben=0, **sae)
             if mode == "load":
                 st = {"ck_opa": 1}
@@ -474,10 +552,11 @@ def schedule(cfg, prog):
                 emit(cfg.t_carq)
             emit(1, **({"ck_car": 1} if car else {}))
             emit(cfg.t_gap - 2, ck_car=0)
-            emit(cfg.t_gap, **{k: 0 for k in sae})
-            emit(1)
-            if cfg.t_spost:
-                emit(cfg.t_spost)
+            if not fuse_next:              # fused: SAE is released by the write part's first precharge tick
+                emit(cfg.t_gap, **{k: 0 for k in sae})
+                emit(1)
+                if cfg.t_spost:
+                    emit(cfg.t_spost)
         wins.append((start, len(ticks) - 1))
     return ticks, wins, xp
 
@@ -682,8 +761,9 @@ def job(cfg, prog, ic_mem, ic_latch=None, tag="m21", tstep=10e-12):
     body = build(cfg, stim, ic_mem, ic_latch) + "\n.options interp"
     t_end = (len(ticks) + 12) * cfg.tick
     probe = probe_cells(cfg, xp)
+    libs = LIBS + (["v23/rowctl_v23.spice"] if cfg.rowctl == "W5" else [])
     return (dict(body=body, analysis=f"tran {tstep} {t_end}", vectors=vectors(cfg, probe), tag=tag, corner=cfg.corner,
-                 temp=cfg.temp, libs=LIBS, save_only=True),
+                 temp=cfg.temp, libs=libs, save_only=True),
             {"cfg": cfg, "ticks": ticks, "wins": wins, "xp": xp, "prog": prog, "ic_mem": ic_mem, "ic_latch": ic_latch,
              "probe": probe})
 

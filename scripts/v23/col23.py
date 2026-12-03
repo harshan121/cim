@@ -133,6 +133,9 @@ def job(c: Case):
     body = body.replace("VOS2 blb blb_s2 {vos2}\nXSA2 blb_s2 vref sae2 sa2o sa2n vsa vss sense_amp",
                         f"VOS2 bl bl_s2 {{vos2}}\nXSA2 bl_s2 blb sae2 sa2n sa2o vsa vss sa_asym {prm}")
     assert body.count("sa_asym") == 2, "SA substitution failed"
+    if c.sa == "S3":              # output-equalized / isolated variant (sense_amp_v23.spice sa_asym_eq), V2.3 §9C
+        body = body.replace(" sa_asym ", " sa_asym_eq ")
+        assert body.count("sa_asym_eq") == 2, "S3 substitution failed"
     body = re.sub(r"col_i21fb_os vos1=\S+ vos2=\S+", f"col_i21fb_os vos1={s_nor} vos2={s_and}", body)
     body += "\nCvrc vref_c 0 1f\nRvrc vref_c 0 1G"
     vec = [v for v in j["vectors"] if v not in ("v(vref_c)", "i(Vref)") and not (c.single and v == f"v(wll{ra})")]

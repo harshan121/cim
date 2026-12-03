@@ -1,0 +1,60 @@
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 10/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 20/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 30/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 40/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 50/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 60/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 70/72
+[scan S1 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72/72
+{"sa": "S1", "n": 32, "corner": "ss", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 10/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 20/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 30/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 40/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 50/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 60/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 70/72
+[scan S1 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72/72
+{"sa": "S1", "n": 32, "corner": "tt", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 10/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 20/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 30/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 40/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 50/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 60/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 70/72
+[scan S1 N32 ss G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 72/72
+{"sa": "S1", "n": 32, "corner": "ss", "G_mV": 0.0, "r": 3.0, "lin": 0.13, "ww": 0.5, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 10/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 20/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 30/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 40/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 50/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 60/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 70/72
+[scan S1 N32 tt G0 r3.0 l0.13 ww0.5 sk45.0 lead50.0] 72/72
+{"sa": "S1", "n": 32, "corner": "tt", "G_mV": 0.0, "r": 3.0, "lin": 0.13, "ww": 0.5, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 10/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 20/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 30/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 40/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 50/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 60/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 70/72
+[scan S3 N32 ss G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72/72
+{"sa": "S3", "n": 32, "corner": "ss", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72 cases, 0 cached, 72 to simulate
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 10/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 20/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 30/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 40/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 50/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 60/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 70/72
+[scan S3 N32 tt G0 r2.0 l0.13 ww1.0 sk45.0 lead50.0] 72/72
+{"sa": "S3", "n": 32, "corner": "tt", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 45.0, "wl_lead_ps": 50.0, "w_lo": null, "w_hi": null, "contiguous": false}

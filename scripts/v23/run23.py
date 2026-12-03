@@ -78,14 +78,14 @@ def run_cases(cases, label):
     return [c1[key(c)] for c in cases]
 
 
-def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None, skew_ps=0.0, wl_lead_ps=0.0):
+def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None, skew_ps=0.0, wl_lead_ps=0.0, sa="S1"):
     ws = ws if ws is not None else WS
     cases = []
     for w in ws:
         for a, b, bg, sk in col23.classes(single, skew_ps):
             cases.append(col23.Case(n=n, corner=corner, window_ns=w, a=a, b=b, single=single, bg=bg, vos=g,
-                                    r=r, lin=lin, ww=ww, skew_ps=sk, wl_lead_ps=wl_lead_ps))
-    res = run_cases(cases, f"scan N{n} {corner} G{g * 1e3:.0f} r{r} l{lin} ww{ww} sk{skew_ps} lead{wl_lead_ps}{' single' if single else ''}")
+                                    r=r, lin=lin, ww=ww, skew_ps=sk, wl_lead_ps=wl_lead_ps, sa=sa))
+    res = run_cases(cases, f"scan {sa} N{n} {corner} G{g * 1e3:.0f} r{r} l{lin} ww{ww} sk{skew_ps} lead{wl_lead_ps}{' single' if single else ''}")
     by_w = {}
     for c, x in zip(cases, res):
         by_w.setdefault(c.window_ns, []).append(x)
@@ -93,7 +93,7 @@ def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None, skew_ps=0
     fails = {w: [f"{x.get('a')}{x.get('b')}/{x.get('bg')}/{x.get('skew_ps', 0):+.0f}" + ("" if "error" not in x else " ERR")
                  for x in xs if not x.get("correct")] for w, xs in sorted(by_w.items()) if not pmap[w]}
     ok = [w for w, p in pmap.items() if p]
-    out = {"n": n, "corner": corner, "G_mV": g * 1e3, "r": r, "lin": lin, "ww": ww, "single": single, "skew_ps": skew_ps, "wl_lead_ps": wl_lead_ps,
+    out = {"sa": sa, "n": n, "corner": corner, "G_mV": g * 1e3, "r": r, "lin": lin, "ww": ww, "single": single, "skew_ps": skew_ps, "wl_lead_ps": wl_lead_ps,
            "pass_map": pmap, "fail_cases": fails,
            "w_lo": min(ok) if ok else None, "w_hi": max(ok) if ok else None,
            "contiguous": bool(ok) and all(pmap[w] for w in pmap if min(ok) <= w <= max(ok))}
@@ -115,7 +115,21 @@ PLANS = {
 }
 
 
+# V2.3 §9C bounded asymmetric test (terminating): 32 rows, measured skew 45 ps, WL input off 50 ps before SAE;
+# (sa, r, lin, ww): S1 as screened; S1 weakened branch r 3 with smaller inputs (ww 0.5); S3 output-equalized.
+WS_C9 = [round(x, 3) for x in np.arange(0.15, 0.55 + 1e-9, 0.05)]
+C9 = [(sa, r, lin, ww, k) for (sa, r, lin, ww) in (("S1", 2.0, 0.13, 1.0), ("S1", 3.0, 0.13, 0.5), ("S3", 2.0, 0.13, 1.0))
+      for k in ("ss", "tt")]
+
+
+def plan_c9():
+    outs = [scan(32, k, 0.0, r, lin, ww, ws=WS_C9, skew_ps=SKEW[32], wl_lead_ps=50.0, sa=sa) for sa, r, lin, ww, k in C9]
+    json.dump(outs, open(os.path.join(OUT, "phaseD_c9.json"), "w"), indent=1)
+
+
 def plan(name):
+    if name == "c9":
+        return plan_c9()
     outs = []
     for p in PLANS[name]:
         outs.append(scan(*p, skew_ps=0.0 if p[6] else SKEW.get(p[0], 0.0)))

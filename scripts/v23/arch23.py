@@ -4,12 +4,12 @@ Organizations (all with the split-WL 6T cell and two independent single-ended SA
   A   as built (I+, i21fb): RES / CAR / TAG, RES feedback as operand A (OPR, amux21), separate WB commands,
       16-function LUT, native subtract / compare.                                                  219 T / column
   B   CRAM-style reduced state (Wang JSSC 2020; FlexSpIM): NO RES feedback. Every result write is FUSED into the
-      producing command (sense -> logic -> write-data latch -> write phase in one command, "OPW"); the RES flip-flop
-      becomes a transparent write-data latch (no feedback loop -> no edge-triggered storage needed), TAG likewise;
-      amux21 removed. LUT, native subtract, CAR, TAG kept. Latch = dff without the slave stage: 12 T.  185 T / column
+      producing command (sense -> logic -> RES (write-data register) -> write phase in one command); RES is no
+      longer an operand: amux21 removed. RES / CAR / TAG stay edge-triggered dffs (a transparent latch would still be
+      open when CAR updates in the same command / when the SA resets: 0.5 ns strobes).                197 T / column
   C   B with a fixed symmetric function set instead of the LUT (CRAM / CASH-style AND, OR, XOR, NAND, NOR, XNOR,
       ADD / SUB): the fixed gates + carry of col_i21d (46 T, netlist) replace lut4 + carry21 (54 T), plus an
-      estimated 8 T operand-B polarity select for native subtract (col_i21d has none).              185 T / column
+      estimated 8 T operand-B polarity select for native subtract (col_i21d has none).              197 T / column
   B2  conventional single-port column (conv21) as built: LOADA + OPB per two-operand step.          224 T / column
 
 Command streams: the V2.1 kernels (cim/v21/kernels.py) executed on the V2.1 functional model (Machine21), checked
@@ -39,11 +39,11 @@ OUT = os.path.join(REPO, "results", "v2.3")
 COLS = 64
 ROWS = 256                                        # functional capacity for the benchmark (no physical claim)
 FUSE_SAVE_NS = 0.40
-HW = {"A": 219, "Af": 219, "B": 185, "C": 185, "B2": 224}
+HW = {"A": 219, "Af": 219, "B": 197, "C": 197, "B2": 224}
 HW_NOTE = {
     "A": "as built (results/v2.3/audit_devices.json)",
     "Af": "A + the fused sense->write command where a WB directly follows (RES feedback kept): reference only",
-    "B": "A - amux21 (22) - (RES dff 18 -> latch 12) - (TAG dff 18 -> latch 12)",
+    "B": "A - amux21 (22)",
     "C": "B - lut4 (32) - carry21 (22) + col_i21d logic+carry (46) + B-polarity mux (8, estimate)",
     "B2": "as built",
 }

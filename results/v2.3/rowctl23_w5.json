@@ -1,0 +1,935 @@
+{
+ "doc": "V2.3 row-control (wordline activation path) testbench: W0 (as built) .. W4, I+ (split WL) and B2, 16/32/64 rows.\n\nCircuit = the row path of scripts/v21/macro21.build, verbatim for W0:\n  in_aen -> XB_aen cbuf(1.2/2.4) -> aen -> one row gate per row (rowsp<g> for B2; rowsel<g>e x 2 for I+, the\n  right-port gates through aenb = AND(aen, both) and a separate ben buffer) -> rs -> wldrv2 (wp 3 / wn 1.5) ->\n  64-column wordline RC (1.3 ohm + 0.36 fF wire + gate per column; split cell: half gate per port).\n  Predecoders (pdec2 / pdec1) on static, settled addresses (decode happens during precharge, as scheduled).\n  Every row gate and every WL driver is instantiated (they are the enable load and the leakage); only the selected\n  wordlines carry their 64-column RC (unselected WLs do not switch).\nOptional aen wire (wire=1): Metal routing along the rows, 1.2 um row pitch, 0.15 fF/um, 0.44 ohm/um (parasitics.json\nestimates). macro21 has NO enable wire; W0 is reported both ways.\n\nCandidates:\n  W0  as built: one cbuf (wn 1.2 / wp 2.4) drives every row gate\n  W1  resized enable buffer: cbuf with final stage wn 4.8 / wp 9.6 (first stage 2.4 / 4.8; non-inverting)\n  W2  W1 global driver + one local cbuf (1.2 / 2.4) per group of 8 rows\n  W3  W1 global driver + one local cbuf (1.2 / 2.4) per group of 16 rows\n  W5  = W4 with 16-row groups: the group select IS the top predecoder output (address bits 4-5, pdec2 group 2 at\n      64 rows; pdec1 at 32; one group at 16 rows), so no group decoder is needed (no extra devices counted)\n  W4  predecoded row select WITHOUT enable (static during precharge) + per-8-row local enable gated at the driver:\n      wl = INV(NAND2(sel, eg)) (spice/v23/rowctl_v23.spice wldrv_g); the local enable eg = AND(group select, aen)\n      toggles only in the addressed group (hierarchical / divided-wordline decode, Amrutur-Horowitz); the group\n      select is static (ideal level here; its decoder = one NAND per group, added to the device count)\nMeasurements (input in_aen 50 % rising / falling -> far-end WL 50 %), operand rows ra = 0 (left port) and\nrb = R - 1 (right port; B2: ra only):\n  t_on / t_off (near and far end), operand skew (I+: |t_on(wll ra) - t_on(wlr rb)| at the far end), output pulse\n  width, energy per activation (all row-path rails), standby leakage (enable low), transistor count / total width,\n  minimum input pulse that reaches >= 0.9 VDD at the far end (\"swallow\" limit) from a pulse-width sweep.\n  python3 scripts/v23/rowctl23.py run    -> results/v2.3/rowctl23.json\n",
+ "results": [
+  {
+   "arch": "iplus",
+   "rows": 16,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 487.4299697001123,
+    "t_off_ps": 512.0503608274414,
+    "vmax": 1.1155878,
+    "width_ps": 1024.6203911273294
+   },
+   "wll0_far": {
+    "t_on_ps": 488.93249346957236,
+    "t_off_ps": 513.5521271324958,
+    "vmax": 1.1155135,
+    "width_ps": 1024.6196336629237
+   },
+   "wlr15_near": {
+    "t_on_ps": 487.4299697001123,
+    "t_off_ps": 512.0503608274414,
+    "vmax": 1.1155878,
+    "width_ps": 1024.6203911273294
+   },
+   "wlr15_far": {
+    "t_on_ps": 488.93249346957236,
+    "t_off_ps": 513.5521271324958,
+    "vmax": 1.1155135,
+    "width_ps": 1024.6196336629237
+   },
+   "skew_ps": 0.0,
+   "energy_fJ": 474.36395199210966,
+   "leak_nW": 0.8625831795713793,
+   "transistors": 616,
+   "sum_w_um": 633.8999999999993
+  },
+  {
+   "arch": "iplus",
+   "rows": 16,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 313.7784824105296,
+    "t_off_ps": 336.8933380060272,
+    "vmax": 1.2274554,
+    "width_ps": 1023.1148555954977
+   },
+   "wll0_far": {
+    "t_on_ps": 315.28268398645304,
+    "t_off_ps": 338.3969551023528,
+    "vmax": 1.2273116,
+    "width_ps": 1023.1142711158999
+   },
+   "wlr15_near": {
+    "t_on_ps": 313.7784824105296,
+    "t_off_ps": 336.8933380060272,
+    "vmax": 1.2274554,
+    "width_ps": 1023.1148555954977
+   },
+   "wlr15_far": {
+    "t_on_ps": 315.28268398645304,
+    "t_off_ps": 338.3969551023528,
+    "vmax": 1.2273116,
+    "width_ps": 1023.1142711158999
+   },
+   "skew_ps": 0.0,
+   "energy_fJ": 603.9504638624538,
+   "leak_nW": 15.942919469999998,
+   "transistors": 616,
+   "sum_w_um": 633.8999999999993
+  },
+  {
+   "arch": "iplus",
+   "rows": 16,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 234.58626219845013,
+    "t_off_ps": 251.10266629579195,
+    "vmax": 1.3396159,
+    "width_ps": 1016.5164040973419
+   },
+   "wll0_far": {
+    "t_on_ps": 236.09483235441303,
+    "t_off_ps": 252.60888417939478,
+    "vmax": 1.3395269,
+    "width_ps": 1016.514051824982
+   },
+   "wlr15_near": {
+    "t_on_ps": 234.58626232178358,
+    "t_off_ps": 251.10266629579195,
+    "vmax": 1.3396159,
+    "width_ps": 1016.5164039740085
+   },
+   "wlr15_far": {
+    "t_on_ps": 236.0948326820997,
+    "t_off_ps": 252.60888417939478,
+    "vmax": 1.3395269,
+    "width_ps": 1016.5140514972952
+   },
+   "skew_ps": 3.276866777923715e-07,
+   "energy_fJ": 781.0676132761457,
+   "leak_nW": 3450.4258269155175,
+   "transistors": 616,
+   "sum_w_um": 633.8999999999993
+  },
+  {
+   "arch": "iplus",
+   "rows": 32,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 494.2252167769912,
+    "t_off_ps": 518.2793973420111,
+    "vmax": 1.115576,
+    "width_ps": 1024.05418056502
+   },
+   "wll0_far": {
+    "t_on_ps": 495.72868797717257,
+    "t_off_ps": 519.7813121064048,
+    "vmax": 1.1155136,
+    "width_ps": 1024.0526241292323
+   },
+   "wlr31_near": {
+    "t_on_ps": 494.2993877528209,
+    "t_off_ps": 518.3553066152965,
+    "vmax": 1.115571,
+    "width_ps": 1024.055918862476
+   },
+   "wlr31_far": {
+    "t_on_ps": 495.8029878761878,
+    "t_off_ps": 519.8572739724784,
+    "vmax": 1.1155124,
+    "width_ps": 1024.0542860962908
+   },
+   "skew_ps": 0.07429989901521594,
+   "energy_fJ": 491.1228467422732,
+   "leak_nW": 1.6796203114810346,
+   "transistors": 1232,
+   "sum_w_um": 1316.0999999999976
+  },
+  {
+   "arch": "iplus",
+   "rows": 32,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 318.3668074080353,
+    "t_off_ps": 341.2391151202388,
+    "vmax": 1.2274638,
+    "width_ps": 1022.8723077122037
+   },
+   "wll0_far": {
+    "t_on_ps": 319.87275008176795,
+    "t_off_ps": 342.74196153635216,
+    "vmax": 1.227344,
+    "width_ps": 1022.8692114545845
+   },
+   "wlr31_near": {
+    "t_on_ps": 318.4372960568432,
+    "t_off_ps": 341.31060898746284,
+    "vmax": 1.2274638,
+    "width_ps": 1022.8733129306197
+   },
+   "wlr31_far": {
+    "t_on_ps": 319.9434393083886,
+    "t_off_ps": 342.8132027483328,
+    "vmax": 1.2273488,
+    "width_ps": 1022.8697634399443
+   },
+   "skew_ps": 0.0706892266206296,
+   "energy_fJ": 625.352399024365,
+   "leak_nW": 29.780607133448278,
+   "transistors": 1232,
+   "sum_w_um": 1316.0999999999976
+  },
+  {
+   "arch": "iplus",
+   "rows": 32,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 237.8567568814845,
+    "t_off_ps": 254.62990485693504,
+    "vmax": 1.3396242,
+    "width_ps": 1016.7731479754508
+   },
+   "wll0_far": {
+    "t_on_ps": 239.3626603119245,
+    "t_off_ps": 256.13613147083385,
+    "vmax": 1.3395474,
+    "width_ps": 1016.7734711589095
+   },
+   "wlr31_near": {
+    "t_on_ps": 237.92513005077436,
+    "t_off_ps": 254.69914155981724,
+    "vmax": 1.339618,
+    "width_ps": 1016.774011509043
+   },
+   "wlr31_far": {
+    "t_on_ps": 239.43130022656473,
+    "t_off_ps": 256.20552168290226,
+    "vmax": 1.3395459,
+    "width_ps": 1016.7742214563377
+   },
+   "skew_ps": 0.06863991464024366,
+   "energy_fJ": 813.3207942519289,
+   "leak_nW": 6104.395639479311,
+   "transistors": 1232,
+   "sum_w_um": 1316.0999999999976
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 507.149394730529,
+    "t_off_ps": 529.722429465201,
+    "vmax": 1.1155966,
+    "width_ps": 1022.5730347346722
+   },
+   "wll0_far": {
+    "t_on_ps": 508.6533891758783,
+    "t_off_ps": 531.2239487458776,
+    "vmax": 1.1155047,
+    "width_ps": 1022.5705595699994
+   },
+   "wlr63_near": {
+    "t_on_ps": 507.5461637762866,
+    "t_off_ps": 530.107831192814,
+    "vmax": 1.1155854,
+    "width_ps": 1022.5616674165276
+   },
+   "wlr63_far": {
+    "t_on_ps": 509.048423723723,
+    "t_off_ps": 531.6096357121693,
+    "vmax": 1.115514,
+    "width_ps": 1022.5612119884465
+   },
+   "skew_ps": 0.3950345478446593,
+   "energy_fJ": 523.4777879103106,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 326.87839028232963,
+    "t_off_ps": 349.1559162043898,
+    "vmax": 1.227463,
+    "width_ps": 1022.2775259220602
+   },
+   "wll0_far": {
+    "t_on_ps": 328.3857546244858,
+    "t_off_ps": 350.659062351451,
+    "vmax": 1.2273375,
+    "width_ps": 1022.2733077269653
+   },
+   "wlr63_near": {
+    "t_on_ps": 327.26954531724556,
+    "t_off_ps": 349.5333846504376,
+    "vmax": 1.22746,
+    "width_ps": 1022.2638393331922
+   },
+   "wlr63_far": {
+    "t_on_ps": 328.77483626609455,
+    "t_off_ps": 351.035384585863,
+    "vmax": 1.2273599,
+    "width_ps": 1022.2605483197686
+   },
+   "skew_ps": 0.3890816416087546,
+   "energy_fJ": 667.0836107139185,
+   "leak_nW": 53.591068985689645,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 243.76821956224413,
+    "t_off_ps": 261.1742367514331,
+    "vmax": 1.3396224,
+    "width_ps": 1017.4060171891891
+   },
+   "wll0_far": {
+    "t_on_ps": 245.27377302807628,
+    "t_off_ps": 262.6799079526816,
+    "vmax": 1.3395212,
+    "width_ps": 1017.4061349246056
+   },
+   "wlr63_near": {
+    "t_on_ps": 244.15702820851695,
+    "t_off_ps": 261.55401192667,
+    "vmax": 1.3396476,
+    "width_ps": 1017.3969837181533
+   },
+   "wlr63_far": {
+    "t_on_ps": 245.66407616682088,
+    "t_off_ps": 263.05749672164205,
+    "vmax": 1.3394909,
+    "width_ps": 1017.3934205548213
+   },
+   "skew_ps": 0.3903031387445992,
+   "energy_fJ": 877.6308902821061,
+   "leak_nW": 11118.461365701727,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "b2",
+   "rows": 16,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 507.1614335439513,
+    "t_off_ps": 532.1820094188461,
+    "vmax": 1.1088194,
+    "width_ps": 1025.0205758748948
+   },
+   "wl0_far": {
+    "t_on_ps": 509.1937208648652,
+    "t_off_ps": 534.2119630154834,
+    "vmax": 1.1087134,
+    "width_ps": 1025.0182421506183
+   },
+   "skew_ps": null,
+   "energy_fJ": 251.91655743958285,
+   "leak_nW": 0.43833593045793107,
+   "transistors": 306,
+   "sum_w_um": 315.6000000000001
+  },
+  {
+   "arch": "b2",
+   "rows": 16,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 327.1695795045268,
+    "t_off_ps": 350.11935771707425,
+    "vmax": 1.2231197,
+    "width_ps": 1022.9497782125476
+   },
+   "wl0_far": {
+    "t_on_ps": 329.20502616102027,
+    "t_off_ps": 352.1510054952154,
+    "vmax": 1.2229827,
+    "width_ps": 1022.9459793341953
+   },
+   "skew_ps": null,
+   "energy_fJ": 320.2084759936325,
+   "leak_nW": 7.977850146051725,
+   "transistors": 306,
+   "sum_w_um": 315.6000000000001
+  },
+  {
+   "arch": "b2",
+   "rows": 16,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 244.37816601359532,
+    "t_off_ps": 261.83479192258835,
+    "vmax": 1.33692,
+    "width_ps": 1017.4566259089931
+   },
+   "wl0_far": {
+    "t_on_ps": 246.41619828182974,
+    "t_off_ps": 263.8700320338958,
+    "vmax": 1.3367605,
+    "width_ps": 1017.4538337520664
+   },
+   "skew_ps": null,
+   "energy_fJ": 412.3960556281947,
+   "leak_nW": 1692.8704188568968,
+   "transistors": 306,
+   "sum_w_um": 315.6000000000001
+  },
+  {
+   "arch": "b2",
+   "rows": 32,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 513.9584764826085,
+    "t_off_ps": 538.4098599867361,
+    "vmax": 1.1088133,
+    "width_ps": 1024.4513835041278
+   },
+   "wl0_far": {
+    "t_on_ps": 515.9906850660054,
+    "t_off_ps": 540.4398160404966,
+    "vmax": 1.1087085,
+    "width_ps": 1024.4491309744913
+   },
+   "skew_ps": null,
+   "energy_fJ": 260.29594921457476,
+   "leak_nW": 0.8482435175343104,
+   "transistors": 614,
+   "sum_w_um": 656.7000000000003
+  },
+  {
+   "arch": "b2",
+   "rows": 32,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 331.759832806561,
+    "t_off_ps": 354.4645201576297,
+    "vmax": 1.2231217,
+    "width_ps": 1022.7046873510689
+   },
+   "wl0_far": {
+    "t_on_ps": 333.7951682289895,
+    "t_off_ps": 356.4961406130932,
+    "vmax": 1.2229888,
+    "width_ps": 1022.7009723841038
+   },
+   "skew_ps": null,
+   "energy_fJ": 330.9096150662776,
+   "leak_nW": 14.89699503775862,
+   "transistors": 614,
+   "sum_w_um": 656.7000000000003
+  },
+  {
+   "arch": "b2",
+   "rows": 32,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 247.64752908868346,
+    "t_off_ps": 265.36020224966086,
+    "vmax": 1.3368855,
+    "width_ps": 1017.7126731609776
+   },
+   "wl0_far": {
+    "t_on_ps": 249.68575581417278,
+    "t_off_ps": 267.3955288568786,
+    "vmax": 1.3367353,
+    "width_ps": 1017.7097730427059
+   },
+   "skew_ps": null,
+   "energy_fJ": 428.5099339980985,
+   "leak_nW": 3014.8630237758625,
+   "transistors": 614,
+   "sum_w_um": 656.7000000000003
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 526.8830097252177,
+    "t_off_ps": 549.8529577784293,
+    "vmax": 1.1088219,
+    "width_ps": 1022.9699480532119
+   },
+   "wl0_far": {
+    "t_on_ps": 528.9151290458027,
+    "t_off_ps": 551.882935189271,
+    "vmax": 1.1087142,
+    "width_ps": 1022.9678061434685
+   },
+   "skew_ps": null,
+   "energy_fJ": 276.4735397377091,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "tt",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 340.27319976333274,
+    "t_off_ps": 362.3815725180661,
+    "vmax": 1.2231222,
+    "width_ps": 1022.1083727547334
+   },
+   "wl0_far": {
+    "t_on_ps": 342.3084410902672,
+    "t_off_ps": 364.4131992506401,
+    "vmax": 1.2229883,
+    "width_ps": 1022.1047581603732
+   },
+   "skew_ps": null,
+   "energy_fJ": 351.77545660421566,
+   "leak_nW": 26.83093735913793,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ff",
+   "pulse_in_ps": 1000.0000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 253.55885685727853,
+    "t_off_ps": 271.9060917858508,
+    "vmax": 1.3369227,
+    "width_ps": 1018.3472349285724
+   },
+   "wl0_far": {
+    "t_on_ps": 255.5971085301758,
+    "t_off_ps": 273.9413192473358,
+    "vmax": 1.3367643,
+    "width_ps": 1018.3442107171602
+   },
+   "skew_ps": null,
+   "energy_fJ": 460.6534950086651,
+   "leak_nW": 5517.282453118965,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 100.00000000000001,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 7.0212474e-05,
+    "width_ps": null
+   },
+   "wll0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 7.0066805e-05,
+    "width_ps": null
+   },
+   "wlr63_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 6.993878e-05,
+    "width_ps": null
+   },
+   "wlr63_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 6.9662652e-05,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 200.24618677218018,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 150.0,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00043094138,
+    "width_ps": null
+   },
+   "wll0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00043054157,
+    "width_ps": null
+   },
+   "wlr63_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00043016411,
+    "width_ps": null
+   },
+   "wlr63_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00042981816,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 295.1761088432483,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 200.00000000000003,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.039512235,
+    "width_ps": null
+   },
+   "wll0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.039481567,
+    "width_ps": null
+   },
+   "wlr63_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.038658484,
+    "width_ps": null
+   },
+   "wlr63_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.038626031,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 368.15118619481075,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 250.00000000000003,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 506.6170625541291,
+    "t_off_ps": 486.41050810432455,
+    "vmax": 1.0178306,
+    "width_ps": 229.7934455501955
+   },
+   "wll0_far": {
+    "t_on_ps": 508.1216521054266,
+    "t_off_ps": 487.9121298032394,
+    "vmax": 1.017781,
+    "width_ps": 229.7904776978128
+   },
+   "wlr63_near": {
+    "t_on_ps": 507.01682536473214,
+    "t_off_ps": 486.7378924171711,
+    "vmax": 1.0176676,
+    "width_ps": 229.721067052439
+   },
+   "wlr63_far": {
+    "t_on_ps": 508.52203888694464,
+    "t_off_ps": 488.2396509902089,
+    "vmax": 1.0176058,
+    "width_ps": 229.7176121032643
+   },
+   "skew_ps": 0.40038678151802287,
+   "energy_fJ": 496.24012206066993,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 300.0,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 506.95871798336333,
+    "t_off_ps": 516.0831924273551,
+    "vmax": 1.1031523,
+    "width_ps": 309.1244744439918
+   },
+   "wll0_far": {
+    "t_on_ps": 508.4631842035674,
+    "t_off_ps": 517.5849477108181,
+    "vmax": 1.1030493,
+    "width_ps": 309.1217635072508
+   },
+   "wlr63_near": {
+    "t_on_ps": 507.3546027858691,
+    "t_off_ps": 516.450064066109,
+    "vmax": 1.1031407,
+    "width_ps": 309.09546128024
+   },
+   "wlr63_far": {
+    "t_on_ps": 508.85738131283745,
+    "t_off_ps": 517.9520716558496,
+    "vmax": 1.1030573,
+    "width_ps": 309.0946903430122
+   },
+   "skew_ps": 0.3941971092700669,
+   "energy_fJ": 516.2035423172644,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "iplus",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 400.00000000000006,
+   "wire": 1,
+   "wll0_near": {
+    "t_on_ps": 507.1506316021403,
+    "t_off_ps": 528.575731652943,
+    "vmax": 1.1150296,
+    "width_ps": 421.4251000508027
+   },
+   "wll0_far": {
+    "t_on_ps": 508.65466787282827,
+    "t_off_ps": 530.0778599664402,
+    "vmax": 1.1149845,
+    "width_ps": 421.42319209361204
+   },
+   "wlr63_near": {
+    "t_on_ps": 507.5474999456959,
+    "t_off_ps": 528.9587618225361,
+    "vmax": 1.1150596,
+    "width_ps": 421.4112618768403
+   },
+   "wlr63_far": {
+    "t_on_ps": 509.0497862682344,
+    "t_off_ps": 530.4611503686722,
+    "vmax": 1.1149605,
+    "width_ps": 421.4113641004379
+   },
+   "skew_ps": 0.39511839540614346,
+   "energy_fJ": 522.8906213324069,
+   "leak_nW": 3.073541091424138,
+   "transistors": 2324,
+   "sum_w_um": 2509.499999999994
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 100.00000000000001,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 5.9782029e-05,
+    "width_ps": null
+   },
+   "wl0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 5.9495109e-05,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 100.14387841080782,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 150.0,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00040942304,
+    "width_ps": null
+   },
+   "wl0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.00040888711,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 147.61509037887873,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 200.00000000000003,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.029858313,
+    "width_ps": null
+   },
+   "wl0_far": {
+    "t_on_ps": null,
+    "t_off_ps": null,
+    "vmax": 0.029827557,
+    "width_ps": null
+   },
+   "skew_ps": null,
+   "energy_fJ": 184.13350209937744,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 250.00000000000003,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 526.2332637075718,
+    "t_off_ps": 482.5750696376297,
+    "vmax": 0.88154245,
+    "width_ps": 206.34180593005792
+   },
+   "wl0_far": {
+    "t_on_ps": 528.2661469953237,
+    "t_off_ps": 484.60343644797393,
+    "vmax": 0.88144076,
+    "width_ps": 206.3372894526503
+   },
+   "skew_ps": null,
+   "energy_fJ": 254.04792395322224,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 300.0,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 526.5279814470456,
+    "t_off_ps": 527.0805594201559,
+    "vmax": 1.053469,
+    "width_ps": 300.5525779731102
+   },
+   "wl0_far": {
+    "t_on_ps": 528.5598230241795,
+    "t_off_ps": 529.1103939196078,
+    "vmax": 1.0533656,
+    "width_ps": 300.5505708954282
+   },
+   "skew_ps": null,
+   "energy_fJ": 269.8582577568767,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  },
+  {
+   "arch": "b2",
+   "rows": 64,
+   "var": "W5",
+   "corner": "ss",
+   "pulse_in_ps": 400.00000000000006,
+   "wire": 1,
+   "wl0_near": {
+    "t_on_ps": 526.9009849802146,
+    "t_off_ps": 547.1627352799227,
+    "vmax": 1.1042584,
+    "width_ps": 420.2617502997081
+   },
+   "wl0_far": {
+    "t_on_ps": 528.933109841397,
+    "t_off_ps": 549.1927312570143,
+    "vmax": 1.1041516,
+    "width_ps": 420.2596214156174
+   },
+   "skew_ps": null,
+   "energy_fJ": 275.79391569526473,
+   "leak_nW": 1.5486450876806896,
+   "transistors": 1160,
+   "sum_w_um": 1253.399999999998
+  }
+ ]
+}

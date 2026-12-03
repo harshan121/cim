@@ -51,8 +51,8 @@ not re-verified here.
 | technique | source (figure) | principle | advantage | overhead | SG13G2 applicability / our evidence |
 |---|---|---|---|---|---|
 | dual-row single-ended sensing vs a reference (I+) | P3 Fig. 5c/7 [Si]; P2 [Pat]; Jeloka 2016 [Si] | each SA senses one BL against Vref; two rows read in one access | no differential-pair imbalance problem, all four operand combinations distinguishable | 2 SAs + Vref distribution | [Sch] 16/32×64 arrays, MC σ 31–44 mV (S0), 34 mV baseline guard (§11 of the sensing selection) |
-| no general result register; result written by the producing instruction | P1 Fig. 4 [Si] (same cycle, CWLD); P3 Fig. 8 [Si] (staged, write precharge + write) | the write-back is part of the compute instruction | −34 T per column (amux21, edge-triggered RES/TAG), −0.40 ns per result | loses chained-expression feedback (−13 % time on that class only) | [Mod] `v23_local_state_optimization.md`; 6T has no CWLD port → staged form (P3) |
-| carry latch + tag (predication) latch as the only persistent column state | P1 Fig. 4/5 [Si]; P3 [Si]; P2 [Pat] | bit-serial carry; tag = write enable | add / sub / mul / select / min-max with no extra state | CAR 24 T, TAG 12 T | [Sch] arrays (CAR, TAG, masked WB) |
+| no readable result register; result written by the producing instruction | P1 Fig. 4 [Si] (same cycle, CWLD); P3 Fig. 8 [Si] (staged, write precharge + write) | the write-back is part of the compute instruction | −22 T per column (amux21), −7–8 % energy per sense command, −0.40 ns per result | loses chained-expression feedback (−13 % time on that class only) | [Mod] `v23_local_state_optimization.md`; 6T has no CWLD port → staged form (P3) |
+| carry latch + tag (predication) latch as the only persistent column state | P1 Fig. 4/5 [Si]; P3 [Si]; P2 [Pat] | bit-serial carry; tag = write enable | add / sub / mul / select / min-max with no extra state | CAR 24 T, TAG 18 T (dff) | [Sch] arrays (CAR, TAG, masked WB) |
 | subtract by B inversion with C = 1 | P1 [Si] | a − b = a + ¬b + 1 | no separate subtractor | ≈ 8 T (k2/k3) | [Sch] OP2 sub / cmpsub measured |
 | WL active only for a limited development time; WL off before / at SAE | P3 [Si] ("limited WL activation time"); P1 early low-swing sensing [Si] | the sensed swing is frozen at SAE, cell current stops | bounded disturb, lower BL energy | precise WL pulse control | [Sch] our schedule already turns WL off at SAE; row-control W4 makes the WL edge track the enable (`v23_wordline_control_optimization.md`) |
 | delay-based read-time generation | P3 [Si] (configurable delay chain); Amrutur–Horowitz (replica timing, textbook) | sensing window from a tunable delay instead of a fixed clock count | process tracking | delay line | not adopted beyond a programmable tick count (the brief excludes replica rescue) |
@@ -71,7 +71,7 @@ for its cell; our split-WL reads one row per bitline, so no short-circuit path b
 | evidence | [Si] 28 nm | [Si] 40 nm | [Pat] | [Sch] SG13G2 130 nm, estimated parasitics, reduced columns + 16/32×64 arrays |
 | cell | 8T transposable | 6T | split 6T | split-WL 6T |
 | operand access | 2 rows, CBL/CBLB | 2 rows, BL/BLB, separate refs | 2 rows, L/R WL | 2 rows, L/R WL, Vref = 0.70 VDD |
-| result storage | none (CWLD same-cycle write) | in-place write | carry, mask | write-data latch inside the fused command; CAR; TAG |
+| result storage | none (CWLD same-cycle write) | in-place write | carry, mask | RES = write-data register of the fused command (not an operand); CAR; TAG |
 | sub | invert + add | add-based | – | native (B inversion) |
 | per-op cycles | 1 (N+1 per add) | ≥ 4 clocks | – | 1 fused command (5.75 ns at the as-built ticks) per bit |
 

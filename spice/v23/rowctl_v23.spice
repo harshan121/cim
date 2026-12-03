@@ -1,0 +1,18 @@
+* V2.3 row-control candidates (W1-W4). The existing gates (rows_v21.spice rowsp*, row_select.spice rowsel*e,
+* pdec*, ctrl_buffer.spice cbuf / cbufi, datapath_v21.spice wldrv2) are used unchanged; only the blocks below
+* are new. All devices SG13G2 LV, L = 0.13 um.
+
+* sized 2-input NAND (W4 local enable gate driving the final WL inverter)
+.subckt nand2w a b y vdd vss wn=1.2u wp=1.2u
+XPA y a vdd vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XPB y b vdd vdd sg13_lv_pmos w={wp} l=0.13u mm_ok={mmg}
+XNA y a n1  vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+XNB n1 b vss vss sg13_lv_nmos w={wn} l=0.13u mm_ok={mmg}
+.ends nand2w
+
+* W4 row driver: static (predecoded) row select s, settled during precharge, gated by the group's enable eg
+* at the driver: wl = INV(NAND2(s, eg)). Replaces "rs = AND(predecode, aen)" + the 2-inverter wldrv2.
+.subckt wldrv_g s eg wl vdd vss wn=1.5u wp=3.0u
+XG s eg wlb vdd vss nand2w wn=1.2u wp=1.2u
+XI wlb wl vdd vss inv wn={wn} wp={wp}
+.ends wldrv_g

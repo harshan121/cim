@@ -14,20 +14,24 @@ sharing the same measured primitives, not absolute macro figures (64-row control
 |---|---|---|---|---|---|
 | **A** (I+ as built) | RES dff (readable, feedback), CAR, TAG dff | SA1 or RES (amux21, OPR) | separate WB command (2.15 ns) | lut4 (16) + native sub | 219 |
 | Af (reference) | as A | as A | WB fused into the producer when it directly follows; separate otherwise | as A | 219 |
-| **B** (CRAM-style) | write-data latch (not an operand), CAR, TAG latch | SA1 only | **fused**: sense → logic → latch → write precharge → write, one command; no general RES | lut4 + native sub | 185 |
-| C (minimal) | as B | SA1 only | fused | fixed AND/OR/XOR/NAND/NOR/XNOR + add/sub (col_i21d gates + 8 T B-polarity) | 185 |
+| **B** (CRAM-style) | RES dff as write-data register only (not an operand), CAR, TAG dff | SA1 only | **fused**: sense → logic → RES → write precharge → write, one command | lut4 + native sub | 197 |
+| C (minimal) | as B | SA1 only | fused | fixed AND/OR/XOR/NAND/NOR/XNOR + add/sub (col_i21d gates + 8 T B-polarity) | 197 |
 | B2 (conv21 as built) | OPA, RES, CAR, TAG dffs | OPA or RES | separate WB | lut4 + native sub | 224 |
 
 B is what Wang 2020 (JSSC CRAM) and FlexSpIM do: the sum / logic result is written in the same instruction (CRAM via
 the CWLD port in the same cycle; FlexSpIM via a write phase after a write-precharge phase, ≥ 4 clock cycles per
 operation), with only the carry and a tag/mask as persistent column state. B uses the FlexSpIM-style **staged** form
-— the result is captured in the latch and the source wordlines are off before the write precharge starts — because a
-split-WL 6T column has no separate write port (CRAM's same-cycle writeback needs the 8T transposable cell's CWLD
-port). There is no combinational read-modify-write path: the write drivers see only the latch output, the latch is
-closed (ck_res low) before the write precharge, and all source wordlines are off from SAE onwards (as today).
+— the result is captured in RES (rising edge at CAP, as today) and the source wordlines are off from SAE onwards,
+before the write precharge starts — because a split-WL 6T column has no separate write port (CRAM's same-cycle
+writeback needs the 8T transposable cell's CWLD port). There is no combinational read-modify-write path: the write
+drivers see only the RES flip-flop output, which is stable from CAP + clk→q until the next command's CAP.
+RES / TAG stay flip-flops: a transparent latch (−6 T each) was examined and rejected, because the 0.5 ns strobe
+outlasts both the CAR update (2 ticks after CAP in arithmetic commands, which changes the sum) and the SA reset
+(5 ticks after CAP) — see `v23_peripheral_complexity_breakdown.md` §1.
 
-Fused command timing: sense part 3 + 12 + 1 + 26 + 28 + 1 + 1 + 1 + 2 = 75 ticks (decode … CAR strobe, SAE still high),
-then the write part with SAE released at the start of the write precharge: 12 + 1 + 1 + 20 + 1 + 4 + 1 = 40 ticks →
+Fused command timing: sense part 3 + 12 + 1 + 26 + 28 + 1 + 1 + 1 + 2 = 75 ticks (decode … CAR strobe; SAE falls at
+tick 75 exactly as in today's sense command), then the write part, whose precharge starts at the SAE fall and whose
+address / data / mask controls are set in its first tick: 12 + 1 + 1 + 20 + 1 + 4 + 1 = 40 ticks →
 115 ticks = 5.75 ns vs 80 + 43 = 123 ticks = 6.15 ns for OP2 + WB (−0.40 ns, −6.5 %: the sense command's 4-tick
 SAE-off gap and RESP and the WB decode are not repeated). This is the RTL's existing MOVE sequence (`rtl/cim_ctrl.sv`: sense micro-cycle, GAP,
 write micro-cycle) with a function select. Energy is priced as E(producer) + E(WB) (no saving claimed); the
@@ -73,26 +77,29 @@ intermediate reuse — is equal or better without it, because (a) every result h
 bit-serial kernels and (b) the fused command removes 0.40 ns per result. Reused intermediates (the common case in
 multi-operation code) must be stored either way (`reuse`: B = Af, both better than A).
 
-The cost of keeping RES feedback: 34 T per column (−15.5 % of the column periphery: amux21 22 T, 2 × 6 T for
-edge-triggered RES/TAG), one extra mux level in the operand A path, and the RES ← CAR / RES-feedback setup cases in
-the timing contract (`v23_instruction_timing_contract.md`). A feedback-only gain on one workload class does not
-justify that. **Decision: architecture B — no general RES; a write-data latch filled and written in the same fused
-command; CAR (edge-triggered, fundamental for bit-serial carry) and TAG (latch, write enable) kept; lut4 and native
-subtract kept.** C is rejected: no device saving once native subtract is kept, and asymmetric functions (ANDN, ORN,
-A > B style masks) double in cost.
+The cost of keeping RES feedback: amux21 (22 T per column, 10 % of the column periphery, 2 control nets
+selr / selrb), its switching energy on **every** sense command (7–8 %, measured `amux_fJ`: the B energy lower bound
+above), one extra gate level in the SA1 → lut4 / carry21 path — the path that holds the smallest timing margin of
+the macro (CAR-in-ADD setup, 38 ps at SS on the 16 × 64 array, `timing_closure_validation.md` §6) — and the OPR
+instruction with its feedback timing case. The fused command is an ISA / controller feature that A can also use
+(Af); against Af, B gives up only the expression class (+18 % time there) and gains the amux energy and the shorter
+operand path. A gain on one workload class does not justify a permanent energy and timing cost on every command.
+**Decision: architecture B — RES is no longer an operand (no OPR, no amux21); it remains the edge-triggered
+write-data register of the fused sense→write command; CAR and TAG unchanged; lut4 and native subtract kept.**
+C is rejected: no device saving once native subtract is kept, and asymmetric functions (ANDN, ORN, A > B style masks)
+double in cost.
 
-External READ in B: sense → latch → response (no write phase); same 4.0 ns as today.
-LOCAL RES←CAR becomes "write CAR to row d" (latch ← CAR via rsel, then the write part): the RES←CAR setup is then
-covered by the write precharge (12 ticks) instead of t_lset — see the timing contract.
+External READ in B: sense → RES → response (no write phase); same 4.0 ns as today.
+LOCAL RES←CAR becomes "write CAR to row d" (RES ← CAR via rsel, then the write part in the same command): the
+RES ← CAR completion (720 ps launch → valid at SS) is then covered inside the command — see the timing contract.
 
 ## 4. What B changes in the hardware and the interface
 
-- column: remove amux21 (and selr/selrb control nets), RES dff → `latch12` (dff master stage), TAG dff → latch;
-  keep everything else. 219 → 185 T.
+- column: remove amux21 (and the selr / selrb control nets); SA1 drives lut4 / carry21 directly (as SA2 already
+  does). Everything else unchanged. 219 → 197 T (`spice/v23/column_v23.spice` col_b23).
 - controller: sense commands gain an optional destination (`dest`, `mask`) — RTL MOVE generalized; WB disappears as
   a separate instruction (a READ-to-row is MOVE). OPR disappears.
-- verification needed (in `v23_final_architecture.md` §verification): the fused command at transistor level
-  (latch hold through write precharge + write, source = destination case, masked case), the latch's transparency
-  window vs SA output settling.
-- B2 can take the same reduction (184 T) but keeps its two-command operand load (LOADA + OPB); it remains 1.18–1.24 ×
+- verification: the fused command at transistor level (RES hold through write precharge + write, source =
+  destination, masked, CAR-to-row) — `v23_final_architecture.md` §verification.
+- B2 can take the same reduction (202 T) but keeps its two-command operand load (LOADA + OPB); it remains 1.18–1.24 ×
   A in energy / time on these kernels.
