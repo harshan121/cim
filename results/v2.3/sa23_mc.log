@@ -1,0 +1,85 @@
+[mc] 1400 cases, 0 cached, 1400 to simulate
+[mc] 20/1400
+[mc] 40/1400
+[mc] 60/1400
+[mc] 80/1400
+[mc] 100/1400
+[mc] 120/1400
+[mc] 140/1400
+[mc] 160/1400
+[mc] 180/1400
+[mc] 200/1400
+[mc] 220/1400
+[mc] 240/1400
+[mc] 260/1400
+[mc] 280/1400
+[mc] 300/1400
+[mc] 320/1400
+[mc] 340/1400
+[mc] 360/1400
+[mc] 380/1400
+[mc] 400/1400
+[mc] 420/1400
+[mc] 440/1400
+[mc] 460/1400
+[mc] 480/1400
+[mc] 500/1400
+[mc] 520/1400
+[mc] 540/1400
+[mc] 560/1400
+[mc] 580/1400
+[mc] 600/1400
+[mc] 620/1400
+[mc] 640/1400
+[mc] 660/1400
+[mc] 680/1400
+[mc] 700/1400
+[mc] 720/1400
+[mc] 740/1400
+[mc] 760/1400
+[mc] 780/1400
+[mc] 800/1400
+[mc] 820/1400
+[mc] 840/1400
+[mc] 860/1400
+[mc] 880/1400
+[mc] 900/1400
+[mc] 920/1400
+[mc] 940/1400
+[mc] 960/1400
+[mc] 980/1400
+[mc] 1000/1400
+[mc] 1020/1400
+[mc] 1040/1400
+[mc] 1060/1400
+[mc] 1080/1400
+[mc] 1100/1400
+[mc] 1120/1400
+[mc] 1140/1400
+[mc] 1160/1400
+[mc] 1180/1400
+[mc] 1200/1400
+[mc] 1220/1400
+[mc] 1240/1400
+[mc] 1260/1400
+[mc] 1280/1400
+[mc] 1300/1400
+[mc] 1320/1400
+[mc] 1340/1400
+[mc] 1360/1400
+[mc] 1380/1400
+[mc] 1400/1400
+S1 ww1.0 l0.13 r2.0|ss|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 63.4, 'errors': 0, 'sigma_mV': 29.9, 'min_T_mV': 2.5, 'max_T_mV': 134.5}
+S1 ww1.0 l0.13 r2.0|tt|0.9 {'n': 100, 'resolved': 97, 'mean_T_mV': 88.7, 'errors': 0, 'sigma_mV': 35.0, 'min_T_mV': 11.5, 'max_T_mV': 151.5}
+S1 ww1.0 l0.13 r2.0|ff|0.9 {'n': 100, 'resolved': 90, 'mean_T_mV': 122.8, 'errors': 0, 'sigma_mV': 39.1, 'min_T_mV': 19.5, 'max_T_mV': 187.5}
+S1 ww1.0 l0.13 r1.5|ss|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 41.9, 'errors': 0, 'sigma_mV': 30.0, 'min_T_mV': -18.5, 'max_T_mV': 113.5}
+S1 ww1.0 l0.13 r1.5|tt|0.9 {'n': 100, 'resolved': 98, 'mean_T_mV': 58.0, 'errors': 0, 'sigma_mV': 36.0, 'min_T_mV': -22.5, 'max_T_mV': 137.5}
+S1 ww1.0 l0.26 r2.0|ss|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 72.9, 'errors': 0, 'sigma_mV': 39.2, 'min_T_mV': -11.5, 'max_T_mV': 172.5}
+S1 ww1.0 l0.26 r2.0|tt|0.9 {'n': 100, 'resolved': 94, 'mean_T_mV': 99.1, 'errors': 0, 'sigma_mV': 38.1, 'min_T_mV': 6.5, 'max_T_mV': 170.5}
+S1 ww2.0 l0.26 r2.0|ss|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 32.7, 'errors': 0, 'sigma_mV': 38.4, 'min_T_mV': -51.5, 'max_T_mV': 132.5}
+S1 ww2.0 l0.26 r2.0|tt|0.9 {'n': 100, 'resolved': 98, 'mean_T_mV': 47.6, 'errors': 0, 'sigma_mV': 40.0, 'min_T_mV': -48.5, 'max_T_mV': 135.5}
+S1 ww1.0 l0.13 r2.0|ss|0.7 {'n': 100, 'resolved': 100, 'mean_T_mV': 38.1, 'errors': 0, 'sigma_mV': 16.5, 'min_T_mV': 5.5, 'max_T_mV': 77.5}
+S1 ww1.0 l0.13 r2.0|tt|0.6 {'n': 100, 'resolved': 100, 'mean_T_mV': 46.5, 'errors': 0, 'sigma_mV': 16.1, 'min_T_mV': 14.5, 'max_T_mV': 82.5}
+S0|ss|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 2.5, 'errors': 0, 'sigma_mV': 30.7, 'min_T_mV': -57.5, 'max_T_mV': 78.5}
+S0|tt|0.9 {'n': 100, 'resolved': 100, 'mean_T_mV': 2.9, 'errors': 0, 'sigma_mV': 37.2, 'min_T_mV': -77.5, 'max_T_mV': 90.5}
+S0|ff|0.9 {'n': 100, 'resolved': 99, 'mean_T_mV': 1.9, 'errors': 0, 'sigma_mV': 43.9, 'min_T_mV': -113.5, 'max_T_mV': 90.5}
