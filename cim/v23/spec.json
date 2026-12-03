@@ -1,0 +1,52 @@
+{
+ "doc": "V2.3 frozen macro, parameterized timing / energy (cim/v23/model.py load_spec). Latency in ticks of the frozen schedule; tick_ps is the implementation parameter (50 ps in SG13G2, corner independent). Energy in pJ per command for the 64 x 64 bank at TT 1.2 V 27 C [A from M]: 16 x the column rails of the 64 x 4 transistor-level run + its row path (64-column WL load) + control / Vref of the measured 16 x 64 array. Data dependent (one measured pattern per class); schematic level, no layout.",
+ "source": "results/v2.3/final23.json per_command_pJ_ns.A2 (from results/v2.3/ppa23_A2.json)",
+ "not_measured_on_A2": {
+  "OP_tag": "priced as the OP logic sense part (same circuit activity, TAG strobe instead of RES)",
+  "LOCAL_TAG_0 / LOCAL_TAG_1": "priced as LOCAL_CAR_0 / LOCAL_CAR_1",
+  "RESET": "2 x LOCAL_CAR_0 (RESET = LOCAL CAR <- 0 ; LOCAL TAG <- 0)"
+ },
+ "tick_ps": 50,
+ "latency_ticks": {
+  "WRITE": 51,
+  "OP_logic": 84,
+  "OP_tag": 84,
+  "OP_arith": 86,
+  "OP_logic_dest": 119,
+  "OP_arith_dest": 121,
+  "READ_out": 84,
+  "READ_tag": 84,
+  "READ_dest": 119,
+  "LOCAL": 31,
+  "STORE_CAR": 65,
+  "RESET": 62,
+  "NOP": 4
+ },
+ "energy_pJ": {
+  "WRITE": 3.535,
+  "OP_logic_dest": 19.723,
+  "OP_logic_dest_m": 20.168,
+  "OP_add_dest": 20.73,
+  "OP_add_dest_m": 21.175,
+  "OP_sub_dest": 22.585,
+  "OP_sub_dest_m": 23.03,
+  "OP_logic": 9.414,
+  "OP_add": 10.421,
+  "OP_sub": 12.276,
+  "OP_tag": 9.414,
+  "OP_cmp": 16.989,
+  "READ_out": 12.652,
+  "READ_tag": 13.105,
+  "READ_dest": 18.956,
+  "READ_dest_m": 19.401,
+  "STORE_CAR": 12.775,
+  "STORE_CAR_m": 13.22,
+  "LOCAL_CAR_0": 0.626,
+  "LOCAL_CAR_1": 5.399,
+  "LOCAL_TAG_CAR": 1.135,
+  "LOCAL_TAG_0": 0.626,
+  "LOCAL_TAG_1": 5.399,
+  "RESET": 1.252,
+  "NOP": 0.0
+ }
+}

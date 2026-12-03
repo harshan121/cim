@@ -142,8 +142,14 @@ UNFUSED_FROM_SENSE = {"OP2_logic": 4.20, "OP2_add": 4.30, "OP2_sub": 4.30}
 
 
 def price_all():
-    import arch23 as AR
     tabs = {n: costs(n) for n in OPTS if os.path.exists(os.path.join(OUT, f"ppa23_{n}.json"))}
+    rows, defs = price_rows(tabs)
+    report(tabs, rows, defs)
+
+
+def price_rows(tabs):
+    """workload rows priced with the per-command tables `tabs` (name -> (table, run)); no file output."""
+    import arch23 as AR
     orgmap = {"A0": "A", "A1": "A", "A2": "B", "B0": "B2", "B1": "B2"}
     rows = []
     defs = AR.wl_defs(__import__("random").Random(7))
@@ -153,7 +159,7 @@ def price_all():
             cmds, ok, used = AR.run_one(org, AR.wl_defs(__import__("random").Random(7))[wl][1], 7)
             stream = AR.fuse(cmds) if org == "B" else [(p,) for p in cmds]
             E = T = 0.0
-            miss = set()
+            miss, subs = set(), {}
             for item in stream:
                 for j, p in enumerate(item):
                     for k in AR.kind(p, org == "B2"):
@@ -173,12 +179,17 @@ def price_all():
                             if k2 not in tab:
                                 miss.add(k)
                                 continue
+                            subs[f"{k}->{k2}"] = subs.get(f"{k}->{k2}", 0) + 1
                             k = k2
                         e, t = tab[k]
                         E += e
                         T += t
             rows.append({"workload": wl, "opt": n, "correct": ok, "energy_pJ": round(E / 1e3, 2),
-                         "latency_ns": round(T, 2), "missing": sorted(miss)})
+                         "latency_ns": round(T, 2), "missing": sorted(miss), "substituted": subs})
+    return rows, defs
+
+
+def report(tabs, rows, defs):
     json.dump({"doc": __doc__, "per_command": {n: t for n, (t, _) in tabs.items()}, "rows": rows},
               open(os.path.join(OUT, "ppa23.json"), "w"), indent=1)
     names = list(tabs)

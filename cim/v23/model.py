@@ -20,7 +20,8 @@ Instruction set (one command = one response):
           target "out": R on the response data ; "tag": TAG <- R ; row d: M[d] <- R where enabled (MOVE)
   LOCAL   dest, src                         dest CAR | TAG ; src 0 | 1 | "CAR"
   STORE_CAR d, mask                         M[d][c] <- CAR[c] where enabled(c)
-  RESET                                     CAR, TAG <- 0 (memory kept)
+  RESET                                     CAR, TAG <- 0 (memory kept). The column has no clear net: RESET is
+                                            executed as LOCAL CAR <- 0 ; LOCAL TAG <- 0 (2 x 31 ticks)
   enabled(c): mask None -> all ; tuple -> mask[c] ; "TAG" -> TAG[c]. Masks gate memory writes only.
 Errors (response status, no state change): OPCODE, ADDR, SAME_ROW (OP with a == b), MASK (bad mask / mask on a
 command without a write), MODE (dest with cmp / tag, unknown mode or fn), DATA (WRITE data width).
@@ -33,11 +34,38 @@ FN = {"AND": 0b1000, "ANDN": 0b0100, "NANDN": 0b1011, "XOR": 0b0110, "XNOR": 0b1
       "ORN": 0b1101}
 
 # Parameterized latency (ticks) of the frozen schedule (v23_instruction_timing_contract.md §2); tick = 50 ps in the
-# SG13G2 implementation. Energy per command: filled from measurements by results (see spec()).
+# SG13G2 implementation at every corner. Energy per command: cim/v23/spec.json (load_spec()), measured values.
 LATENCY_TICKS = {
     "WRITE": 51, "OP_logic": 84, "OP_tag": 84, "OP_arith": 86, "OP_logic_dest": 119, "OP_arith_dest": 121,
-    "READ_out": 84, "READ_tag": 84, "READ_dest": 119, "LOCAL": 31, "STORE_CAR": 65, "RESET": 31, "NOP": 4,
+    "READ_out": 84, "READ_tag": 84, "READ_dest": 119, "LOCAL": 31, "STORE_CAR": 65, "RESET": 62, "NOP": 4,
 }
+SPEC_PATH = __import__("os").path.join(__import__("os").path.dirname(__file__), "spec.json")
+
+
+def load_spec(path=SPEC_PATH):
+    """{"tick_ps", "latency_ticks", "energy_pJ" (per energy key), provenance}: the parameterized timing / energy model."""
+    import json
+    with open(path) as f:
+        return json.load(f)
+
+
+def ekey(x):
+    """energy key of a valid command (finer than the latency class: energy depends on the mode and on masking)."""
+    m = "_m" if getattr(x, "mask", None) is not None else ""
+    if x.op == "OP":
+        mode = {"cmp": "cmp", "tag": "tag"}.get(x.mode, x.mode)
+        if mode in ("cmp", "tag"):
+            return f"OP_{mode}"
+        return f"OP_{mode}" + ("_dest" + m if x.dest is not None else "")
+    if x.op == "READ":
+        return "READ_" + (x.target if x.target in ("out", "tag") else "dest" + m)
+    if x.op == "LOCAL":
+        return f"LOCAL_{x.dest}_{x.src}"
+    if x.op == "STORE_CAR":
+        return "STORE_CAR" + m
+    if x.op == "WRITE":
+        return "WRITE"
+    return x.op
 
 
 @dataclass
@@ -63,6 +91,7 @@ class Rsp:
     status: str
     data: tuple = None
     cls: str = None
+    ekey: str = None
 
 
 def truth(fn):
@@ -210,16 +239,21 @@ class Macro:
             self._write(x.d, list(self.car), x.mask)
         elif x.op == "RESET":
             self.car, self.tag = [0] * self.cols, [0] * self.cols
-        r = Rsp(x.op_id, OK, data, cls)
+        r = Rsp(x.op_id, OK, data, cls, ekey(x))
         self.log.append((x, r))
         return r
 
     # ---------------------------------------------------------------- cost
     def cost(self, spec=None):
-        spec = spec or {"latency_ticks": LATENCY_TICKS, "energy_fJ": {}}
-        ticks = sum(spec["latency_ticks"].get(r.cls, 0) for _, r in self.log if r.status == OK)
-        e = sum(spec["energy_fJ"].get(r.cls, 0.0) for _, r in self.log if r.status == OK)
-        return {"commands": len(self.log), "ticks": ticks, "energy_fJ": e}
+        """latency (ticks, ns) and energy (pJ) of the executed log. Error responses cost nothing here (the controller
+        rejects them before any array activity). Unknown energy keys are reported, never silently priced as 0."""
+        spec = spec or {"tick_ps": 50, "latency_ticks": LATENCY_TICKS, "energy_pJ": {}}
+        ok = [r for _, r in self.log if r.status == OK]
+        ticks = sum(spec["latency_ticks"][r.cls] for r in ok)
+        missing = sorted({r.ekey for r in ok if r.ekey not in spec["energy_pJ"]})
+        e = sum(spec["energy_pJ"].get(r.ekey, 0.0) for r in ok)
+        return {"commands": len(self.log), "ticks": ticks, "ns": ticks * spec["tick_ps"] / 1e3, "energy_pJ": e,
+                "energy_keys_missing": missing}
 
 
 # ------------------------------------------------------------------------------------ kernels (bit-serial, LSB first)

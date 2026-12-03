@@ -1,0 +1,86 @@
+{
+ "write": {
+  "window_ns": 2.55,
+  "wl5 far on after enable (ps)": 276,
+  "wl5 far off after enable (ps)": 293,
+  "wlr5 far on after enable (ps)": 276,
+  "wlr5 far off after enable (ps)": 293
+ },
+ "read": {
+  "window_ns": 4.2,
+  "wl17 far on after enable (ps)": 270,
+  "wl17 far off after enable (ps)": 292,
+  "wl17 at SAE (mV)": -0.0,
+  "wlr17 far on after enable (ps)": 270,
+  "wlr17 far off after enable (ps)": 292,
+  "wlr17 at SAE (mV)": -0.0,
+  "enable off \u2192 SAE (ps)": 646,
+  "min |line \u2212 Vref| at SAE (mV)": 267.5
+ },
+ "op_logic_fused": {
+  "window_ns": 5.95,
+  "wl0 far on after enable (ps)": 270,
+  "wl0 far off after enable (ps)": 292,
+  "wl0 at SAE (mV)": -0.0,
+  "wlr63 far on after enable (ps)": 275,
+  "wlr63 far off after enable (ps)": 292,
+  "wlr63 at SAE (mV)": -0.0,
+  "wl10 far on after enable (ps)": 3720,
+  "wl10 far off after enable (ps)": 4243,
+  "wl10 at SAE (mV)": -0.0,
+  "enable off \u2192 SAE (ps)": 646,
+  "min |line \u2212 Vref| at SAE (mV)": 267.0
+ },
+ "op_add_fused": {
+  "window_ns": 6.05,
+  "wl0 far on after enable (ps)": 270,
+  "wl0 far off after enable (ps)": 292,
+  "wl0 at SAE (mV)": -0.0,
+  "wlr63 far on after enable (ps)": 273,
+  "wlr63 far off after enable (ps)": 292,
+  "wlr63 at SAE (mV)": -0.0,
+  "wl13 far on after enable (ps)": 3820,
+  "wl13 far off after enable (ps)": 4342,
+  "wl13 at SAE (mV)": -0.0,
+  "enable off \u2192 SAE (ps)": 646,
+  "min |line \u2212 Vref| at SAE (mV)": 267.3
+ },
+ "carry_chain": {
+  "window_ns": 12.1,
+  "wl0 far on after enable (ps)": 270,
+  "wl0 far off after enable (ps)": 292,
+  "wl0 at SAE (mV)": -0.0,
+  "wlr63 far on after enable (ps)": 273,
+  "wlr63 far off after enable (ps)": 292,
+  "wlr63 at SAE (mV)": -0.0,
+  "wl5 far on after enable (ps)": 6320,
+  "wl5 far off after enable (ps)": 6342,
+  "wl5 at SAE (mV)": -0.0,
+  "wlr6 far on after enable (ps)": 6320,
+  "wlr6 far off after enable (ps)": 6342,
+  "wlr6 at SAE (mV)": -0.0,
+  "enable off \u2192 SAE (ps)": 646,
+  "min |line \u2212 Vref| at SAE (mV)": 267.3
+ },
+ "conditional_wb": {
+  "window_ns": 5.95,
+  "wl63 far on after enable (ps)": 274,
+  "wl63 far off after enable (ps)": 292,
+  "wl63 at SAE (mV)": -0.0,
+  "wlr63 far on after enable (ps)": 273,
+  "wlr63 far off after enable (ps)": 292,
+  "wlr63 at SAE (mV)": -0.0,
+  "wl17 far on after enable (ps)": 3727,
+  "wl17 far off after enable (ps)": 4243,
+  "wl17 at SAE (mV)": -0.0,
+  "enable off \u2192 SAE (ps)": 645,
+  "min |line \u2212 Vref| at SAE (mV)": 269.5
+ },
+ "local_store_car": {
+  "window_ns": 3.25,
+  "wl16 far on after enable (ps)": 278,
+  "wl16 far off after enable (ps)": 293,
+  "wlr16 far on after enable (ps)": 281,
+  "wlr16 far off after enable (ps)": 293
+ }
+}

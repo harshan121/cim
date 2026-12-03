@@ -1,5 +1,5 @@
 {
- "doc": "V2.3 \u00a712 PPA: per-command time / energy at 64 rows for the compared options, then the arch23 workloads priced with\nthem (equivalent tasks, same timing rules per option).\n\nOptions (all on the same 64-row x 4-column circuit + 60 virtual WL columns, TT 1.2 V 27 C, macro21 V2.3 options):\n  A0  I+ as built: i21fb, W0 rows, t_dev 26, Vref 0.70, old schedule (t_lset 10, no k contract), READ single-row\n  A1  I+ optimized: i21fb, W5, t_dev 10 + t_wo 12, Vref 0.80, V2.3 contract (k 16/8, t_carq 2, t_gw 9), no fusion\n  A2  frozen B: col_i21 (no amux21 / OPR), as A1 + fused sense->write (energy from this run, same program style)\n  B0  B2 as built: conv21, W0, t_dev 14 / t_sa 25 / LOADA 16, old schedule\n  B1  B2 optimized: conv21, W5, t_dev 6 + t_wo 12, V2.3 contract\nPer-command energy at 64 x 64 = 16 x (column-proportional rails of the 4-column run) + row-path rails (complete\n64-column WL load via the virtual columns) + control and Vref rails of the measured 16 x 64 array for the same\narchitecture (control distribution is row-count independent; the 4-column run under-loads it) [A from M].\n  python3 scripts/v23/ppa23.py run   -> results/v2.3/ppa23_<opt>.json ; python3 scripts/v23/ppa23.py price\n",
+ "doc": "V2.3 \u00a712 PPA: per-command time / energy at 64 rows for the compared options, then the arch23 workloads priced with\nthem (equivalent tasks, same timing rules per option).\n\nOptions (all on the same 64-row x 4-column circuit + 60 virtual WL columns, TT 1.2 V 27 C, macro21 V2.3 options):\n  A0  I+ as built: i21fb, W0 rows, t_dev 26, Vref 0.70, old schedule (t_lset 10, no k contract), READ single-row\n  A1  I+ optimized: i21fb, W5, t_dev 10 + t_wo 12, Vref 0.80, V2.3 contract (k 16/8, t_carq 2, t_gw 12), no fusion\n  A2  frozen B: col_i21 (no amux21 / OPR), as A1 + fused sense->write (energy from this run, same program style)\n  B0  B2 as built: conv21, W0, t_dev 14 / t_sa 25 / LOADA 16, old schedule\n  B1  B2 optimized: conv21, W5, t_dev 6 + t_wo 12, V2.3 contract\nPer-command energy at 64 x 64 = 16 x (column-proportional rails of the 4-column run) + row-path rails (complete\n64-column WL load via the virtual columns) + control and Vref rails of the measured 16 x 64 array for the same\narchitecture (control distribution is row-count independent; the 4-column run under-loads it) [A from M].\n  python3 scripts/v23/ppa23.py run   -> results/v2.3/ppa23_<opt>.json ; python3 scripts/v23/ppa23.py price\n",
  "per_command": {
   "A0": {
    "WRITE": [
@@ -307,7 +307,8 @@
    "correct": true,
    "energy_pJ": 178.18,
    "latency_ns": 49.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and8",
@@ -315,7 +316,8 @@
    "correct": true,
    "energy_pJ": 170.8,
    "latency_ns": 54.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and8",
@@ -323,7 +325,8 @@
    "correct": true,
    "energy_pJ": 157.79,
    "latency_ns": 47.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and8",
@@ -331,7 +334,8 @@
    "correct": true,
    "energy_pJ": 209.54,
    "latency_ns": 65.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and8",
@@ -339,7 +343,8 @@
    "correct": true,
    "energy_pJ": 192.84,
    "latency_ns": 78.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor8",
@@ -347,7 +352,8 @@
    "correct": true,
    "energy_pJ": 178.18,
    "latency_ns": 49.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor8",
@@ -355,7 +361,8 @@
    "correct": true,
    "energy_pJ": 170.8,
    "latency_ns": 54.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor8",
@@ -363,7 +370,8 @@
    "correct": true,
    "energy_pJ": 157.79,
    "latency_ns": 47.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor8",
@@ -371,7 +379,8 @@
    "correct": true,
    "energy_pJ": 209.54,
    "latency_ns": 65.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor8",
@@ -379,7 +388,8 @@
    "correct": true,
    "energy_pJ": 192.84,
    "latency_ns": 78.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn8",
@@ -387,7 +397,8 @@
    "correct": true,
    "energy_pJ": 178.18,
    "latency_ns": 49.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn8",
@@ -395,7 +406,8 @@
    "correct": true,
    "energy_pJ": 170.8,
    "latency_ns": 54.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn8",
@@ -403,7 +415,8 @@
    "correct": true,
    "energy_pJ": 157.79,
    "latency_ns": 47.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn8",
@@ -411,7 +424,8 @@
    "correct": true,
    "energy_pJ": 209.54,
    "latency_ns": 65.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn8",
@@ -419,7 +433,8 @@
    "correct": true,
    "energy_pJ": 192.84,
    "latency_ns": 78.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and16",
@@ -427,7 +442,8 @@
    "correct": true,
    "energy_pJ": 356.36,
    "latency_ns": 98.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and16",
@@ -435,7 +451,8 @@
    "correct": true,
    "energy_pJ": 341.59,
    "latency_ns": 108.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and16",
@@ -443,7 +460,8 @@
    "correct": true,
    "energy_pJ": 315.57,
    "latency_ns": 95.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and16",
@@ -451,7 +469,8 @@
    "correct": true,
    "energy_pJ": 419.08,
    "latency_ns": 131.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "and16",
@@ -459,7 +478,8 @@
    "correct": true,
    "energy_pJ": 385.68,
    "latency_ns": 156.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor16",
@@ -467,7 +487,8 @@
    "correct": true,
    "energy_pJ": 356.36,
    "latency_ns": 98.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor16",
@@ -475,7 +496,8 @@
    "correct": true,
    "energy_pJ": 341.59,
    "latency_ns": 108.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor16",
@@ -483,7 +505,8 @@
    "correct": true,
    "energy_pJ": 315.57,
    "latency_ns": 95.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor16",
@@ -491,7 +514,8 @@
    "correct": true,
    "energy_pJ": 419.08,
    "latency_ns": 131.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "xor16",
@@ -499,7 +523,8 @@
    "correct": true,
    "energy_pJ": 385.68,
    "latency_ns": 156.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn16",
@@ -507,7 +532,8 @@
    "correct": true,
    "energy_pJ": 356.36,
    "latency_ns": 98.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn16",
@@ -515,7 +541,8 @@
    "correct": true,
    "energy_pJ": 341.59,
    "latency_ns": 108.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn16",
@@ -523,7 +550,8 @@
    "correct": true,
    "energy_pJ": 315.57,
    "latency_ns": 95.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn16",
@@ -531,7 +559,8 @@
    "correct": true,
    "energy_pJ": 419.08,
    "latency_ns": 131.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "andn16",
@@ -539,7 +568,8 @@
    "correct": true,
    "energy_pJ": 385.68,
    "latency_ns": 156.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add8",
@@ -547,7 +577,8 @@
    "correct": true,
    "energy_pJ": 204.66,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add8",
@@ -555,7 +586,8 @@
    "correct": true,
    "energy_pJ": 200.32,
    "latency_ns": 56.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add8",
@@ -563,7 +595,8 @@
    "correct": true,
    "energy_pJ": 166.47,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add8",
@@ -571,7 +604,8 @@
    "correct": true,
    "energy_pJ": 224.97,
    "latency_ns": 66.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add8",
@@ -579,7 +613,8 @@
    "correct": true,
    "energy_pJ": 216.19,
    "latency_ns": 80.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds8",
@@ -587,7 +622,8 @@
    "correct": true,
    "energy_pJ": 204.66,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds8",
@@ -595,7 +631,8 @@
    "correct": true,
    "energy_pJ": 200.32,
    "latency_ns": 56.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds8",
@@ -603,7 +640,8 @@
    "correct": true,
    "energy_pJ": 166.47,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds8",
@@ -611,7 +649,8 @@
    "correct": true,
    "energy_pJ": 224.97,
    "latency_ns": 66.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds8",
@@ -619,7 +658,8 @@
    "correct": true,
    "energy_pJ": 216.19,
    "latency_ns": 80.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub8",
@@ -627,7 +667,8 @@
    "correct": true,
    "energy_pJ": 215.74,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub8",
@@ -635,7 +676,8 @@
    "correct": true,
    "energy_pJ": 212.71,
    "latency_ns": 56.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub8",
@@ -643,7 +685,8 @@
    "correct": true,
    "energy_pJ": 186.07,
    "latency_ns": 49.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub8",
@@ -651,7 +694,8 @@
    "correct": true,
    "energy_pJ": 233.96,
    "latency_ns": 66.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub8",
@@ -659,7 +703,8 @@
    "correct": true,
    "energy_pJ": 229.29,
    "latency_ns": 80.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu8",
@@ -667,7 +712,8 @@
    "correct": true,
    "energy_pJ": 124.21,
    "latency_ns": 32.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu8",
@@ -675,7 +721,8 @@
    "correct": true,
    "energy_pJ": 150.56,
    "latency_ns": 35.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu8",
@@ -683,7 +730,8 @@
    "correct": true,
    "energy_pJ": 141.31,
    "latency_ns": 35.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu8",
@@ -691,7 +739,8 @@
    "correct": true,
    "energy_pJ": 179.47,
    "latency_ns": 49.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu8",
@@ -699,7 +748,8 @@
    "correct": true,
    "energy_pJ": 185.82,
    "latency_ns": 60.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps8",
@@ -707,7 +757,8 @@
    "correct": true,
    "energy_pJ": 124.21,
    "latency_ns": 32.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps8",
@@ -715,7 +766,8 @@
    "correct": true,
    "energy_pJ": 150.56,
    "latency_ns": 35.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps8",
@@ -723,7 +775,8 @@
    "correct": true,
    "energy_pJ": 141.31,
    "latency_ns": 35.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps8",
@@ -731,7 +784,8 @@
    "correct": true,
    "energy_pJ": 179.47,
    "latency_ns": 49.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps8",
@@ -739,7 +793,8 @@
    "correct": true,
    "energy_pJ": 185.82,
    "latency_ns": 60.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select8",
@@ -747,7 +802,8 @@
    "correct": true,
    "energy_pJ": 338.08,
    "latency_ns": 106.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select8",
@@ -755,7 +811,8 @@
    "correct": true,
    "energy_pJ": 298.1,
    "latency_ns": 116.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select8",
@@ -763,7 +820,8 @@
    "correct": true,
    "energy_pJ": 336.64,
    "latency_ns": 103.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select8",
@@ -771,7 +829,8 @@
    "correct": true,
    "energy_pJ": 355.38,
    "latency_ns": 92.9,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select8",
@@ -779,7 +838,8 @@
    "correct": true,
    "energy_pJ": 290.49,
    "latency_ns": 110.1,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max8",
@@ -787,7 +847,8 @@
    "correct": true,
    "energy_pJ": 462.62,
    "latency_ns": 138.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max8",
@@ -795,7 +856,8 @@
    "correct": true,
    "energy_pJ": 449.84,
    "latency_ns": 153.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max8",
@@ -803,7 +865,8 @@
    "correct": true,
    "energy_pJ": 478.75,
    "latency_ns": 140.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max8",
@@ -811,7 +874,8 @@
    "correct": true,
    "energy_pJ": 534.5,
    "latency_ns": 142.45,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max8",
@@ -819,7 +883,8 @@
    "correct": true,
    "energy_pJ": 476.63,
    "latency_ns": 172.25,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min8",
@@ -827,7 +892,8 @@
    "correct": true,
    "energy_pJ": 462.62,
    "latency_ns": 138.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min8",
@@ -835,7 +901,8 @@
    "correct": true,
    "energy_pJ": 449.84,
    "latency_ns": 153.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min8",
@@ -843,7 +910,8 @@
    "correct": true,
    "energy_pJ": 478.75,
    "latency_ns": 140.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min8",
@@ -851,7 +919,8 @@
    "correct": true,
    "energy_pJ": 534.5,
    "latency_ns": 142.45,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min8",
@@ -859,7 +928,8 @@
    "correct": true,
    "energy_pJ": 476.63,
    "latency_ns": 172.25,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x8",
@@ -867,7 +937,8 @@
    "correct": true,
    "energy_pJ": 1637.3,
    "latency_ns": 399.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x8",
@@ -875,7 +946,8 @@
    "correct": true,
    "energy_pJ": 1602.58,
    "latency_ns": 450.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x8",
@@ -883,7 +955,8 @@
    "correct": true,
    "energy_pJ": 1331.73,
    "latency_ns": 399.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x8",
@@ -891,7 +964,8 @@
    "correct": true,
    "energy_pJ": 1799.76,
    "latency_ns": 530.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x8",
@@ -899,7 +973,8 @@
    "correct": true,
    "energy_pJ": 1729.54,
    "latency_ns": 646.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd8",
@@ -907,7 +982,8 @@
    "correct": true,
    "energy_pJ": 197.84,
    "latency_ns": 53.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd8",
@@ -915,7 +991,8 @@
    "correct": true,
    "energy_pJ": 203.68,
    "latency_ns": 60.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd8",
@@ -923,7 +1000,8 @@
    "correct": true,
    "energy_pJ": 183.14,
    "latency_ns": 54.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd8",
@@ -931,7 +1009,8 @@
    "correct": true,
    "energy_pJ": 236.63,
    "latency_ns": 69.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd8",
@@ -939,7 +1018,8 @@
    "correct": true,
    "energy_pJ": 225.34,
    "latency_ns": 84.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr8",
@@ -947,7 +1027,8 @@
    "correct": true,
    "energy_pJ": 294.21,
    "latency_ns": 81.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr8",
@@ -955,7 +1036,8 @@
    "correct": true,
    "energy_pJ": 296.36,
    "latency_ns": 89.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr8",
@@ -963,7 +1045,8 @@
    "correct": true,
    "energy_pJ": 324.25,
    "latency_ns": 97.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr8",
@@ -971,7 +1054,8 @@
    "correct": true,
    "energy_pJ": 312.49,
    "latency_ns": 92.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr8",
@@ -979,7 +1063,8 @@
    "correct": true,
    "energy_pJ": 322.25,
    "latency_ns": 111.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse8",
@@ -987,7 +1072,8 @@
    "correct": true,
    "energy_pJ": 555.75,
    "latency_ns": 148.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse8",
@@ -995,7 +1081,8 @@
    "correct": true,
    "energy_pJ": 522.41,
    "latency_ns": 164.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse8",
@@ -1003,7 +1090,8 @@
    "correct": true,
    "energy_pJ": 482.04,
    "latency_ns": 145.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse8",
@@ -1011,7 +1099,8 @@
    "correct": true,
    "energy_pJ": 591.52,
    "latency_ns": 175.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse8",
@@ -1019,7 +1108,8 @@
    "correct": true,
    "energy_pJ": 562.82,
    "latency_ns": 210.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add16",
@@ -1027,7 +1117,8 @@
    "correct": true,
    "energy_pJ": 408.87,
    "latency_ns": 99.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add16",
@@ -1035,7 +1126,8 @@
    "correct": true,
    "energy_pJ": 400.02,
    "latency_ns": 111.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add16",
@@ -1043,7 +1135,8 @@
    "correct": true,
    "energy_pJ": 332.31,
    "latency_ns": 98.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add16",
@@ -1051,7 +1144,8 @@
    "correct": true,
    "energy_pJ": 449.57,
    "latency_ns": 131.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "add16",
@@ -1059,7 +1153,8 @@
    "correct": true,
    "energy_pJ": 431.75,
    "latency_ns": 159.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds16",
@@ -1067,7 +1162,8 @@
    "correct": true,
    "energy_pJ": 408.87,
    "latency_ns": 99.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds16",
@@ -1075,7 +1171,8 @@
    "correct": true,
    "energy_pJ": 400.02,
    "latency_ns": 111.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds16",
@@ -1083,7 +1180,8 @@
    "correct": true,
    "energy_pJ": 332.31,
    "latency_ns": 98.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds16",
@@ -1091,7 +1189,8 @@
    "correct": true,
    "energy_pJ": 449.57,
    "latency_ns": 131.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "adds16",
@@ -1099,7 +1198,8 @@
    "correct": true,
    "energy_pJ": 431.75,
    "latency_ns": 159.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub16",
@@ -1107,7 +1207,8 @@
    "correct": true,
    "energy_pJ": 427.49,
    "latency_ns": 99.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub16",
@@ -1115,7 +1216,8 @@
    "correct": true,
    "energy_pJ": 420.01,
    "latency_ns": 111.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub16",
@@ -1123,7 +1225,8 @@
    "correct": true,
    "energy_pJ": 366.75,
    "latency_ns": 98.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub16",
@@ -1131,7 +1234,8 @@
    "correct": true,
    "energy_pJ": 463.92,
    "latency_ns": 131.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "sub16",
@@ -1139,7 +1243,8 @@
    "correct": true,
    "energy_pJ": 453.1,
    "latency_ns": 159.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu16",
@@ -1147,7 +1252,8 @@
    "correct": true,
    "energy_pJ": 244.43,
    "latency_ns": 64.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu16",
@@ -1155,7 +1261,8 @@
    "correct": true,
    "energy_pJ": 295.71,
    "latency_ns": 70.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu16",
@@ -1163,7 +1270,8 @@
    "correct": true,
    "energy_pJ": 277.22,
    "latency_ns": 70.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu16",
@@ -1171,7 +1279,8 @@
    "correct": true,
    "energy_pJ": 354.94,
    "latency_ns": 97.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmpu16",
@@ -1179,7 +1288,8 @@
    "correct": true,
    "energy_pJ": 366.15,
    "latency_ns": 119.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps16",
@@ -1187,7 +1297,8 @@
    "correct": true,
    "energy_pJ": 244.43,
    "latency_ns": 64.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps16",
@@ -1195,7 +1306,8 @@
    "correct": true,
    "energy_pJ": 295.71,
    "latency_ns": 70.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps16",
@@ -1203,7 +1315,8 @@
    "correct": true,
    "energy_pJ": 277.22,
    "latency_ns": 70.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps16",
@@ -1211,7 +1324,8 @@
    "correct": true,
    "energy_pJ": 354.94,
    "latency_ns": 97.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "cmps16",
@@ -1219,7 +1333,8 @@
    "correct": true,
    "energy_pJ": 366.15,
    "latency_ns": 119.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select16",
@@ -1227,7 +1342,8 @@
    "correct": true,
    "energy_pJ": 648.99,
    "latency_ns": 204.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select16",
@@ -1235,7 +1351,8 @@
    "correct": true,
    "energy_pJ": 572.42,
    "latency_ns": 224.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select16",
@@ -1243,7 +1360,8 @@
    "correct": true,
    "energy_pJ": 647.06,
    "latency_ns": 198.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select16",
@@ -1251,7 +1369,8 @@
    "correct": true,
    "energy_pJ": 685.84,
    "latency_ns": 179.3,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "select16",
@@ -1259,7 +1378,8 @@
    "correct": true,
    "energy_pJ": 559.07,
    "latency_ns": 212.5,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max16",
@@ -1267,7 +1387,8 @@
    "correct": true,
    "energy_pJ": 893.76,
    "latency_ns": 269.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max16",
@@ -1275,7 +1396,8 @@
    "correct": true,
    "energy_pJ": 869.31,
    "latency_ns": 296.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max16",
@@ -1283,7 +1405,8 @@
    "correct": true,
    "energy_pJ": 925.09,
    "latency_ns": 269.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max16",
@@ -1291,7 +1414,8 @@
    "correct": true,
    "energy_pJ": 1040.44,
    "latency_ns": 277.25,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "max16",
@@ -1299,7 +1423,8 @@
    "correct": true,
    "energy_pJ": 925.53,
    "latency_ns": 333.45,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min16",
@@ -1307,7 +1432,8 @@
    "correct": true,
    "energy_pJ": 893.76,
    "latency_ns": 269.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min16",
@@ -1315,7 +1441,8 @@
    "correct": true,
    "energy_pJ": 869.31,
    "latency_ns": 296.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min16",
@@ -1323,7 +1450,8 @@
    "correct": true,
    "energy_pJ": 925.09,
    "latency_ns": 269.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min16",
@@ -1331,7 +1459,8 @@
    "correct": true,
    "energy_pJ": 1040.44,
    "latency_ns": 277.25,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "min16",
@@ -1339,7 +1468,8 @@
    "correct": true,
    "energy_pJ": 925.53,
    "latency_ns": 333.45,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x16",
@@ -1347,7 +1477,8 @@
    "correct": true,
    "energy_pJ": 3270.94,
    "latency_ns": 793.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x16",
@@ -1355,7 +1486,8 @@
    "correct": true,
    "energy_pJ": 3200.16,
    "latency_ns": 889.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x16",
@@ -1363,7 +1495,8 @@
    "correct": true,
    "energy_pJ": 2658.45,
    "latency_ns": 786.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x16",
@@ -1371,7 +1504,8 @@
    "correct": true,
    "energy_pJ": 3596.54,
    "latency_ns": 1055.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "acc8x16",
@@ -1379,7 +1513,8 @@
    "correct": true,
    "energy_pJ": 3453.99,
    "latency_ns": 1279.6,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd16",
@@ -1387,7 +1522,8 @@
    "correct": true,
    "energy_pJ": 381.65,
    "latency_ns": 103.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd16",
@@ -1395,7 +1531,8 @@
    "correct": true,
    "energy_pJ": 394.84,
    "latency_ns": 115.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd16",
@@ -1403,7 +1540,8 @@
    "correct": true,
    "energy_pJ": 352.54,
    "latency_ns": 102.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd16",
@@ -1411,7 +1549,8 @@
    "correct": true,
    "energy_pJ": 460.43,
    "latency_ns": 135.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "maskadd16",
@@ -1419,7 +1558,8 @@
    "correct": true,
    "energy_pJ": 439.08,
    "latency_ns": 163.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr16",
@@ -1427,7 +1567,8 @@
    "correct": true,
    "energy_pJ": 587.97,
    "latency_ns": 163.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr16",
@@ -1435,7 +1576,8 @@
    "correct": true,
    "energy_pJ": 592.09,
    "latency_ns": 178.35,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr16",
@@ -1443,7 +1585,8 @@
    "correct": true,
    "energy_pJ": 647.88,
    "latency_ns": 193.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr16",
@@ -1451,7 +1594,8 @@
    "correct": true,
    "energy_pJ": 624.61,
    "latency_ns": 183.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "expr16",
@@ -1459,7 +1603,8 @@
    "correct": true,
    "energy_pJ": 643.87,
    "latency_ns": 221.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse16",
@@ -1467,7 +1612,8 @@
    "correct": true,
    "energy_pJ": 1111.04,
    "latency_ns": 295.95,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse16",
@@ -1475,7 +1621,8 @@
    "correct": true,
    "energy_pJ": 1044.19,
    "latency_ns": 327.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse16",
@@ -1483,7 +1630,8 @@
    "correct": true,
    "energy_pJ": 963.45,
    "latency_ns": 288.75,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse16",
@@ -1491,7 +1639,8 @@
    "correct": true,
    "energy_pJ": 1182.67,
    "latency_ns": 349.55,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "reuse16",
@@ -1499,7 +1648,8 @@
    "correct": true,
    "energy_pJ": 1125.01,
    "latency_ns": 419.15,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul4",
@@ -1507,7 +1657,8 @@
    "correct": true,
    "energy_pJ": 495.93,
    "latency_ns": 146.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul4",
@@ -1515,7 +1666,8 @@
    "correct": true,
    "energy_pJ": 504.16,
    "latency_ns": 169.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul4",
@@ -1523,7 +1675,8 @@
    "correct": true,
    "energy_pJ": 474.9,
    "latency_ns": 153.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul4",
@@ -1531,7 +1684,8 @@
    "correct": true,
    "energy_pJ": 568.48,
    "latency_ns": 176.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul4",
@@ -1539,7 +1693,8 @@
    "correct": true,
    "energy_pJ": 540.37,
    "latency_ns": 216.8,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul8",
@@ -1547,7 +1702,8 @@
    "correct": true,
    "energy_pJ": 1727.08,
    "latency_ns": 489.2,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul8",
@@ -1555,7 +1711,8 @@
    "correct": true,
    "energy_pJ": 1772.98,
    "latency_ns": 558.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul8",
@@ -1563,7 +1720,8 @@
    "correct": true,
    "energy_pJ": 1627.42,
    "latency_ns": 500.0,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul8",
@@ -1571,7 +1729,8 @@
    "correct": true,
    "energy_pJ": 2032.15,
    "latency_ns": 614.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   },
   {
    "workload": "mul8",
@@ -1579,7 +1738,8 @@
    "correct": true,
    "energy_pJ": 1935.7,
    "latency_ns": 750.4,
-   "missing": []
+   "missing": [],
+   "substituted": {}
   }
  ]
 }

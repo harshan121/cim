@@ -1,0 +1,3 @@
+verify23x ff PASS strict 0 mism 0 margin 281.03950328434956 guard 153.7 WL@SAE -0.0 WL@PRE 0.0 disturb 0.214 setup 994.564243964945
+verify23x ss PASS strict 0 mism 0 margin 200.454312497645 guard 114.7 WL@SAE 0.0 WL@PRE -0.0 disturb 0.121 setup 401.7866852396744
+verify23x tt PASS strict 0 mism 0 margin 267.1613171259094 guard 134.5 WL@SAE 0.0 WL@PRE -0.0 disturb 0.155 setup 816.0022900115104

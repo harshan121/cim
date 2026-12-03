@@ -3,6 +3,9 @@
 **Result: the optimized I+ single-ended scheme (A1) is kept. The asymmetric differential pair (D1) is terminated
 with negative results. No hybrid read path.**
 
+Freeze note: the optimized I+ sensing is used unchanged in the frozen architecture A2 (`col_i21`, which is A1
+without `amux21` / OPR). The status of every sensing issue is in `v23_issue_register.md` §3.
+
 Evidence classes: [Sch] transistor-level schematic simulation (SG13G2 PSP103, estimated parasitics); [A from M]
 analysis of measured simulation data; [MC] mismatch Monte Carlo, 100 samples (no yield claim).
 
@@ -32,7 +35,8 @@ with V2.2.) The tick schedule is corner-independent, so SS sets t_dev.
 
 Effect on the command: the sense part becomes decode 3 + PRE 12 + PREOFF 1 + **WL 10 + WL-off 12** + SAE 28 … (66
 ticks to CAP instead of 70) — slightly shorter, with a defined window, the WL off before regeneration, and a
-smaller BL swing (energy, disturb). Verified at 64 rows × 4 columns, SS / TT / FF: `v23_final_architecture.md` §6.
+smaller BL swing (energy, disturb). Verified at 64 rows × 4 columns, SS / TT / FF (26-command program and the ISA-coverage supplement):
+`v23_final_architecture.md` §6, `v23_instruction_timing_contract.md` §3.
 
 ## 2. B — hybrid read / compute (Jeloka-style) vs a separate read SA → not adopted
 
@@ -43,7 +47,7 @@ against the single-ended 0.41 ns above. Options and cost:
 
 | option | devices / column | gain | cost |
 |---|---|---|---|
-| separate differential read SA (B2-style) | +15 T SA + output mux ≈ +21 T | READ window 0.41 → ≈ 0.2 ns (−4 ticks of a 5.8 ns fused command, −3 %) | +11 % column devices, a second window length in the controller, a second SA offset budget |
+| separate differential read SA (B2-style) | +15 T SA + output mux ≈ +21 T | READ window 0.41 → ≈ 0.2 ns (−4 ticks of a 5.95 ns fused command, −3 %) | +11 % column devices, a second window length in the controller, a second SA offset budget |
 | reconfigurable SA1 input (Vref ↔ BLB, Chen TCAS-II R-SA concept) | ≈ +4 T (2 TG) | same | mode-dependent SA input loading and kickback, extra control net, MC of a new configuration |
 
 READ-to-row and READ-to-TAG are 40–50 % of the commands only in the select / min / max kernels; even there the gain

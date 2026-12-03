@@ -1,0 +1,11 @@
+per-command (E fJ @64x64 TT, t ns):
+  A0 {'WRITE': (3785, 2.15), 'LOCAL_CAR_0': (458, 0.75), 'OP2_logic': (11853, 4.0), 'WB': (10419, 2.15), 'OPR_logic': (11194, 4.0), 'OP2_add': (15106, 4.0), 'LOCAL_CAR_1': (3996, 0.75), 'OP2_sub': (16049, 4.0), 'OP2_cmpsub': (15027, 4.0), 'READ_tag': (13578, 4.0), 'READ': (11563, 4.0), 'WB_masked': (7869, 2.15), 'LOCAL_RES_CAR': (2602, 0.75), 'LOCAL_TAG_CAR': (892, 0.75)}
+  A1 {'WRITE': (3535, 2.55), 'LOCAL_CAR_0': (626, 1.55), 'OP2_logic': (14443, 4.2), 'WB': (6907, 2.55), 'OPR_logic': (12005, 4.2), 'OP2_add': (18056, 4.3), 'LOCAL_CAR_1': (5400, 1.55), 'OP2_sub': (19007, 4.3), 'OP2_cmpsub': (18145, 4.3), 'READ_tag': (11893, 4.2), 'READ': (11305, 4.2), 'WB_masked': (5840, 2.55), 'LOCAL_RES_CAR': (5031, 1.55), 'LOCAL_TAG_CAR': (1133, 1.55)}
+  A2 {'WRITE': (3535, 2.55), 'LOCAL_CAR_0': (626, 1.55), 'OP2_logic|s': (9414, 3.55), 'WB|w': (10309, 2.4), 'OP2_add|s': (10421, 3.65), 'LOCAL_CAR_1': (5399, 1.55), 'OP2_sub|s': (12276, 3.65), 'OP2_cmpsub': (16989, 4.3), 'READ_tag': (13105, 4.2), 'READ|s': (8647, 3.55), 'WB_masked|w': (10754, 2.4), 'LOCAL_RES_CAR|s': (2466, 0.85), 'LOCAL_TAG_CAR': (1135, 1.55), 'READ': (12652, 4.2)}
+  B0 {'WRITE': (3097, 2.15), 'LOCAL_CAR_0': (372, 0.75), 'LOADA': (8186, 2.8), 'OPB_logic': (9320, 3.25), 'WB': (8687, 2.15), 'OPR_logic': (10940, 3.25), 'OPB_add': (11202, 3.25), 'LOCAL_CAR_1': (3998, 0.75), 'OPB_sub': (11873, 3.25), 'OPB_cmpsub': (13748, 3.25), 'READ_tag': (12458, 3.25), 'READ': (12067, 3.25), 'WB_masked': (8587, 2.15), 'LOCAL_RES_CAR': (2611, 0.75), 'LOCAL_TAG_CAR': (812, 0.75)}
+  B1 {'WRITE': (3360, 2.55), 'LOCAL_CAR_0': (636, 1.55), 'LOADA': (8930, 3.4), 'OPB_logic': (9208, 3.85), 'WB': (5966, 2.55), 'OPR_logic': (13258, 3.85), 'OPB_add': (12048, 3.95), 'LOCAL_CAR_1': (5492, 1.55), 'OPB_sub': (13079, 3.95), 'OPB_cmpsub': (13611, 3.95), 'READ_tag': (10961, 3.85), 'READ': (11046, 3.85), 'WB_masked': (5740, 2.55), 'LOCAL_RES_CAR': (4164, 1.55), 'LOCAL_TAG_CAR': (1146, 1.55)}
+A0 geomean vs A0: E 1.0 t 1.0 missing []
+A1 geomean vs A0: E 0.999 t 1.109 missing []
+A2 geomean vs A0: E 0.94 t 1.014 missing []
+B0 geomean vs A0: E 1.162 t 1.244 missing []
+B1 geomean vs A0: E 1.1 t 1.503 missing []
