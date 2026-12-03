@@ -37,7 +37,7 @@ R, C, VC = 64, 4, 60
 RA, RB = 0, 63
 
 # V2.3 frozen timing (ticks of 50 ps), see docs/research/v23_instruction_timing_contract.md
-FROZEN = dict(t_pre=12, t_dev=10, t_wo=12, t_sa=28, t_wr=20, t_gap=4, t_gw=9, t_lset=10, t_lpost=16, t_spost=8,
+FROZEN = dict(t_pre=12, t_dev=10, t_wo=12, t_sa=28, t_wr=20, t_gap=4, t_gw=12, t_lset=10, t_lpost=16, t_spost=8,
               t_carq=2, t_wsu=2, vref_ratio=0.80, rowctl="W5", wl_driver="inv2")
 
 
@@ -81,6 +81,18 @@ def far(cfg, wl):
     return f"v({wl}_v)" if cfg.virtual_cols else f"v({wl}_{cfg.cols - 1})"
 
 
+def sae_names(cfg):
+    return ("sae",) if cfg.arch in ("iref", "conv21") else ("sae1", "sae2")
+
+
+def probes(cfg, j):
+    """add the far-end WL and control probes strict() needs to a macro21 job."""
+    wls = [f"wl{r}" for r in range(cfg.rows)] + ([f"wlr{r}" for r in range(cfg.rows)] if cfg.split else [])
+    j["vectors"] = list(dict.fromkeys(j["vectors"] + [far(cfg, x) for x in wls] + ["v(in_aen)", "v(pchb)"]
+                                      + (["v(in_ben)"] if cfg.split else []) + [f"v({n})" for n in sae_names(cfg)]))
+    return j
+
+
 def strict(w, info):
     cfg = info["cfg"]
     t, vdd = w["time"], cfg.vdd
@@ -103,7 +115,7 @@ def strict(w, info):
     out, fails = [], []
     for i, ((s0, s1), p) in enumerate(zip(wins, xp)):
         end = (wins[i + 1][1] + 1 if (i + 1) in fused else s1 + 1) * cfg.tick
-        g = gold[i]
+        g = gold[i + 1] if (i + 1) in fused else gold[i]      # fused pair: state after the combined command
         rec = {"i": i, "cmd": str(p), "t_end_ns": end * 1e9, "fused_with_next": (i + 1) in fused}
         for k in ("res", "car", "tag"):
             sv = [bit(S.at(t, w[f"v({k}{c})"], end)) for c in range(cfg.cols)]
@@ -129,7 +141,7 @@ def strict(w, info):
         out.append(rec)
     # WL off before every SAE rise and every precharge start
     ev = {"sae": [], "pre": []}
-    for n in ("sae1", "sae2"):
+    for n in sae_names(cfg):
         x = w[f"v({n})"]
         idx = np.nonzero((x[:-1] < vdd / 2) & (x[1:] >= vdd / 2))[0]
         ev["sae"] += [float(t[j]) for j in idx]
@@ -178,9 +190,7 @@ def run_one(arch, corner, tag=""):
     cfg = cfg_for(arch, corner)
     P, mem = program()
     j, info = M.job(cfg, P, mem, tag=f"v23_{arch}_{corner}")
-    wls = [f"wl{r}" for r in range(R)] + ([f"wlr{r}" for r in range(R)] if cfg.split else [])
-    j["vectors"] = list(dict.fromkeys(j["vectors"] + [far(cfg, x) for x in wls] + ["v(in_aen)", "v(in_ben)", "v(pchb)",
-                                                                                   "v(sae1)", "v(sae2)"]))
+    probes(cfg, j)
     w = S.run(**j)
     ev = M.evaluate(w, info)
     st = strict(w, info)

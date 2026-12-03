@@ -39,18 +39,20 @@ OUT = os.path.join(REPO, "results", "v2.3")
 COLS = 64
 ROWS = 256                                        # functional capacity for the benchmark (no physical claim)
 FUSE_SAVE_NS = 0.40
-HW = {"A": 219, "Af": 219, "B": 197, "C": 197, "B2": 224}
+HW = {"A": 219, "Af": 219, "B": 197, "C": 197, "D": 197, "B2": 224}
 HW_NOTE = {
     "A": "as built (results/v2.3/audit_devices.json)",
     "Af": "A + the fused sense->write command where a WB directly follows (RES feedback kept): reference only",
     "B": "A - amux21 (22)",
+    "D": "reference only: B with the asymmetric AND/NOR pair (01 = 10 merged): symmetric functions + ADD in one access; asymmetric functions and SUB / CMP via a temporary row (sec. 10)",
     "C": "B - lut4 (32) - carry21 (22) + col_i21d logic+carry (46) + B-polarity mux (8, estimate)",
     "B2": "as built",
 }
 MM.ARCH["B"] = MM.Caps("B", True, True, False, True, True)
 MM.ARCH["C"] = MM.Caps("C", False, True, False, True, True)
-MODEL = {"A": "i21fb", "Af": "i21fb", "B": "B", "C": "C", "B2": "conv21"}
-TABLE = {"A": "i21fb", "Af": "i21fb", "B": "i21fb", "C": "i21fb", "B2": "conv21"}
+MM.ARCH["D"] = MM.Caps("D", False, False, False, True, True)
+MODEL = {"A": "i21fb", "Af": "i21fb", "B": "B", "C": "C", "D": "D", "B2": "conv21"}
+TABLE = {"A": "i21fb", "Af": "i21fb", "B": "i21fb", "C": "i21fb", "D": "i21fb", "B2": "conv21"}
 
 
 def load_costs(path):
@@ -359,12 +361,12 @@ def main():
              for c in ("tt", "ss")}
     rows = []
     for name, (w, body) in wl_defs(random.Random(1)).items():
-        for org in ("A", "Af", "B", "C", "B2"):
+        for org in ("A", "Af", "B", "C", "D", "B2"):
             rng_state = random.Random(7)
             try:
                 W2 = wl_defs(rng_state)[name][1]
                 cmds, ok, used = run_one(org, W2, 7)
-                fused = org in ("B", "C", "Af")
+                fused = org in ("B", "C", "D", "Af")
                 stream = fuse(cmds, org != "Af") if fused else [(p,) for p in cmds]
             except (ValueError, MemoryError) as e:
                 rows.append({"workload": name, "org": org, "supported": False, "note": str(e)[:200]})
@@ -381,10 +383,10 @@ def main():
                    "feedback_ops": nk.get("OPR", 0), "fused_cmds": sum(1 for x in stream if len(x) == 2),
                    "rows_used": used, "lanes": COLS, "column_T": HW[org]}
             for c in ("tt", "ss"):
-                E, T, Eam, miss = price(stream, costs[c][TABLE[org]], org == "B2", org in ("B", "C", "Af"))
+                E, T, Eam, miss = price(stream, costs[c][TABLE[org]], org == "B2", org in ("B", "C", "D", "Af"))
                 rec[f"latency_ns_{c}"] = round(T, 2)
                 rec[f"energy_pJ_{c}"] = round(E / 1e3, 2)
-                if org in ("B", "C"):
+                if org in ("B", "C", "D"):
                     rec[f"energy_pJ_lo_{c}"] = round((E - Eam) / 1e3, 2)
                 rec[f"missing_{c}"] = ";".join(miss)
             rows.append(rec)

@@ -1,0 +1,3 @@
+i21 ff PASS strict fails 0 harness mism 0 margin 281.5426530070946 guard 153.7 WL@SAE -0.0 WL@PRE 0.0 disturb 0.214 setup 475.20871072235747
+i21 ss PASS strict fails 0 harness mism 0 margin 205.29056422233205 guard 114.7 WL@SAE 0.0 WL@PRE -0.0 disturb 0.121 setup 222.1789885189744
+i21 tt PASS strict fails 0 harness mism 0 margin 267.04618062548855 guard 134.5 WL@SAE 0.0 WL@PRE -0.0 disturb 0.154 setup 396.7513776726614
