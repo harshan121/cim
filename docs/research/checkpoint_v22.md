@@ -19,7 +19,8 @@
 | E2 Vref 0.70 / 0.75 / 0.80 / 0.83 / 0.86 × VDD, SS 128 / 192 / 256, FF 128 / 256 | **complete**, all bracketed | 25 searches | `results/v2.2/e2_vref.json` |
 | E4 standby | complete (e17dd6e) | 24 | `results/v2.2/e4_standby.json` |
 | Cost model, standby in energy per operation, break-even, matched 64-column energy | **complete** [A from M] | – | `results/v2.2/ana22.json`, `kbl22.json` |
-| 32 × 64 / 64 × 64 full arrays | **not started**, reserved for the MacBook migration | – | – |
+| 32 × 64 full arrays, I+ and B2, SS (added 2026-12-03) | **complete**: 1 mismatch each (known `LOCAL RES ← CAR`); margin I+ 351 / B2 371 mV; fixture agrees within 2–8 mV at the real window; enable-path delay grows with N (report §13) | 2 | `results/v2.2/fullarray_32x64.json` |
+| 64 × 64 full arrays | **not run**: deferred until the V2.3 sensing selection; B2 as-built schedule projected to fail at 64 rows (report §13.3) | – | – |
 
 **Run totals:** 1,051 new simulations (≈ 50 CPU-h, including a 48 min system suspend) plus 329 reused results. No simulation was run twice.
 
@@ -150,7 +151,18 @@ CIM_WORKERS=4 CIM_CACHE_TAG=mp python3 scripts/v22/run22.py confirm
 systemd-inhibit --what=sleep:idle --why="CIM sims" <command>
 ```
 
-**Next step (MacBook migration): 32 × 64 and 64 × 64 full arrays, I+ and B2.**
+**32 × 64 addendum (2026-12-03).** Runs and analysis:
+
+```bash
+systemd-run --user --unit=v22f-32x64 -p MemoryMax=9G -p MemorySwapMax=0 bash -c \
+  '/usr/bin/time -v python3 scripts/v21/scale21.py i21fb 32 64 ss 1.08 -40 28 26 10 1 > results/v2.2/fullarray_i21fb_32x64_ss.log 2>&1;
+   /usr/bin/time -v python3 scripts/v21/scale21.py conv21 32 64 ss 1.08 -40 25 14 10 0 16 > results/v2.2/fullarray_conv21_32x64_ss.log 2>&1'
+python3 scripts/v22/full22.py      # -> results/v2.2/fullarray_32x64.json
+```
+
+The raw waveforms (`waveforms.npz`, ~25 MB each) are git-ignored, like those of the V2.1 evidence. Summaries, meta, netlists and ngspice logs are committed.
+
+**Next step, superseded by V2.3 (branch `cim-v2.3-reconfigurable-sa`):** 64 × 64 full arrays, I+ and B2, only after the sensing selection and with the enable path (`aen`) buffered per row group. The text below is the original plan.
 
 - Use the V2.1 contract harness with the as-built windows. Add the measured extension where a configuration exceeds its window: I+ 64 rows SS needs w ≥ 0.50 ns (as built 1.03 ns: no extension).
 - Start command (see `checkpoint_v21.md`):

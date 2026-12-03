@@ -21,7 +21,8 @@
 | Validation of the analytical predictions | **complete** | §3 |
 | Standby in energy per operation and break-even | **complete** | §7, using E4 and the measured restore energies |
 | Matched 64-column I+ vs B2 cost table | **complete, with missing measurements listed** | §8 |
-| 32 × 64 and 64 × 64 full arrays | **reserved for the MacBook migration** (instruction) | §11 |
+| 32 × 64 full arrays (I+, B2, SS) | **complete** (2026-12-03, run on this PC by user decision) | §13 |
+| 64 × 64 full arrays | **not run**: deferred until the V2.3 sensing architecture is selected (V2.3 brief) | §13.5 |
 
 **Labels:**
 
@@ -606,7 +607,7 @@ Existing validated results are used wherever possible.
 
 | # | Missing | Why it matters | Where |
 |---|---|---|---|
-| M1 | 32 × 64 and 64 × 64 **full-array** I+ and B2 runs (contract, energy, margins) | Rows > 16 are measured on one real column with lumped neighbours only. Full-array kickback, Vref distribution and control energy at depth are not measured | MacBook migration (reserved) |
+| M1 | 64 × 64 **full-array** I+ and B2 runs (32 × 64 done, §13) | The 32 × 64 runs validate the fixture's signal model, but they show a row-dependent enable-path delay that the fixture does not model (§13.3) | After the V2.3 sensing selection |
 | M2 | Split-WL **cell layout** | Cell area factor (×1.1 assumed); confirmation that the Metal2 shields can be kept (required, §5) | Layout |
 | M3 | On-chip **Vref generator** (bias power, accuracy) and the **decoder / control** standby | Standby (§6) excludes them; the 0.86 × VDD option has no allowance for generator error | Circuit design + E4 extension |
 | M4 | **SA offset statistics** at the slow corner (Monte Carlo) | The 149 / 102 mV guards are deterministic stand-ins; row capacity depends on them directly (§2.2, A2) | Deferred by instruction |
@@ -649,7 +650,7 @@ Existing validated results are used wherever possible.
 
 ## 11. Remaining limitations and unresolved questions
 
-1. **Full arrays at depth (M1).** Every row count > 16 is from the reduced real-column circuit. The 32 × 64 and 64 × 64 full-array runs are **reserved for the MacBook migration**.
+1. **Full arrays at depth (M1).** The 32 × 64 runs (§13) confirm the fixture's signal model to within 2–8 mV. However, the fixed command schedule loses development time to a row-select enable path whose delay grows with N, and the fixture does not model it (§13.3). Every row capacity in §2.2 assumes the as-built window measured from the WL-driver output. That holds only if the enable path is sized with N. 64 × 64 is not run.
 2. **Statistics (M4).** The guards are deterministic. The row capacity at SS changes by 1.5× between the 149 mV and the 102 mV B2 guard (§2.2), so an offset Monte Carlo would materially change absolute depths. The relative I+ / B2 conclusion survives: it is conservative against B2.
 3. **Vref generation (M3).** The 0.86 × VDD result assumes an ideal source at the pin. Real generator error, distribution IR drop beyond the modelled chain, and noise are not included. They eat the 7 mV high-side allowance first.
 4. **Lumped Vref dummies (M7).** +18 mV optimistic on the I+ dynamic margin; likely part of the 3.0× vs 4.1× regeneration-ratio difference (§3, P5).
@@ -659,6 +660,7 @@ Existing validated results are used wherever possible.
 8. **Analytical items.** Dual-mode sensing (TG switching), shared periphery (global data lines) and the split-WL layout are not simulated.
 
 ---
+
 
 ## 12. Reproduction
 
@@ -680,3 +682,85 @@ python3 scripts/v22/fig22.py     # -> docs/research/fig/v22e_*.svg
 ```
 
 The checkpoint, with result hashes and continuation commands, is in `docs/research/checkpoint_v22.md`.
+
+---
+
+## 13. 32 × 64 full arrays (added 2026-12-03) [M-arr]
+
+### 13.1 Runs
+
+**Script:** `scripts/v21/scale21.py` (V2.1 Phase-13 program, every cell instantiated, all group clocks saved). It ran on this PC by user decision, in one `systemd-run` unit (MemoryMax 9 G, no swap, idle inhibitor) with a memory watchdog (`results/v2.2/fullarray_memwatch.log`).
+
+**Analysis:** `scripts/v22/full22.py`, which writes `results/v2.2/fullarray_32x64.json`.
+
+| | I+ 16 × 64 | I+ 32 × 64 | B2 16 × 64 | B2 32 × 64 |
+|---|---|---|---|---|
+| Command | `scale21.py i21fb R 64 ss 1.08 -40 28 26 10 1` | (same) | `scale21.py conv21 R 64 ss 1.08 -40 25 14 10 0 16` | (same) |
+| Wall time / peak RSS | 2 h 03 / 5.55 GB | **5 h 03 / 7.10 GB** | 1 h 53 / 5.83 GB | **4 h 14 / 7.29 GB** |
+| Mismatches | 1: `LOCAL RES ← CAR` (known completion defect, fixed by contract k 16 / 8) | **1, same** | 1, same | **1, same** |
+| Minimum sense margin (no offset) | 370 mV | **351 mV** | 944 mV | **371 mV** |
+| Fixture prediction at the same instant | 387 mV | 359 mV | 938 mV | 634 mV at 0.45 ns; **369 mV at the real 0.29 ns** |
+| RES setup slack, minimum | 128 ps | 119 ps | 218 ps | 218 ps |
+| Storage disturbance, reported / corrected (§13.4) | 0.107 / 0.106 V | 0.756 / **0.110 V** | 0.105 / 0.100 V | 0.109 / **0.106 V** |
+| Program energy | 132.4 pJ | 143.6 pJ (+8.5 %) | 148.3 pJ | 157.8 pJ (+6.4 %) |
+| Sense command energy, mean (OP2 or OPB / READ) | 9.32 / 6.46 pJ | 10.12 / 7.33 pJ | 8.07 / 6.62 pJ | 8.53 / 7.13 pJ |
+
+### 13.2 Margins against the fixture
+
+- **I+:** the full array is 8 mV below the fixture at 32 rows (17 mV at 16 rows).
+  - The I+ margin is set by the held line against Vref (sa2). That is insensitive to the development time, because the falling side is already saturated.
+- **B2:** at 16 rows the full array equals the fixture (944 against 938 mV).
+  - At 32 rows it reaches only 371 mV, against the fixture's 634 mV at the as-built window.
+  - The fixture trajectory read at the full array's **real** window (0.29 ns, §13.3) gives 369 mV: **agreement to 2 mV**.
+
+**The fixture's bitline physics is confirmed at 32 rows. Its timing reference is not.**
+
+### 13.3 New finding: the enable path delay grows with the row count
+
+The command schedule fixes SAE relative to the precharge release, and the WL arrives later in deeper arrays. Measured from precharge release to WL-driver output 50 % (`scripts/v23/timing23.py`, `results/v2.3/timing_breakdown.json`):
+
+| | 16 rows | 32 rows | Effective development window (WL 50 % → SAE 50 %) |
+|---|---|---|---|
+| I+ OP2 / READ | 305–313 ps | **465–518 ps** | 1.03 → **0.82–0.87 ns** |
+| B2 OPB / LOADA | 290 ps | **448–455 ps** | 0.45 → **0.29 ns** (−36 %) |
+
+**Cause** (identified in the netlist; the split between the two parts was not measured):
+- one fixed `aen` buffer (`cbuf` wn 1.2 / wp 2.4 µm) drives the row-select gate of **every** row, so its fan-out doubles from 16 to 32 rows;
+- the row-select gate changes from the 3-input `rowsp2` (two predecode groups) to the 4-input `rowsp3` (three groups).
+
+**Consequences:**
+1. **B2 is window-starved first.**
+   - Its as-built window is short (0.45 ns), so losing 160 ps costs 36 % of it.
+   - At 64 rows the guarded B2 read needs ≥ 0.23 ns (§2.1, SS, 149 mV).
+   - With another fan-out doubling and the same schedule, the B2 window is projected at about 0.13 ns. [X] linear in fan-out; not measured.
+   - **B2 64 × 64 SS with the as-built schedule is expected to fail**, unless `aen` is buffered per row group or B2's `t_dev` is lengthened.
+2. **The row capacities in §2.2 are upper bounds.** They assume the window starts at the WL-driver output, i.e. an enable path sized with N.
+   - The I+ / B2 comparison at equal window is unaffected.
+   - The as-built comparison (1.22×) moves in I+'s favour if the enable path is not resized.
+3. **The fix is a sizing / tree change, not a cell change:** a per-group `aen` buffer, the same as the per-group SAE tree. Its cost is not measured here.
+
+### 13.4 Storage-disturbance metric artifact (I+ 32 × 64)
+
+The reported 0.756 V is not a disturbance:
+- `macro21` excludes written cells only inside the write command's own window.
+- The write WL pulse outlasts the window by 0.55–0.60 ns at 16 rows and 0.82–0.99 ns at 32 rows.
+- At 32 rows, the intended flip of the written cells lands on the window boundary (enable-path delay, §13.3), so its tail is counted in the next command.
+
+Excluding also the previous command's written row, the disturbance is 0.110 V (I+) and 0.106 V (B2). Every flipped, probed cell holds |q − qb| = 1.075–1.078 V at far-end WL fall, so **every write is complete**.
+
+### 13.5 64 × 64 on this PC [X]
+
+The 16 → 32 growth was:
+
+| | Peak memory | Wall time |
+|---|---|---|
+| I+ | +1.55 GB | ×2.5 |
+| B2 | +1.46 GB | ×2.2 |
+
+A linear projection to 64 rows gives **≈ 10–10.5 GB per run and 10–13 h**. Running it on this PC (15 GB total) would need:
+- the unit cap raised to about 12 GB;
+- nothing else running.
+
+It is feasible but marginal. The MacBook remains preferable.
+
+**Per the V2.3 brief, 64 × 64 is not run until the sensing architecture is selected.** §13.3 also shows that the as-built B2 schedule would have to be corrected first.

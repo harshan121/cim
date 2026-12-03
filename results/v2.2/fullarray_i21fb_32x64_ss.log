@@ -1,0 +1,25 @@
+scale_i21fb_32x64_ss_1.08_-40_rs mismatches 1 setup 119.22146253667482 hold None margin 351.1477230142781 disturb 0.756 E 143598
+    {'i': 12, 'cmd': "('LOCAL', 'RES', 'CAR')", 'field': 'res', 'spice': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'gold': [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1]}
+	Command being timed: "python3 scripts/v21/scale21.py i21fb 32 64 ss 1.08 -40 28 26 10 1"
+	User time (seconds): 21401.52
+	System time (seconds): 629.39
+	Percent of CPU this job got: 121%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:02:55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7268324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12
+	Minor (reclaiming a frame) page faults: 1866568
+	Voluntary context switches: 124136897
+	Involuntary context switches: 146978
+	Swaps: 0
+	File system inputs: 5176
+	File system outputs: 321784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

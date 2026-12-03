@@ -1,0 +1,25 @@
+scale_conv21_32x64_ss_1.08_-40 mismatches 1 setup 218.11862151047362 hold None margin 371.18729400808735 disturb 0.109 E 157810
+    {'i': 17, 'cmd': "('LOCAL', 'RES', 'CAR')", 'field': 'res', 'spice': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'gold': [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1]}
+	Command being timed: "python3 scripts/v21/scale21.py conv21 32 64 ss 1.08 -40 25 14 10 0 16"
+	User time (seconds): 18970.62
+	System time (seconds): 832.99
+	Percent of CPU this job got: 129%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:14:13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7461416
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 58
+	Minor (reclaiming a frame) page faults: 1917206
+	Voluntary context switches: 164197029
+	Involuntary context switches: 141097
+	Swaps: 0
+	File system inputs: 7496
+	File system outputs: 365568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
