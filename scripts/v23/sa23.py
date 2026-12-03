@@ -63,7 +63,9 @@ def staircase(lo, hi, step, both=True):
     return up + (up[::-1] if both else [])
 
 
-def job(var, corner, cm_frac, c_line=30e-15, mc_seed=None, d_lo=-0.06, d_hi=0.26, step=0.005, both=True):
+def job(var, corner, cm_frac, c_line=30e-15, mc_seed=None, d_lo=-0.06, d_hi=0.26, step=0.005, both=True, t_ev=T_EV):
+    # t_ev: evaluation (clk high) time; the period grows with it. Default 0.45 ns (screen); 1.0 ns = SS re-screen
+    P = max(1.0e-9, T_CK + t_ev + 0.20e-9)
     sub, prm, pins = VAR[var]
     vdd, temp = CORNERS[corner]
     cm = round(cm_frac * vdd, 4)
@@ -76,7 +78,7 @@ def job(var, corner, cm_frac, c_line=30e-15, mc_seed=None, d_lo=-0.06, d_hi=0.26
         pp += [(t0 + 1e-12, pp[-1][1]), (t0 + e, cm + d / 2)]
         pn += [(t0 + 1e-12, pn[-1][1]), (t0 + e, cm - d / 2)]
         sw += [(t0 + T_SW - e, vdd), (t0 + T_SW, 0.0), (t0 + P - 2 * e, 0.0), (t0 + P - e, vdd)]
-        ck += [(t0 + T_CK, 0.0), (t0 + T_CK + e, vdd), (t0 + T_CK + T_EV, vdd), (t0 + T_CK + T_EV + e, 0.0)]
+        ck += [(t0 + T_CK, 0.0), (t0 + T_CK + e, vdd), (t0 + T_CK + t_ev, vdd), (t0 + T_CK + t_ev + e, 0.0)]
     t_end = n * P + 2e-9
     pp += [(n * P + e, vdd), (t_end, vdd)]
     pn += [(n * P + e, vdd), (t_end, vdd)]
@@ -94,11 +96,12 @@ def job(var, corner, cm_frac, c_line=30e-15, mc_seed=None, d_lo=-0.06, d_hi=0.26
              temp=temp, libs=LIBS, save_only=True, mismatch=mc_seed is not None,
              seed=mc_seed)
     return j, {"var": var, "corner": corner, "cm_frac": cm_frac, "cm_V": cm, "vdd": vdd, "c_line_fF": c_line * 1e15,
-               "ds": ds, "both": both, "seed": mc_seed}
+               "ds": ds, "both": both, "seed": mc_seed, "t_ev": t_ev, "P": P}
 
 
 def reduce(w, info):
     t, vdd, ds = w["time"], info["vdd"], info["ds"]
+    P, T_EV = info.get("P", 1.0e-9), info.get("t_ev", 0.45e-9)
     n = len(ds)
     dec, unres, delay, kick_p, kick_n, energy = [], [], [], [], [], []
     for k in range(n):
@@ -160,7 +163,8 @@ def reduce(w, info):
 
 def key(info):
     return json.dumps([info["var"], info["corner"], info["cm_frac"], info["c_line_fF"], info["seed"], info["both"],
-                       round(info["ds"][0], 4), round(info["ds"][1] - info["ds"][0], 4), len(info["ds"])])
+                       round(info["ds"][0], 4), round(info["ds"][1] - info["ds"][0], 4), len(info["ds"])]
+                      + ([round(info["t_ev"] * 1e12)] if abs(info.get("t_ev", T_EV) - T_EV) > 1e-13 else []))
 
 
 def cache():
@@ -208,20 +212,34 @@ def screen():
     return res
 
 
-MC_SET = [("S1 ww1.0 l0.13 r2.0", "ss", 0.9), ("S1 ww1.0 l0.13 r2.0", "tt", 0.9),
+def screen_ss(t_ev=1.0e-9):
+    """SS re-screen with a 1.0 ns evaluation: at SS -40 C the 0.45 ns screen leaves decisions within ~50 mV of the
+    threshold unresolved (also for the existing S0), which hides the real common-mode floor."""
+    jobs = [job(v, "ss", f, t_ev=t_ev) for v in VAR for f in CMF]
+    res = run(jobs, "screen_ss")
+    json.dump(res, open(os.path.join(OUT, "sa23_screen_ss1n.json"), "w"), indent=0)
+    return res
+
+
+MC_SET = [("S1 ww1.0 l0.13 r2.0", "ss", 0.9), ("S1 ww1.0 l0.13 r2.0", "tt", 0.9), ("S1 ww1.0 l0.13 r2.0", "ff", 0.9),
+          ("S1 ww1.0 l0.13 r1.5", "ss", 0.9), ("S1 ww1.0 l0.13 r1.5", "tt", 0.9),
           ("S1 ww1.0 l0.26 r2.0", "ss", 0.9), ("S1 ww1.0 l0.26 r2.0", "tt", 0.9),
-          ("S1 ww2.0 l0.26 r2.0", "ss", 0.9), ("S0", "ss", 0.9), ("S0", "tt", 0.9)]
+          ("S1 ww2.0 l0.26 r2.0", "ss", 0.9), ("S1 ww2.0 l0.26 r2.0", "tt", 0.9),
+          ("S1 ww1.0 l0.13 r2.0", "ss", 0.7), ("S1 ww1.0 l0.13 r2.0", "tt", 0.6),
+          ("S0", "ss", 0.9), ("S0", "tt", 0.9), ("S0", "ff", 0.9)]
+T_EV_MC = {"ss": 1.0e-9}      # SS: 1.0 ns evaluation (see screen_ss); TT / FF: the 0.45 ns default
 
 
 def mc(n=100, sets=None):
-    nom = {(r["var"], r["corner"], r["cm_frac"]): r for r in cache().values()
+    nom = {(r["var"], r["corner"], r["cm_frac"], round(r.get("t_ev", T_EV) * 1e12)): r for r in cache().values()
            if r.get("seed") is None and r.get("both") and r.get("c_line_fF") == 30.0}
     jobs = []
     for var, corner, f in (sets or MC_SET):
-        t0 = (nom.get((var, corner, f)) or {}).get("T_up_mV") or 0.0
+        tev = T_EV_MC.get(corner, T_EV)
+        t0 = (nom.get((var, corner, f, round(tev * 1e12))) or {}).get("T_up_mV") or 0.0
         lo, hi = (t0 - 150) / 1e3, (t0 + 150) / 1e3
         for s in range(1, n + 1):
-            jobs.append(job(var, corner, f, mc_seed=s, d_lo=lo, d_hi=hi, step=0.004, both=False))
+            jobs.append(job(var, corner, f, mc_seed=s, d_lo=lo, d_hi=hi, step=0.004, both=False, t_ev=tev))
     res = run(jobs, "mc")
     out = {}
     for (j, i), r in zip(jobs, res):
@@ -231,6 +249,7 @@ def mc(n=100, sets=None):
     for k, rs in out.items():
         T = [r["T_up_mV"] for r in rs if r.get("T_up_mV") is not None]
         summ[k] = {"n": len(rs), "resolved": len(T), "mean_T_mV": float(np.mean(T)) if T else None,
+                   "errors": sum(1 for r in rs if "error" in r),
                    "sigma_mV": float(np.std(T, ddof=1)) if len(T) > 2 else None,
                    "min_T_mV": min(T) if T else None, "max_T_mV": max(T) if T else None, "T_mV": T}
     json.dump(summ, open(os.path.join(OUT, "sa23_mc.json"), "w"), indent=0)
@@ -248,6 +267,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "screen":
         screen()
+    elif cmd == "screen_ss":
+        screen_ss()
     elif cmd == "mc":
         mc(int(sys.argv[2]) if len(sys.argv) > 2 else 100)
     elif cmd == "one":

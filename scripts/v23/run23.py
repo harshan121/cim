@@ -32,7 +32,8 @@ _LOCK = threading.Lock()
 
 def key(c):
     return json.dumps([c.n, c.corner, round(c.window_ns, 3), c.a, c.b, c.single, c.bg, c.coupling, round(c.vos, 4),
-                       c.sa, c.ww, c.r, c.lin, c.sa_fire])
+                       c.sa, c.ww, c.r, c.lin, c.sa_fire] + ([round(c.skew_ps, 1)] if c.skew_ps else [])
+                      + ([round(c.wl_lead_ps, 1)] if c.wl_lead_ps else []))
 
 
 def cache():
@@ -77,22 +78,22 @@ def run_cases(cases, label):
     return [c1[key(c)] for c in cases]
 
 
-def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None):
-    ws = ws if ws is not None else [round(x, 3) for x in np.arange(0.05, 1.20 + 1e-9, 0.05)]
+def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None, skew_ps=0.0, wl_lead_ps=0.0):
+    ws = ws if ws is not None else WS
     cases = []
     for w in ws:
-        for a, b, bg in col23.classes(single):
+        for a, b, bg, sk in col23.classes(single, skew_ps):
             cases.append(col23.Case(n=n, corner=corner, window_ns=w, a=a, b=b, single=single, bg=bg, vos=g,
-                                    r=r, lin=lin, ww=ww))
-    res = run_cases(cases, f"scan N{n} {corner} G{g * 1e3:.0f} r{r} l{lin} ww{ww}{' single' if single else ''}")
+                                    r=r, lin=lin, ww=ww, skew_ps=sk, wl_lead_ps=wl_lead_ps))
+    res = run_cases(cases, f"scan N{n} {corner} G{g * 1e3:.0f} r{r} l{lin} ww{ww} sk{skew_ps} lead{wl_lead_ps}{' single' if single else ''}")
     by_w = {}
     for c, x in zip(cases, res):
         by_w.setdefault(c.window_ns, []).append(x)
     pmap = {w: all(x.get("correct") for x in xs) for w, xs in sorted(by_w.items())}
-    fails = {w: [f"{x.get('a')}{x.get('b')}/{x.get('bg')}" + ("" if "error" not in x else " ERR")
+    fails = {w: [f"{x.get('a')}{x.get('b')}/{x.get('bg')}/{x.get('skew_ps', 0):+.0f}" + ("" if "error" not in x else " ERR")
                  for x in xs if not x.get("correct")] for w, xs in sorted(by_w.items()) if not pmap[w]}
     ok = [w for w, p in pmap.items() if p]
-    out = {"n": n, "corner": corner, "G_mV": g * 1e3, "r": r, "lin": lin, "ww": ww, "single": single,
+    out = {"n": n, "corner": corner, "G_mV": g * 1e3, "r": r, "lin": lin, "ww": ww, "single": single, "skew_ps": skew_ps, "wl_lead_ps": wl_lead_ps,
            "pass_map": pmap, "fail_cases": fails,
            "w_lo": min(ok) if ok else None, "w_hi": max(ok) if ok else None,
            "contiguous": bool(ok) and all(pmap[w] for w in pmap if min(ok) <= w <= max(ok))}
@@ -100,17 +101,24 @@ def scan(n, corner, g, r=2.0, lin=0.13, ww=1.0, single=False, ws=None):
     return out
 
 
+# window grid: 25 ps steps where the asymmetric pair can decide (0.05-0.60 ns), coarse beyond
+WS = [round(x, 3) for x in np.arange(0.05, 0.60 + 1e-9, 0.025)] + [0.70, 0.85, 1.00]
+SKEW = {16: 20.0, 32: 45.0, 64: 60.0, 128: 60.0}     # ps; 16 / 32 from the full arrays, 64+ assumed (not measured)
+
 PLANS = {
     # first screening: S1 r = 2 (input pair 1.0 / 0.13), SS and TT, 16 / 32 / 64 rows, unguarded and two guards
     "d1": [(n, k, g, 2.0, 0.13, 1.0, s) for n in (16, 32, 64) for k in ("ss", "tt") for g in (0.0, 0.075)
            for s in (False, True)],
+    # nominal functional windows (G = 0), measured row-address WL skew, two S1 sizings, all corners
+    "p1": [(n, k, 0.0, r, l, ww, s) for (r, l, ww) in ((2.0, 0.13, 1.0), (2.0, 0.26, 2.0)) for n in (16, 32, 64)
+           for k in ("ss", "tt", "ff") for s in (False, True)],
 }
 
 
 def plan(name):
     outs = []
     for p in PLANS[name]:
-        outs.append(scan(*p))
+        outs.append(scan(*p, skew_ps=0.0 if p[6] else SKEW.get(p[0], 0.0)))
     json.dump(outs, open(os.path.join(OUT, f"phaseD_{name}.json"), "w"), indent=1)
 
 

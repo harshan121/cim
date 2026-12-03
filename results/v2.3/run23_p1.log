@@ -1,0 +1,67 @@
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 208 cases, 0 cached, 208 to simulate
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 10/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 20/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 30/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 40/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 50/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 60/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 70/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 80/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 90/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 100/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 110/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 120/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 130/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 140/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 150/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 160/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 170/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 180/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 190/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 200/208
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk20.0] 208/208
+{"n": 16, "corner": "ss", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 20.0, "w_lo": null, "w_hi": null, "contiguous": false}
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 52 cases, 0 cached, 52 to simulate
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 10/52
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 20/52
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 30/52
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 40/52
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 50/52
+[scan N16 ss G0 r2.0 l0.13 ww1.0 sk0.0 single] 52/52
+{"n": 16, "corner": "ss", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": true, "skew_ps": 0.0, "w_lo": 0.075, "w_hi": 1.0, "contiguous": true}
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 208 cases, 0 cached, 208 to simulate
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 10/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 20/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 30/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 40/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 50/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 60/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 70/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 80/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 90/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 100/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 110/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 120/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 130/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 140/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 150/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 160/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 170/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 180/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 190/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 200/208
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk20.0] 208/208
+{"n": 16, "corner": "tt", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": false, "skew_ps": 20.0, "w_lo": 0.05, "w_hi": 0.05, "contiguous": true}
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 52 cases, 0 cached, 52 to simulate
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 10/52
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 20/52
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 30/52
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 40/52
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 50/52
+[scan N16 tt G0 r2.0 l0.13 ww1.0 sk0.0 single] 52/52
+{"n": 16, "corner": "tt", "G_mV": 0.0, "r": 2.0, "lin": 0.13, "ww": 1.0, "single": true, "skew_ps": 0.0, "w_lo": 0.05, "w_hi": 1.0, "contiguous": true}
+[scan N16 ff G0 r2.0 l0.13 ww1.0 sk20.0] 208 cases, 0 cached, 208 to simulate
+[scan N16 ff G0 r2.0 l0.13 ww1.0 sk20.0] 10/208
+[scan N16 ff G0 r2.0 l0.13 ww1.0 sk20.0] 20/208
+[scan N16 ff G0 r2.0 l0.13 ww1.0 sk20.0] 30/208
+[scan N16 ff G0 r2.0 l0.13 ww1.0 sk20.0] 40/208

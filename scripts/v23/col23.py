@@ -51,6 +51,10 @@ class Case:
     lin: float = 0.13             # input-pair length (um)
     sa_fire: bool = True
     t_after_ns: float = 0.6
+    skew_ps: float = 0.0          # delay of row a's LEFT WL rise relative to row b's RIGHT WL (row-address skew;
+                                  # full array: ~20 ps at 16 rows, ~45 ps at 32 rows, from the 01-class transient)
+    wl_lead_ps: float = 0.0       # WL-driver INPUT falls this long before SAE (0 = as built: WL stays on through the
+                                  # regeneration). "auto" lead = the WL-driver delay (wl_lead_ps < 0): WL off at ~SAE
     tag: str = "c23"
 
 
@@ -90,6 +94,19 @@ def job(c: Case):
             continue
         if ln.startswith(f"XC{ra} ") and c.single:
             ln = ln.replace(f" wll{ra} ", " 0 ")
+        if c.wl_lead_ps and re.match(r"^Vin[lrw]?\d+ ", ln):
+            lead = (C.wd_delay("iplus", c.corner) if c.wl_lead_ps < 0 else c.wl_lead_ps * 1e-12)
+            m_ = re.match(r"(\S+ \S+ \S+ PWL\()([^)]*)\)", ln)
+            v_ = m_.group(2).split()
+            v_[6] = f"{float(v_[6]) - lead:.6e}"      # falling edge: (t_sae, VDD) (t_sae + e, 0)
+            v_[8] = f"{float(v_[8]) - lead:.6e}"
+            ln = m_.group(1) + " ".join(v_) + ")"
+        if c.skew_ps and not c.single and ln.startswith(f"Vinl{ra} "):
+            m_ = re.match(r"(\S+ \S+ \S+ PWL\()([^)]*)\)", ln)
+            v_ = m_.group(2).split()
+            v_[2] = f"{float(v_[2]) + c.skew_ps * 1e-12:.6e}"      # T_EN (0 V point) and T_EN + e (VDD point)
+            v_[4] = f"{float(v_[4]) + c.skew_ps * 1e-12:.6e}"
+            ln = m_.group(1) + " ".join(v_) + ")"
         if ln.startswith(".ic "):
             toks = [t for t in ln.split()[1:] if not re.match(r"v\(dlb?\d+\)", t)]
             bgv = _bg(c)
@@ -132,7 +149,8 @@ def reduce(w, info):
     t_sae = S.cross(t, w["v(sae)"], vdd / 2, True, after=ts - 0.1e-9) or ts
     tcap = info["t_end"] - 0.05e-9
     out = {"n": c.n, "corner": c.corner, "window_ns": c.window_ns, "a": c.a, "b": c.b, "single": c.single,
-           "bg": c.bg, "vos": c.vos, "sa": c.sa, "ww": c.ww, "r": c.r, "lin": c.lin}
+           "bg": c.bg, "vos": c.vos, "sa": c.sa, "ww": c.ww, "r": c.r, "lin": c.lin, "skew_ps": c.skew_ps,
+           "wl_lead_ps": c.wl_lead_ps}
     D = w["v(bl)"] - w["v(blb)"]
     out["D_at_sae_mV"] = float(np.interp(t_sae, t, D)) * 1e3
     out["cm_at_sae_V"] = (at("v(bl)", t_sae) + at("v(blb)", t_sae)) / 2
@@ -167,8 +185,11 @@ def reduce(w, info):
     return out
 
 
-def classes(single=False):
-    """(a, b, bg) cases that cover every decision with its worst background."""
+def classes(single=False, skew_ps=0.0):
+    """(a, b, bg, skew_ps) cases that cover every decision with its worst background. With a skew, the 01 class
+    (both lines fall) is run at +skew (BLB first: D > 0, stresses the AND detector) and -skew (BL first: stresses NOR)."""
     if single:
-        return [(0, 0, "auto"), (0, 1, "auto")]
-    return [(0, 0, "auto"), (1, 1, "auto"), (0, 1, "bl"), (0, 1, "blb"), (1, 0, "bl"), (1, 0, "blb")]
+        return [(0, 0, "auto", 0.0), (0, 1, "auto", 0.0)]
+    base = [(0, 0, "auto", 0.0), (1, 1, "auto", 0.0), (1, 0, "bl", 0.0), (1, 0, "blb", 0.0)]
+    sk = [skew_ps, -skew_ps] if skew_ps else [0.0]
+    return base + [(0, 1, bg, s) for s in sk for bg in ("bl", "blb")]
